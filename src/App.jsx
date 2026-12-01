@@ -29,6 +29,14 @@ import {
 const STUDIO_CONFIG = {
   name: 'VERTICAL ESTUDIO',
   subName: 'ARQUITECTURA · BIM · CONSTRUCCIÓN',
+  heroMedia: {
+    // Opción 1 (Recomendada): Sube tu video corto MP4 a public/hero/portada.mp4 en GitHub
+    videoSrc: '/hero/portada.mp4',
+    // Opción 2 (Alternativa YouTube): Si prefieres usar un video de YouTube de fondo, pega aquí su ID de 11 caracteres (ej. 'dQw4w9WgXcQ') y deja videoSrc vacío ''
+    youtubeEmbedId: '',
+    posterImage:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85'
+  },
   director: {
     name: 'Arq. Alberto Aguilar Chanini',
     cap: 'CAP N° 25735',
@@ -695,14 +703,33 @@ export default function App() {
             </div>
           </div>
 
-          {/* Imagen Hero Arquitectónica + Estadísticas clave en línea */}
+          {/* Video Hero Arquitectónico + Estadísticas clave en línea */}
           <div className="bg-[#141413] border border-[#141413]/15 overflow-hidden">
-            <div className="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85"
-                alt="Arquitectura Contemporánea Vertical Estudio Tacna"
-                className="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-1000"
-              />
+            <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-[#141413]">
+              {STUDIO_CONFIG.heroMedia.youtubeEmbedId ? (
+                <iframe
+                  className="w-full h-full object-cover pointer-events-none scale-125"
+                  src={`https://www.youtube.com/embed/${STUDIO_CONFIG.heroMedia.youtubeEmbedId}?autoplay=1&mute=1&loop=1&playlist=${STUDIO_CONFIG.heroMedia.youtubeEmbedId}&controls=0&showinfo=0&rel=0&modestbranding=1`}
+                  title="Video Portada Vertical Estudio"
+                  allow="autoplay; encrypted-media"
+                />
+              ) : (
+                <video
+                  src={STUDIO_CONFIG.heroMedia.videoSrc}
+                  poster={STUDIO_CONFIG.heroMedia.posterImage}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover opacity-95"
+                />
+              )}
+
+              {/* Etiqueta sutil de recorrido en vivo */}
+              <div className="absolute bottom-4 left-4 bg-[#141413]/80 backdrop-blur-sm border border-white/15 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#F5F4F0] flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#A88958] animate-pulse" />
+                <span>Recorrido Arquitectónico & BIM — Vertical Estudio</span>
+              </div>
             </div>
 
             {/* 4 Estadísticas clave en línea */}
