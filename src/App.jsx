@@ -111,30 +111,30 @@ const PROJECTS_DATA = [
     year: '2026',
     area: '210 m² (3 Niveles + Azotea)',
     system: 'Paneles Estructurales SIP (SIPLAVAROCK) + Estructura Metálica',
-    image: '/renders/1042/fachada-dia.jpg',
+    image: '/renders/proyecto-1042/fachada-dia.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
     gallery: [
       {
-        src: '/renders/1042/fachada-dia.jpg',
+        src: '/renders/proyecto-1042/fachada-dia.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
         caption: 'Fachada Principal Diurna — Entre medianeras con pérgola metálica y policarbonato'
       },
       {
-        src: '/renders/1042/fachada-noche.jpg',
+        src: '/renders/proyecto-1042/fachada-noche.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85',
         caption: 'Fachada Principal Nocturna — Iluminación arquitectónica cálida integrada'
       },
       {
-        src: '/renders/1042/sala-escalera.jpg',
+        src: '/renders/proyecto-1042/sala-escalera.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
         caption: 'Sala Principal — Escalera metálica ligera con peldaños de madera natural'
       },
       {
-        src: '/renders/1042/dormitorio-balcon.jpg',
+        src: '/renders/proyecto-1042/dormitorio-balcon.jpg',
         fallback:
           'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85',
         caption: 'Dormitorio Principal — Integración hacia balcón privado y acabados cálidos'
@@ -272,30 +272,30 @@ const PROJECTS_DATA = [
     year: '2025',
     area: '675 m² (15x45 m)',
     system: 'Cobertura Parabólica Metálica + Cerramiento Termomuro 50 mm',
-    image: '/renders/1043/fachada-perspectiva.jpg',
+    image: '/renders/proyecto-1043/fachada-perspectiva.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        src: '/renders/1043/fachada-perspectiva.jpg',
+        src: '/renders/proyecto-1043/fachada-perspectiva.jpg',
         fallback:
           'https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=1400&q=85',
         caption: 'Perspectiva Exterior — Moon Light Industrias (15x45 m) con patio de maniobras'
       },
       {
-        src: '/renders/1043/fachada-frontal.jpg',
+        src: '/renders/proyecto-1043/fachada-frontal.jpg',
         fallback:
           'https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=1400&q=85',
         caption: 'Fachada Frontal — Portón de gran altura, zócalo de concreto y ladrillo caravista'
       },
       {
-        src: '/renders/1043/interior-mezzanine.jpg',
+        src: '/renders/proyecto-1043/interior-mezzanine.jpg',
         fallback:
           'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85',
         caption: 'Vista Interior 01 — Cobertura parabólica con lucernarios, racks y oficinas en 2 niveles'
       },
       {
-        src: '/renders/1043/interior-logistica.jpg',
+        src: '/renders/proyecto-1043/interior-logistica.jpg',
         fallback:
           'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85',
         caption: 'Vista Interior 02 — Losa industrial pulida señalizada y flujo operativo para montacargas'
