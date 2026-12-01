@@ -433,6 +433,7 @@ export default function App() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const [missingImages, setMissingImages] = useState({});
 
   // Estado del formulario de cotización
   const [formData, setFormData] = useState({
@@ -844,12 +845,18 @@ export default function App() {
                       src={project.image}
                       alt={project.title}
                       onError={(e) => {
+                        setMissingImages((prev) => ({ ...prev, [project.id]: project.image }));
                         if (project.fallbackImage && e.currentTarget.src !== project.fallbackImage) {
                           e.currentTarget.src = project.fallbackImage;
                         }
                       }}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
+                    {missingImages[project.id] && (
+                      <div className="absolute inset-x-3 bottom-12 bg-black/85 border border-[#A88958]/60 px-2.5 py-1.5 text-[10px] font-mono text-[#F5F4F0]">
+                        Ruta esperada en public: {missingImages[project.id]}
+                      </div>
+                    )}
                     <div className="absolute top-3.5 left-3.5 bg-[#F5F4F0]/95 backdrop-blur-sm px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#141413]">
                       {project.code}
                     </div>
