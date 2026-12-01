@@ -103,30 +103,30 @@ const PROJECTS_DATA = [
     year: '2026',
     area: '210 m² (3 Niveles + Azotea)',
     system: 'Paneles Estructurales SIP (SIPLAVAROCK) + Estructura Metálica',
-    image: '/renders/proyecto-1042/fachada-dia.jpg',
+    image: '/renders/1042/fachada-dia.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
     gallery: [
       {
-        src: '/renders/proyecto-1042/fachada-dia.jpg',
+        src: '/renders/1042/fachada-dia.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
         caption: 'Fachada Principal Diurna — Entre medianeras con pérgola metálica y policarbonato'
       },
       {
-        src: '/renders/proyecto-1042/fachada-noche-2.jpg',
+        src: '/renders/1042/fachada-noche.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85',
         caption: 'Fachada Principal Nocturna — Iluminación arquitectónica cálida integrada'
       },
       {
-        src: '/renders/proyecto-1042/sala-escalera.jpg',
+        src: '/renders/1042/sala-escalera.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
         caption: 'Sala Principal — Escalera metálica ligera con peldaños de madera natural'
       },
       {
-        src: '/renders/proyecto-1042/dormitorio-balcon.jpg',
+        src: '/renders/1042/dormitorio-balcon.jpg',
         fallback:
           'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85',
         caption: 'Dormitorio Principal — Integración hacia balcón privado y acabados cálidos'
@@ -153,14 +153,20 @@ const PROJECTS_DATA = [
     location: 'Tacna, Perú',
     year: '2025',
     area: '420 m² (Lote 10x25m)',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+    image: '/renders/casa-chl/fachada.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+        src: '/renders/casa-chl/fachada.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
         caption: 'Volumetría Exterior — Lote Urbano 10x25m'
       },
       {
-        src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        src: '/renders/casa-chl/interior.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
         caption: 'Espacio Social Integrado e Iluminación Cenital'
       }
     ],
@@ -183,11 +189,21 @@ const PROJECTS_DATA = [
     location: 'Tacna, Perú',
     year: '2025',
     area: '1,850 m²',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+    image: '/renders/building-bga/fachada.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+        src: '/renders/building-bga/fachada.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
         caption: 'Fachada Comercial y Multifamiliar — Building BGA | 980'
+      },
+      {
+        src: '/renders/building-bga/detalle.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Acceso Comercial y Detalle de Fachada — Building BGA | 980'
       }
     ],
     summary:
@@ -209,11 +225,21 @@ const PROJECTS_DATA = [
     location: 'Tacna, Perú',
     year: '2024 — 2025',
     area: '680 m²',
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+    image: '/renders/casa-line/fachada.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Voladizos Estructurales y Recorrido Omni Flow'
+        src: '/renders/casa-line/fachada.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Voladizos Estructurales y Fachada Contemporánea'
+      },
+      {
+        src: '/renders/casa-line/interior.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Espacio Interior y Recorrido Omni Flow'
       }
     ],
     summary:
@@ -238,30 +264,30 @@ const PROJECTS_DATA = [
     year: '2025',
     area: '675 m² (15x45 m)',
     system: 'Cobertura Parabólica Metálica + Cerramiento Termomuro 50 mm',
-    image: '/renders/proyecto-1043/fachada-perspectiva.jpg',
+    image: '/renders/1043/fachada-perspectiva.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        src: '/renders/proyecto-1043/fachada-perspectiva.jpg',
+        src: '/renders/1043/fachada-perspectiva.jpg',
         fallback:
           'https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=1400&q=85',
         caption: 'Perspectiva Exterior — Moon Light Industrias (15x45 m) con patio de maniobras'
       },
       {
-        src: '/renders/proyecto-1043/fachada-frontal.jpg',
+        src: '/renders/1043/fachada-frontal.jpg',
         fallback:
           'https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=1400&q=85',
         caption: 'Fachada Frontal — Portón de gran altura, zócalo de concreto y ladrillo caravista'
       },
       {
-        src: '/renders/proyecto-1043/interior-mezzanine.jpg',
+        src: '/renders/1043/interior-mezzanine.jpg',
         fallback:
           'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85',
         caption: 'Vista Interior 01 — Cobertura parabólica con lucernarios, racks y oficinas en 2 niveles'
       },
       {
-        src: '/renders/proyecto-1043/interior-logistica.jpg',
+        src: '/renders/1043/interior-logistica.jpg',
         fallback:
           'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85',
         caption: 'Vista Interior 02 — Losa industrial pulida señalizada y flujo operativo para montacargas'
@@ -288,11 +314,21 @@ const PROJECTS_DATA = [
     location: 'Tacna, Perú',
     year: '2025 — 2026',
     area: '4,500 m²',
-    image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+    image: '/renders/condominio-aguilar/masterplan.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        src: '/renders/condominio-aguilar/masterplan.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
         caption: 'Masterplan y Topografía BIM — Condominio Aguilar'
+      },
+      {
+        src: '/renders/condominio-aguilar/tipologias.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Tipologías Residenciales y Áreas Comunes — Condominio Aguilar'
       }
     ],
     summary:
@@ -1387,7 +1423,7 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Visor de Galería Izquierdo */}
+              {/* Visor de Galería Izquierdo (ideal para renders verticales y horizontales) */}
               <div className="lg:col-span-6 bg-[#141413] text-[#F5F4F0] flex flex-col justify-between">
                 <div className="relative aspect-[3/4] max-h-[68vh] w-full overflow-hidden bg-[#0E0E0D] flex items-center justify-center">
                   {(() => {
@@ -1413,10 +1449,12 @@ export default function App() {
                           className="w-full h-full object-contain"
                         />
 
+                        {/* Etiqueta de código */}
                         <div className="absolute top-4 left-4 bg-[#F5F4F0] px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#141413]">
                           {selectedProject.code}
                         </div>
 
+                        {/* Controles Anterior / Siguiente */}
                         {slides.length > 1 && (
                           <>
                             <button
@@ -1436,6 +1474,7 @@ export default function App() {
                           </>
                         )}
 
+                        {/* Pie de foto activo */}
                         <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 py-3 flex items-center justify-between gap-2 text-xs">
                           <span className="text-white/90 truncate">
                             {currentSlide.caption}
@@ -1449,6 +1488,7 @@ export default function App() {
                   })()}
                 </div>
 
+                {/* Miniaturas seleccionables */}
                 {selectedProject.gallery && selectedProject.gallery.length > 1 && (
                   <div className="p-3 bg-[#141413] border-t border-white/10 grid grid-cols-4 gap-2.5">
                     {selectedProject.gallery.map((slide, idx) => (
@@ -1508,6 +1548,7 @@ export default function App() {
                     </button>
                   </div>
 
+                  {/* Metadatos rápidos */}
                   <div className="grid grid-cols-2 gap-3 text-xs bg-[#ECEAE4] p-4 border border-[#141413]/12">
                     <div>
                       <span className="uppercase tracking-[0.14em] text-[#5A5852] block text-[10px]">
@@ -1531,6 +1572,7 @@ export default function App() {
                     {selectedProject.summary}
                   </p>
 
+                  {/* Especificaciones técnicas */}
                   <div className="bg-[#ECEAE4] border border-[#141413]/12 p-5 space-y-2.5">
                     <p className="text-[11px] uppercase tracking-[0.2em] text-[#141413] font-semibold">
                       Especificaciones & Criterios Técnicos
@@ -1548,6 +1590,7 @@ export default function App() {
                     </ul>
                   </div>
 
+                  {/* Herramientas BIM / Render */}
                   <div>
                     <p className="text-[11px] uppercase tracking-[0.2em] text-[#5A5852] mb-2">
                       Tecnología & Sistema Aplicado
@@ -1564,6 +1607,7 @@ export default function App() {
                     </div>
                   </div>
 
+                  {/* Etiquetas del proyecto */}
                   {selectedProject.tags && (
                     <div className="flex flex-wrap gap-2">
                       {selectedProject.tags.map((tag) => (
@@ -1578,6 +1622,7 @@ export default function App() {
                   )}
                 </div>
 
+                {/* Acciones del Modal */}
                 <div className="pt-5 border-t border-[#141413]/15 flex flex-wrap items-center justify-between gap-4">
                   <a
                     href={selectedProject.externalLink}
