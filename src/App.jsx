@@ -34,6 +34,9 @@ const STUDIO_CONFIG = {
     cap: 'CAP N° 25735',
     role: 'Fundador & Coordinador BIM Certificado Autodesk',
     companies: 'Vertical Estudio · IVVARQUITECTOS S.A.C. · Vertical Concretos',
+    photo: '/director/alberto-aguilar.jpg',
+    fallbackPhoto:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85',
     bio: 'Arquitecto colegiado con trayectoria internacional en Brasil y EE.UU., y sólida experiencia en el desarrollo de proyectos arquitectónicos, coordinación BIM de alta complejidad y ejecución directa en obra en Tacna, Lima y todo el Perú. Combina la sensibilidad estética del diseño contemporáneo con la rigurosidad técnica de la constructibilidad real y el control estructural.',
     highlights: [
       'Colegiatura Oficial CAP N° 25735 — Colegio de Arquitectos del Perú',
@@ -1066,9 +1069,14 @@ export default function App() {
             <div className="bg-[#F5F4F0] p-4 border border-[#141413]/15">
               <div className="aspect-[4/5] overflow-hidden bg-[#141413]">
                 <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85"
+                  src={STUDIO_CONFIG.director.photo}
+                  onError={(e) => {
+                    if (e.currentTarget.src !== STUDIO_CONFIG.director.fallbackPhoto) {
+                      e.currentTarget.src = STUDIO_CONFIG.director.fallbackPhoto;
+                    }
+                  }}
                   alt="Arq. Alberto Aguilar Chanini - Director Vertical Estudio"
-                  className="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
+                  className="w-full h-full object-cover object-top transition-all duration-700"
                 />
               </div>
 
@@ -1379,7 +1387,7 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Visor de Galería Izquierdo (ideal para renders verticales y horizontales) */}
+              {/* Visor de Galería Izquierdo */}
               <div className="lg:col-span-6 bg-[#141413] text-[#F5F4F0] flex flex-col justify-between">
                 <div className="relative aspect-[3/4] max-h-[68vh] w-full overflow-hidden bg-[#0E0E0D] flex items-center justify-center">
                   {(() => {
@@ -1405,12 +1413,10 @@ export default function App() {
                           className="w-full h-full object-contain"
                         />
 
-                        {/* Etiqueta de código */}
                         <div className="absolute top-4 left-4 bg-[#F5F4F0] px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#141413]">
                           {selectedProject.code}
                         </div>
 
-                        {/* Controles Anterior / Siguiente */}
                         {slides.length > 1 && (
                           <>
                             <button
@@ -1430,7 +1436,6 @@ export default function App() {
                           </>
                         )}
 
-                        {/* Pie de foto activo */}
                         <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 py-3 flex items-center justify-between gap-2 text-xs">
                           <span className="text-white/90 truncate">
                             {currentSlide.caption}
@@ -1444,7 +1449,6 @@ export default function App() {
                   })()}
                 </div>
 
-                {/* Miniaturas seleccionables */}
                 {selectedProject.gallery && selectedProject.gallery.length > 1 && (
                   <div className="p-3 bg-[#141413] border-t border-white/10 grid grid-cols-4 gap-2.5">
                     {selectedProject.gallery.map((slide, idx) => (
@@ -1504,7 +1508,6 @@ export default function App() {
                     </button>
                   </div>
 
-                  {/* Metadatos rápidos */}
                   <div className="grid grid-cols-2 gap-3 text-xs bg-[#ECEAE4] p-4 border border-[#141413]/12">
                     <div>
                       <span className="uppercase tracking-[0.14em] text-[#5A5852] block text-[10px]">
@@ -1528,7 +1531,6 @@ export default function App() {
                     {selectedProject.summary}
                   </p>
 
-                  {/* Especificaciones técnicas */}
                   <div className="bg-[#ECEAE4] border border-[#141413]/12 p-5 space-y-2.5">
                     <p className="text-[11px] uppercase tracking-[0.2em] text-[#141413] font-semibold">
                       Especificaciones & Criterios Técnicos
@@ -1546,7 +1548,6 @@ export default function App() {
                     </ul>
                   </div>
 
-                  {/* Herramientas BIM / Render */}
                   <div>
                     <p className="text-[11px] uppercase tracking-[0.2em] text-[#5A5852] mb-2">
                       Tecnología & Sistema Aplicado
@@ -1563,7 +1564,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Etiquetas del proyecto */}
                   {selectedProject.tags && (
                     <div className="flex flex-wrap gap-2">
                       {selectedProject.tags.map((tag) => (
@@ -1578,7 +1578,6 @@ export default function App() {
                   )}
                 </div>
 
-                {/* Acciones del Modal */}
                 <div className="pt-5 border-t border-[#141413]/15 flex flex-wrap items-center justify-between gap-4">
                   <a
                     href={selectedProject.externalLink}
