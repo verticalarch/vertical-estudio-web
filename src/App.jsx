@@ -221,10 +221,13 @@ const PROJECTS_DATA = [
     id: 'building-bga-980',
     code: 'PRY — 980',
     title: 'BUILDING BGA | 980',
-    category: 'Comercial & Industrial',
+    category: 'Multifamiliar',
+    secondaryCategory: 'Comercial & Industrial',
+    status: 'Diseño Ejecutivo & BIM',
     location: 'Tacna, Perú',
     year: '2025',
-    area: '1,850 m²',
+    area: '1,850 m² (Locales + Loft, Flat & Dúplex)',
+    system: 'Concreto Visto · Carpintería en Madera · Volúmenes Blancos',
     image: '/renders/building-bga/fachada.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
@@ -233,35 +236,36 @@ const PROJECTS_DATA = [
         src: '/renders/building-bga/fachada.jpg',
         fallback:
           'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Fachada Principal Esquinera — Basamento en concreto expuesto, madera y volúmenes blancos'
+        caption: 'Fachada Principal Esquinera — Basamento comercial en concreto visto, madera y volúmenes blancos'
       },
       {
         src: '/renders/building-bga/detalle.jpg',
         fallback:
           'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Azotea Social & Piscina — Pérgola arquitectónica, barra en mármol y deck cálido'
+        caption: 'Azotea Social & Áreas Comunes — Piscina, deck cálido, barra de mármol y pérgola'
       },
       {
         src: '/renders/building-bga/04ARQ.jpg',
         fallback:
           'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Escalera Escultórica Flotante — Peldaños en madera, vidrio templado y wall-panel'
+        caption: 'Escalera Escultórica Dúplex / Loft — Peldaños en madera, vidrio templado y wall-panel'
       },
       {
         src: '/renders/building-bga/05ARQ.jpg',
         fallback:
           'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Interior Sala & Doble Altura — Iluminación lineal LED y revestimiento acanalado'
+        caption: 'Interior Dúplex a Doble Altura — Iluminación lineal LED y revestimiento acanalado'
       }
     ],
     summary:
-      'Edificación residencial y comercial de alta gama con basamento en concreto visto, portones de madera natural, volúmenes blancos en voladizo, azotea social con piscina y pérgola, e interiores con escalera flotante de vidrio templado y luminarias lineales.',
+      'Edificio multifamiliar y comercial de uso mixto en Tacna. Primer nivel destinado a locales comerciales sobre basamento de concreto expuesto caravista y portones en madera natural; niveles superiores resueltos con tipologías de departamentos Loft, Flat y Dúplex de doble altura, coronados por una azotea social con piscina, deck y zona lounge.',
     specs: [
-      'Fachada contemporánea con basamento de concreto expuesto y carpintería en madera',
-      'Azotea social equipada con piscina, deck amaderado, barra de mármol y pérgola',
-      'Escalera interior flotante con peldaños en madera, baranda de vidrio e iluminación LED',
+      'Primer nivel comercial con basamento en concreto visto caravista y carpintería en madera',
+      'Niveles residenciales con tipologías mixtas: departamentos Loft, Flat y Dúplex',
+      'Azotea social común equipada con piscina, deck amaderado, barra de mármol y pérgola',
       'Compatibilización integral de arquitectura, estructuras e instalaciones en entorno BIM'
     ],
+    tags: ['#multifamiliar', '#loftflatduplex', '#buildingbga', '#bim', '#tacna'],
     software: ['Archicad 29', 'BIMx', '3ds Max', 'Corona Renderer'],
     externalLink: 'https://www.youtube.com/@verticalestudio',
     externalLabel: 'Ver Visualización en YouTube'
@@ -531,7 +535,10 @@ export default function App() {
   const filteredProjects =
     activeFilter === 'Todos'
       ? PROJECTS_DATA
-      : PROJECTS_DATA.filter((project) => project.category === activeFilter);
+      : PROJECTS_DATA.filter(
+          (project) =>
+            project.category === activeFilter || project.secondaryCategory === activeFilter
+        );
 
   const currentVideo = YOUTUBE_SHOWCASE[activeVideoIndex];
 
