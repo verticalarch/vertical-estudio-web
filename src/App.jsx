@@ -359,6 +359,36 @@ const PROJECTS_DATA = [
     externalLabel: 'Ver Proyecto 957 en Instagram'
   },
   {
+    id: 'casa-line-castillo',
+    code: 'PRY — RESIDENCIAL',
+    title: 'CASA LINE & CASA CASTILLO',
+    category: 'Residencial',
+    status: 'Diseño Ejecutivo & Visualización',
+    location: 'Tacna, Perú',
+    year: '2025 — 2026',
+    area: '340 m² — 480 m²',
+    system: 'Concreto Armado · Voladizos · Celosías Arquitectónicas',
+    image:
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      {
+        src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior — Voladizos horizontales y terrazas integradas'
+      }
+    ],
+    summary:
+      'Viviendas unifamiliares contemporáneas caracterizadas por la pureza de planos horizontales, voladizos pronunciados, integración interior-exterior y control solar pasivo adaptado al clima de Tacna.',
+    specs: [
+      'Voladizos estructurales de gran luz resueltos en concreto armado',
+      'Doble altura en área social con iluminación natural cenital y fachadas ventiladas',
+      'Recorrido virtual 360° y visualización fotorrealista para validación de acabados'
+    ],
+    tags: ['#casaline', '#casacastillo', '#residencial', '#arquitectura', '#tacna'],
+    software: ['Archicad 29', '3ds Max', 'Corona Renderer', 'Omni Flow'],
+    externalLink: 'https://www.instagram.com/vertical_estudio_pe',
+    externalLabel: 'Ver en Instagram'
+  },
+  {
     id: 'nave-moon-light',
     code: 'PROYECTO 1043',
     title: 'NAVE INDUSTRIAL MOON LIGHT',
