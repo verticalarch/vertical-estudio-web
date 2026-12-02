@@ -359,34 +359,44 @@ const PROJECTS_DATA = [
     externalLabel: 'Ver Proyecto 957 en Instagram'
   },
   {
-    id: 'casa-line-castillo',
-    code: 'PRY — RESIDENCIAL',
-    title: 'CASA LINE & CASA CASTILLO',
+    id: 'proyecto-1015-casaline',
+    code: 'PROYECTO 1015',
+    title: 'CASA LINE',
     category: 'Residencial',
-    status: 'Diseño Ejecutivo & Visualización',
+    status: 'Diseño Ejecutivo & BIM',
     location: 'Tacna, Perú',
     year: '2025 — 2026',
-    area: '340 m² — 480 m²',
-    system: 'Concreto Armado · Voladizos · Celosías Arquitectónicas',
-    image:
+    area: '260 m² (2 Niveles + Azotea)',
+    system: 'Concreto Armado · Albañilería · Paneles Arquitectónicos & Celosía',
+    image: '/renders/proyecto-1015/fachada_2.jpg',
+    fallbackImage:
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Perspectiva Exterior — Voladizos horizontales y terrazas integradas'
+        src: '/renders/proyecto-1015/fachada_2.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Principal — Planos verticales modulados, pórtico terracota y celosía blanca'
+      },
+      {
+        src: '/renders/proyecto-1015/interior.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Lateral — Acceso vehicular, puerta peatonal integrada y terraza con baranda de vidrio'
       }
     ],
     summary:
-      'Viviendas unifamiliares contemporáneas caracterizadas por la pureza de planos horizontales, voladizos pronunciados, integración interior-exterior y control solar pasivo adaptado al clima de Tacna.',
+      'Vivienda unifamiliar contemporánea en Tacna estructurada mediante sistema tradicional de concreto armado y albañilería confinada. Su fachada juega con planos verticales modulados en gris neutro, un marco arquitectónico en tono terracota con celosía calada blanca que resguarda la terraza ajardinada del segundo nivel, y accesos vehicular y peatonal integrados en primer piso.',
     specs: [
-      'Voladizos estructurales de gran luz resueltos en concreto armado',
-      'Doble altura en área social con iluminación natural cenital y fachadas ventiladas',
-      'Recorrido virtual 360° y visualización fotorrealista para validación de acabados'
+      'Sistema constructivo tradicional de concreto armado y albañilería confinada',
+      'Composición de fachada con planos verticales modulados y marco arquitectónico terracota',
+      'Terraza en segundo nivel con celosía calada blanca, jardinería y barandas de vidrio templado',
+      'Primer nivel con portón vehicular seccional y puerta peatonal de diseño lineal integrado'
     ],
-    tags: ['#casaline', '#casacastillo', '#residencial', '#arquitectura', '#tacna'],
-    software: ['Archicad 29', '3ds Max', 'Corona Renderer', 'Omni Flow'],
+    tags: ['#casaline', '#proyecto1015', '#residencial', '#arquitectura', '#tacna'],
+    software: ['Archicad 29', '3ds Max', 'Corona Renderer', 'BIMcloud'],
     externalLink: 'https://www.instagram.com/vertical_estudio_pe',
-    externalLabel: 'Ver en Instagram'
+    externalLabel: 'Ver Proyecto 1015 en Instagram'
   },
   {
     id: 'nave-moon-light',
@@ -1057,7 +1067,11 @@ export default function App() {
 
                 {/* Pie de tarjeta */}
                 <div className="px-6 py-4 border-t border-[#141413]/10 flex items-center justify-between text-xs text-[#5A5852]">
-                  <span>{project.system ? 'Sistema SIP · SIPLAVAROCK' : `Área: ${project.area}`}</span>
+                  <span>
+                    {project.id === 'proyecto-1042-sip'
+                      ? 'Sistema SIP · SIPLAVAROCK'
+                      : `Área: ${project.area}`}
+                  </span>
                   <span className="uppercase tracking-[0.15em] font-semibold text-[#141413] group-hover:text-[#A88958] transition-colors">
                     Ver Galería →
                   </span>
