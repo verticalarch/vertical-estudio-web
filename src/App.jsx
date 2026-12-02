@@ -271,40 +271,92 @@ const PROJECTS_DATA = [
     externalLabel: 'Ver Visualización en YouTube'
   },
   {
-    id: 'casa-line-castillo',
-    code: 'CÓDIGO 1015 / 1016',
-    title: 'CASA LINE & CASA CASTILLO',
+    id: 'proyecto-957-casa410',
+    code: 'PROYECTO 957',
+    title: 'CASA 410 (LOTE 4x10m)',
     category: 'Residencial',
+    status: 'Diseño Arquitectónico & BIM',
     location: 'Tacna, Perú',
-    year: '2024 — 2025',
-    area: '680 m²',
-    image: '/renders/casa-line/fachada.jpg',
+    year: '2026',
+    area: '135 m² (Terreno Compacto 4x10 m)',
+    system: 'Concreto Expuesto Caravista · Albañilería · Celosías Curvas en Madera',
+    image: '/renders/proyecto-957/03.jpg_2K_20260917125138.jpeg',
     fallbackImage:
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        src: '/renders/casa-line/fachada.jpg',
+        src: '/renders/proyecto-957/03.jpg_2K_20260917125138.jpeg',
         fallback:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Voladizos Estructurales y Fachada Contemporánea'
+        caption: 'Perspectiva Exterior — Volumetría curva con lamas verticales de madera en lote 4x10m'
       },
       {
-        src: '/renders/casa-line/interior.jpg',
+        src: '/renders/proyecto-957/01.jpg_2K_20260917115723.jpeg',
         fallback:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Espacio Interior y Recorrido Omni Flow'
+        caption: 'Elevación Frontal — Portón en listones de madera y niveles curvos escalonados'
+      },
+      {
+        src: '/renders/proyecto-957/IN 13.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Comedor y Cocina Integrada — Cielo raso de concreto visto y mobiliario en madera cálida'
+      },
+      {
+        src: '/renders/proyecto-957/IN 16.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Sala y Doble Altura — Fluidez espacial en medios niveles e iluminación cenital'
+      },
+      {
+        src: '/renders/proyecto-957/IN 12.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Volumen Suspendido de Concreto — Núcleo de circulación en madera y vidrio templado'
+      },
+      {
+        src: '/renders/proyecto-957/IN 10.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Circulación Vertical en Medios Niveles — Escaleras en madera y losas de concreto expuesto'
+      },
+      {
+        src: '/renders/proyecto-957/IN 09.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Conexión Espacial y Patio Posterior — Ventilación cruzada e iluminación natural'
+      },
+      {
+        src: '/renders/proyecto-957/IN 14.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Hall Superior & Iluminación Lineal LED — Textura de encofrado en losa de concreto'
+      },
+      {
+        src: '/renders/proyecto-957/IN 11.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Estar Íntimo en Mezanine — Barandas de vidrio templado con pasamanos de madera'
+      },
+      {
+        src: '/renders/proyecto-957/IN 15.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Detalle de Mezanine — Contraste material entre concreto bruto, madera natural y blanco puro'
       }
     ],
     summary:
-      'Residencia contemporánea de líneas horizontales marcadas, voladizos estructurales limpios y recorridos cinematográficos desarrollados con inteligencia artificial y motores de render físico.',
+      'Vivienda unifamiliar de diseño contemporáneo implantada en un lote urbano compacto de 4×10 metros (40 m²) en Tacna. Resuelta mediante estructura de concreto armado expuesto caravista, albañilería confinada y una fachada escultórica curva con celosías verticales de madera. En su interior, un esquema espacial en medios niveles (split-level) multiplica la amplitud visual con losas de concreto visto, carpintería cálida en madera, barandas de vidrio templado e iluminación cenital.',
     specs: [
-      'Voladizos de concreto armado con control de deflexión',
-      'Recorridos cinematográficos inmersivos generados con Omni Flow',
-      'Selección curada de piedra natural, madera y microcemento'
+      'Optimización arquitectónica integral sobre terreno compacto de 4.00 × 10.00 m (40 m² de planta)',
+      'Sistema constructivo de concreto expuesto caravista y albañilería con acabados de alto contraste',
+      'Espacialidad interior en medios niveles (split-level) que integra sala, comedor, cocina y estar',
+      'Fachada con volúmenes curvos y lamas verticales de madera para control solar y privacidad'
     ],
-    software: ['Archicad 29', '3ds Max', 'Corona Renderer', 'Omni Flow'],
-    externalLink: 'https://www.tiktok.com/@verticalestudio',
-    externalLabel: 'Ver Recorrido Omni Flow'
+    tags: ['#casa410', '#lotepequeño', '#concretovisto', '#arquitecturacontemporanea', '#tacna'],
+    software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer'],
+    externalLink: 'https://www.instagram.com/vertical_estudio_pe',
+    externalLabel: 'Ver Proyecto 957 en Instagram'
   },
   {
     id: 'nave-moon-light',
