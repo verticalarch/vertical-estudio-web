@@ -154,40 +154,68 @@ const PROJECTS_DATA = [
     externalLabel: 'Ver Avance de Obra en Facebook'
   },
   {
-    id: 'casa-chl',
-    code: 'CÓDIGO 1025',
-    title: 'CASA CHL (10x25m)',
-    category: 'Residencial',
+    id: 'proyecto-1025-chl',
+    code: 'PROYECTO 1025',
+    title: 'QUINTA MULTIFAMILIAR CHL (3 MÓDULOS)',
+    category: 'Multifamiliar',
+    status: 'Diseño Arquitectónico & BIM',
     location: 'Tacna, Perú',
     year: '2025',
-    area: '420 m² (Lote 10x25m)',
-    image: '/renders/casa-chl/fachada.jpg',
+    area: '420 m² (Lote 10x25m · 3 Unidades)',
+    system: 'Concreto Visto Caravista · Volúmenes Blancos · Celosía Metálica',
+    image: '/renders/proyecto-1025/EFINAL.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        src: '/renders/casa-chl/fachada.jpg',
+        src: '/renders/proyecto-1025/EFINAL.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Volumetría Exterior — Lote Urbano 10x25m'
+        caption: 'Perspectiva Exterior — Basamento en concreto expuesto, ingreso vehicular y celosía LED'
       },
       {
-        src: '/renders/casa-chl/interior.jpg',
+        src: '/renders/proyecto-1025/CFINAL.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Elevación Frontal Principal — Composición volumétrica, plano en madera y pérgolas'
+      },
+      {
+        src: '/renders/proyecto-1025/DFINAL.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Lateral Derecha — Muro pantalla en concreto visto e ingreso D-04'
+      },
+      {
+        src: '/renders/proyecto-1025/FFINAL.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Espacio Social Integrado e Iluminación Cenital'
+        caption: 'Detalle de Terraza y Pérgola — Baranda de vidrio templado, celosía y tabique de madera'
+      },
+      {
+        src: '/renders/proyecto-1025/BFINAL.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Vista General de Calle — Proporción urbana entre medianeras (Lote 10x25m)'
+      },
+      {
+        src: '/renders/proyecto-1025/HFINAL.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Detalle Constructivo — Textura de concreto caravista, señalética D-04 y voladizo'
       }
     ],
     summary:
-      'Diseño residencial unifamiliar sobre lote urbano de 10x25 metros. Propuesta arquitectónica de volúmenes puros, iluminación cenital controlada, integración interior-exterior y coordinación integral en entorno BIM.',
+      'Conjunto residencial tipo quinta en lote urbano de 10x25 metros en Tacna, estructurado en 3 módulos de vivienda independientes articulados desde un acceso común. Destaca por su basamento en concreto expuesto caravista con estacionamiento integrado, volumen superior blanco con celosías verticales retroiluminadas, plano divisor de madera y terrazas con pérgolas.',
     specs: [
-      'Optimización espacial en terreno urbano de 250 m²',
-      'Modelado completo de arquitectura y estructuras en Archicad 29',
-      'Visualización fotorrealista de iluminación natural y materialidad'
+      'Distribución eficiente de 3 módulos de vivienda independientes en lote urbano de 250 m²',
+      'Basamento en concreto expuesto caravista con ingreso vehicular y pasaje peatonal común',
+      'Segundo nivel con celosía metálica oscura retroiluminada y plano vertical en madera',
+      'Azoteas con pérgolas metálicas y de concreto con barandas de vidrio templado'
     ],
+    tags: ['#quintamultifamiliar', '#proyecto1025', '#concretovisto', '#bim', '#tacna'],
     software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer'],
     externalLink: 'https://www.behance.net/gallery/255434855/Diseno-Residencial-CASA-CHL-(10x25m)',
-    externalLabel: 'Ver Proyecto en Behance'
+    externalLabel: 'Ver Proyecto 1025 en Behance'
   },
   {
     id: 'building-bga-980',
@@ -205,21 +233,34 @@ const PROJECTS_DATA = [
         src: '/renders/building-bga/fachada.jpg',
         fallback:
           'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Fachada Comercial y Multifamiliar — Building BGA | 980'
+        caption: 'Fachada Principal Esquinera — Basamento en concreto expuesto, madera y volúmenes blancos'
       },
       {
         src: '/renders/building-bga/detalle.jpg',
         fallback:
           'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Acceso Comercial y Detalle de Fachada — Building BGA | 980'
+        caption: 'Azotea Social & Piscina — Pérgola arquitectónica, barra en mármol y deck cálido'
+      },
+      {
+        src: '/renders/building-bga/04ARQ.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Escalera Escultórica Flotante — Peldaños en madera, vidrio templado y wall-panel'
+      },
+      {
+        src: '/renders/building-bga/05ARQ.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Interior Sala & Doble Altura — Iluminación lineal LED y revestimiento acanalado'
       }
     ],
     summary:
-      'Edificación de uso mixto comercial y multifamiliar con fachada contemporánea de alto impacto urbano, circulaciones verticales optimizadas y compatibilización total de especialidades.',
+      'Edificación residencial y comercial de alta gama con basamento en concreto visto, portones de madera natural, volúmenes blancos en voladizo, azotea social con piscina y pérgola, e interiores con escalera flotante de vidrio templado y luminarias lineales.',
     specs: [
-      'Niveles comerciales en primer nivel + departamentos superiores',
-      'Detección temprana de interferencias estructurales y MEP',
-      'Estudio de asoleamiento y eficiencia energética en fachada'
+      'Fachada contemporánea con basamento de concreto expuesto y carpintería en madera',
+      'Azotea social equipada con piscina, deck amaderado, barra de mármol y pérgola',
+      'Escalera interior flotante con peldaños en madera, baranda de vidrio e iluminación LED',
+      'Compatibilización integral de arquitectura, estructuras e instalaciones en entorno BIM'
     ],
     software: ['Archicad 29', 'BIMx', '3ds Max', 'Corona Renderer'],
     externalLink: 'https://www.youtube.com/@verticalestudio',
@@ -315,40 +356,68 @@ const PROJECTS_DATA = [
     externalLabel: 'Ver Ficha en Facebook'
   },
   {
-    id: 'condominio-aguilar',
-    code: 'MASTERPLAN BIM',
-    title: 'CONDOMINIO AGUILAR',
-    category: 'Multifamiliar',
+    id: 'proyecto-1017-angular',
+    code: 'PROYECTO 1017',
+    title: 'CASA DE LUJO ANGULAR',
+    category: 'Residencial',
+    status: 'Diseño Ejecutivo & Visualización',
     location: 'Tacna, Perú',
     year: '2025 — 2026',
-    area: '4,500 m²',
-    image: '/renders/condominio-aguilar/masterplan.jpg',
+    area: '640 m²',
+    system: 'Concreto Armado · Voladizos Angulares · Acabados de Lujo',
+    image: '/renders/proyecto-1017/A0.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        src: '/renders/condominio-aguilar/masterplan.jpg',
+        src: '/renders/proyecto-1017/A0.jpg',
         fallback:
           'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Masterplan y Topografía BIM — Condominio Aguilar'
+        caption: 'Perspectiva Nocturna — Volumetría angular, pérgola con cascada y piscina'
       },
       {
-        src: '/renders/condominio-aguilar/tipologias.jpg',
+        src: '/renders/proyecto-1017/B0.jpg',
         fallback:
           'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Tipologías Residenciales y Áreas Comunes — Condominio Aguilar'
+        caption: 'Frente Social hacia Piscina — Iluminación perimetral LED y terraza cubierta'
+      },
+      {
+        src: '/renders/proyecto-1017/C0.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Patio Central e Ingreso Principal — Integración paisajística y senderos'
+      },
+      {
+        src: '/renders/proyecto-1017/D0.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Acceso Vehicular & Fachada Lateral — Revestimiento marmoleado e iluminación'
+      },
+      {
+        src: '/renders/proyecto-1017/03.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Sala en Doble Altura — Escalera escultórica curva con acabado metálico cobrizo'
+      },
+      {
+        src: '/renders/proyecto-1017/COCINA FINAL 1.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Cocina Gourmet & Comedor — Isla en piedra oscura, vitrinas LED y luminarias'
       }
     ],
     summary:
-      'Conjunto habitacional privado desarrollado a partir de levantamiento fotogramétrico con dron y modelado topográfico de precisión en Archicad para optimización de movimiento de tierras.',
+      'Residencia contemporánea de alta gama desarrollada en volumetría angular que abraza un patio central con piscina orgánica y caída de agua laminar integrada a la pérgola. Destaca por sus voladizos con iluminación lineal empotrada, revestimientos de mármol oscuro, sala a doble altura con escalera escultórica curva en acabado cobrizo y cocina gourmet con isla central.',
     specs: [
-      'Levantamiento fotogramétrico con dron y nube de puntos',
-      'Modelado topográfico real en Archicad con cálculo de cortes y rellenos',
-      'Vialidad interna, áreas comunes y tipologías modulares'
+      'Volumetría arquitectónica en escuadra con voladizos e iluminación lineal empotrada',
+      'Piscina orgánica con cascada laminar integrada en pérgola y terraza social exterior',
+      'Sala principal a doble altura con escalera escultórica curva en acabado metálico cobrizo',
+      'Cocina de autor con isla central, vitrinas retroiluminadas LED y comedor en mármol'
     ],
-    software: ['Fotogrametría Dron', 'Archicad 29', 'BIMcloud', 'Corona Renderer'],
+    tags: ['#casadelujo', '#arquitecturacontemporanea', '#bim', '#diseñointerior', '#tacna'],
+    software: ['Archicad 29', '3ds Max', 'Corona Renderer', 'Omni Flow'],
     externalLink: 'https://www.instagram.com/vertical_estudio_pe',
-    externalLabel: 'Ver Avances en Instagram'
+    externalLabel: 'Ver Proyecto en Instagram'
   }
 ];
 
