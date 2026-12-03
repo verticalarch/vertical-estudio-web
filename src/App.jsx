@@ -525,8 +525,8 @@ const YOUTUBE_SHOWCASE = [
     title: 'Recorrido Arquitectónico 3D — Residencial',
     description:
       'Exploración espacial fotorrealista desarrollada con 3ds Max, Corona Renderer y animaciones cinematográficas Omni Flow para validar iluminación, materiales y proporciones antes de construir.',
-    thumbnail:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+    thumbnail: '/youtube/recorrido-3d.jpg',
+    fallbackThumbnail: '/renders/proyecto-1017/A0.jpg',
     highlights: ['Iluminación Física Corona', 'Recorrido Fluido Omni Flow', 'Materialidad Real'],
     youtubeUrl: 'https://www.youtube.com/@verticalestudio'
   },
@@ -537,7 +537,8 @@ const YOUTUBE_SHOWCASE = [
     title: 'Supervisión y Criterio Estructural en Obra — Tacna',
     description:
       'Control directo en campo: verificación de acero de refuerzo, estribado sismorresistente, recubrimientos normativos y calidad de vaciado de concreto junto a Vertical Concretos.',
-    thumbnail:
+    thumbnail: '/youtube/supervision-obra.jpg',
+    fallbackThumbnail:
       'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=85',
     highlights: ['Control Sismorresistente E.060', 'Recubrimientos Normativos', 'Ejecución Directa'],
     youtubeUrl: 'https://www.youtube.com/@verticalestudio'
@@ -549,8 +550,8 @@ const YOUTUBE_SHOWCASE = [
     title: 'Flujo BIM Archicad + Visualización Fotorrealista',
     description:
       'Cómo conectamos el modelo paramétrico en Archicad 29 con la extracción automática de metrados, planos ejecutivos y renders de presentación sin duplicar trabajo.',
-    thumbnail:
-      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85',
+    thumbnail: '/youtube/flujo-bim.jpg',
+    fallbackThumbnail: '/renders/proyecto-1043/fachada-perspectiva.jpg',
     highlights: ['Modelo Único Coordinado', 'Cero Interferencias en Obra', 'BIMx Interactivo'],
     youtubeUrl: 'https://www.youtube.com/@verticalestudio'
   }
@@ -1168,6 +1169,14 @@ export default function App() {
                 <img
                   src={currentVideo.thumbnail}
                   alt={currentVideo.title}
+                  onError={(e) => {
+                    if (
+                      currentVideo.fallbackThumbnail &&
+                      e.currentTarget.src !== currentVideo.fallbackThumbnail
+                    ) {
+                      e.currentTarget.src = currentVideo.fallbackThumbnail;
+                    }
+                  }}
                   className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#141413] via-[#141413]/30 to-transparent" />
