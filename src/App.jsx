@@ -20,7 +20,8 @@ import {
   ExternalLink,
   ChevronLeft,
   ChevronRight,
-  UserCheck
+  UserCheck,
+  Maximize2
 } from 'lucide-react';
 
 // ============================================================================
@@ -597,6 +598,7 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState('Todos');
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [lightboxImage, setLightboxImage] = useState(null);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [missingImages, setMissingImages] = useState({});
@@ -1626,33 +1628,43 @@ export default function App() {
       </footer>
 
       {/* =====================================================================
-          MODAL DE FICHA TÉCNICA DE PROYECTO CON GALERÍA DESLIZABLE
+          MODAL DE FICHA TÉCNICA DE PROYECTO CON GALERÍA AMPLIADA
          ===================================================================== */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 bg-[#141413]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#141413]/88 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="bg-[#F5F4F0] text-[#141413] max-w-5xl w-full max-h-[92vh] overflow-y-auto border border-[#141413]/20 shadow-2xl"
+            className="bg-[#F5F4F0] text-[#141413] max-w-6xl w-full max-h-[94vh] overflow-y-auto lg:overflow-hidden border border-[#141413]/20 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Visor de Galería Izquierdo (ideal para renders verticales y horizontales) */}
-              <div className="lg:col-span-6 bg-[#141413] text-[#F5F4F0] flex flex-col justify-between">
-                <div className="relative aspect-[3/4] max-h-[68vh] w-full overflow-hidden bg-[#0E0E0D] flex items-center justify-center">
-                  {(() => {
-                    const slides =
-                      selectedProject.gallery && selectedProject.gallery.length > 0
-                        ? selectedProject.gallery
-                        : [{ src: selectedProject.image, caption: selectedProject.title }];
-                    const currentSlide = slides[activeSlideIndex] || slides[0];
+            <div className="grid grid-cols-1 lg:grid-cols-12 lg:h-[90vh]">
+              {/* Visor de Galería Izquierdo — Amplio y sin bordes negros innecesarios */}
+              <div className="lg:col-span-7 bg-[#141413] text-[#F5F4F0] flex flex-col justify-between lg:h-full overflow-hidden">
+                {(() => {
+                  const slides =
+                    selectedProject.gallery && selectedProject.gallery.length > 0
+                      ? selectedProject.gallery
+                      : [{ src: selectedProject.image, caption: selectedProject.title }];
+                  const currentSlide = slides[activeSlideIndex] || slides[0];
 
-                    return (
-                      <>
+                  return (
+                    <>
+                      <div className="relative flex-1 min-h-[54vh] lg:min-h-0 w-full overflow-hidden bg-[#0E0E0D] flex items-center justify-center group">
+                        {/* Fondo ambiental difuminado para evitar franjas negras vacías en cualquier proporción */}
+                        <img
+                          src={currentSlide.src}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-35 pointer-events-none"
+                        />
+
+                        {/* Imagen principal a tamaño completo */}
                         <img
                           src={currentSlide.src}
                           alt={currentSlide.caption || selectedProject.title}
+                          onClick={() => setLightboxImage(currentSlide)}
                           onError={(e) => {
                             if (
                               currentSlide.fallback &&
@@ -1661,13 +1673,23 @@ export default function App() {
                               e.currentTarget.src = currentSlide.fallback;
                             }
                           }}
-                          className="w-full h-full object-contain"
+                          className="relative z-10 w-full h-full object-contain cursor-zoom-in transition-transform duration-500"
                         />
 
                         {/* Etiqueta de código */}
-                        <div className="absolute top-4 left-4 bg-[#F5F4F0] px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#141413]">
+                        <div className="absolute z-20 top-4 left-4 bg-[#F5F4F0] px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#141413] shadow">
                           {selectedProject.code}
                         </div>
+
+                        {/* Botón Pantalla Completa */}
+                        <button
+                          onClick={() => setLightboxImage(currentSlide)}
+                          title="Ver render en pantalla completa"
+                          className="absolute z-20 top-4 right-4 bg-[#141413]/85 hover:bg-[#A88958] text-white px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] border border-white/15 flex items-center gap-1.5 transition-colors cursor-pointer"
+                        >
+                          <Maximize2 className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">Ampliar</span>
+                        </button>
 
                         {/* Controles Anterior / Siguiente */}
                         {slides.length > 1 && (
@@ -1675,14 +1697,14 @@ export default function App() {
                             <button
                               onClick={handlePrevSlide}
                               aria-label="Vista anterior"
-                              className="absolute left-3 top-1/2 -translate-y-1/2 bg-[#141413]/85 hover:bg-[#A88958] text-white p-2.5 border border-white/15 transition-colors cursor-pointer"
+                              className="absolute z-20 left-3 top-1/2 -translate-y-1/2 bg-[#141413]/85 hover:bg-[#A88958] text-white p-3 border border-white/15 transition-colors cursor-pointer"
                             >
                               <ChevronLeft className="w-5 h-5" />
                             </button>
                             <button
                               onClick={handleNextSlide}
                               aria-label="Siguiente vista"
-                              className="absolute right-3 top-1/2 -translate-y-1/2 bg-[#141413]/85 hover:bg-[#A88958] text-white p-2.5 border border-white/15 transition-colors cursor-pointer"
+                              className="absolute z-20 right-3 top-1/2 -translate-y-1/2 bg-[#141413]/85 hover:bg-[#A88958] text-white p-3 border border-white/15 transition-colors cursor-pointer"
                             >
                               <ChevronRight className="w-5 h-5" />
                             </button>
@@ -1690,50 +1712,50 @@ export default function App() {
                         )}
 
                         {/* Pie de foto activo */}
-                        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 py-3 flex items-center justify-between gap-2 text-xs">
-                          <span className="text-white/90 truncate">
+                        <div className="absolute z-20 bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent px-5 py-3.5 flex items-center justify-between gap-3 text-xs">
+                          <span className="text-white/95 truncate">
                             {currentSlide.caption}
                           </span>
-                          <span className="shrink-0 text-[#A88958] font-mono text-[11px]">
+                          <span className="shrink-0 text-[#A88958] font-mono text-xs font-semibold">
                             {activeSlideIndex + 1} / {slides.length}
                           </span>
                         </div>
-                      </>
-                    );
-                  })()}
-                </div>
+                      </div>
 
-                {/* Miniaturas seleccionables */}
-                {selectedProject.gallery && selectedProject.gallery.length > 1 && (
-                  <div className="p-3 bg-[#141413] border-t border-white/10 grid grid-cols-4 gap-2.5">
-                    {selectedProject.gallery.map((slide, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => setActiveSlideIndex(idx)}
-                        className={`relative aspect-[3/4] overflow-hidden border-2 transition-all cursor-pointer ${
-                          activeSlideIndex === idx
-                            ? 'border-[#A88958] opacity-100'
-                            : 'border-transparent opacity-55 hover:opacity-90'
-                        }`}
-                      >
-                        <img
-                          src={slide.src}
-                          alt={slide.caption}
-                          onError={(e) => {
-                            if (slide.fallback && e.currentTarget.src !== slide.fallback) {
-                              e.currentTarget.src = slide.fallback;
-                            }
-                          }}
-                          className="w-full h-full object-cover"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                )}
+                      {/* Tira horizontal compacta de miniaturas */}
+                      {slides.length > 1 && (
+                        <div className="p-2.5 bg-[#141413] border-t border-white/10 flex items-center gap-2 overflow-x-auto shrink-0">
+                          {slides.map((slide, idx) => (
+                            <button
+                              key={idx}
+                              onClick={() => setActiveSlideIndex(idx)}
+                              className={`relative w-14 h-16 sm:w-16 sm:h-20 shrink-0 overflow-hidden border-2 transition-all cursor-pointer ${
+                                activeSlideIndex === idx
+                                  ? 'border-[#A88958] opacity-100 scale-[1.02]'
+                                  : 'border-transparent opacity-50 hover:opacity-90'
+                              }`}
+                            >
+                              <img
+                                src={slide.src}
+                                alt={slide.caption}
+                                onError={(e) => {
+                                  if (slide.fallback && e.currentTarget.src !== slide.fallback) {
+                                    e.currentTarget.src = slide.fallback;
+                                  }
+                                }}
+                                className="w-full h-full object-cover"
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
 
-              {/* Contenido Técnico Derecho */}
-              <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              {/* Contenido Técnico Derecho con Scroll Propio */}
+              <div className="lg:col-span-5 p-6 sm:p-8 lg:h-full lg:overflow-y-auto flex flex-col justify-between space-y-6">
                 <div className="space-y-5">
                   <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#141413]/15">
                     <div>
@@ -1862,6 +1884,40 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          VISOR DE PANTALLA COMPLETA (LIGHTBOX 100%)
+         ===================================================================== */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={() => setLightboxImage(null)}
+        >
+          <button
+            onClick={() => setLightboxImage(null)}
+            className="absolute top-5 right-5 bg-[#141413] hover:bg-[#A88958] text-white p-3 border border-white/20 transition-colors cursor-pointer z-10"
+            aria-label="Cerrar pantalla completa"
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          <div
+            className="max-w-6xl max-h-[92vh] flex flex-col items-center justify-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={lightboxImage.src}
+              alt={lightboxImage.caption}
+              className="max-h-[84vh] max-w-full object-contain shadow-2xl"
+            />
+            {lightboxImage.caption && (
+              <p className="text-xs sm:text-sm text-white/85 text-center bg-black/60 px-4 py-2 border border-white/10">
+                {lightboxImage.caption}
+              </p>
+            )}
           </div>
         </div>
       )}
