@@ -1,14 +1,104 @@
-﻿@tailwind base;
-@tailwind components;
-@tailwind utilities;
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-@layer base {
-  body {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    background-color: #F5F4F0;
-    color: #141413;
-  }
-  h1, h2, .font-editorial {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-  }
-}
+    <!-- TÍTULO Y DESCRIPCIÓN OPTIMIZADOS PARA GOOGLE (PERÚ, SUR DEL PERÚ E INTERNACIONAL) -->
+    <title>VERTICAL ESTUDIO | Arquitectura, Ingeniería BIM, Reforzamiento y Construcción — Tacna, Perú</title>
+    <meta
+      name="description"
+      content="Vertical Estudio (Arq. Alberto Aguilar Chanini · CAP N° 25735): Construcción de obras y reforzamiento estructural en Tacna y sur del Perú (Moquegua, Ilo, Arequipa), diseño arquitectónico de viviendas de lujo, naves industriales y coordinación BIM certificada Autodesk (PE · BR · ES · MX)."
+    />
+    <meta
+      name="keywords"
+      content="arquitectos en Tacna, constructora en Tacna, construccion de obras sur del Peru, reforzamiento estructural Tacna E.060, viviendas de lujo arquitectura, naves industriales almacenes BIM, coordinador BIM Autodesk Archicad, Vertical Estudio, IVVARQUITECTOS, Vertical Concretos"
+    />
+    <meta name="author" content="Arq. Alberto Aguilar Chanini - CAP N° 25735" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- ETIQUETAS GEOGRÁFICAS LOCALES (TACNA / SUR DEL PERÚ) -->
+    <meta name="geo.region" content="PE-TAC" />
+    <meta name="geo.placename" content="Tacna, Perú" />
+    <meta name="geo.position" content="-18.0146;-70.2536" />
+    <meta name="ICBM" content="-18.0146, -70.2536" />
+
+    <!-- OPEN GRAPH PARA REDES SOCIALES Y WHATSAPP -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="VERTICAL ESTUDIO" />
+    <meta
+      property="og:title"
+      content="VERTICAL ESTUDIO | Arquitectura, Ingeniería BIM y Construcción — Tacna & Global"
+    />
+    <meta
+      property="og:description"
+      content="Obras y reforzamiento estructural en Tacna y sur del Perú. Diseño BIM y visualización 3D de viviendas de lujo y proyectos industriales (PE · BR · ES · MX)."
+    />
+    <meta property="og:image" content="/renders/proyecto-1017/A0.jpg" />
+
+    <!-- DATOS ESTRUCTURADOS SCHEMA.ORG PARA POSICIONAMIENTO ORGÁNICO EN GOOGLE -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["ArchitectureFirm", "GeneralContractor"],
+        "name": "VERTICAL ESTUDIO",
+        "alternateName": ["IVVARQUITECTOS S.A.C.", "Vertical Estudio Arquitectos e Ingenieros"],
+        "description": "Estudio de arquitectura contemporánea, coordinación BIM certificada Autodesk, visualización 3D, construcción de obras y reforzamiento estructural en Tacna, sur del Perú y proyectos internacionales.",
+        "founder": {
+          "@type": "Person",
+          "name": "Arq. Alberto Aguilar Chanini",
+          "jobTitle": "Arquitecto Colegiado CAP N° 25735 & Coordinador BIM Certificado Autodesk"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Calle Elías Bodero 012 (GAL-Tacna)",
+          "addressLocality": "Tacna",
+          "addressRegion": "Tacna",
+          "addressCountry": "PE"
+        },
+        "telephone": "+51937388308",
+        "email": "agarchviz@gmail.com",
+        "areaServed": [
+          { "@type": "City", "name": "Tacna" },
+          { "@type": "City", "name": "Moquegua" },
+          { "@type": "City", "name": "Ilo" },
+          { "@type": "City", "name": "Arequipa" },
+          { "@type": "City", "name": "Lima" },
+          { "@type": "Country", "name": "Peru" },
+          { "@type": "Country", "name": "Brazil" },
+          { "@type": "Country", "name": "Spain" },
+          { "@type": "Country", "name": "Mexico" },
+          { "@type": "Country", "name": "United States" }
+        ],
+        "knowsAbout": [
+          "Construcción de Obras Civiles y Residenciales",
+          "Reforzamiento Estructural Sismorresistente E.060",
+          "Diseño Arquitectónico de Viviendas de Lujo",
+          "Diseño y Construcción de Naves Industriales y Almacenes",
+          "Modelado y Coordinación BIM en Archicad y BIMcloud",
+          "Visualización Arquitectónica 3D y Recorridos Virtuales"
+        ],
+        "sameAs": [
+          "https://www.youtube.com/@verticalestudio",
+          "https://www.facebook.com/verticalconstrucciones",
+          "https://www.instagram.com/vertical_estudio_pe",
+          "https://www.tiktok.com/@verticalestudio",
+          "https://www.behance.net/gallery/255434855/Diseno-Residencial-CASA-CHL-(10x25m)"
+        ]
+      }
+    </script>
+
+    <!-- TIPOGRAFÍAS EDITORIALES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#090C10] text-[#F1F5F9] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
