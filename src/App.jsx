@@ -886,6 +886,53 @@ const PROJECTS_DATA = [
     software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer'],
     externalLink: 'https://www.instagram.com/vertical_estudio_pe',
     externalLabel: 'Ver Proyecto 1016 en Instagram'
+  },
+  {
+    id: 'proyecto-1005-jl-house',
+    code: '1005 · RESIDENCIAL',
+    title: 'JL HOUSE',
+    category: 'Residencial',
+    status: 'Expediente Técnico & BIM',
+    client: 'Familia Ccallohuanca (Javier Ccallohuanca & Lidia)',
+    location: 'Asoc. Viv. Sol Naciente Mz A Lt 11 · Viñani, Tacna',
+    year: '2025',
+    area: '275 m² · 2 Niveles + Azotea Terraza & Estacionamiento (4 Vehículos)',
+    system: 'Concreto Armado · Microcemento Terracota & Concreto Expuesto · Vidrio Templado',
+    image: '/renders/proyecto-1005/A1.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      {
+        src: '/renders/proyecto-1005/A1.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Elevación Frontal — Volúmenes en microcemento color ladrillo terracota, losa de concreto expuesto y patio delantero'
+      },
+      {
+        src: '/renders/proyecto-1005/A2.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior Izquierda — Sendero peatonal con pasos de concreto, jardineras y balcón en vidrio templado'
+      },
+      {
+        src: '/renders/proyecto-1005/A3.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior Derecha — Amplio patio de estacionamiento para 4 vehículos y cerramiento en ladrillo caravista'
+      }
+    ],
+    summary:
+      'Vivienda unifamiliar contemporánea desarrollada en Asoc. Viv. Sol Naciente (Viñani, Tacna) para Javier Ccallohuanca y Lidia. Su arquitectura contrasta volúmenes monolíticos revestidos en microcemento color ladrillo terracota con losas y pantallas de concreto expuesto y balcones en vidrio templado laminado. Cuenta con un amplio retiro frontal con acceso peatonal ajardinado y estacionamiento para 4 vehículos (61.46 m²), sala en doble altura, cocina-comedor integrada hacia patio posterior, 3 dormitorios y azotea social con terraza.',
+    specs: [
+      '1er Piso (NPT +0.15): Acceso peatonal (19.38 m²), estacionamiento para 4 vehículos (61.46 m²), sala en doble altura (17.62 m²), comedor (13.18 m²), cocina (10.82 m²), dormitorio 1 con baño y patio posterior (14.64 m²)',
+      '2do Piso (NPT +3.15): Dormitorio principal P.3 (16.75 m²) con balcón 03, dormitorio 2 (11.73 m²) con baño y balcón 02, estar TV (6.44 m²), baño 4 y vacío sobre sala',
+      'Azotea (NPT +6.05): Terraza social abierta (27.40 m²), tendal (16.18 m²) y lavandería techada (8.44 m²)',
+      'Expediente técnico completo (láminas A-04 y A-05) con acabados en microcemento terracota y concreto expuesto por Vertical Estudio'
+    ],
+    tags: ['#jlhouse', '#proyecto1005', '#microcemento', '#concretovisto', '#viñani', '#tacna'],
+    software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer'],
+    externalLink: 'https://www.instagram.com/vertical_estudio_pe',
+    externalLabel: 'Ver Proyecto 1005 en Instagram'
   }
 ].sort((a, b) => {
   const numA = parseInt((a.code.match(/\d+/) || ['0'])[0], 10);
@@ -1066,6 +1113,12 @@ const RESIDENTIAL_FAMILIES = [
   {
     family: 'Residencia Privada 1015',
     project: 'Casa Line — Vivienda Unifamiliar Contemporánea',
+    city: 'Tacna',
+    country: 'Perú'
+  },
+  {
+    family: 'Familia Ccallohuanca',
+    project: 'Proyecto 1005 — JL House (2 Niveles + Azotea Terraza, Viñani)',
     city: 'Tacna',
     country: 'Perú'
   },
