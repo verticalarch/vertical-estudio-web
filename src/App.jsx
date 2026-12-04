@@ -839,6 +839,53 @@ const PROJECTS_DATA = [
     software: ['Archicad 29', '3ds Max', 'Corona Renderer', 'Omni Flow'],
     externalLink: 'https://www.instagram.com/vertical_estudio_pe',
     externalLabel: 'Ver Proyecto en Instagram'
+  },
+  {
+    id: 'proyecto-1016-casa-castillo',
+    code: '1016 · RESIDENCIAL',
+    title: 'CASA CASTILLO',
+    category: 'Residencial',
+    status: 'Expediente Técnico & BIM',
+    client: 'Familia Castillo',
+    location: 'Tacna, Perú',
+    year: '2025',
+    area: '310 m² · 2 Niveles + Doble Altura & Patio Interior',
+    system: 'Concreto Armado · Basamento Verde Mate · Voladizo Negro & Blanco Puro',
+    image: '/renders/proyecto-1016/B1.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      {
+        src: '/renders/proyecto-1016/B1.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Elevación Frontal — Basamento verde oscuro, voladizos negros y sendero peatonal con estacionamiento doble'
+      },
+      {
+        src: '/renders/proyecto-1016/B2.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Esquinera — Terraza en segundo nivel con baranda de vidrio templado y columna de concreto visto'
+      },
+      {
+        src: '/renders/proyecto-1016/B3_2.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Detalle de Acceso Principal — Puerta pivotante en madera cálida, muro pantalla de concreto caravista e iluminación'
+      }
+    ],
+    summary:
+      'Vivienda unifamiliar contemporánea desarrollada a nivel de expediente técnico y modelado BIM en Tacna para la Familia Castillo. Se articula mediante un basamento sólido en acabado verde bosque mate con columna de concreto caravista en el ingreso, coronado por volúmenes puros en blanco y voladizos negros con balcones en vidrio templado. Su programa integra sala a doble altura con cobertura translúcida, comedor-patio interior con vacío vertical, cocina con isla y 4 dormitorios más estudio.',
+    specs: [
+      '1er Piso (NPT +0.15): Hall de ingreso, sala a doble altura (26.74 m²), cocina con isla (16.43 m²), patio-comedor con vacío vertical (12.24 m²) y 2 dormitorios',
+      '2do Piso (NPT +3.20): Dormitorio principal (14.94 m²) con walk-in closet y baño, dormitorio 4 (17.64 m²), estudio (13.37 m²), hall puente y balcones 01 y 02',
+      'Exterior: Sendero peatonal de concreto arquitectónico, jardines perimetrales y estacionamiento amplio para 2 vehículos',
+      'Expediente técnico completo (láminas A-01 a A-07) y coordinación BIM desarrollada por Vertical Estudio'
+    ],
+    tags: ['#casacastillo', '#proyecto1016', '#expedientetecnico', '#bim', '#arquitectura', '#tacna'],
+    software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer'],
+    externalLink: 'https://www.instagram.com/vertical_estudio_pe',
+    externalLabel: 'Ver Proyecto 1016 en Instagram'
   }
 ].sort((a, b) => {
   const numA = parseInt((a.code.match(/\d+/) || ['0'])[0], 10);
@@ -989,6 +1036,12 @@ const RESIDENTIAL_FAMILIES = [
   {
     family: 'Familia Ventura',
     project: 'Proyecto 1042 — Casa con Sistema SIP (3 Niveles + Azotea)',
+    city: 'Tacna',
+    country: 'Perú'
+  },
+  {
+    family: 'Familia Castillo',
+    project: 'Proyecto 1016 — Casa Castillo (2 Niveles + Doble Altura & Patio Comedor)',
     city: 'Tacna',
     country: 'Perú'
   },
