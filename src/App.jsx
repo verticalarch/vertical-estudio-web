@@ -69,6 +69,43 @@ function VerticalBrandMark({ className = 'w-9 h-9' }) {
 }
 
 // ============================================================================
+// LOGOS VECTORIALES DE CLIENTES CORPORATIVOS (PARA SECCIÓN INTERACTIVA)
+// ============================================================================
+function BellaVistaLogo({ className = 'w-14 h-14' }) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-label="Logo Bella Vista Inmobiliaria"
+    >
+      {/* Torres corporativas en azul degradado */}
+      <path d="M40 24L56 14V66H40V24Z" fill="#0B5FA5" stroke="#E2E8F0" strokeWidth="1.5" />
+      <path d="M56 14L65 20V66H56V14Z" fill="#38BDF8" stroke="#E2E8F0" strokeWidth="1.2" />
+      <path d="M67 22L78 16V68H67V22Z" fill="#0284C7" stroke="#E2E8F0" strokeWidth="1.5" />
+      <path d="M80 28L89 24V70H80V28Z" fill="#0369A1" stroke="#E2E8F0" strokeWidth="1.2" />
+      {/* Tres viviendas residenciales frontales */}
+      <path d="M24 66L43 52L62 66H24Z" fill="#0284C7" stroke="#FFFFFF" strokeWidth="1.5" />
+      <rect x="28" y="66" width="30" height="16" fill="#E2E8F0" />
+      <path d="M58 66L77 52L96 66H58Z" fill="#0284C7" stroke="#FFFFFF" strokeWidth="1.5" />
+      <rect x="62" y="66" width="30" height="16" fill="#E2E8F0" />
+      <path d="M38 78L60 63L82 78H38Z" fill="#0EA5E9" stroke="#FFFFFF" strokeWidth="1.5" />
+      <rect x="44" y="78" width="32" height="12" fill="#F8FAFC" />
+      {/* Swoosh envolvente azul y plata */}
+      <path
+        d="M28 42C10 66 18 98 54 102C82 105 104 86 112 56C98 82 76 94 50 91C26 88 18 68 28 42Z"
+        fill="#0284C7"
+      />
+      <path
+        d="M44 107C76 110 102 92 112 66C98 88 76 101 44 107Z"
+        fill="#CBD5E1"
+      />
+    </svg>
+  );
+}
+
+// ============================================================================
 // CONFIGURACIÓN Y DATOS DEL ESTUDIO (VERTICAL ESTUDIO - TACNA / PERÚ)
 // ============================================================================
 const STUDIO_CONFIG = {
@@ -145,6 +182,66 @@ const STUDIO_CONFIG = {
 };
 
 const PROJECTS_DATA = [
+  {
+    id: 'proyecto-1044-bellavista',
+    code: '1044 · MULTIFAMILIAR & COMERCIO',
+    title: 'MULTIFAMILIAR BELLAVISTA · LITORAL III',
+    category: 'Multifamiliar',
+    secondaryCategory: 'Comercial & Industrial',
+    status: 'Diseño Ejecutivo & BIM (2026)',
+    client: 'Bella Vista Inmobiliaria',
+    location: 'Condominio Litoral III · Av. Litoral, Tacna, Perú',
+    year: '2026',
+    area: '4 Pisos + Azotea Social · 2 Locales + 6 Dptos',
+    system: 'Concreto Armado · 2 Locales Comerciales + Estacionamiento · 6 Dptos (2 Tipologías)',
+    image: '/renders/proyecto-1044/1.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      {
+        src: '/renders/proyecto-1044/1.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior Esquinera — Basamento comercial, balcones en vidrio y volúmenes contemporáneos'
+      },
+      {
+        src: '/renders/proyecto-1044/2.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Elevación Frontal — 4 niveles + azotea, ingreso vehicular doble y fachada articulada'
+      },
+      {
+        src: '/renders/proyecto-1044/3.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Peatonal — Relación con calle, carpintería metálica oscura e iluminación cálida'
+      },
+      {
+        src: '/renders/proyecto-1044/image.png_db0d8c03_2K.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Azotea Social (NPT +12.35) — Pérgola metálica con listones de madera, fogatero central y zona de parrilla'
+      },
+      {
+        src: '/renders/proyecto-1044/image.png_6da9adfc_2K.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Terraza Lounge & BBQ en Azotea — Iluminación perimetral LED, jardineras y área social común'
+      }
+    ],
+    summary:
+      'Edificio multifamiliar y comercial de 4 pisos más azotea social en Condominio Litoral III (Av. Litoral, Tacna), desarrollado para Bella Vista Inmobiliaria. El primer nivel (NPT +0.15) integra 2 locales comerciales independientes en esquina y estacionamiento cubierto; los niveles 2, 3 y 4 albergan 6 departamentos resueltos en dos tipologías funcionales de 2 dormitorios con balcones; y la azotea (NPT +12.35) remata con terraza lounge, fogatero, parrilla, depósitos y lavanderías.',
+    specs: [
+      '1er Piso (NPT +0.15): 2 Locales Comerciales (28.13 m² y 28.04 m²), hall de ingreso y estacionamiento doble (50.41 m²)',
+      'Pisos 2, 3 y 4 (NPT +3.95 / +6.75 / +9.55): 2 departamentos por piso (6 unidades en total) en Tipologías I y II de 2 dormitorios + balcones',
+      'Azotea Social (NPT +12.35): Terraza estar con pérgola de madera y acero, fogatero, parrilla, lavanderías y depósitos',
+      'Expediente técnico integral y coordinación BIM desarrollados por Vertical Estudio en Tacna'
+    ],
+    tags: ['#multifamiliarbellavista', '#proyecto1044', '#litoral3', '#bellavistainmobiliaria', '#bim', '#tacna'],
+    software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer', 'IA Render'],
+    externalLink: 'https://www.facebook.com/verticalconstrucciones',
+    externalLabel: 'Ver Proyecto 1044 en Redes'
+  },
   {
     id: 'proyecto-1042-sip',
     code: '1042 · EN EJECUCIÓN',
@@ -637,48 +734,100 @@ const METHODOLOGY_PILLARS = [
   }
 ];
 
-const CLIENTS_AND_SECTORS = [
+const CORPORATE_CLIENTS = [
   {
-    code: 'CL-01',
+    id: 'bella-vista',
+    code: 'CORP-01',
+    name: 'Bella Vista Inmobiliaria',
+    sector: 'Desarrollo Inmobiliario & Multifamiliares',
+    projectRef: 'Proyecto 1044 — Multifamiliar Bellavista (Condominio Litoral III, 4 Pisos + Azotea)',
+    location: 'Tacna, Perú',
+    logoImage: '/clientes/bella-vista-inmobiliaria.jpg',
+    customVectorLogo: true,
+    accent: '#38BDF8',
+    summary:
+      'Desarrollo arquitectónico integral, expediente técnico y visualización BIM para edificio multifamiliar y comercial de 4 niveles + azotea social en Av. Litoral, Tacna.'
+  },
+  {
+    id: 'moon-light',
+    code: 'CORP-02',
     name: 'Moon Light Industrias',
     sector: 'Infraestructura Industrial & Logística',
-    projectRef: 'Nave Industrial 15×45m (675 m²)',
-    location: 'Tacna, Perú'
+    projectRef: 'Proyecto 1043 — Nave Industrial 15×45m (675 m² de Luz Libre)',
+    location: 'Tacna, Perú',
+    monogram: 'ML',
+    accent: '#D4A359',
+    summary:
+      'Diseño ejecutivo BIM, cobertura parabólica metálica de luz libre, cerramiento térmico Termomuro 50 mm y bloque administrativo en 2 niveles.'
   },
   {
-    code: 'CL-02',
-    name: 'Familia Ventura',
-    sector: 'Vivienda Unifamiliar · Sistema SIP',
-    projectRef: 'Proyecto 1042 — En Ejecución',
-    location: 'Tacna, Perú'
-  },
-  {
-    code: 'CL-03',
+    id: 'chl-bga',
+    code: 'CORP-03',
     name: 'Inversiones CHL & BGA',
-    sector: 'Desarrollo Multifamiliar & Uso Mixto',
-    projectRef: 'Quinta CHL 1025 · Building BGA 980',
-    location: 'Tacna · Sur del Perú'
+    sector: 'Promoción Residencial & Uso Mixto',
+    projectRef: 'Quinta CHL 1025 · Building BGA 980 (Loft, Flat & Dúplex)',
+    location: 'Tacna · Sur del Perú',
+    monogram: 'BGA',
+    accent: '#7AA2F7',
+    summary:
+      'Proyectos inmobiliarios de alta rentabilidad con tipologías mixtas, basamentos en concreto caravista y azoteas sociales equipadas.'
   },
   {
-    code: 'CL-04',
-    name: 'Vertical Concretos & Obras Civiles',
-    sector: 'Control Estructural & Recubrimientos E.060',
-    projectRef: 'Supervisión y Reforzamiento en Campo',
-    location: 'Tacna · Moquegua · Ilo'
+    id: 'vertical-concretos',
+    code: 'CORP-04',
+    name: 'Vertical Concretos & Obras',
+    sector: 'Ingeniería Estructural & Control E.060',
+    projectRef: 'Supervisión, Reforzamiento Estructural y Recubrimientos Normativos',
+    location: 'Tacna · Moquegua · Ilo',
+    monogram: 'VC',
+    accent: '#D4A359',
+    summary:
+      'Alianza técnica especializada en control de acero de refuerzo, recubrimientos normativos E.060 y ejecución estructural en campo.'
   },
   {
-    code: 'CL-05',
-    name: 'Clientes Privados Residenciales',
-    sector: 'Arquitectura Contemporánea & Lotes Compactos',
-    projectRef: 'Casa 410 (0957) · Casa Line (1015)',
-    location: 'Perú'
+    id: 'global-bim',
+    code: 'CORP-05',
+    name: 'Estudios & Desarrolladores BIM',
+    sector: 'Consultoría BIM, Lujo & Visualización 3D',
+    projectRef: 'Coordinación Revit / Archicad · Unreal Engine · IA',
+    location: 'PE · BR · ES · MX · EE.UU.',
+    monogram: 'BIM',
+    accent: '#7AA2F7',
+    summary:
+      'Soporte internacional en modelado BIM de alta complejidad, auditoría de interferencias y visualización fotorrealista.'
+  }
+];
+
+const RESIDENTIAL_FAMILIES = [
+  {
+    family: 'Familia Ventura',
+    project: 'Proyecto 1042 — Casa con Sistema SIP (3 Niveles + Azotea)',
+    city: 'Tacna',
+    country: 'Perú'
   },
   {
-    code: 'CL-06',
-    name: 'Estudios & Inversionistas Internacionales',
-    sector: 'Viviendas de Lujo, BIM & Visualización 3D',
-    projectRef: 'Proyecto 1017 · Outsourcing BIM',
-    location: 'PE · BR · ES · MX · EE.UU.'
+    family: 'Familia CHL',
+    project: 'Proyecto 1025 — Quinta Multifamiliar (Lote 10×25m)',
+    city: 'Tacna',
+    country: 'Perú'
+  },
+  {
+    family: 'Residencia Privada 0957',
+    project: 'Casa 410 — Vivienda Contemporánea en Lote Compacto 4×10m',
+    city: 'Tacna',
+    country: 'Perú'
+  },
+  {
+    family: 'Residencia Privada 1015',
+    project: 'Casa Line — Vivienda Unifamiliar Contemporánea',
+    city: 'Tacna',
+    country: 'Perú'
+  },
+  {
+    family: 'Residencia Privada de Autor 1017',
+    project: 'Casa de Lujo Angular con Piscina y Doble Altura',
+    city: 'Tacna / Internacional',
+    country: 'Perú · EE.UU.'
   }
 ];
 
@@ -757,6 +906,8 @@ export default function App() {
   const [hoveredProjectIndex, setHoveredProjectIndex] = useState(0);
   const [activeFilter, setActiveFilter] = useState('Todos');
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeCorporateClientIndex, setActiveCorporateClientIndex] = useState(0);
+  const [missingClientLogos, setMissingClientLogos] = useState({});
 
   // Refs y estados para Paneo Horizontal Interactivo
   const horizontalTrackRef = useRef(null);
@@ -1643,56 +1794,168 @@ export default function App() {
                     start={metricsVisible}
                   />
                 </div>
-                <div>
-                  <h3 className="text-xs uppercase tracking-[0.2em] text-white font-bold">
-                    {metric.label}
-                  </h3>
-                  <p className="text-xs text-zinc-400 font-light mt-1.5 leading-relaxed">
-                    {metric.detail}
-                  </p>
-                </div>
+                <h3
+                  className="text-base sm:text-lg font-semibold uppercase tracking-wide text-white"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {metric.label}
+                </h3>
+                <p className="text-xs text-zinc-400 font-light mt-1.5 leading-relaxed">
+                  {metric.detail}
+                </p>
               </div>
             ))}
           </div>
 
-          {/* Grid Interactivo de Clientes & Sectores */}
-          <div>
-            <div className="flex items-center justify-between mb-6">
-              <span className="text-[11px] uppercase tracking-[0.26em] text-zinc-300 font-bold flex items-center gap-2">
-                <Users className="w-4 h-4 text-[#D4A359]" />
-                Clientes & Sectores que Confían en Vertical Estudio
-              </span>
-              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                PE · BR · ES · MX · EE.UU.
-              </span>
-            </div>
+          {/* Grid Interactivo de Clientes Corporativos con Logos + Familias en Viviendas */}
+          <div className="space-y-12">
+            {/* Sub-sección A: Clientes Corporativos Interactivos con Logos */}
+            <div>
+              <div className="flex items-center justify-between mb-6">
+                <span className="text-[11px] uppercase tracking-[0.26em] text-zinc-300 font-bold flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-[#D4A359]" />
+                  Clientes Corporativos & Inmobiliarias (Seleccione un logo para ver alcance)
+                </span>
+                <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+                  PE · BR · ES · MX · EE.UU.
+                </span>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {CLIENTS_AND_SECTORS.map((client) => (
-                <div
-                  key={client.code}
-                  className="bg-[#111318] border border-white/10 hover:border-[#7AA2F7]/50 p-6 flex flex-col justify-between transition-all group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] mb-3">
-                      <span className="text-[#D4A359] font-mono font-bold">{client.code}</span>
-                      <span className="text-zinc-500">{client.location}</span>
+              {/* Selector interactivo de Logos Corporativos */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                {CORPORATE_CLIENTS.map((corp, idx) => {
+                  const isSelected = activeCorporateClientIndex === idx;
+                  return (
+                    <button
+                      key={corp.id}
+                      type="button"
+                      onClick={() => setActiveCorporateClientIndex(idx)}
+                      onMouseEnter={() => setActiveCorporateClientIndex(idx)}
+                      className={`p-5 border text-left flex flex-col items-center justify-center gap-3 transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#161B26] border-[#D4A359] shadow-lg'
+                          : 'bg-[#111318] border-white/10 hover:border-white/30 opacity-80 hover:opacity-100'
+                      }`}
+                    >
+                      <div className="h-16 flex items-center justify-center">
+                        {corp.logoImage && !missingClientLogos[corp.id] ? (
+                          <img
+                            src={corp.logoImage}
+                            alt={`Logo ${corp.name}`}
+                            onError={() =>
+                              setMissingClientLogos((prev) => ({ ...prev, [corp.id]: true }))
+                            }
+                            className="max-h-14 w-auto object-contain"
+                          />
+                        ) : corp.customVectorLogo ? (
+                          <BellaVistaLogo className="w-14 h-14" />
+                        ) : (
+                          <div
+                            className="w-14 h-14 border border-white/15 bg-[#090A0D] flex items-center justify-center font-bold text-lg tracking-wider"
+                            style={{
+                              fontFamily: "'Space Grotesk', sans-serif",
+                              color: corp.accent
+                            }}
+                          >
+                            {corp.monogram}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="text-center">
+                        <p
+                          className="text-xs sm:text-sm font-bold uppercase tracking-wide text-white"
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          {corp.name}
+                        </p>
+                        <p className="text-[10px] text-zinc-400 mt-0.5">{corp.location}</p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Panel de detalle dinámico del Cliente Corporativo seleccionado */}
+              {CORPORATE_CLIENTS[activeCorporateClientIndex] && (
+                <div className="mt-4 bg-[#111318] border border-white/15 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                  <div className="space-y-2 max-w-3xl">
+                    <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.22em]">
+                      <span className="text-[#D4A359] font-mono font-bold">
+                        {CORPORATE_CLIENTS[activeCorporateClientIndex].code}
+                      </span>
+                      <span className="text-zinc-600">·</span>
+                      <span className="text-[#7AA2F7] font-bold">
+                        {CORPORATE_CLIENTS[activeCorporateClientIndex].sector}
+                      </span>
+                      <span className="text-zinc-600">·</span>
+                      <span className="text-zinc-400">
+                        {CORPORATE_CLIENTS[activeCorporateClientIndex].location}
+                      </span>
                     </div>
+
                     <h4
-                      className="text-xl font-semibold uppercase text-white group-hover:text-[#7AA2F7] transition-colors"
+                      className="text-2xl sm:text-3xl font-semibold uppercase text-white"
                       style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                     >
-                      {client.name}
+                      {CORPORATE_CLIENTS[activeCorporateClientIndex].name}
                     </h4>
-                    <p className="text-xs text-zinc-300 font-medium mt-1">{client.sector}</p>
+
+                    <p className="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed">
+                      {CORPORATE_CLIENTS[activeCorporateClientIndex].summary}
+                    </p>
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-400">
-                    <span>{client.projectRef}</span>
-                    <ShieldCheck className="w-4 h-4 text-[#D4A359] shrink-0" />
+                  <div className="shrink-0 bg-[#090A0D] border border-white/10 p-4 lg:max-w-xs">
+                    <span className="text-[9.5px] uppercase tracking-[0.22em] text-[#D4A359] font-bold block">
+                      Proyecto de Referencia
+                    </span>
+                    <p className="text-xs text-white font-medium mt-1">
+                      {CORPORATE_CLIENTS[activeCorporateClientIndex].projectRef}
+                    </p>
                   </div>
                 </div>
-              ))}
+              )}
+            </div>
+
+            {/* Sub-sección B: Clientes de Familias en Viviendas (Solo Texto + País) */}
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <span className="text-[11px] uppercase tracking-[0.26em] text-zinc-300 font-bold flex items-center gap-2">
+                  <Users className="w-4 h-4 text-[#7AA2F7]" />
+                  Clientes Particulares & Familias en Viviendas
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+                  Registro Residencial
+                </span>
+              </div>
+
+              <div className="border-t border-white/10 divide-y divide-white/10 bg-[#111318]">
+                {RESIDENTIAL_FAMILIES.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#161922] transition-colors"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
+                      <span
+                        className="text-sm sm:text-base font-semibold uppercase text-white min-w-[210px]"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {item.family}
+                      </span>
+                      <span className="text-xs sm:text-sm text-zinc-400 font-light">
+                        {item.project}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] shrink-0">
+                      <span className="text-zinc-500">{item.city}</span>
+                      <span className="text-zinc-700">·</span>
+                      <span className="text-[#D4A359] font-bold">{item.country}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
