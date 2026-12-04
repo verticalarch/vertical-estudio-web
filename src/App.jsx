@@ -298,6 +298,64 @@ const PROJECTS_DATA = [
     externalLabel: 'Ver Avance de Obra en Facebook'
   },
   {
+    id: 'proyecto-1029-casaroca60',
+    code: '1029 · ENTREGADO',
+    title: 'CASA ROCA 60',
+    category: 'Residencial',
+    status: 'Ejecutado y Entregado',
+    location: 'Calle Intiorko · Tacna, Perú',
+    year: '2026',
+    area: '185 m² · Lote Entre Medianeras en Pendiente (2 Niveles + Azotea)',
+    system: 'Concreto Caravista · Torre de Piedra Natural · Jardín Interior Escalonado',
+    image: '/renders/proyecto-1029/A5.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      {
+        src: '/renders/proyecto-1029/A5.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Elevación Frontal — Basamento en concreto caravista, volumen blanco y torre vertical en piedra rústica'
+      },
+      {
+        src: '/renders/proyecto-1029/B3.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior Lateral — Adaptación a la pendiente de Calle Intiorko y celosías en azotea'
+      },
+      {
+        src: '/renders/proyecto-1029/C3.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Peatonal — Ingreso vehicular y peatonal integrado con señalética Casa Roca 60'
+      },
+      {
+        src: '/renders/proyecto-1029/INT 01.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Cocina y Comedor Integrado — Estética minimalista cálida con vista directa al patio ajardinado'
+      },
+      {
+        src: '/renders/proyecto-1029/INT 02.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Axonometría Seccionada BIM — Jardín interior escalonado en doble nivel, hall arbolado y terraza superior'
+      }
+    ],
+    summary:
+      'Vivienda unifamiliar ejecutada y entregada en Calle Intiorko (Tacna), implantada sobre un lote angosto entre medianeras (3.94 m de frente) y topografía en pendiente. Combina un basamento sólido de concreto expuesto caravista con estacionamiento, un volumen superior blanco puro atravesado por una torre monolítica de piedra natural y un corazón bioclimático interior escalonado con vegetación natural.',
+    specs: [
+      '1er Piso (NPT +0.10): Estacionamiento (22.98 m²), comedor-cocina lineal integrada (26.02 m²) y patio jardín escalonado en pendiente',
+      '2do Piso (NPT +3.10): Hall central iluminado con árbol interior, sala social (15.43 m²) y 3 dormitorios con 2 baños completos',
+      'Azotea (NPT +5.85): Terraza social al aire libre (15.80 m²), estudio independiente, baño y lavandería',
+      'Obra ejecutada y entregada llave en mano con control técnico de Vertical Estudio en Tacna'
+    ],
+    tags: ['#casaroca60', '#proyecto1029', '#entregado', '#concretovisto', '#piedranatural', '#tacna'],
+    software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer', 'IA Render'],
+    externalLink: 'https://www.instagram.com/vertical_estudio_pe',
+    externalLabel: 'Ver Proyecto en Instagram'
+  },
+  {
     id: 'proyecto-1025-chl',
     code: '1025 · BIM & ARQ',
     title: 'QUINTA MULTIFAMILIAR CHL',
@@ -659,7 +717,11 @@ const PROJECTS_DATA = [
     externalLink: 'https://www.instagram.com/vertical_estudio_pe',
     externalLabel: 'Ver Proyecto en Instagram'
   }
-];
+].sort((a, b) => {
+  const numA = parseInt((a.code.match(/\d+/) || ['0'])[0], 10);
+  const numB = parseInt((b.code.match(/\d+/) || ['0'])[0], 10);
+  return numB - numA;
+});
 
 const YOUTUBE_SHOWCASE = [
   {
@@ -804,6 +866,12 @@ const RESIDENTIAL_FAMILIES = [
   {
     family: 'Familia Ventura',
     project: 'Proyecto 1042 — Casa con Sistema SIP (3 Niveles + Azotea)',
+    city: 'Tacna',
+    country: 'Perú'
+  },
+  {
+    family: 'Residencia Privada 1029',
+    project: 'Casa Roca 60 — Vivienda Unifamiliar Ejecutada (Calle Intiorko)',
     city: 'Tacna',
     country: 'Perú'
   },
