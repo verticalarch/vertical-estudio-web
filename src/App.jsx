@@ -1533,14 +1533,14 @@ export default function App() {
 
         {/* Sello Central Único: Logo de Vertical Estudio + Un Solo Texto Sutil */}
         <div
-          className="absolute inset-0 z-[2] pointer-events-none flex flex-col items-center justify-center text-center px-6 transition-all duration-1000 select-none"
+          className="absolute inset-x-0 top-[18%] sm:top-[20%] z-[2] pointer-events-none flex flex-col items-center justify-center text-center px-6 transition-all duration-1000 select-none"
           style={{
-            opacity: pureViewMode ? 0.14 : Math.max(0.24, 0.55 - (heroClarity / 100) * 0.26)
+            opacity: pureViewMode ? 0.22 : 0.5
           }}
         >
-          <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_10px_30px_rgba(0,0,0,0.65)]" />
+          <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_12px_32px_rgba(0,0,0,0.75)]" />
           <span
-            className="mt-4 text-sm sm:text-base font-semibold uppercase tracking-[0.42em] text-white/90 drop-shadow"
+            className="mt-4 text-sm sm:text-base font-semibold uppercase tracking-[0.42em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
             VERTICAL ESTUDIO
