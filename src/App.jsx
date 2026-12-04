@@ -272,44 +272,40 @@ const STUDIO_CONFIG = {
 
 const PROJECTS_DATA = [
   {
-    id: 'proyecto-1045-lujo-junin',
-    code: '1045 · CONDOMINIO DE LUJO',
-    title: 'CONDOMINIO DE LUJO · MIRADOR JUNÍN',
+    id: 'proyecto-1045-casa-mor',
+    code: '1045 · EN PROCESO DE DISEÑO',
+    title: 'CASA MOR',
     category: 'Residencial',
-    secondaryCategory: 'Multifamiliar',
-    status: 'Diseño Ejecutivo & Visualización 4K',
-    location: 'Selva Alta · Junín, Perú',
+    status: 'En Proceso de Diseño',
+    location: 'Condominio María Luisa Morris · Tacna, Perú',
+    mapUrl: 'https://www.google.com/maps/place/Condominio+Mar%C3%ADa+Luisa+Morris/@-18.0301953,-70.2604244,17z',
     year: '2026',
-    area: 'Conjunto Residencial · Piscina Infinita & Villas',
-    system: 'Concreto Visto · Arquitectura Bioclimática · Cubiertas de Palma & Madera',
-    image: '/hero/viviendas-lujo-junin-poster.jpg',
-    fallbackImage: '/renders/proyecto-1017/A0.jpg',
-    videoPreview: '/hero/viviendas-lujo-junin.mp4',
+    area: 'Predio 140 m² · Lote Entre Medianeras (2 Personas)',
+    system: 'Luxury Home · Tendencia Japonesa (Japandi) · Concreto, Madera & Luz Zen',
+    isPendingDesign: true,
+    pendingMessage: 'EN PROCESO DE DISEÑO · PRÓXIMAMENTE',
+    pendingSubtitle: 'CASA MOR · LUXURY HOME · CONDOMINIO MARÍA LUISA MORRIS',
+    image: '',
+    fallbackImage: '',
     gallery: [
       {
-        src: '/hero/viviendas-lujo-junin-poster.jpg',
-        fallback: '/renders/proyecto-1017/A0.jpg',
-        caption: 'Piscina Infinita Panorámica — Integración visual con las montañas y neblina de Junín'
-      },
-      {
-        src: '/renders/proyecto-1017/A0.jpg',
-        fallback:
-          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Tipología Residencial de Lujo — Terrazas sociales, iluminación cálida y agua laminar'
+        isPendingDesign: true,
+        caption: 'CASA MOR (Proyecto 1045) — En proceso de diseño arquitectónico y modelado BIM'
       }
     ],
     summary:
-      'Conjunto exclusivo de viviendas de lujo implantado en ladera natural en Junín, articulado en torno a una gran piscina infinita panorámica orientada hacia el valle montañoso. Combina plataformas de piedra natural, pérgolas y pabellones sociales de estética tropical contemporánea con eficiencia estructural y diseño bioclimático.',
+      'Residencia tipo Luxury Home actualmente en proceso de diseño en el Condominio María Luisa Morris (Tacna, Perú), implantada en un predio de 140 m² entre medianeras y concebida especialmente para 2 personas. Desarrollada bajo una estética contemporánea de tendencia japonesa (Japandi), prioriza el silencio visual, jardines interiores zen, carpintería cálida en madera natural, planos puros y una atmósfera íntima de alta sofisticación.',
     specs: [
-      'Piscina infinita panorámica de borde desbordante orientada hacia el paisaje natural de Junín',
-      'Pabellones sociales con cubiertas naturales, drenaje perimetral en canto rodado y terrazas de piedra',
-      'Viviendas de lujo independientes con visuales abiertas y confort bioclimático',
-      'Modelado BIM y visualización cinematográfica en tiempo real por Vertical Estudio'
+      'Tipología Luxury Home de autor diseñada a medida para 2 personas en predio de 140 m² entre medianeras',
+      'Ubicación exclusiva: Condominio María Luisa Morris, Tacna, Perú',
+      'Lenguaje arquitectónico de tendencia japonesa: patios interiores zen, fluidez espacial, madera natural y control de luz',
+      'Actualmente en etapa de desarrollo arquitectónico, coordinación BIM y visualización 3D en Vertical Estudio'
     ],
-    tags: ['#viviendasdelujo', '#piscinainfinita', '#junin', '#arquitecturadelujo', '#bim'],
-    software: ['Archicad 29', '3ds Max', 'Corona Renderer', 'IA Video & Render'],
-    externalLink: 'https://www.youtube.com/@verticalestudio',
-    externalLabel: 'Ver Recorrido Cinematográfico'
+    tags: ['#casamor', '#proyecto1045', '#luxuryhome', '#tendenciajaponesa', '#marialuisamorris', '#tacna'],
+    software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer'],
+    externalLink:
+      'https://www.google.com/maps/place/Condominio+Mar%C3%ADa+Luisa+Morris/@-18.0301953,-70.2604244,17z',
+    externalLabel: 'Ver Ubicación en Google Maps'
   },
   {
     id: 'proyecto-1044-bellavista',
@@ -1531,16 +1527,18 @@ export default function App() {
           )}
         </div>
 
-        {/* Sello Central Único: Logo de Vertical Estudio + Un Solo Texto Sutil */}
+        {/* Sello Central Único: Logo de Vertical Estudio (80%) + Texto (100%) */}
         <div
           className="absolute inset-x-0 top-[18%] sm:top-[20%] z-[2] pointer-events-none flex flex-col items-center justify-center text-center px-6 transition-all duration-1000 select-none"
           style={{
-            opacity: pureViewMode ? 0.22 : 0.5
+            opacity: pureViewMode ? 0.35 : 1
           }}
         >
-          <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_12px_32px_rgba(0,0,0,0.75)]" />
+          <div className="opacity-80">
+            <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_12px_32px_rgba(0,0,0,0.85)]" />
+          </div>
           <span
-            className="mt-4 text-sm sm:text-base font-semibold uppercase tracking-[0.42em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]"
+            className="mt-4 text-sm sm:text-base font-bold uppercase tracking-[0.42em] text-white opacity-100 drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)]"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
             VERTICAL ESTUDIO
@@ -1819,29 +1817,54 @@ export default function App() {
                   className="group shrink-0 w-[84vw] sm:w-[400px] lg:w-[430px] flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative aspect-[3/4] overflow-hidden bg-[#111318] border border-white/10 group-hover:border-[#D4A359]/70 transition-colors">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        draggable={false}
-                        onError={(e) => {
-                          setMissingImages((prev) => ({
-                            ...prev,
-                            [project.id]: project.image
-                          }));
-                          if (
-                            project.fallbackImage &&
-                            e.currentTarget.src !== project.fallbackImage
-                          ) {
-                            e.currentTarget.src = project.fallbackImage;
-                          }
-                        }}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out pointer-events-none"
-                      />
-                      {missingImages[project.id] && (
-                        <div className="absolute inset-x-3 bottom-12 bg-black/90 border border-[#D4A359] px-2.5 py-1.5 text-[10px] font-mono text-white">
-                          Ruta esperada en public: {missingImages[project.id]}
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#050608] border border-white/10 group-hover:border-[#D4A359]/70 transition-colors">
+                      {project.isPendingDesign ? (
+                        <div className="w-full h-full bg-[#050608] flex flex-col items-center justify-center p-8 text-center select-none relative overflow-hidden">
+                          <div className="absolute inset-5 border border-white/[0.07] pointer-events-none" />
+                          <div className="w-12 h-[1px] bg-[#D4A359]/70 mb-5" />
+                          <span className="text-[10px] uppercase tracking-[0.34em] text-[#D4A359] font-bold mb-2">
+                            EN PROCESO DE DISEÑO
+                          </span>
+                          <p
+                            className="text-2xl sm:text-3xl font-light uppercase tracking-[0.22em] text-white"
+                            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                          >
+                            {project.title}
+                          </p>
+                          <p className="text-[10px] uppercase tracking-[0.24em] text-zinc-500 mt-3 max-w-[240px] leading-relaxed">
+                            Luxury Home · Tendencia Japonesa · 140 m²
+                          </p>
+                          <div className="mt-6 inline-flex items-center gap-2 px-3 py-1 border border-white/10 bg-white/[0.02] text-[9px] uppercase tracking-[0.26em] text-zinc-400">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D4A359] animate-pulse" />
+                            <span>Próximamente</span>
+                          </div>
                         </div>
+                      ) : (
+                        <>
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            draggable={false}
+                            onError={(e) => {
+                              setMissingImages((prev) => ({
+                                ...prev,
+                                [project.id]: project.image
+                              }));
+                              if (
+                                project.fallbackImage &&
+                                e.currentTarget.src !== project.fallbackImage
+                              ) {
+                                e.currentTarget.src = project.fallbackImage;
+                              }
+                            }}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out pointer-events-none"
+                          />
+                          {missingImages[project.id] && (
+                            <div className="absolute inset-x-3 bottom-12 bg-black/90 border border-[#D4A359] px-2.5 py-1.5 text-[10px] font-mono text-white">
+                              Ruta esperada en public: {missingImages[project.id]}
+                            </div>
+                          )}
+                        </>
                       )}
 
                       {/* Etiqueta superior izquierda (Cristal oscuro elegante sin tapar la foto) */}
@@ -1850,7 +1873,7 @@ export default function App() {
                       </div>
 
                       {/* Contador de vistas (Cristal oscuro sutil con acento acero) */}
-                      {project.gallery && project.gallery.length > 1 && (
+                      {!project.isPendingDesign && project.gallery && project.gallery.length > 1 && (
                         <div className="absolute top-0 right-0 bg-[#090A0D]/80 backdrop-blur-md border-l border-b border-white/15 px-3 py-2 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#7AA2F7]">
                           {project.gallery.length} VISTAS
                         </div>
@@ -1966,20 +1989,37 @@ export default function App() {
                   onClick={() => openProjectModal(previewProject)}
                   className="lg:col-span-5 sticky top-28 bg-[#0B0E14] border border-white/15 cursor-pointer group overflow-hidden"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden">
-                    <img
-                      src={previewProject.image}
-                      alt={previewProject.title}
-                      onError={(e) => {
-                        if (
-                          previewProject.fallbackImage &&
-                          e.currentTarget.src !== previewProject.fallbackImage
-                        ) {
-                          e.currentTarget.src = previewProject.fallbackImage;
-                        }
-                      }}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#050608]">
+                    {previewProject.isPendingDesign ? (
+                      <div className="w-full h-full bg-[#050608] flex flex-col items-center justify-center p-8 text-center">
+                        <span className="text-[10px] uppercase tracking-[0.32em] text-[#D4A359] font-bold mb-2">
+                          EN PROCESO DE DISEÑO
+                        </span>
+                        <p
+                          className="text-3xl font-light uppercase tracking-[0.2em] text-white"
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          {previewProject.title}
+                        </p>
+                        <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 mt-2">
+                          Luxury Home · Condominio María Luisa Morris
+                        </p>
+                      </div>
+                    ) : (
+                      <img
+                        src={previewProject.image}
+                        alt={previewProject.title}
+                        onError={(e) => {
+                          if (
+                            previewProject.fallbackImage &&
+                            e.currentTarget.src !== previewProject.fallbackImage
+                          ) {
+                            e.currentTarget.src = previewProject.fallbackImage;
+                          }
+                        }}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#050608] via-transparent to-transparent" />
                     <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
                       <div>
@@ -2874,59 +2914,70 @@ export default function App() {
 
                   return (
                     <>
-                      <div className="relative flex-1 min-h-[54vh] lg:min-h-0 w-full overflow-hidden flex items-center justify-center">
-                        <img
-                          src={currentSlide.src}
-                          alt=""
-                          aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-30 pointer-events-none"
-                        />
+                      <div className="relative flex-1 min-h-[54vh] lg:min-h-0 w-full overflow-hidden flex items-center justify-center bg-[#040507]">
+                        {selectedProject.isPendingDesign || currentSlide.isPendingDesign ? (
+                          <div className="w-full h-full bg-[#040507] flex flex-col items-center justify-center p-10 text-center select-none relative">
+                            <div className="absolute inset-8 border border-white/[0.08] pointer-events-none" />
+                            <div className="w-16 h-[1px] bg-[#D4A359] mb-6" />
+                            <span className="text-xs uppercase tracking-[0.36em] text-[#D4A359] font-bold mb-3">
+                              EN PROCESO DE DISEÑO
+                            </span>
+                            <h4
+                              className="text-3xl sm:text-5xl font-light uppercase tracking-[0.24em] text-white"
+                              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                            >
+                              {selectedProject.title}
+                            </h4>
+                            <p className="text-xs uppercase tracking-[0.24em] text-zinc-400 mt-4 max-w-md leading-relaxed">
+                              Luxury Home · Tendencia Japonesa · Predio 140 m² (2 Personas)
+                            </p>
+                            <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500 mt-1.5">
+                              Condominio María Luisa Morris · Tacna, Perú
+                            </p>
+                            <div className="mt-8 inline-flex items-center gap-2.5 px-4 py-2 border border-white/15 bg-white/[0.02] text-[10px] uppercase tracking-[0.28em] text-zinc-300">
+                              <span className="w-2 h-2 rounded-full bg-[#D4A359] animate-pulse" />
+                              <span>Visualización Arquitectónica Próximamente</span>
+                            </div>
+                          </div>
+                        ) : (
+                          <>
+                            <img
+                              src={currentSlide.src}
+                              alt=""
+                              aria-hidden="true"
+                              className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-30 pointer-events-none"
+                            />
 
-                        <img
-                          src={currentSlide.src}
-                          alt={currentSlide.caption || selectedProject.title}
-                          onClick={() => setLightboxImage(currentSlide)}
-                          onError={(e) => {
-                            if (
-                              currentSlide.fallback &&
-                              e.currentTarget.src !== currentSlide.fallback
-                            ) {
-                              e.currentTarget.src = currentSlide.fallback;
-                            }
-                          }}
-                          className="relative z-10 w-full h-full object-contain cursor-zoom-in transition-transform duration-500"
-                        />
+                            <img
+                              src={currentSlide.src}
+                              alt={currentSlide.caption || selectedProject.title}
+                              onClick={() => setLightboxImage(currentSlide)}
+                              onError={(e) => {
+                                if (
+                                  currentSlide.fallback &&
+                                  e.currentTarget.src !== currentSlide.fallback
+                                ) {
+                                  e.currentTarget.src = currentSlide.fallback;
+                                }
+                              }}
+                              className="relative z-10 w-full h-full object-contain cursor-zoom-in transition-transform duration-500"
+                            />
+                          </>
+                        )}
 
                         <div className="absolute z-20 top-0 left-0 bg-[#00479B] px-4 py-2 text-[10px] uppercase tracking-[0.24em] font-bold text-white">
                           {selectedProject.code}
                         </div>
 
-                        <button
-                          onClick={() => setLightboxImage(currentSlide)}
-                          title="Ver render en pantalla completa"
-                          className="absolute z-20 top-0 right-0 bg-[#050608]/90 hover:bg-[#E5A93C] text-white hover:text-[#050608] px-4 py-2 text-[10px] uppercase tracking-[0.2em] font-bold border-l border-b border-white/15 flex items-center gap-1.5 transition-colors cursor-pointer"
-                        >
-                          <Maximize2 className="w-3.5 h-3.5" />
-                          <span className="hidden sm:inline">Ampliar</span>
-                        </button>
-
-                        {slides.length > 1 && (
-                          <>
-                            <button
-                              onClick={handlePrevSlide}
-                              aria-label="Vista anterior"
-                              className="absolute z-20 left-3 top-1/2 -translate-y-1/2 bg-[#050608]/90 hover:bg-[#00479B] text-white p-3 border border-white/15 transition-colors cursor-pointer"
-                            >
-                              <ChevronLeft className="w-5 h-5" />
-                            </button>
-                            <button
-                              onClick={handleNextSlide}
-                              aria-label="Siguiente vista"
-                              className="absolute z-20 right-3 top-1/2 -translate-y-1/2 bg-[#050608]/90 hover:bg-[#00479B] text-white p-3 border border-white/15 transition-colors cursor-pointer"
-                            >
-                              <ChevronRight className="w-5 h-5" />
-                            </button>
-                          </>
+                        {!selectedProject.isPendingDesign && !currentSlide.isPendingDesign && (
+                          <button
+                            onClick={() => setLightboxImage(currentSlide)}
+                            title="Ver render en pantalla completa"
+                            className="absolute z-20 top-0 right-0 bg-[#050608]/90 hover:bg-[#E5A93C] text-white hover:text-[#050608] px-4 py-2 text-[10px] uppercase tracking-[0.2em] font-bold border-l border-b border-white/15 flex items-center gap-1.5 transition-colors cursor-pointer"
+                          >
+                            <Maximize2 className="w-3.5 h-3.5" />
+                            <span className="hidden sm:inline">Ampliar</span>
+                          </button>
                         )}
 
                         <div className="absolute z-20 bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-5 py-3.5 flex items-center justify-between gap-3 text-xs">
