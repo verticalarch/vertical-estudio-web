@@ -46,11 +46,11 @@ function VerticalBrandMark({ className = 'w-9 h-9' }) {
     >
       <path
         d="M36 12H45L21 102C15.5 96.5 12 88.8 12 80V36C12 22.745 22.745 12 36 12Z"
-        fill="#E5A93C"
+        fill="#D4A359"
       />
       <path
         d="M52 12H84C97.255 12 108 22.745 108 36V84C108 97.255 97.255 108 84 108H36C32.2 108 28.6 107.1 25.4 105.5L52 12Z"
-        fill="#00479B"
+        fill="#1E4B8F"
       />
       <path
         d="M66 30C75.5 30 82 37.5 84.5 47L93 80C94.2 84.5 90.8 88 86 88H46C41.2 88 37.8 84.5 39 80L47.5 47C50 37.5 56.5 30 66 30Z"
@@ -58,11 +58,11 @@ function VerticalBrandMark({ className = 'w-9 h-9' }) {
       />
       <path
         d="M65 39C60.5 39 57.5 42.5 56.2 47.5L49.5 74C49 76 50.5 78 52.5 78H56L66.5 39.2C66.5 39.1 65.5 39 65 39Z"
-        fill="#00479B"
+        fill="#1E4B8F"
       />
       <path
         d="M72.5 44L80.5 74C81 76 79.5 78 77.5 78H63.5L72.5 44Z"
-        fill="#E5A93C"
+        fill="#D4A359"
       />
     </svg>
   );
@@ -991,7 +991,7 @@ export default function App() {
 
   return (
     <div
-      className="min-h-screen bg-[#050608] text-[#F2F4F7] selection:bg-[#00479B] selection:text-white overflow-x-hidden"
+      className="min-h-screen bg-[#090A0D] text-[#EAECEF] selection:bg-[#1E4B8F] selection:text-white overflow-x-hidden"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       {/* =====================================================================
@@ -1000,49 +1000,49 @@ export default function App() {
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#050608]/94 backdrop-blur-xl border-b border-white/[0.08] py-3.5'
+            ? 'bg-[#090A0D]/95 backdrop-blur-xl border-b border-white/[0.08] py-3.5'
             : 'bg-gradient-to-b from-black/85 via-black/40 to-transparent py-6'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex items-center justify-between gap-6">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex items-center justify-between gap-4">
           {/* Marca Oficial con Isotipo */}
           <button
             onClick={() => scrollToSection('inicio')}
-            className="flex items-center gap-3.5 group text-left cursor-pointer"
+            className="flex items-center gap-3 group text-left cursor-pointer shrink-0"
           >
-            <VerticalBrandMark className="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+            <VerticalBrandMark className="w-8 h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" />
             <div className="flex flex-col">
               <div
-                className="flex items-baseline gap-1 leading-none tracking-[0.22em] text-lg sm:text-xl font-bold"
+                className="flex items-baseline gap-1 leading-none tracking-[0.2em] text-base sm:text-lg font-bold whitespace-nowrap"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                <span className="text-[#4F9CF9]">VER</span>
+                <span className="text-[#7AA2F7]">VER</span>
                 <span className="text-white">TICAL</span>
-                <span className="text-[#E5A93C] text-xs font-semibold tracking-[0.26em] ml-1">
+                <span className="text-[#D4A359] text-[11px] font-semibold tracking-[0.24em] ml-1">
                   ESTUDIO
                 </span>
               </div>
-              <div className="flex items-center gap-2 mt-1">
-                <span className="text-[9px] tracking-[0.26em] text-slate-400 uppercase">
+              <div className="flex items-center gap-2 mt-1 whitespace-nowrap">
+                <span className="text-[8.5px] tracking-[0.22em] text-zinc-400 uppercase">
                   Architects · Engineers · BIM
                 </span>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[9px] font-bold tracking-[0.16em]">
-                  <span className="text-[#E5A93C]">PE</span>
+                <span className="hidden sm:inline-flex items-center gap-1 text-[8.5px] font-semibold tracking-[0.14em]">
+                  <span className="text-[#D4A359]">PE</span>
                   <span className="text-white/25">·</span>
-                  <span className="text-[#E5A93C]">BR</span>
+                  <span className="text-[#D4A359]">BR</span>
                   <span className="text-white/25">·</span>
-                  <span className="text-[#4F9CF9]">ES</span>
+                  <span className="text-[#7AA2F7]">ES</span>
                   <span className="text-white/25">·</span>
-                  <span className="text-[#4F9CF9]">MX</span>
+                  <span className="text-[#7AA2F7]">MX</span>
                 </span>
               </div>
             </div>
           </button>
 
-          {/* Enlaces Espaciados estilo ZHA */}
+          {/* Enlaces Espaciados estilo ZHA (en una sola línea limpia) */}
           <nav
             aria-label="Navegación principal"
-            className="hidden lg:flex items-center gap-8 text-[11px] uppercase tracking-[0.22em] font-medium"
+            className="hidden lg:flex items-center gap-6 xl:gap-7 text-[10.5px] uppercase tracking-[0.18em] font-medium whitespace-nowrap"
           >
             {[
               { id: 'proyectos', label: 'Proyectos' },
@@ -1057,33 +1057,33 @@ export default function App() {
                 onClick={() => scrollToSection(item.id)}
                 className={`relative py-1 transition-colors cursor-pointer ${
                   activeSection === item.id
-                    ? 'text-[#E5A93C]'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'text-[#D4A359]'
+                    : 'text-zinc-300 hover:text-white'
                 }`}
               >
                 {item.label}
                 {activeSection === item.id && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E5A93C]" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4A359]" />
                 )}
               </button>
             ))}
           </nav>
 
           {/* Acciones Derecha */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3.5 shrink-0 whitespace-nowrap">
             <a
               href="https://www.youtube.com/@verticalestudio"
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-slate-300 hover:text-[#E5A93C] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] text-zinc-300 hover:text-[#D4A359] transition-colors"
             >
-              <Youtube className="w-4 h-4 text-[#E5A93C]" />
+              <Youtube className="w-4 h-4 text-[#D4A359]" />
               <span>YouTube</span>
             </a>
 
             <button
               onClick={() => scrollToSection('contacto')}
-              className="hidden sm:inline-flex items-center gap-2.5 bg-[#00479B] hover:bg-[#E5A93C] text-white hover:text-[#050608] text-[11px] uppercase tracking-[0.22em] font-bold px-5 py-3 transition-all duration-300 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2 bg-[#162C4E] hover:bg-[#D4A359] text-white hover:text-[#090A0D] border border-[#7AA2F7]/30 hover:border-[#D4A359] text-[10.5px] uppercase tracking-[0.2em] font-bold px-4 py-2.5 transition-all duration-300 cursor-pointer"
             >
               <span>Cotizar Obra</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1093,7 +1093,7 @@ export default function App() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Abrir menú"
-              className="lg:hidden p-2.5 border border-white/15 text-white hover:border-[#E5A93C] transition-colors cursor-pointer"
+              className="lg:hidden p-2.5 border border-white/15 text-white hover:border-[#D4A359] transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -1102,7 +1102,7 @@ export default function App() {
 
         {/* Menú Desplegable Móvil Full-Screen */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#050608]/98 backdrop-blur-2xl border-b border-white/10 px-6 py-8 space-y-5">
+          <div className="lg:hidden bg-[#090A0D]/98 backdrop-blur-2xl border-b border-white/10 px-6 py-8 space-y-5">
             {[
               { id: 'proyectos', label: '01 · Proyectos & Obras' },
               { id: 'clientes-metricas', label: '02 · Clientes & +1,045 Proyectos' },
@@ -1114,7 +1114,7 @@ export default function App() {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left text-lg uppercase tracking-[0.2em] text-slate-200 hover:text-[#E5A93C] py-2 border-b border-white/5"
+                className="block w-full text-left text-lg uppercase tracking-[0.2em] text-zinc-200 hover:text-[#D4A359] py-2 border-b border-white/5"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 {item.label}
@@ -1151,8 +1151,8 @@ export default function App() {
               <span
                 className={`text-[10px] font-mono tracking-widest transition-opacity ${
                   isCurrent
-                    ? 'opacity-100 text-[#E5A93C] font-bold'
-                    : 'opacity-0 group-hover:opacity-100 text-slate-400'
+                    ? 'opacity-100 text-[#D4A359] font-bold'
+                    : 'opacity-0 group-hover:opacity-100 text-zinc-400'
                 }`}
               >
                 {dot.code}
@@ -1160,7 +1160,7 @@ export default function App() {
               <span
                 className={`block transition-all duration-300 ${
                   isCurrent
-                    ? 'w-6 h-[2px] bg-[#E5A93C]'
+                    ? 'w-6 h-[2px] bg-[#D4A359]'
                     : 'w-2.5 h-[1px] bg-white/30 group-hover:w-4 group-hover:bg-white'
                 }`}
               />
@@ -1197,14 +1197,14 @@ export default function App() {
             />
           )}
           {/* Viñeta oscura arquitectónica de alto contraste */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050608] via-[#050608]/55 to-black/50" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050608]/92 via-[#050608]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D] via-[#090A0D]/55 to-black/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#090A0D]/92 via-[#090A0D]/35 to-transparent" />
         </div>
 
         {/* Contenido Tipográfico Monumental sobre el espacio negativo */}
         <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 pt-36 pb-12 sm:pb-16">
-          <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#E5A93C] font-semibold mb-6">
-            <span className="w-8 h-[1.5px] bg-[#E5A93C]" />
+          <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-semibold mb-6">
+            <span className="w-8 h-[1.5px] bg-[#D4A359]" />
             <span>Arq. Alberto Aguilar Chanini · CAP N° 25735 · Autodesk BIM</span>
           </div>
 
@@ -1213,26 +1213,26 @@ export default function App() {
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
             Arquitectura de{' '}
-            <span className="font-bold text-[#4F9CF9]">precisión</span>, ingeniería{' '}
+            <span className="font-bold text-[#7AA2F7]">precisión</span>, ingeniería{' '}
             <span className="font-bold text-white">BIM</span> y ejecución de{' '}
-            <span className="text-[#E5A93C] font-semibold">obra</span>.
+            <span className="text-[#D4A359] font-semibold">obra</span>.
           </h1>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mt-10 pt-8 border-t border-white/15">
-            <p className="lg:col-span-5 text-sm sm:text-base text-slate-300 font-light leading-relaxed">
+            <p className="lg:col-span-5 text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
               Construcción de obras y reforzamiento estructural en Tacna y el sur del Perú, junto a diseño BIM y visualización 3D de viviendas de lujo e industria a nivel internacional.
             </p>
 
             <div className="lg:col-span-4 flex flex-wrap items-center gap-4">
               <button
                 onClick={() => scrollToSection('proyectos')}
-                className="inline-flex items-center gap-3 bg-[#00479B] hover:bg-[#0058C2] text-white text-xs uppercase tracking-[0.22em] font-bold px-7 py-4 transition-all cursor-pointer"
+                className="inline-flex items-center gap-3 bg-[#162C4E] hover:bg-[#1E3F73] border border-[#7AA2F7]/35 text-white text-xs uppercase tracking-[0.22em] font-bold px-7 py-4 transition-all cursor-pointer"
               >
-                Explorar Obras <ArrowDown className="w-4 h-4 text-[#E5A93C]" />
+                Explorar Obras <ArrowDown className="w-4 h-4 text-[#D4A359]" />
               </button>
               <button
                 onClick={() => scrollToSection('contacto')}
-                className="inline-flex items-center gap-2 border border-white/25 hover:border-[#E5A93C] text-white hover:text-[#E5A93C] text-xs uppercase tracking-[0.22em] px-6 py-4 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 border border-white/25 hover:border-[#D4A359] text-white hover:text-[#D4A359] text-xs uppercase tracking-[0.22em] px-6 py-4 transition-all cursor-pointer"
               >
                 Cotizar
               </button>
@@ -1240,14 +1240,14 @@ export default function App() {
 
             {/* Accesos Directos Estilo ZHA en la esquina inferior derecha */}
             <div className="lg:col-span-3 flex flex-col items-start lg:items-end justify-end text-left lg:text-right">
-              <span className="text-[10px] uppercase tracking-[0.25em] text-slate-400">
+              <span className="text-[10px] uppercase tracking-[0.25em] text-zinc-400">
                 Archivo Técnico Activo
               </span>
               <span
                 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-0.5"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                +1,045 <span className="text-[#E5A93C] font-light text-lg">PROYECTOS</span>
+                +1,045 <span className="text-[#D4A359] font-light text-lg">PROYECTOS</span>
               </span>
             </div>
           </div>
@@ -1262,14 +1262,14 @@ export default function App() {
           {/* Cabecera Editorial */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-10 border-b border-white/[0.08]">
             <div>
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block mb-3">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#7AA2F7] font-bold block mb-3">
                 01 · Archivo Seleccionado · Paneo Horizontal
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Obras & <span className="font-bold text-[#E5A93C]">Proyectos BIM</span>
+                Obras & <span className="font-bold text-[#D4A359]">Proyectos BIM</span>
               </h2>
             </div>
 
@@ -1277,18 +1277,18 @@ export default function App() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               {/* Buscador */}
               <div className="relative">
-                <Search className="w-4 h-4 text-[#E5A93C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#D4A359] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar código, SIP, lujo..."
-                  className="w-full sm:w-56 bg-[#0B0E14] border border-white/15 focus:border-[#4F9CF9] pl-10 pr-8 py-2.5 text-xs text-white placeholder:text-slate-500 outline-none transition-colors"
+                  className="w-full sm:w-56 bg-[#111318] border border-white/15 focus:border-[#7AA2F7] pl-10 pr-8 py-2.5 text-xs text-white placeholder:text-zinc-500 outline-none transition-colors"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -1303,8 +1303,8 @@ export default function App() {
                     onClick={() => setActiveFilter(category)}
                     className={`text-[11px] uppercase tracking-[0.18em] px-4 py-2.5 border transition-all cursor-pointer ${
                       activeFilter === category
-                        ? 'bg-[#00479B] text-white border-[#4F9CF9] font-bold'
-                        : 'bg-transparent text-slate-400 border-white/10 hover:border-white/30 hover:text-white'
+                        ? 'bg-[#162C4E] text-white border-[#7AA2F7]/50 font-bold'
+                        : 'bg-transparent text-zinc-400 border-white/10 hover:border-white/30 hover:text-white'
                     }`}
                   >
                     {category}
@@ -1313,14 +1313,14 @@ export default function App() {
               </div>
 
               {/* Selector de Vista: Paneo Horizontal vs Índice ZHA */}
-              <div className="flex items-center border border-white/15 bg-[#0B0E14] self-start sm:self-auto">
+              <div className="flex items-center border border-white/15 bg-[#111318] self-start sm:self-auto">
                 <button
                   onClick={() => setViewMode('grid')}
                   title="Vista Paneo Horizontal"
                   className={`p-2.5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
                     viewMode === 'grid'
-                      ? 'bg-[#E5A93C] text-[#050608] font-bold'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#D4A359] text-[#090A0D] font-bold'
+                      : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   <LayoutGrid className="w-4 h-4" />
@@ -1330,8 +1330,8 @@ export default function App() {
                   title="Vista Índice Archivo ZHA"
                   className={`p-2.5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
                     viewMode === 'index'
-                      ? 'bg-[#E5A93C] text-[#050608] font-bold'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#D4A359] text-[#090A0D] font-bold'
+                      : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   <List className="w-4 h-4" />
@@ -1344,7 +1344,7 @@ export default function App() {
         {/* MODO A: CARRUSEL DE PANEO HORIZONTAL INTERACTIVO */}
         {filteredProjects.length === 0 ? (
           <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-            <div className="border border-white/10 bg-[#0B0E14] p-14 text-center space-y-4">
+            <div className="border border-white/10 bg-[#111318] p-14 text-center space-y-4">
               <p
                 className="text-2xl text-white uppercase tracking-wide"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
@@ -1356,7 +1356,7 @@ export default function App() {
                   setSearchQuery('');
                   setActiveFilter('Todos');
                 }}
-                className="bg-[#00479B] text-white text-xs uppercase tracking-[0.2em] px-6 py-3 cursor-pointer"
+                className="bg-[#162C4E] text-white text-xs uppercase tracking-[0.2em] px-6 py-3 cursor-pointer"
               >
                 Restablecer filtros
               </button>
@@ -1366,8 +1366,8 @@ export default function App() {
           <div className="relative">
             {/* Barra de control superior del Paneo Horizontal */}
             <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mb-6 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-slate-400">
-                <MoveHorizontal className="w-4 h-4 text-[#E5A93C]" />
+              <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-zinc-400">
+                <MoveHorizontal className="w-4 h-4 text-[#D4A359]" />
                 <span>Arrastra o desliza horizontalmente para recorrer los proyectos</span>
               </div>
 
@@ -1375,14 +1375,14 @@ export default function App() {
                 <button
                   onClick={() => panByOffset(-460)}
                   aria-label="Desplazar proyectos a la izquierda"
-                  className="p-3 bg-[#0B0E14] hover:bg-[#00479B] border border-white/15 text-white transition-colors cursor-pointer"
+                  className="p-3 bg-[#111318] hover:bg-[#162C4E] border border-white/15 text-white transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => panByOffset(460)}
                   aria-label="Desplazar proyectos a la derecha"
-                  className="p-3 bg-[#0B0E14] hover:bg-[#00479B] border border-white/15 text-white transition-colors cursor-pointer"
+                  className="p-3 bg-[#111318] hover:bg-[#162C4E] border border-white/15 text-white transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -1411,7 +1411,7 @@ export default function App() {
                   className="group shrink-0 w-[84vw] sm:w-[400px] lg:w-[430px] flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative aspect-[3/4] overflow-hidden bg-[#0B0E14] border border-white/10 group-hover:border-[#4F9CF9] transition-colors">
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#111318] border border-white/10 group-hover:border-[#D4A359]/70 transition-colors">
                       <img
                         src={project.image}
                         alt={project.title}
@@ -1431,34 +1431,34 @@ export default function App() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out pointer-events-none"
                       />
                       {missingImages[project.id] && (
-                        <div className="absolute inset-x-3 bottom-12 bg-black/90 border border-[#E5A93C] px-2.5 py-1.5 text-[10px] font-mono text-white">
+                        <div className="absolute inset-x-3 bottom-12 bg-black/90 border border-[#D4A359] px-2.5 py-1.5 text-[10px] font-mono text-white">
                           Ruta esperada en public: {missingImages[project.id]}
                         </div>
                       )}
 
-                      {/* Etiqueta superior izquierda */}
-                      <div className="absolute top-0 left-0 bg-[#050608]/90 border-r border-b border-white/10 px-3.5 py-2 text-[10px] uppercase tracking-[0.24em] font-bold text-[#E5A93C]">
+                      {/* Etiqueta superior izquierda (Cristal oscuro elegante sin tapar la foto) */}
+                      <div className="absolute top-0 left-0 bg-[#090A0D]/80 backdrop-blur-md border-r border-b border-white/15 px-3.5 py-2 text-[10px] uppercase tracking-[0.24em] font-semibold text-[#D4A359]">
                         {project.code}
                       </div>
 
-                      {/* Contador de vistas */}
+                      {/* Contador de vistas (Cristal oscuro sutil con acento acero) */}
                       {project.gallery && project.gallery.length > 1 && (
-                        <div className="absolute top-0 right-0 bg-[#00479B]/95 px-3 py-2 text-[10px] uppercase tracking-[0.2em] font-bold text-white">
+                        <div className="absolute top-0 right-0 bg-[#090A0D]/80 backdrop-blur-md border-l border-b border-white/15 px-3 py-2 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#7AA2F7]">
                           {project.gallery.length} VISTAS
                         </div>
                       )}
 
-                      {/* Overlay inferior */}
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/92 via-black/45 to-transparent p-5 flex items-end justify-between">
+                      {/* Overlay inferior sobrio */}
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 flex items-end justify-between">
                         <div>
-                          <span className="text-[10px] font-mono text-[#E5A93C] block mb-0.5">
+                          <span className="text-[10px] font-mono text-[#D4A359] block mb-0.5">
                             0{index + 1} / 0{filteredProjects.length}
                           </span>
-                          <span className="text-[11px] uppercase tracking-[0.2em] text-slate-200 font-medium">
+                          <span className="text-[11px] uppercase tracking-[0.2em] text-zinc-200 font-medium">
                             {project.area}
                           </span>
                         </div>
-                        <span className="bg-[#E5A93C] text-[#050608] p-2.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <span className="bg-[#090A0D]/85 backdrop-blur-md border border-white/20 group-hover:bg-[#D4A359] group-hover:border-[#D4A359] text-white group-hover:text-[#090A0D] p-2.5 transition-all duration-300">
                           <ArrowUpRight className="w-4 h-4" />
                         </span>
                       </div>
@@ -1466,26 +1466,26 @@ export default function App() {
 
                     {/* Pie editorial */}
                     <div className="pt-5">
-                      <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#4F9CF9] font-bold mb-1.5">
+                      <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#7AA2F7] font-semibold mb-1.5">
                         <span>{project.category}</span>
-                        <span className="text-slate-500">{project.location}</span>
+                        <span className="text-zinc-500">{project.location}</span>
                       </div>
 
                       <h3
-                        className="text-2xl sm:text-[1.65rem] font-semibold uppercase tracking-[-0.01em] text-white group-hover:text-[#E5A93C] transition-colors"
+                        className="text-2xl sm:text-[1.65rem] font-semibold uppercase tracking-[-0.01em] text-white group-hover:text-[#D4A359] transition-colors"
                         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                       >
                         {project.title}
                       </h3>
 
                       {project.client && (
-                        <p className="text-[11px] uppercase tracking-[0.18em] text-slate-400 mt-1 flex items-center gap-1.5">
-                          <UserCheck className="w-3.5 h-3.5 text-[#E5A93C]" />
+                        <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-400 mt-1 flex items-center gap-1.5">
+                          <UserCheck className="w-3.5 h-3.5 text-[#D4A359]" />
                           Cliente: {project.client}
                         </p>
                       )}
 
-                      <p className="text-xs sm:text-sm text-slate-400 font-light mt-2.5 leading-relaxed line-clamp-2">
+                      <p className="text-xs sm:text-sm text-zinc-400 font-light mt-2.5 leading-relaxed line-clamp-2">
                         {project.summary}
                       </p>
                     </div>
@@ -1498,7 +1498,7 @@ export default function App() {
             <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mt-4">
               <div className="h-[2px] w-full bg-white/10 overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#00479B] via-[#4F9CF9] to-[#E5A93C] transition-all duration-150"
+                  className="h-full bg-gradient-to-r from-[#1E4B8F] via-[#7AA2F7] to-[#D4A359] transition-all duration-150"
                   style={{ width: `${Math.max(18, panProgress)}%` }}
                 />
               </div>
@@ -1600,24 +1600,24 @@ export default function App() {
       <section
         id="clientes-metricas"
         ref={metricsRef}
-        className="py-24 sm:py-32 px-6 sm:px-12 bg-[#07090E] border-b border-white/[0.08]"
+        className="py-24 sm:py-32 px-6 sm:px-12 bg-[#0C0E12] border-b border-white/[0.08]"
       >
         <div className="max-w-[1440px] mx-auto">
           {/* Cabecera */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b border-white/[0.08]">
             <div>
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#E5A93C] font-bold block mb-3">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
                 02 · Trayectoria Comprobada & Cartera Activa
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Clientes & <span className="font-bold text-[#4F9CF9]">Conteo de Obras</span>
+                Clientes & <span className="font-bold text-[#7AA2F7]">Conteo de Obras</span>
               </h2>
             </div>
 
-            <p className="text-sm text-slate-400 font-light max-w-md leading-relaxed">
+            <p className="text-sm text-zinc-400 font-light max-w-md leading-relaxed">
               Más de mil proyectos desarrollados entre diseño arquitectónico, modelado BIM de precisión, viviendas de lujo, naves industriales y ejecución estructural en campo.
             </p>
           </div>
@@ -1627,13 +1627,13 @@ export default function App() {
             {STUDIO_METRICS.map((metric, idx) => (
               <div
                 key={idx}
-                className="border-r border-b border-white/10 bg-[#0B0E14] p-8 sm:p-10 flex flex-col justify-between group hover:bg-[#0E1420] transition-colors"
+                className="border-r border-b border-white/10 bg-[#111318] p-8 sm:p-10 flex flex-col justify-between group hover:bg-[#161922] transition-colors"
               >
-                <span className="text-[10px] uppercase tracking-[0.25em] text-[#4F9CF9] font-bold">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#7AA2F7] font-bold">
                   0{idx + 1} · Indicador
                 </span>
                 <div
-                  className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-white my-4 tracking-tight group-hover:text-[#E5A93C] transition-colors"
+                  className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-white my-4 tracking-tight group-hover:text-[#D4A359] transition-colors"
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   <AnimatedMetricCounter
@@ -1647,7 +1647,7 @@ export default function App() {
                   <h3 className="text-xs uppercase tracking-[0.2em] text-white font-bold">
                     {metric.label}
                   </h3>
-                  <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">
+                  <p className="text-xs text-zinc-400 font-light mt-1.5 leading-relaxed">
                     {metric.detail}
                   </p>
                 </div>
@@ -1658,11 +1658,11 @@ export default function App() {
           {/* Grid Interactivo de Clientes & Sectores */}
           <div>
             <div className="flex items-center justify-between mb-6">
-              <span className="text-[11px] uppercase tracking-[0.26em] text-slate-300 font-bold flex items-center gap-2">
-                <Users className="w-4 h-4 text-[#E5A93C]" />
+              <span className="text-[11px] uppercase tracking-[0.26em] text-zinc-300 font-bold flex items-center gap-2">
+                <Users className="w-4 h-4 text-[#D4A359]" />
                 Clientes & Sectores que Confían en Vertical Estudio
               </span>
-              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] text-slate-500">
+              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] text-zinc-500">
                 PE · BR · ES · MX · EE.UU.
               </span>
             </div>
@@ -1671,25 +1671,25 @@ export default function App() {
               {CLIENTS_AND_SECTORS.map((client) => (
                 <div
                   key={client.code}
-                  className="bg-[#0B0E14] border border-white/10 hover:border-[#4F9CF9] p-6 flex flex-col justify-between transition-all group"
+                  className="bg-[#111318] border border-white/10 hover:border-[#7AA2F7]/50 p-6 flex flex-col justify-between transition-all group"
                 >
                   <div>
                     <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] mb-3">
-                      <span className="text-[#E5A93C] font-mono font-bold">{client.code}</span>
-                      <span className="text-slate-500">{client.location}</span>
+                      <span className="text-[#D4A359] font-mono font-bold">{client.code}</span>
+                      <span className="text-zinc-500">{client.location}</span>
                     </div>
                     <h4
-                      className="text-xl font-semibold uppercase text-white group-hover:text-[#4F9CF9] transition-colors"
+                      className="text-xl font-semibold uppercase text-white group-hover:text-[#7AA2F7] transition-colors"
                       style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                     >
                       {client.name}
                     </h4>
-                    <p className="text-xs text-slate-300 font-medium mt-1">{client.sector}</p>
+                    <p className="text-xs text-zinc-300 font-medium mt-1">{client.sector}</p>
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-400">
                     <span>{client.projectRef}</span>
-                    <ShieldCheck className="w-4 h-4 text-[#E5A93C] shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-[#D4A359] shrink-0" />
                   </div>
                 </div>
               ))}
