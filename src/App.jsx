@@ -86,16 +86,16 @@ const STUDIO_CONFIG = {
     name: 'Arq. Alberto Aguilar Chanini',
     cap: 'CAP N° 25735',
     role: 'Fundador & Coordinador BIM Certificado Autodesk',
-    companies: 'Vertical Estudio · IVVARQUITECTOS S.A.C. · Vertical Concretos',
+    companies: 'Vertical Estudio · Vertical Concretos',
     photo: '/director/alberto-aguilar.jpg',
     fallbackPhoto:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85',
-    bio: 'Arquitecto colegiado con trayectoria internacional en Brasil, EE.UU., España y México, y sólida experiencia en el desarrollo de proyectos arquitectónicos, coordinación BIM de alta complejidad, reforzamiento estructural y ejecución directa en obra en Tacna, sur del Perú y Lima. Combina la sensibilidad espacial del diseño contemporáneo con la rigurosidad técnica de la ingeniería y constructibilidad real.',
+    bio: 'Arquitecto colegiado con trayectoria internacional en Brasil, EE.UU., España y México, y sólida experiencia en el desarrollo de proyectos arquitectónicos, coordinación BIM de alta complejidad, reforzamiento estructural y ejecución directa en obra en Tacna, sur del Perú y Lima. Combina la sensibilidad espacial del diseño contemporáneo con la rigurosidad técnica de la ingeniería, visualización en tiempo real y constructibilidad real.',
     highlights: [
       'Colegiatura Oficial CAP N° 25735 — Colegio de Arquitectos del Perú',
-      'Coordinador BIM & Modelador BIM Certificado por Autodesk',
+      'Coordinador BIM & Modelador BIM Certificado por Autodesk (Revit & Archicad)',
       'Experiencia Internacional en Arquitectura e Ingeniería (PE · BR · ES · MX · EE.UU.)',
-      'Fundador de Vertical Estudio, IVVARQUITECTOS S.A.C. y Vertical Concretos'
+      'Fundador de Vertical Estudio (Arquitectura & BIM) y Vertical Concretos (Obras & Insumos E.060)'
     ]
   },
   contact: {
@@ -615,23 +615,23 @@ const METHODOLOGY_PILLARS = [
     number: '02',
     icon: Layers,
     title: 'Gestión y Modelado BIM',
-    subtitle: 'Archicad · BIMcloud · BIMx · Auditoría Estructural',
+    subtitle: 'Autodesk Revit · Archicad · BIMcloud · Auditoría',
     description:
-      'Construimos digitalmente el proyecto antes de iniciar obra. Coordinamos arquitectura, estructuras e instalaciones en entornos colaborativos BIMcloud para detectar interferencias y optimizar presupuestos.'
+      'Construimos digitalmente el proyecto antes de iniciar obra con Autodesk Revit y Archicad. Coordinamos arquitectura, estructuras e instalaciones en entornos colaborativos para detectar interferencias y optimizar presupuestos.'
   },
   {
     number: '03',
     icon: Eye,
-    title: 'Visualización 3D y Animación IA',
-    subtitle: '3ds Max · Corona Renderer · Tours 360° · Omni Flow',
+    title: 'Visualización 3D, UE & IA',
+    subtitle: '3ds Max · Corona Renderer · Unreal Engine · IA (Anthropic & Google)',
     description:
-      'Creamos imágenes fotorrealistas de alta gama, recorridos virtuales 360° y cinematografía arquitectónica impulsada por Omni Flow para que tomes decisiones seguras sobre cada espacio y acabado.'
+      'Creamos imágenes fotorrealistas con 3ds Max y Corona Renderer, experiencias interactivas en tiempo real con Unreal Engine (UE) y flujos avanzados de Inteligencia Artificial integrada mediante Anthropic y Google.'
   },
   {
     number: '04',
     icon: HardHat,
     title: 'Construcción y Reforzamiento',
-    subtitle: 'Obras en Sur del Perú · Reforzamiento E.060 · Casco Gris',
+    subtitle: 'Vertical Estudio · Vertical Concretos · Norma E.060',
     description:
       'Ejecutamos obras nuevas y reforzamiento estructural con control técnico permanente en partidas de concreto armado, recubrimientos normativos (Vertical Concretos), instalaciones y acabados.'
   }
@@ -1940,9 +1940,8 @@ export default function App() {
 
             <div className="lg:col-span-5 space-y-4">
               <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
-                <strong className="text-white font-semibold">VERTICAL ESTUDIO</strong> (junto a{' '}
-                <span className="text-[#4F9CF9]">IVVARQUITECTOS S.A.C.</span> y{' '}
-                <span className="text-[#E5A93C]">Vertical Concretos</span>) es una firma especializada en proyectar, coordinar digitalmente y ejecutar obras de alta exigencia técnica.
+                <strong className="text-white font-semibold">VERTICAL ESTUDIO</strong> junto a{' '}
+                <span className="text-[#E5A93C] font-semibold">VERTICAL CONCRETOS</span> conforman un ecosistema especializado en proyectar, coordinar digitalmente en BIM, visualizar en tiempo real con IA y ejecutar obras de alta exigencia técnica.
               </p>
               <div className="grid grid-cols-3 gap-3 pt-2">
                 <div className="bg-[#0B0E14] border border-white/10 p-3.5">
@@ -1955,16 +1954,16 @@ export default function App() {
                 <div className="bg-[#0B0E14] border border-white/10 p-3.5">
                   <HardHat className="w-4 h-4 text-[#4F9CF9] mb-1.5" />
                   <p className="text-[10px] uppercase tracking-wider text-white font-bold">
-                    IVVARQUITECTOS
-                  </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Obras & Reforzamiento</p>
-                </div>
-                <div className="bg-[#0B0E14] border border-white/10 p-3.5">
-                  <ShieldCheck className="w-4 h-4 text-[#E5A93C] mb-1.5" />
-                  <p className="text-[10px] uppercase tracking-wider text-white font-bold">
                     Vertical Concretos
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Insumos & Norma E.060</p>
+                  <p className="text-[10px] text-slate-400 mt-0.5">Obras & Norma E.060</p>
+                </div>
+                <div className="bg-[#0B0E14] border border-white/10 p-3.5">
+                  <Layers className="w-4 h-4 text-[#E5A93C] mb-1.5" />
+                  <p className="text-[10px] uppercase tracking-wider text-white font-bold">
+                    3D · UE · IA
+                  </p>
+                  <p className="text-[10px] text-slate-400 mt-0.5">Anthropic & Google</p>
                 </div>
               </div>
             </div>
@@ -2323,7 +2322,7 @@ export default function App() {
             <div className="flex items-center gap-3">
               <VerticalBrandMark className="w-6 h-6" />
               <span>
-                © {new Date().getFullYear()} VERTICAL ESTUDIO · IVVARQUITECTOS S.A.C.
+                © {new Date().getFullYear()} VERTICAL ESTUDIO · VERTICAL CONCRETOS
               </span>
             </div>
             <p>Arq. Alberto Aguilar Chanini · CAP N° 25735 · PE · BR · ES · MX</p>
