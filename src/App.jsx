@@ -113,11 +113,13 @@ const STUDIO_CONFIG = {
   subName: 'ARCHITECTS · ENGINEERS · BIM',
   countries: ['PE', 'BR', 'ES', 'MX'],
   heroMedia: {
+    luxuryPhoto: '/renders/proyecto-1017/A0.jpg',
+    luxuryFallback:
+      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=85',
     videoSrc: '/hero/portada.mp4',
     youtubeEmbedId: '',
-    posterImage: '/renders/proyecto-1017/A0.jpg',
-    fallbackPoster:
-      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=85'
+    posterImage: '/hero/junin-portada.jpg',
+    fallbackPoster: '/renders/proyecto-1017/B0.jpg'
   },
   director: {
     name: 'Arq. Alberto Aguilar Chanini',
@@ -184,11 +186,11 @@ const STUDIO_CONFIG = {
 const PROJECTS_DATA = [
   {
     id: 'proyecto-1044-bellavista',
-    code: '1044 · MULTIFAMILIAR & COMERCIO',
+    code: '1044 · EN EJECUCIÓN',
     title: 'MULTIFAMILIAR BELLAVISTA · LITORAL III',
     category: 'Multifamiliar',
     secondaryCategory: 'Comercial & Industrial',
-    status: 'Diseño Ejecutivo & BIM (2026)',
+    status: 'En Ejecución',
     client: 'Bella Vista Inmobiliaria',
     location: 'Condominio Litoral III · Av. Litoral, Tacna, Perú',
     year: '2026',
@@ -230,17 +232,17 @@ const PROJECTS_DATA = [
       }
     ],
     summary:
-      'Edificio multifamiliar y comercial de 4 pisos más azotea social en Condominio Litoral III (Av. Litoral, Tacna), desarrollado para Bella Vista Inmobiliaria. El primer nivel (NPT +0.15) integra 2 locales comerciales independientes en esquina y estacionamiento cubierto; los niveles 2, 3 y 4 albergan 6 departamentos resueltos en dos tipologías funcionales de 2 dormitorios con balcones; y la azotea (NPT +12.35) remata con terraza lounge, fogatero, parrilla, depósitos y lavanderías.',
+      'Edificio multifamiliar y comercial de 4 pisos más azotea social actualmente en ejecución en Condominio Litoral III (Av. Litoral, Tacna), desarrollado para Bella Vista Inmobiliaria. El primer nivel (NPT +0.15) integra 2 locales comerciales independientes en esquina y estacionamiento cubierto; los niveles 2, 3 y 4 albergan 6 departamentos resueltos en dos tipologías funcionales de 2 dormitorios con balcones; y la azotea (NPT +12.35) remata con terraza lounge, fogatero, parrilla, depósitos y lavanderías.',
     specs: [
       '1er Piso (NPT +0.15): 2 Locales Comerciales (28.13 m² y 28.04 m²), hall de ingreso y estacionamiento doble (50.41 m²)',
       'Pisos 2, 3 y 4 (NPT +3.95 / +6.75 / +9.55): 2 departamentos por piso (6 unidades en total) en Tipologías I y II de 2 dormitorios + balcones',
       'Azotea Social (NPT +12.35): Terraza estar con pérgola de madera y acero, fogatero, parrilla, lavanderías y depósitos',
-      'Expediente técnico integral y coordinación BIM desarrollados por Vertical Estudio en Tacna'
+      'Expediente técnico integral, coordinación BIM y ejecución directa en campo por Vertical Estudio en Tacna'
     ],
-    tags: ['#multifamiliarbellavista', '#proyecto1044', '#litoral3', '#bellavistainmobiliaria', '#bim', '#tacna'],
+    tags: ['#multifamiliarbellavista', '#proyecto1044', '#enejecucion', '#litoral3', '#bellavistainmobiliaria', '#tacna'],
     software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer', 'IA Render'],
     externalLink: 'https://www.facebook.com/verticalconstrucciones',
-    externalLabel: 'Ver Proyecto 1044 en Redes'
+    externalLabel: 'Ver Avance de Obra en Redes'
   },
   {
     id: 'proyecto-1042-sip',
@@ -542,13 +544,13 @@ const PROJECTS_DATA = [
   },
   {
     id: 'nave-moon-light',
-    code: '1043 · INDUSTRIAL',
+    code: '1043 · EN EJECUCIÓN',
     title: 'NAVE INDUSTRIAL MOON LIGHT',
     category: 'Comercial & Industrial',
-    status: 'Diseño Ejecutivo & BIM',
+    status: 'En Ejecución',
     client: 'Moon Light Industrias',
     location: 'Tacna, Perú',
-    year: '2025',
+    year: '2026',
     area: '675 m² · Luz Libre 15x45m',
     system: 'Cobertura Parabólica Metálica + Cerramiento Termomuro 50 mm',
     image: '/renders/proyecto-1043/fachada-perspectiva.jpg',
@@ -581,17 +583,17 @@ const PROJECTS_DATA = [
       }
     ],
     summary:
-      'Almacén industrial Moon Light Industrias de 15x45 metros (675 m²) en Tacna. Diseñado bajo criterios de máxima eficiencia logística con cobertura parabólica metálica de luz libre, franjas de iluminación cenital natural, cerramiento térmico Termomuro de 50 mm, bloque administrativo en dos niveles y losa industrial de alta resistencia señalizada.',
+      'Almacén industrial Moon Light Industrias de 15x45 metros (675 m²) actualmente en ejecución en Tacna. Diseñado y construido bajo criterios de máxima eficiencia logística con cobertura parabólica metálica de luz libre, franjas de iluminación cenital natural, cerramiento térmico Termomuro de 50 mm, bloque administrativo en dos niveles y losa industrial de alta resistencia señalizada.',
     specs: [
       'Cobertura parabólica metálica de luz libre (15 m) con lucernarios translúcidos integrados',
       'Cerramiento superior con paneles aislantes Termomuro de 50 mm y zócalo de concreto/ladrillo',
       'Losa industrial de concreto armado de alta capacidad portante con señalización operativa',
-      'Bloque interno de oficinas administrativas en dos niveles y portón vehicular de gran altura'
+      'Bloque interno de oficinas administrativas en dos niveles y ejecución integral en obra en Tacna'
     ],
-    tags: ['#naveindustrial', '#arquitecturaindustrial', '#bim', '#estructurasmetalicas', '#tacna'],
+    tags: ['#naveindustrial', '#arquitecturaindustrial', '#enejecucion', '#estructurasmetalicas', '#tacna'],
     software: ['Archicad 29', 'Estructuras Metálicas', '3ds Max', 'Corona Renderer'],
     externalLink: 'https://www.facebook.com/verticalconstrucciones',
-    externalLabel: 'Ver Ficha en Facebook'
+    externalLabel: 'Ver Avance de Obra en Facebook'
   },
   {
     id: 'proyecto-1017-angular',
@@ -921,6 +923,11 @@ export default function App() {
   const metricsRef = useRef(null);
   const [metricsVisible, setMetricsVisible] = useState(false);
 
+  // Estados de Secuencia Cinemática y Aclarado Progresivo en Portada ("Menos es Más")
+  const [heroStage, setHeroStage] = useState('luxury'); // 'luxury' (Foto de Lujo) -> 'junin' (Video Proyecto Junín)
+  const [heroClarity, setHeroClarity] = useState(0); // 0 -> 100 aclarado progresivo mientras permanece en portada
+  const [pureViewMode, setPureViewMode] = useState(false); // Ocultar textos para contemplar la arquitectura limpia
+
   // Estados de Modal de Proyecto y Lightbox
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
@@ -946,6 +953,22 @@ export default function App() {
       'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap';
     link.rel = 'stylesheet';
     document.head.appendChild(link);
+  }, []);
+
+  // Secuencia Cinemática de Portada: 1° Foto de Lujo (4.5s) -> 2° Video Proyecto en Junín + Aclarado Progresivo
+  useEffect(() => {
+    const switchTimer = setTimeout(() => {
+      setHeroStage('junin');
+    }, 4500);
+
+    const clarityInterval = setInterval(() => {
+      setHeroClarity((prev) => (prev < 100 ? Math.min(100, prev + 2) : 100));
+    }, 140);
+
+    return () => {
+      clearTimeout(switchTimer);
+      clearInterval(clarityInterval);
+    };
   }, []);
 
   // Detectar scroll para barra minimalista transparente -> sólida estilo ZHA y sección activa
@@ -1146,194 +1169,51 @@ export default function App() {
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       {/* =====================================================================
-          1. NAVEGACIÓN MINIMALISTA TRANSPARENTE -> SÓLIDA (ESTILO ZHA)
-         ===================================================================== */}
-      <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
-          scrolled
-            ? 'bg-[#090A0D]/95 backdrop-blur-xl border-b border-white/[0.08] py-3.5'
-            : 'bg-gradient-to-b from-black/85 via-black/40 to-transparent py-6'
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex items-center justify-between gap-4">
-          {/* Marca Oficial con Isotipo */}
-          <button
-            onClick={() => scrollToSection('inicio')}
-            className="flex items-center gap-3 group text-left cursor-pointer shrink-0"
-          >
-            <VerticalBrandMark className="w-8 h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" />
-            <div className="flex flex-col">
-              <div
-                className="flex items-baseline gap-1 leading-none tracking-[0.2em] text-base sm:text-lg font-bold whitespace-nowrap"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                <span className="text-[#7AA2F7]">VER</span>
-                <span className="text-white">TICAL</span>
-                <span className="text-[#D4A359] text-[11px] font-semibold tracking-[0.24em] ml-1">
-                  ESTUDIO
-                </span>
-              </div>
-              <div className="flex items-center gap-2 mt-1 whitespace-nowrap">
-                <span className="text-[8.5px] tracking-[0.22em] text-zinc-400 uppercase">
-                  Architects · Engineers · BIM
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[8.5px] font-semibold tracking-[0.14em]">
-                  <span className="text-[#D4A359]">PE</span>
-                  <span className="text-white/25">·</span>
-                  <span className="text-[#D4A359]">BR</span>
-                  <span className="text-white/25">·</span>
-                  <span className="text-[#7AA2F7]">ES</span>
-                  <span className="text-white/25">·</span>
-                  <span className="text-[#7AA2F7]">MX</span>
-                </span>
-              </div>
-            </div>
-          </button>
-
-          {/* Enlaces Espaciados estilo ZHA (en una sola línea limpia) */}
-          <nav
-            aria-label="Navegación principal"
-            className="hidden lg:flex items-center gap-6 xl:gap-7 text-[10.5px] uppercase tracking-[0.18em] font-medium whitespace-nowrap"
-          >
-            {[
-              { id: 'proyectos', label: 'Proyectos' },
-              { id: 'clientes-metricas', label: 'Clientes & Cifras' },
-              { id: 'cine-bim', label: 'Cine & BIM' },
-              { id: 'metodologia', label: 'Disciplinas' },
-              { id: 'quienes-somos', label: 'Quiénes Somos' },
-              { id: 'contacto', label: 'Contacto' }
-            ].map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`relative py-1 transition-colors cursor-pointer ${
-                  activeSection === item.id
-                    ? 'text-[#D4A359]'
-                    : 'text-zinc-300 hover:text-white'
-                }`}
-              >
-                {item.label}
-                {activeSection === item.id && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4A359]" />
-                )}
-              </button>
-            ))}
-          </nav>
-
-          {/* Acciones Derecha */}
-          <div className="flex items-center gap-3.5 shrink-0 whitespace-nowrap">
-            <a
-              href="https://www.youtube.com/@verticalestudio"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] text-zinc-300 hover:text-[#D4A359] transition-colors"
-            >
-              <Youtube className="w-4 h-4 text-[#D4A359]" />
-              <span>YouTube</span>
-            </a>
-
-            <button
-              onClick={() => scrollToSection('contacto')}
-              className="hidden sm:inline-flex items-center gap-2 bg-[#162C4E] hover:bg-[#D4A359] text-white hover:text-[#090A0D] border border-[#7AA2F7]/30 hover:border-[#D4A359] text-[10.5px] uppercase tracking-[0.2em] font-bold px-4 py-2.5 transition-all duration-300 cursor-pointer"
-            >
-              <span>Cotizar Obra</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
-
-            {/* Menú Hamburguesa Móvil estilo ZHA */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Abrir menú"
-              className="lg:hidden p-2.5 border border-white/15 text-white hover:border-[#D4A359] transition-colors cursor-pointer"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Menú Desplegable Móvil Full-Screen */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#090A0D]/98 backdrop-blur-2xl border-b border-white/10 px-6 py-8 space-y-5">
-            {[
-              { id: 'proyectos', label: '01 · Proyectos & Obras' },
-              { id: 'clientes-metricas', label: '02 · Clientes & +1,045 Proyectos' },
-              { id: 'cine-bim', label: '03 · Cine & Recorridos BIM' },
-              { id: 'metodologia', label: '04 · Disciplinas Técnicas' },
-              { id: 'quienes-somos', label: '05 · Quiénes Somos' },
-              { id: 'contacto', label: '06 · Cotizador & Contacto' }
-            ].map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left text-lg uppercase tracking-[0.2em] text-zinc-200 hover:text-[#D4A359] py-2 border-b border-white/5"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        )}
-      </header>
-
-      {/* =====================================================================
-          ÍNDICE LATERAL FLOTANTE DE DESPLAZAMIENTO (ESTILO ZHA)
-         ===================================================================== */}
-      <aside
-        aria-label="Índice de secciones"
-        className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-4"
-      >
-        {[
-          { id: 'inicio', code: '00' },
-          { id: 'proyectos', code: '01' },
-          { id: 'clientes-metricas', code: '02' },
-          { id: 'cine-bim', code: '03' },
-          { id: 'metodologia', code: '04' },
-          { id: 'quienes-somos', code: '05' },
-          { id: 'contacto', code: '06' }
-        ].map((dot) => {
-          const isCurrent = activeSection === dot.id;
-          return (
-            <button
-              key={dot.id}
-              onClick={() => scrollToSection(dot.id)}
-              className="group flex items-center gap-2.5 cursor-pointer"
-              title={`Ir a sección ${dot.code}`}
-            >
-              <span
-                className={`text-[10px] font-mono tracking-widest transition-opacity ${
-                  isCurrent
-                    ? 'opacity-100 text-[#D4A359] font-bold'
-                    : 'opacity-0 group-hover:opacity-100 text-zinc-400'
-                }`}
-              >
-                {dot.code}
-              </span>
-              <span
-                className={`block transition-all duration-300 ${
-                  isCurrent
-                    ? 'w-6 h-[2px] bg-[#D4A359]'
-                    : 'w-2.5 h-[1px] bg-white/30 group-hover:w-4 group-hover:bg-white'
-                }`}
-              />
-            </button>
-          );
-        })}
-      </aside>
-
-      {/* =====================================================================
-          2. HERO FULL-SCREEN MONUMENTAL (ESTILO ZAHA HADID ARCHITECTS)
+          2. HERO FULL-SCREEN MONUMENTAL — MENOS ES MÁS & ACLARADO PROGRESIVO
          ===================================================================== */}
       <section
         id="inicio"
+        onMouseMove={() => setHeroClarity((prev) => Math.min(100, prev + 1.5))}
         className="relative min-h-screen w-full flex flex-col justify-end overflow-hidden border-b border-white/[0.08]"
       >
-        {/* Fondo Cinemático Full-Bleed */}
-        <div className="absolute inset-0 z-0">
+        {/* Capa 1: Foto de Lujo Inicial (/renders/proyecto-1017/A0.jpg) */}
+        <div
+          className={`absolute inset-0 z-0 transition-opacity duration-1500 ease-in-out ${
+            heroStage === 'luxury' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <img
+            src={STUDIO_CONFIG.heroMedia.luxuryPhoto}
+            onError={(e) => {
+              if (
+                STUDIO_CONFIG.heroMedia.luxuryFallback &&
+                e.currentTarget.src !== STUDIO_CONFIG.heroMedia.luxuryFallback
+              ) {
+                e.currentTarget.src = STUDIO_CONFIG.heroMedia.luxuryFallback;
+              }
+            }}
+            alt="Residencia de Lujo — Vertical Estudio"
+            className="w-full h-full object-cover transition-transform duration-[7000ms] ease-out"
+            style={{
+              transform: `scale(${1.06 - (heroClarity / 100) * 0.05})`,
+              filter: `brightness(${0.78 + (heroClarity / 100) * 0.24}) contrast(${
+                1.04 + (heroClarity / 100) * 0.04
+              })`
+            }}
+          />
+        </div>
+
+        {/* Capa 2: Video Proyecto en Junín (/hero/portada.mp4 + respaldo junin-portada.jpg) */}
+        <div
+          className={`absolute inset-0 z-0 transition-opacity duration-1500 ease-in-out ${
+            heroStage === 'junin' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+        >
           {STUDIO_CONFIG.heroMedia.youtubeEmbedId ? (
             <iframe
               className="w-full h-full object-cover pointer-events-none scale-125"
               src={`https://www.youtube.com/embed/${STUDIO_CONFIG.heroMedia.youtubeEmbedId}?autoplay=1&mute=1&loop=1&playlist=${STUDIO_CONFIG.heroMedia.youtubeEmbedId}&controls=0&showinfo=0&rel=0&modestbranding=1`}
-              title="Video Portada Vertical Estudio"
+              title="Video Proyecto en Junín — Vertical Estudio"
               allow="autoplay; encrypted-media"
             />
           ) : (
@@ -1344,62 +1224,127 @@ export default function App() {
               loop
               muted
               playsInline
-              className="w-full h-full object-cover opacity-65 scale-[1.02]"
+              className="w-full h-full object-cover transition-all duration-1000"
+              style={{
+                transform: `scale(${1.04 - (heroClarity / 100) * 0.04})`,
+                filter: `brightness(${0.8 + (heroClarity / 100) * 0.24}) contrast(${
+                  1.03 + (heroClarity / 100) * 0.04
+                })`
+              }}
             />
           )}
-          {/* Viñeta oscura arquitectónica de alto contraste */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D] via-[#090A0D]/55 to-black/50" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#090A0D]/92 via-[#090A0D]/35 to-transparent" />
         </div>
 
-        {/* Contenido Tipográfico Monumental sobre el espacio negativo */}
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 pt-36 pb-12 sm:pb-16">
-          <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-semibold mb-6">
-            <span className="w-8 h-[1.5px] bg-[#D4A359]" />
-            <span>Arq. Alberto Aguilar Chanini · CAP N° 25735 · Autodesk BIM</span>
+        {/* Viñeta Dinámica: Se aclara suavemente mientras el visitante permanece en portada */}
+        <div
+          className="absolute inset-0 z-[1] pointer-events-none transition-opacity duration-700"
+          style={{
+            opacity: pureViewMode ? 0.15 : Math.max(0.28, 0.88 - (heroClarity / 100) * 0.56),
+            background:
+              'linear-gradient(to top, #090A0D 8%, rgba(9,10,13,0.42) 48%, rgba(9,10,13,0.32) 100%)'
+          }}
+        />
+        <div
+          className="absolute inset-0 z-[1] pointer-events-none transition-opacity duration-700"
+          style={{
+            opacity: pureViewMode ? 0.1 : Math.max(0.22, 0.8 - (heroClarity / 100) * 0.52),
+            background:
+              'linear-gradient(to right, rgba(9,10,13,0.85) 0%, rgba(9,10,13,0.2) 55%, transparent 100%)'
+          }}
+        />
+
+        {/* Contenido Tipográfico Minimalista ("Menos es Más") */}
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 pt-36 pb-10 sm:pb-14">
+          <div
+            className={`transition-all duration-700 ${
+              pureViewMode
+                ? 'opacity-0 translate-y-4 pointer-events-none'
+                : 'opacity-100 translate-y-0'
+            }`}
+          >
+            <div className="flex items-center gap-3 text-[10.5px] uppercase tracking-[0.28em] text-[#D4A359] font-semibold mb-4 drop-shadow">
+              <span className="w-7 h-[1.5px] bg-[#D4A359]" />
+              <span>CAP N° 25735 · AUTODESK BIM · PE · BR · ES · MX</span>
+            </div>
+
+            <h1
+              className="text-4xl sm:text-6xl lg:text-[4.8rem] font-light uppercase leading-[0.98] tracking-[-0.025em] text-white max-w-4xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
+              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+            >
+              Arquitectura, <span className="font-bold text-[#7AA2F7]">BIM</span>{' '}
+              <span className="block sm:inline">
+                & <span className="font-semibold text-[#D4A359]">Construcción.</span>
+              </span>
+            </h1>
+
+            <p className="text-xs sm:text-sm text-zinc-200/90 font-light tracking-wide max-w-xl mt-4 drop-shadow">
+              Diseño de autor, ingeniería BIM y ejecución de obra en Tacna, sur del Perú y proyectos internacionales.
+            </p>
           </div>
 
-          <h1
-            className="text-4xl sm:text-6xl lg:text-[5.2rem] font-light uppercase leading-[1.02] tracking-[-0.02em] text-white max-w-5xl"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-          >
-            Arquitectura de{' '}
-            <span className="font-bold text-[#7AA2F7]">precisión</span>, ingeniería{' '}
-            <span className="font-bold text-white">BIM</span> y ejecución de{' '}
-            <span className="text-[#D4A359] font-semibold">obra</span>.
-          </h1>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mt-10 pt-8 border-t border-white/15">
-            <p className="lg:col-span-5 text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
-              Construcción de obras y reforzamiento estructural en Tacna y el sur del Perú, junto a diseño BIM y visualización 3D de viviendas de lujo e industria a nivel internacional.
-            </p>
-
-            <div className="lg:col-span-4 flex flex-wrap items-center gap-4">
+          {/* Barra Inferior Limpia: Acciones + Selector Escena Lujo / Junín + Vista Pura */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mt-8 pt-6 border-t border-white/15">
+            <div
+              className={`flex flex-wrap items-center gap-3.5 transition-opacity duration-500 ${
+                pureViewMode ? 'opacity-20 hover:opacity-100' : 'opacity-100'
+              }`}
+            >
               <button
                 onClick={() => scrollToSection('proyectos')}
-                className="inline-flex items-center gap-3 bg-[#162C4E] hover:bg-[#1E3F73] border border-[#7AA2F7]/35 text-white text-xs uppercase tracking-[0.22em] font-bold px-7 py-4 transition-all cursor-pointer"
+                className="inline-flex items-center gap-3 bg-[#162C4E]/90 hover:bg-[#1E3F73] backdrop-blur-md border border-[#7AA2F7]/40 text-white text-[11px] uppercase tracking-[0.22em] font-bold px-6 py-3.5 transition-all cursor-pointer"
               >
-                Explorar Obras <ArrowDown className="w-4 h-4 text-[#D4A359]" />
+                Obras <ArrowDown className="w-3.5 h-3.5 text-[#D4A359]" />
               </button>
               <button
                 onClick={() => scrollToSection('contacto')}
-                className="inline-flex items-center gap-2 border border-white/25 hover:border-[#D4A359] text-white hover:text-[#D4A359] text-xs uppercase tracking-[0.22em] px-6 py-4 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/25 hover:border-[#D4A359] text-white hover:text-[#D4A359] text-[11px] uppercase tracking-[0.22em] px-6 py-3.5 transition-all cursor-pointer"
               >
                 Cotizar
               </button>
             </div>
 
-            {/* Accesos Directos Estilo ZHA en la esquina inferior derecha */}
-            <div className="lg:col-span-3 flex flex-col items-start lg:items-end justify-end text-left lg:text-right">
-              <span className="text-[10px] uppercase tracking-[0.25em] text-zinc-400">
-                Archivo Técnico Activo
-              </span>
-              <span
-                className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-0.5"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+            {/* Controles Cinemáticos Minimalistas (01 Lujo · 02 Junín · Vista Pura) */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center bg-[#090A0D]/75 backdrop-blur-md border border-white/15 p-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHeroStage('luxury');
+                    setHeroClarity(65);
+                  }}
+                  className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
+                    heroStage === 'luxury'
+                      ? 'bg-[#D4A359] text-[#090A0D] font-bold'
+                      : 'text-zinc-300 hover:text-white'
+                  }`}
+                >
+                  01 · Lujo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHeroStage('junin');
+                    setHeroClarity(85);
+                  }}
+                  className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
+                    heroStage === 'junin'
+                      ? 'bg-[#7AA2F7] text-[#090A0D] font-bold'
+                      : 'text-zinc-300 hover:text-white'
+                  }`}
+                >
+                  02 · Junín
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setPureViewMode(!pureViewMode)}
+                title="Alternar vista limpia de arquitectura"
+                className="inline-flex items-center gap-2 bg-[#090A0D]/75 hover:bg-[#162C4E] backdrop-blur-md border border-white/15 px-3.5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-zinc-200 hover:text-white transition-colors cursor-pointer"
               >
-                +1,045 <span className="text-[#D4A359] font-light text-lg">PROYECTOS</span>
-              </span>
+                <Eye className="w-3.5 h-3.5 text-[#D4A359]" />
+                <span>{pureViewMode ? 'Mostrar Texto' : 'Vista Pura'}</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1414,13 +1359,13 @@ export default function App() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-10 border-b border-white/[0.08]">
             <div>
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#7AA2F7] font-bold block mb-3">
-                01 · Archivo Seleccionado · Paneo Horizontal
+                01 · Portafolio Seleccionado
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Obras & <span className="font-bold text-[#D4A359]">Proyectos BIM</span>
+                Obras & <span className="font-bold text-[#D4A359]">Proyectos</span>
               </h2>
             </div>
 
@@ -1758,13 +1703,13 @@ export default function App() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b border-white/[0.08]">
             <div>
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
-                02 · Trayectoria Comprobada & Cartera Activa
+                02 · Trayectoria & Respaldo
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Clientes & <span className="font-bold text-[#7AA2F7]">Conteo de Obras</span>
+                Clientes & <span className="font-bold text-[#7AA2F7]">Trayectoria</span>
               </h2>
             </div>
 
