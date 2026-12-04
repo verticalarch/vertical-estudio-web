@@ -1414,23 +1414,20 @@ export default function App() {
           )}
         </div>
 
-        {/* Marca de Agua Arquitectónica Tenue (Posicionada limpiamente en zona superior derecha sin interferir con titulares) */}
+        {/* Sello Central Único: Logo de Vertical Estudio + Un Solo Texto Sutil */}
         <div
-          className="absolute top-28 right-6 sm:right-12 z-[2] pointer-events-none hidden sm:flex items-center gap-3.5 transition-opacity duration-1000 select-none"
-          style={{ opacity: pureViewMode ? 0.12 : 0.24 }}
+          className="absolute inset-0 z-[2] pointer-events-none flex flex-col items-center justify-center text-center px-6 transition-all duration-1000 select-none"
+          style={{
+            opacity: pureViewMode ? 0.14 : Math.max(0.24, 0.55 - (heroClarity / 100) * 0.26)
+          }}
         >
-          <div className="text-right">
-            <span
-              className="block text-xs sm:text-sm font-bold uppercase tracking-[0.38em] text-white/75"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-            >
-              VERTICAL ESTUDIO
-            </span>
-            <span className="block text-[9px] uppercase tracking-[0.28em] text-[#D4A359]/80 mt-0.5">
-              PE · BR · ES · MX
-            </span>
-          </div>
-          <VerticalBrandMark className="w-11 h-11 opacity-75" />
+          <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_10px_30px_rgba(0,0,0,0.65)]" />
+          <span
+            className="mt-4 text-sm sm:text-base font-semibold uppercase tracking-[0.42em] text-white/90 drop-shadow"
+            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+          >
+            VERTICAL ESTUDIO
+          </span>
         </div>
 
         {/* Viñeta Dinámica: Se aclara suavemente mientras el visitante permanece en portada */}
