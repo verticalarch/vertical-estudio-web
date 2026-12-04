@@ -197,13 +197,16 @@ const STUDIO_CONFIG = {
   logoPng: '/logo-vertical-estudio.png',
   countries: ['PE', 'BR', 'ES', 'MX'],
   heroMedia: {
-    luxuryPhoto: '/renders/proyecto-1017/A0.jpg',
-    luxuryFallback:
-      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=85',
-    videoSrc: '/hero/portada.mp4',
-    youtubeEmbedId: '',
-    posterImage: '/hero/junin-portada.jpg',
-    fallbackPoster: '/renders/proyecto-1017/B0.jpg'
+    // 01: Video de la Piscina Infinita (Viviendas de Lujo)
+    poolVideoSrc: '/hero/viviendas-lujo-junin.mp4',
+    poolPoster: '/hero/viviendas-lujo-junin-poster.jpg',
+    poolFallback: '/renders/proyecto-1017/A0.jpg',
+    // 02: Video Proyecto Cabañas en Junín
+    cabinsVideoSrc: '/hero/portada.mp4',
+    cabinsSecondarySrc: '/hero/cabanas-junin.mp4',
+    cabinsPoster: '/hero/junin-portada.jpg',
+    cabinsFallback: '/renders/proyecto-1017/A0.jpg',
+    youtubeEmbedId: ''
   },
   director: {
     name: 'Arq. Alberto Aguilar Chanini',
@@ -268,6 +271,46 @@ const STUDIO_CONFIG = {
 };
 
 const PROJECTS_DATA = [
+  {
+    id: 'proyecto-1045-lujo-junin',
+    code: '1045 · CONDOMINIO DE LUJO',
+    title: 'CONDOMINIO DE LUJO · MIRADOR JUNÍN',
+    category: 'Residencial',
+    secondaryCategory: 'Multifamiliar',
+    status: 'Diseño Ejecutivo & Visualización 4K',
+    location: 'Selva Alta · Junín, Perú',
+    year: '2026',
+    area: 'Conjunto Residencial · Piscina Infinita & Villas',
+    system: 'Concreto Visto · Arquitectura Bioclimática · Cubiertas de Palma & Madera',
+    image: '/hero/viviendas-lujo-junin-poster.jpg',
+    fallbackImage: '/renders/proyecto-1017/A0.jpg',
+    videoPreview: '/hero/viviendas-lujo-junin.mp4',
+    gallery: [
+      {
+        src: '/hero/viviendas-lujo-junin-poster.jpg',
+        fallback: '/renders/proyecto-1017/A0.jpg',
+        caption: 'Piscina Infinita Panorámica — Integración visual con las montañas y neblina de Junín'
+      },
+      {
+        src: '/renders/proyecto-1017/A0.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Tipología Residencial de Lujo — Terrazas sociales, iluminación cálida y agua laminar'
+      }
+    ],
+    summary:
+      'Conjunto exclusivo de viviendas de lujo implantado en ladera natural en Junín, articulado en torno a una gran piscina infinita panorámica orientada hacia el valle montañoso. Combina plataformas de piedra natural, pérgolas y pabellones sociales de estética tropical contemporánea con eficiencia estructural y diseño bioclimático.',
+    specs: [
+      'Piscina infinita panorámica de borde desbordante orientada hacia el paisaje natural de Junín',
+      'Pabellones sociales con cubiertas naturales, drenaje perimetral en canto rodado y terrazas de piedra',
+      'Viviendas de lujo independientes con visuales abiertas y confort bioclimático',
+      'Modelado BIM y visualización cinematográfica en tiempo real por Vertical Estudio'
+    ],
+    tags: ['#viviendasdelujo', '#piscinainfinita', '#junin', '#arquitecturadelujo', '#bim'],
+    software: ['Archicad 29', '3ds Max', 'Corona Renderer', 'IA Video & Render'],
+    externalLink: 'https://www.youtube.com/@verticalestudio',
+    externalLabel: 'Ver Recorrido Cinematográfico'
+  },
   {
     id: 'proyecto-1044-bellavista',
     code: '1044 · EN EJECUCIÓN',
@@ -1076,7 +1119,7 @@ export default function App() {
   const [metricsVisible, setMetricsVisible] = useState(false);
 
   // Estados de Secuencia Cinemática y Aclarado Progresivo en Portada ("Menos es Más")
-  const [heroStage, setHeroStage] = useState('luxury'); // 'luxury' (Foto de Lujo) -> 'junin' (Video Proyecto Junín)
+  const [heroStage, setHeroStage] = useState('pool'); // 'pool' (01 · Piscina Infinita) -> 'cabins' (02 · Cabañas Junín)
   const [heroClarity, setHeroClarity] = useState(0); // 0 -> 100 aclarado progresivo mientras permanece en portada
   const [pureViewMode, setPureViewMode] = useState(false); // Ocultar textos para contemplar la arquitectura limpia
 
@@ -1107,15 +1150,15 @@ export default function App() {
     document.head.appendChild(link);
   }, []);
 
-  // Secuencia Cinemática de Portada: 1° Foto de Lujo (4.5s) -> 2° Video Proyecto en Junín + Aclarado Progresivo
+  // Secuencia Cinemática de Portada: 01° Video Piscina Infinita (9.5s) -> 02° Video Cabañas Junín + Aclarado Progresivo
   useEffect(() => {
     const switchTimer = setTimeout(() => {
-      setHeroStage('junin');
-    }, 4500);
+      setHeroStage('cabins');
+    }, 9500);
 
     const clarityInterval = setInterval(() => {
       setHeroClarity((prev) => (prev < 100 ? Math.min(100, prev + 2) : 100));
-    }, 140);
+    }, 120);
 
     return () => {
       clearTimeout(switchTimer);
@@ -1425,58 +1468,62 @@ export default function App() {
         onMouseMove={() => setHeroClarity((prev) => Math.min(100, prev + 1.5))}
         className="relative min-h-screen w-full flex flex-col justify-end overflow-hidden border-b border-white/[0.08]"
       >
-        {/* Capa 1: Foto de Lujo Inicial (/renders/proyecto-1017/A0.jpg) */}
+        {/* Capa 1 (01): Video Piscina Infinita — Viviendas de Lujo (/hero/viviendas-lujo-junin.mp4) */}
         <div
           className={`absolute inset-0 z-0 transition-opacity duration-1500 ease-in-out ${
-            heroStage === 'luxury' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            heroStage === 'pool' ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >
-          <img
-            src={STUDIO_CONFIG.heroMedia.luxuryPhoto}
-            onError={(e) => {
-              if (
-                STUDIO_CONFIG.heroMedia.luxuryFallback &&
-                e.currentTarget.src !== STUDIO_CONFIG.heroMedia.luxuryFallback
-              ) {
-                e.currentTarget.src = STUDIO_CONFIG.heroMedia.luxuryFallback;
-              }
-            }}
-            alt="Residencia de Lujo — Vertical Estudio"
-            className="w-full h-full object-cover transition-transform duration-[7000ms] ease-out"
+          <video
+            src={STUDIO_CONFIG.heroMedia.poolVideoSrc}
+            poster={STUDIO_CONFIG.heroMedia.poolPoster || STUDIO_CONFIG.heroMedia.poolFallback}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover transition-all duration-1000"
             style={{
-              transform: `scale(${1.06 - (heroClarity / 100) * 0.05})`,
-              filter: `brightness(${0.78 + (heroClarity / 100) * 0.24}) contrast(${
-                1.04 + (heroClarity / 100) * 0.04
+              transform: `scale(${1.04 - (heroClarity / 100) * 0.04})`,
+              filter: `brightness(${0.84 + (heroClarity / 100) * 0.2}) contrast(${
+                1.03 + (heroClarity / 100) * 0.04
               })`
             }}
           />
         </div>
 
-        {/* Capa 2: Video Proyecto en Junín (/hero/portada.mp4 + respaldo junin-portada.jpg) */}
+        {/* Capa 2 (02): Video Proyecto Cabañas en Junín (/hero/portada.mp4) */}
         <div
           className={`absolute inset-0 z-0 transition-opacity duration-1500 ease-in-out ${
-            heroStage === 'junin' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            heroStage === 'cabins' ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >
           {STUDIO_CONFIG.heroMedia.youtubeEmbedId ? (
             <iframe
               className="w-full h-full object-cover pointer-events-none scale-125"
               src={`https://www.youtube.com/embed/${STUDIO_CONFIG.heroMedia.youtubeEmbedId}?autoplay=1&mute=1&loop=1&playlist=${STUDIO_CONFIG.heroMedia.youtubeEmbedId}&controls=0&showinfo=0&rel=0&modestbranding=1`}
-              title="Video Proyecto en Junín — Vertical Estudio"
+              title="Video Proyecto Cabañas Junín — Vertical Estudio"
               allow="autoplay; encrypted-media"
             />
           ) : (
             <video
-              src={STUDIO_CONFIG.heroMedia.videoSrc}
-              poster={STUDIO_CONFIG.heroMedia.posterImage}
+              src={STUDIO_CONFIG.heroMedia.cabinsVideoSrc}
+              poster={STUDIO_CONFIG.heroMedia.cabinsPoster || STUDIO_CONFIG.heroMedia.cabinsFallback}
               autoPlay
               loop
               muted
               playsInline
+              onError={(e) => {
+                if (
+                  STUDIO_CONFIG.heroMedia.cabinsSecondarySrc &&
+                  !e.currentTarget.src.endsWith(STUDIO_CONFIG.heroMedia.cabinsSecondarySrc)
+                ) {
+                  e.currentTarget.src = STUDIO_CONFIG.heroMedia.cabinsSecondarySrc;
+                }
+              }}
               className="w-full h-full object-cover transition-all duration-1000"
               style={{
                 transform: `scale(${1.04 - (heroClarity / 100) * 0.04})`,
-                filter: `brightness(${0.8 + (heroClarity / 100) * 0.24}) contrast(${
+                filter: `brightness(${0.84 + (heroClarity / 100) * 0.2}) contrast(${
                   1.03 + (heroClarity / 100) * 0.04
                 })`
               }}
@@ -1568,36 +1615,36 @@ export default function App() {
               </button>
             </div>
 
-            {/* Controles Cinemáticos Minimalistas (01 Lujo · 02 Junín · Vista Pura) */}
+            {/* Controles Cinemáticos Minimalistas (01 Piscina · 02 Cabañas Junín · Vista Pura) */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center bg-[#090A0D]/75 backdrop-blur-md border border-white/15 p-1">
                 <button
                   type="button"
                   onClick={() => {
-                    setHeroStage('luxury');
-                    setHeroClarity(65);
+                    setHeroStage('pool');
+                    setHeroClarity(85);
                   }}
                   className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
-                    heroStage === 'luxury'
+                    heroStage === 'pool'
                       ? 'bg-[#D4A359] text-[#090A0D] font-bold'
                       : 'text-zinc-300 hover:text-white'
                   }`}
                 >
-                  01 · Lujo
+                  01 · Piscina Lujo
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    setHeroStage('junin');
-                    setHeroClarity(85);
+                    setHeroStage('cabins');
+                    setHeroClarity(90);
                   }}
                   className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
-                    heroStage === 'junin'
+                    heroStage === 'cabins'
                       ? 'bg-[#7AA2F7] text-[#090A0D] font-bold'
                       : 'text-zinc-300 hover:text-white'
                   }`}
                 >
-                  02 · Junín
+                  02 · Junín Cabañas
                 </button>
               </div>
 
