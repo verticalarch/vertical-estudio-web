@@ -35,20 +35,71 @@ import {
 // ============================================================================
 // LOGOTIPO OFICIAL DE VERTICAL ESTUDIO (PNG FONDO TRANSPARENTE + RESPALDO SVG)
 // ============================================================================
-function VerticalBrandMark({ className = 'w-10 h-10', fullLogo = false }) {
-  const [imgError, setImgError] = useState(false);
+function VerticalBrandMark({ className = 'w-10 h-10' }) {
+  const candidateSources = [
+    '/logo-vertical-estudio.png',
+    '/logo-vertical.png',
+    '/logo.png'
+  ];
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const [processedPngSrc, setProcessedPngSrc] = useState(null);
+  const [allFailed, setAllFailed] = useState(false);
 
-  if (!imgError) {
+  // Si el PNG cargado en public tiene fondo blanco sólido, lo vuelve transparente automáticamente
+  const handleImageLoad = (e) => {
+    const img = e.currentTarget;
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || 240;
+      canvas.height = img.naturalHeight || 240;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+
+      // Verificar si las esquinas son blancas; si es así, remover el fondo blanco
+      const topLeftIsWhite = data[0] > 235 && data[1] > 235 && data[2] > 235 && data[3] > 235;
+      if (topLeftIsWhite) {
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          if (r > 235 && g > 235 && b > 235) {
+            data[i + 3] = 0;
+          }
+        }
+        ctx.putImageData(imageData, 0, 0);
+        setProcessedPngSrc(canvas.toDataURL('image/png'));
+      } else {
+        setProcessedPngSrc(img.src);
+      }
+    } catch {
+      setProcessedPngSrc(img.src);
+    }
+  };
+
+  const handleImageError = () => {
+    if (sourceIndex < candidateSources.length - 1) {
+      setSourceIndex((prev) => prev + 1);
+      setProcessedPngSrc(null);
+    } else {
+      setAllFailed(true);
+    }
+  };
+
+  if (!allFailed) {
     return (
       <img
-        src="/logo-vertical-estudio.png"
+        src={processedPngSrc || candidateSources[sourceIndex]}
         alt="VERTICAL ESTUDIO — Architects | Engineers"
-        onError={() => setImgError(true)}
+        onLoad={!processedPngSrc ? handleImageLoad : undefined}
+        onError={handleImageError}
         className={`${className} object-contain select-none`}
       />
     );
   }
 
+  // Respaldo SVG 100% transparente (sin relleno blanco en la silueta central)
   return (
     <svg
       viewBox="0 0 120 120"
@@ -66,12 +117,8 @@ function VerticalBrandMark({ className = 'w-10 h-10', fullLogo = false }) {
         fill="#00479B"
       />
       <path
-        d="M66 30C75.5 30 82 37.5 84.5 47L93 80C94.2 84.5 90.8 88 86 88H46C41.2 88 37.8 84.5 39 80L47.5 47C50 37.5 56.5 30 66 30Z"
-        fill="#FFFFFF"
-      />
-      <path
         d="M65 39C60.5 39 57.5 42.5 56.2 47.5L49.5 74C49 76 50.5 78 52.5 78H56L66.5 39.2C66.5 39.1 65.5 39 65 39Z"
-        fill="#00479B"
+        fill="#FFFFFF"
       />
       <path
         d="M72.5 44L80.5 74C81 76 79.5 78 77.5 78H63.5L72.5 44Z"
