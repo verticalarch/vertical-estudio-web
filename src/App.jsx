@@ -1251,40 +1251,37 @@ export default function App() {
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       {/* =====================================================================
-          1. BARRA DE NAVEGACIÓN MINIMALISTA CON LOGO OFICIAL PNG FONDO LIBRE
+          1. BARRA DE NAVEGACIÓN MINIMALISTA (TIPOGRAFÍA LIMPIA ESTILO ZHA)
          ===================================================================== */}
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#090A0D]/92 backdrop-blur-md border-b border-white/10 py-3'
-            : 'bg-gradient-to-b from-black/75 via-black/35 to-transparent py-5'
+            ? 'bg-[#090A0D]/92 backdrop-blur-md border-b border-white/10 py-3.5'
+            : 'bg-gradient-to-b from-black/75 via-black/35 to-transparent py-6'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex items-center justify-between gap-4">
-          {/* Logo Oficial PNG Fondo Libre + Identidad */}
+          {/* Identidad Tipográfica Limpia (Sin logo repetido arriba) */}
           <button
             onClick={() => scrollToSection('inicio')}
-            className="flex items-center gap-3.5 text-left group cursor-pointer"
+            className="text-left group cursor-pointer"
           >
-            <div className="bg-white/95 p-1.5 shadow-md border border-white/20 group-hover:border-[#D4A359] transition-colors">
-              <VerticalBrandMark className="w-9 h-9 sm:w-11 sm:h-11" />
+            <div
+              className="text-base sm:text-lg font-bold tracking-[0.18em] text-white leading-none"
+              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+            >
+              <span className="text-[#4F9CF9]">VER</span>TICAL{' '}
+              <span className="font-light text-zinc-300 group-hover:text-white transition-colors">
+                ESTUDIO
+              </span>
             </div>
-            <div>
-              <div
-                className="text-base sm:text-lg font-bold tracking-[0.14em] text-white leading-none"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                <span className="text-[#4F9CF9]">VER</span>TICAL{' '}
-                <span className="font-light text-zinc-300">ESTUDIO</span>
-              </div>
-              <div className="flex items-center gap-2 mt-1">
-                <span className="text-[9px] uppercase tracking-[0.22em] text-zinc-400">
-                  Architects | Engineers
-                </span>
-                <span className="text-[9px] font-bold tracking-[0.16em] text-[#D4A359]">
-                  PE · BR · ES · MX
-                </span>
-              </div>
+            <div className="flex items-center gap-2 mt-1.5">
+              <span className="text-[9px] uppercase tracking-[0.24em] text-zinc-400">
+                Architects | Engineers
+              </span>
+              <span className="text-[9px] font-bold tracking-[0.16em] text-[#D4A359]">
+                PE · BR · ES · MX
+              </span>
             </div>
           </button>
 
@@ -1417,20 +1414,23 @@ export default function App() {
           )}
         </div>
 
-        {/* Marca de Agua Arquitectónica Tenue (Sello sutil de firma en la portada) */}
+        {/* Marca de Agua Arquitectónica Tenue (Posicionada limpiamente en zona superior derecha sin interferir con titulares) */}
         <div
-          className="absolute inset-0 z-[2] pointer-events-none flex items-center justify-center transition-opacity duration-1000"
-          style={{ opacity: pureViewMode ? 0.05 : 0.14 }}
+          className="absolute top-28 right-6 sm:right-12 z-[2] pointer-events-none hidden sm:flex items-center gap-3.5 transition-opacity duration-1000 select-none"
+          style={{ opacity: pureViewMode ? 0.12 : 0.24 }}
         >
-          <div className="flex flex-col items-center select-none">
-            <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 opacity-40" />
+          <div className="text-right">
             <span
-              className="text-xl sm:text-3xl font-bold uppercase tracking-[0.55em] text-white/45 mt-4 pl-[0.55em]"
+              className="block text-xs sm:text-sm font-bold uppercase tracking-[0.38em] text-white/75"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             >
               VERTICAL ESTUDIO
             </span>
+            <span className="block text-[9px] uppercase tracking-[0.28em] text-[#D4A359]/80 mt-0.5">
+              PE · BR · ES · MX
+            </span>
           </div>
+          <VerticalBrandMark className="w-11 h-11 opacity-75" />
         </div>
 
         {/* Viñeta Dinámica: Se aclara suavemente mientras el visitante permanece en portada */}
@@ -1462,7 +1462,7 @@ export default function App() {
           >
             <div className="flex items-center gap-3 text-[10.5px] uppercase tracking-[0.28em] text-[#D4A359] font-semibold mb-4 drop-shadow">
               <span className="w-7 h-[1.5px] bg-[#D4A359]" />
-              <span>VERTICAL ESTUDIO · CAP N° 25735 · PE · BR · ES · MX</span>
+              <span>ARCHITECTS · ENGINEERS · BIM</span>
             </div>
 
             <h1
@@ -2726,9 +2726,7 @@ export default function App() {
           {/* Créditos Finales */}
           <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.22em] text-slate-500">
             <div className="flex items-center gap-3">
-              <div className="bg-white/95 p-1">
-                <VerticalBrandMark className="w-7 h-7" />
-              </div>
+              <VerticalBrandMark className="w-8 h-8" />
               <span>
                 © {new Date().getFullYear()} VERTICAL ESTUDIO · VERTICAL CONCRETOS
               </span>
