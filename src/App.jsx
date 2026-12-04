@@ -99,7 +99,7 @@ function VerticalBrandMark({ className = 'w-10 h-10' }) {
     );
   }
 
-  // Respaldo SVG 100% transparente (sin relleno blanco en la silueta central)
+  // Respaldo SVG exacto al logotipo oficial: 2 elementos amarillos y 2 elementos azules sobre fondo 100% transparente
   return (
     <svg
       viewBox="0 0 120 120"
@@ -108,22 +108,45 @@ function VerticalBrandMark({ className = 'w-10 h-10' }) {
       className={className}
       aria-label="Isotipo Vertical Estudio"
     >
-      <path
-        d="M36 12H45L21 102C15.5 96.5 12 88.8 12 80V36C12 22.745 22.745 12 36 12Z"
-        fill="#FFB800"
-      />
-      <path
-        d="M52 12H84C97.255 12 108 22.745 108 36V84C108 97.255 97.255 108 84 108H36C32.2 108 28.6 107.1 25.4 105.5L52 12Z"
-        fill="#00479B"
-      />
-      <path
-        d="M65 39C60.5 39 57.5 42.5 56.2 47.5L49.5 74C49 76 50.5 78 52.5 78H56L66.5 39.2C66.5 39.1 65.5 39 65 39Z"
-        fill="#FFFFFF"
-      />
-      <path
-        d="M72.5 44L80.5 74C81 76 79.5 78 77.5 78H63.5L72.5 44Z"
-        fill="#FFB800"
-      />
+      <defs>
+        {/* Recorte exterior redondeado del isotipo */}
+        <clipPath id="verticalOuterSquircle">
+          <rect x="10" y="10" width="100" height="100" rx="22" />
+        </clipPath>
+
+        {/* Máscara que deja transparentes la diagonal izquierda y el trazo de la "A" */}
+        <mask id="verticalTransparentCuts">
+          <rect x="0" y="0" width="120" height="120" fill="white" />
+          {/* Corte diagonal principal (transparente) */}
+          <path d="M40 4H51L24 116H13L40 4Z" fill="black" />
+          {/* Contorno exterior de la "A" (transparente) */}
+          <path
+            d="M47 73L56 39C58.2 30.8 63.5 26 70.5 26C77.5 26 82.8 30.8 85 39L94 73C95.4 78.2 91.6 83 86.2 83H54.8C49.4 83 45.6 78.2 47 73Z"
+            fill="black"
+          />
+          {/* Relleno interior izquierdo de la "A" (se vuelve visible en azul) */}
+          <path
+            d="M59.5 72.5L65.2 46C66.2 41.5 68.5 39 71.2 39C72.6 39 73.8 39.5 74.6 40.5L66.8 72.5H59.5Z"
+            fill="white"
+          />
+          {/* Relleno interior derecho de la "A" (se vuelve visible en amarillo) */}
+          <path
+            d="M73.5 72.5L78.4 51.5L83.2 72.5H73.5Z"
+            fill="white"
+          />
+        </mask>
+      </defs>
+
+      <g clipPath="url(#verticalOuterSquircle)" mask="url(#verticalTransparentCuts)">
+        {/* Elemento 1 (Amarillo): Bloque lateral izquierdo */}
+        <path d="M0 0H46L19 120H0V0Z" fill="#FFB400" />
+        {/* Elemento 2 (Azul): Bloque principal derecho */}
+        <path d="M46 0H120V120H19L46 0Z" fill="#00479B" />
+        {/* Elemento 3 (Azul): Núcleo curvo interior izquierdo de la A */}
+        <path d="M56 36H76L68 76H56V36Z" fill="#00479B" />
+        {/* Elemento 4 (Amarillo): Núcleo triangular interior derecho de la A */}
+        <path d="M72 46H87V76H70L72 46Z" fill="#FFB400" />
+      </g>
     </svg>
   );
 }
