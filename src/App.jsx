@@ -33,9 +33,22 @@ import {
 } from 'lucide-react';
 
 // ============================================================================
-// ISOTIPO VECTORIAL OFICIAL DE VERTICAL ESTUDIO (AZUL COBALTO + ÁMBAR)
+// LOGOTIPO OFICIAL DE VERTICAL ESTUDIO (PNG FONDO TRANSPARENTE + RESPALDO SVG)
 // ============================================================================
-function VerticalBrandMark({ className = 'w-9 h-9' }) {
+function VerticalBrandMark({ className = 'w-10 h-10', fullLogo = false }) {
+  const [imgError, setImgError] = useState(false);
+
+  if (!imgError) {
+    return (
+      <img
+        src="/logo-vertical-estudio.png"
+        alt="VERTICAL ESTUDIO — Architects | Engineers"
+        onError={() => setImgError(true)}
+        className={`${className} object-contain select-none`}
+      />
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 120 120"
@@ -46,11 +59,11 @@ function VerticalBrandMark({ className = 'w-9 h-9' }) {
     >
       <path
         d="M36 12H45L21 102C15.5 96.5 12 88.8 12 80V36C12 22.745 22.745 12 36 12Z"
-        fill="#D4A359"
+        fill="#FFB800"
       />
       <path
         d="M52 12H84C97.255 12 108 22.745 108 36V84C108 97.255 97.255 108 84 108H36C32.2 108 28.6 107.1 25.4 105.5L52 12Z"
-        fill="#1E4B8F"
+        fill="#00479B"
       />
       <path
         d="M66 30C75.5 30 82 37.5 84.5 47L93 80C94.2 84.5 90.8 88 86 88H46C41.2 88 37.8 84.5 39 80L47.5 47C50 37.5 56.5 30 66 30Z"
@@ -58,11 +71,11 @@ function VerticalBrandMark({ className = 'w-9 h-9' }) {
       />
       <path
         d="M65 39C60.5 39 57.5 42.5 56.2 47.5L49.5 74C49 76 50.5 78 52.5 78H56L66.5 39.2C66.5 39.1 65.5 39 65 39Z"
-        fill="#1E4B8F"
+        fill="#00479B"
       />
       <path
         d="M72.5 44L80.5 74C81 76 79.5 78 77.5 78H63.5L72.5 44Z"
-        fill="#D4A359"
+        fill="#FFB800"
       />
     </svg>
   );
@@ -111,6 +124,7 @@ function BellaVistaLogo({ className = 'w-14 h-14' }) {
 const STUDIO_CONFIG = {
   name: 'VERTICAL ESTUDIO',
   subName: 'ARCHITECTS · ENGINEERS · BIM',
+  logoPng: '/logo-vertical-estudio.png',
   countries: ['PE', 'BR', 'ES', 'MX'],
   heroMedia: {
     luxuryPhoto: '/renders/proyecto-1017/A0.jpg',
@@ -1237,6 +1251,106 @@ export default function App() {
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       {/* =====================================================================
+          1. BARRA DE NAVEGACIÓN MINIMALISTA CON LOGO OFICIAL PNG FONDO LIBRE
+         ===================================================================== */}
+      <header
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
+          scrolled
+            ? 'bg-[#090A0D]/92 backdrop-blur-md border-b border-white/10 py-3'
+            : 'bg-gradient-to-b from-black/75 via-black/35 to-transparent py-5'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex items-center justify-between gap-4">
+          {/* Logo Oficial PNG Fondo Libre + Identidad */}
+          <button
+            onClick={() => scrollToSection('inicio')}
+            className="flex items-center gap-3.5 text-left group cursor-pointer"
+          >
+            <div className="bg-white/95 p-1.5 shadow-md border border-white/20 group-hover:border-[#D4A359] transition-colors">
+              <VerticalBrandMark className="w-9 h-9 sm:w-11 sm:h-11" />
+            </div>
+            <div>
+              <div
+                className="text-base sm:text-lg font-bold tracking-[0.14em] text-white leading-none"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                <span className="text-[#4F9CF9]">VER</span>TICAL{' '}
+                <span className="font-light text-zinc-300">ESTUDIO</span>
+              </div>
+              <div className="flex items-center gap-2 mt-1">
+                <span className="text-[9px] uppercase tracking-[0.22em] text-zinc-400">
+                  Architects | Engineers
+                </span>
+                <span className="text-[9px] font-bold tracking-[0.16em] text-[#D4A359]">
+                  PE · BR · ES · MX
+                </span>
+              </div>
+            </div>
+          </button>
+
+          {/* Navegación Desktop */}
+          <nav className="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.22em]">
+            {[
+              { id: 'proyectos', label: 'Obras' },
+              { id: 'clientes-metricas', label: 'Clientes' },
+              { id: 'cine-bim', label: 'Cine BIM' },
+              { id: 'metodologia', label: 'Metodología' },
+              { id: 'quienes-somos', label: 'Estudio' }
+            ].map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`transition-colors cursor-pointer ${
+                  activeSection === item.id
+                    ? 'text-[#D4A359] font-bold'
+                    : 'text-zinc-300 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+            <button
+              onClick={() => scrollToSection('contacto')}
+              className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] font-bold px-5 py-2.5 transition-colors cursor-pointer"
+            >
+              Cotizar
+            </button>
+          </nav>
+
+          {/* Botón Menú Móvil */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Abrir menú"
+            className="lg:hidden p-2.5 bg-black/50 border border-white/15 text-white cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+
+        {/* Menú Desplegable Móvil */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-[#090A0D]/98 border-b border-white/15 px-6 py-6 space-y-4">
+            {[
+              { id: 'proyectos', label: '01 · Obras & Proyectos' },
+              { id: 'clientes-metricas', label: '02 · Clientes & Trayectoria' },
+              { id: 'cine-bim', label: '03 · Cine & Recorridos BIM' },
+              { id: 'metodologia', label: '04 · Metodología' },
+              { id: 'quienes-somos', label: '05 · Quiénes Somos' },
+              { id: 'contacto', label: '06 · Cotizar Proyecto' }
+            ].map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className="block w-full text-left text-xs uppercase tracking-[0.22em] text-zinc-200 hover:text-[#D4A359] py-2 border-b border-white/5 cursor-pointer"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </header>
+
+      {/* =====================================================================
           2. HERO FULL-SCREEN MONUMENTAL — MENOS ES MÁS & ACLARADO PROGRESIVO
          ===================================================================== */}
       <section
@@ -1303,6 +1417,22 @@ export default function App() {
           )}
         </div>
 
+        {/* Marca de Agua Arquitectónica Tenue (Sello sutil de firma en la portada) */}
+        <div
+          className="absolute inset-0 z-[2] pointer-events-none flex items-center justify-center transition-opacity duration-1000"
+          style={{ opacity: pureViewMode ? 0.05 : 0.14 }}
+        >
+          <div className="flex flex-col items-center select-none">
+            <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 opacity-40" />
+            <span
+              className="text-xl sm:text-3xl font-bold uppercase tracking-[0.55em] text-white/45 mt-4 pl-[0.55em]"
+              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+            >
+              VERTICAL ESTUDIO
+            </span>
+          </div>
+        </div>
+
         {/* Viñeta Dinámica: Se aclara suavemente mientras el visitante permanece en portada */}
         <div
           className="absolute inset-0 z-[1] pointer-events-none transition-opacity duration-700"
@@ -1332,7 +1462,7 @@ export default function App() {
           >
             <div className="flex items-center gap-3 text-[10.5px] uppercase tracking-[0.28em] text-[#D4A359] font-semibold mb-4 drop-shadow">
               <span className="w-7 h-[1.5px] bg-[#D4A359]" />
-              <span>CAP N° 25735 · AUTODESK BIM · PE · BR · ES · MX</span>
+              <span>VERTICAL ESTUDIO · CAP N° 25735 · PE · BR · ES · MX</span>
             </div>
 
             <h1
@@ -2596,7 +2726,9 @@ export default function App() {
           {/* Créditos Finales */}
           <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.22em] text-slate-500">
             <div className="flex items-center gap-3">
-              <VerticalBrandMark className="w-6 h-6" />
+              <div className="bg-white/95 p-1">
+                <VerticalBrandMark className="w-7 h-7" />
+              </div>
               <span>
                 © {new Date().getFullYear()} VERTICAL ESTUDIO · VERTICAL CONCRETOS
               </span>
