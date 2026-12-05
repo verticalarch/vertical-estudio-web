@@ -29,7 +29,10 @@ import {
   Building2,
   Users,
   MoveHorizontal,
-  MessageCircle
+  MessageCircle,
+  ShieldCheck,
+  Wrench,
+  Boxes
 } from 'lucide-react';
 
 // ============================================================================
@@ -223,7 +226,7 @@ const STUDIO_CONFIG = {
       'Colegiatura Oficial CAP N° 25735 — Colegio de Arquitectos del Perú',
       'Coordinador BIM & Modelador BIM Certificado por Autodesk (Revit & Archicad)',
       'Experiencia Internacional en Arquitectura e Ingeniería (PE · BR · ES · MX · EE.UU.)',
-      'Fundador de Vertical Estudio (Arquitectura & BIM) y Vertical Concretos (Obras & Insumos E.060)'
+      'Fundador de Vertical Estudio (Arquitectura & BIM) y Vertical Concretos (Obras & Seguridad Estructural)'
     ]
   },
   contact: {
@@ -965,7 +968,7 @@ const YOUTUBE_SHOWCASE = [
     thumbnail: '/youtube/supervision-obra.jpg',
     fallbackThumbnail:
       'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=85',
-    highlights: ['Control Sismorresistente E.060', 'Recubrimientos Normativos', 'Ejecución Directa'],
+    highlights: ['Seguridad Sismorresistente', 'Protección del Acero', 'Ejecución Directa'],
     youtubeUrl: 'https://www.youtube.com/@verticalestudio'
   },
   {
@@ -1011,9 +1014,39 @@ const METHODOLOGY_PILLARS = [
     number: '04',
     icon: HardHat,
     title: 'Construcción y Reforzamiento',
-    subtitle: 'Vertical Estudio · Vertical Concretos · Norma E.060',
+    subtitle: 'Vertical Estudio · Vertical Concretos · Seguridad Estructural',
     description:
-      'Ejecutamos obras nuevas y reforzamiento estructural con control técnico permanente en partidas de concreto armado, recubrimientos normativos (Vertical Concretos), instalaciones y acabados.'
+      'Ejecutamos obras nuevas y reforzamiento estructural con supervisión técnica permanente en concreto armado, protección del acero, instalaciones y acabados de alta durabilidad.'
+  }
+];
+
+const VERTICAL_CONCRETOS_LINES = [
+  {
+    code: 'VC-01 · OBRA CIVIL',
+    title: 'Construcción y Casco Estructural',
+    subtitle: 'Cimentaciones · Columnas · Vigas · Losas de Concreto Armado',
+    description:
+      'Ejecución directa de estructuras de concreto armado para viviendas, edificios multifamiliares y naves industriales con control riguroso de mezclas, encofrados y plazos.',
+    benefits: ['Control de resistencia del concreto', 'Supervisión técnica permanente en obra', 'Acabados en concreto caravista'],
+    whatsappTopic: 'Construcción y Casco Estructural (Vertical Concretos)'
+  },
+  {
+    code: 'VC-02 · SEGURIDAD SÍSMICA',
+    title: 'Reforzamiento Estructural y Ampliaciones',
+    subtitle: 'Evaluación de Viviendas · Encamisado · Nuevos Pisos',
+    description:
+      'Diagnóstico y fortalecimiento de estructuras existentes para ampliar pisos con total seguridad, corregir fallas constructivas o proteger su patrimonio frente a sismos.',
+    benefits: ['Evaluación técnica en campo', 'Refuerzo de columnas, zapatas y losas', 'Seguridad garantizada para ampliaciones'],
+    whatsappTopic: 'Reforzamiento Estructural / Ampliación (Vertical Concretos)'
+  },
+  {
+    code: 'VC-03 · INSUMOS DE OBRA',
+    title: 'Separadores de Concreto y Control de Calidad',
+    subtitle: 'Protección del Acero · Durabilidad · Suministro para Obras',
+    description:
+      'Fabricación y suministro de dados separadores de concreto de alta resistencia que garantizan el recubrimiento exacto del acero, evitando fisuras, humedad y corrosión.',
+    benefits: ['Alta resistencia mecánica y adherencia', 'Medida exacta para zapatas, columnas y losas', 'Despacho directo a obra en Tacna y sur del Perú'],
+    whatsappTopic: 'Cotización de Dados Separadores de Concreto (Vertical Concretos)'
   }
 ];
 
@@ -1059,13 +1092,13 @@ const CORPORATE_CLIENTS = [
     id: 'vertical-concretos',
     code: 'CORP-04',
     name: 'Vertical Concretos & Obras',
-    sector: 'Ingeniería Estructural & Control E.060',
-    projectRef: 'Supervisión, Reforzamiento Estructural y Recubrimientos Normativos',
+    sector: 'Ingeniería Estructural & Seguridad Sísmica',
+    projectRef: 'Supervisión en Campo, Reforzamiento Estructural y Control de Calidad',
     location: 'Tacna · Moquegua · Ilo',
     monogram: 'VC',
     accent: '#D4A359',
     summary:
-      'Alianza técnica especializada en control de acero de refuerzo, recubrimientos normativos E.060 y ejecución estructural en campo.'
+      'División especializada en ejecución de concreto armado, reforzamiento de viviendas y suministro de insumos que garantizan la durabilidad y seguridad de cada estructura.'
   },
   {
     id: 'global-bim',
@@ -1159,7 +1192,55 @@ const STUDIO_METRICS = [
     prefix: '+',
     suffix: ' Años',
     label: 'Experiencia Técnica',
-    detail: 'Diseño de autor, reforzamiento E.060 y dirección de obra'
+    detail: 'Diseño de autor, seguridad estructural y dirección de obra'
+  }
+];
+
+const VERTICAL_CONCRETOS_DIVISIONS = [
+  {
+    code: 'VC-01 · OBRA CIVIL',
+    icon: HardHat,
+    title: 'Construcción & Casco Estructural',
+    norm: 'Control Integral de Obra · Tacna & Sur del Perú',
+    description:
+      'Ejecución directa de cimentaciones, zapatas, placas, columnas, vigas y losas aligeradas o macizas. Supervisión permanente en obra de dosificación, vibrado y curado de concreto armado.',
+    specs: [
+      'Cimentaciones profundas y superficiales',
+      'Estructuras aporticadas y duales',
+      'Naves industriales y losas de alto tránsito'
+    ],
+    whatsappText:
+      'Hola VERTICAL CONCRETOS, quisiera cotizar la ejecución de obra civil / estructura en concreto armado.'
+  },
+  {
+    code: 'VC-02 · NORMA E.060',
+    icon: ShieldCheck,
+    title: 'Reforzamiento Estructural & Patologías',
+    norm: 'Evaluación Sísmica · Ampliación de Niveles',
+    description:
+      'Diagnóstico técnico y reforzamiento sismorresistente de edificaciones existentes para ampliación de pisos, cambio de uso o reparación de elementos dañados por corrosión y humedad.',
+    specs: [
+      'Encamisado de columnas y vigas con concreto y acero',
+      'Anclajes químicos certificados y calzaduras',
+      'Evaluación estructural para licencias y ampliaciones'
+    ],
+    whatsappText:
+      'Hola VERTICAL CONCRETOS, solicito evaluación técnica para reforzamiento estructural / ampliación de niveles.'
+  },
+  {
+    code: 'VC-03 · INSUMOS E.060',
+    icon: Boxes,
+    title: 'Separadores de Concreto & Control Técnico',
+    norm: 'Recubrimientos Normativos RNE E.060',
+    description:
+      'Suministro de dados separadores de concreto de alta resistencia para garantizar el recubrimiento exacto del acero de refuerzo en zapatas, columnas, vigas y losas según el Reglamento Nacional de Edificaciones.',
+    specs: [
+      'Dados de concreto para 2.0, 2.5, 4.0, 5.0 y 7.5 cm',
+      'Resistencia equivalente al concreto estructural',
+      'Abastecimiento para obras privadas y contratistas en Tacna'
+    ],
+    whatsappText:
+      'Hola VERTICAL CONCRETOS, quisiera información y precios de dados separadores de concreto normativos E.060.'
   }
 ];
 
@@ -1293,6 +1374,7 @@ export default function App() {
         'clientes-metricas',
         'cine-bim',
         'metodologia',
+        'vertical-concretos',
         'quienes-somos',
         'contacto'
       ];
@@ -1521,6 +1603,7 @@ export default function App() {
               { id: 'clientes-metricas', label: 'Clientes' },
               { id: 'cine-bim', label: 'Cine BIM' },
               { id: 'metodologia', label: 'Metodología' },
+              { id: 'vertical-concretos', label: 'Concretos' },
               { id: 'quienes-somos', label: 'Estudio' }
             ].map((item) => (
               <button
@@ -1561,8 +1644,9 @@ export default function App() {
               { id: 'clientes-metricas', label: '02 · Clientes & Trayectoria' },
               { id: 'cine-bim', label: '03 · Cine & Recorridos BIM' },
               { id: 'metodologia', label: '04 · Metodología' },
-              { id: 'quienes-somos', label: '05 · Quiénes Somos' },
-              { id: 'contacto', label: '06 · Cotizar Proyecto' }
+              { id: 'vertical-concretos', label: '05 · Vertical Concretos' },
+              { id: 'quienes-somos', label: '06 · Quiénes Somos' },
+              { id: 'contacto', label: '07 · Cotizar Proyecto' }
             ].map((item) => (
               <button
                 key={item.id}
@@ -2627,6 +2711,95 @@ export default function App() {
       </section>
 
       {/* =====================================================================
+          6.5 DIVISIÓN ESPECIALIZADA: VERTICAL CONCRETOS (INGENIERÍA & OBRA)
+         ===================================================================== */}
+      <section
+        id="vertical-concretos"
+        className="py-24 sm:py-32 px-6 sm:px-12 bg-[#0B0E14] border-b border-white/[0.08]"
+      >
+        <div className="max-w-[1440px] mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b border-white/[0.08]">
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
+                05 · División de Ingeniería, Obras e Insumos
+              </span>
+              <h2
+                className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                Vertical <span className="font-bold text-[#7AA2F7]">Concretos</span>
+              </h2>
+            </div>
+
+            <p className="text-sm text-zinc-300 font-light max-w-lg leading-relaxed">
+              Nuestro brazo ejecutor en ingeniería y construcción. Garantizamos que cada vivienda, edificio o almacén cuente con{' '}
+              <strong className="text-white font-semibold">
+                seguridad sismorresistente, control de calidad del concreto y materiales certificados en obra
+              </strong>
+              .
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {VERTICAL_CONCRETOS_LINES.map((line) => (
+              <div
+                key={line.code}
+                className="bg-[#080A0F] border border-white/10 hover:border-[#D4A359]/60 p-8 flex flex-col justify-between transition-colors group"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 pb-5 mb-5 border-b border-white/10">
+                    <span className="text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold">
+                      {line.code}
+                    </span>
+                    <HardHat className="w-4 h-4 text-[#7AA2F7]" />
+                  </div>
+
+                  <h3
+                    className="text-2xl font-semibold uppercase tracking-tight text-white mb-2"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {line.title}
+                  </h3>
+
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#7AA2F7] font-bold mb-4">
+                    {line.subtitle}
+                  </p>
+
+                  <p className="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mb-6">
+                    {line.description}
+                  </p>
+
+                  <ul className="space-y-2.5 mb-8">
+                    {line.benefits.map((benefit, bIdx) => (
+                      <li
+                        key={bIdx}
+                        className="flex items-start gap-2.5 text-xs text-zinc-200 font-medium"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <a
+                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20CONCRETOS,%20quisiera%20cotizar:%20${encodeURIComponent(
+                    line.whatsappTopic
+                  )}.`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-between w-full bg-[#111622] group-hover:bg-[#00479B] border border-white/15 group-hover:border-[#7AA2F7]/50 text-white text-[11px] uppercase tracking-[0.2em] font-bold px-5 py-3.5 transition-all"
+                >
+                  <span>Cotizar con Vertical Concretos</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#D4A359]" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
           7. QUIÉNES SOMOS & DIRECCIÓN TÉCNICA (IDENTIDAD CORPORATIVA)
          ===================================================================== */}
       <section
@@ -2638,7 +2811,7 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-white/[0.08] items-end">
             <div className="lg:col-span-7 space-y-4">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block">
-                05 · Quiénes Somos · Firma Multidisciplinaria
+                06 · Quiénes Somos · Firma Multidisciplinaria
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white leading-[1.05]"
@@ -2667,7 +2840,7 @@ export default function App() {
                   <p className="text-[10px] uppercase tracking-wider text-white font-bold">
                     Vertical Concretos
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Obras & Norma E.060</p>
+                  <p className="text-[10px] text-slate-400 mt-0.5">Obras & Reforzamiento</p>
                 </div>
                 <div className="bg-[#0B0E14] border border-white/10 p-3.5">
                   <Layers className="w-4 h-4 text-[#E5A93C] mb-1.5" />
@@ -2758,7 +2931,7 @@ export default function App() {
             <div className="lg:col-span-5 space-y-6">
               <div>
                 <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block mb-3">
-                  06 · Contacto Directo
+                  07 · Contacto Directo
                 </span>
                 <h2
                   className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
@@ -2877,7 +3050,7 @@ export default function App() {
                       <option value="Obra Nueva / Vivienda Unifamiliar">
                         Obra Nueva / Vivienda Unifamiliar
                       </option>
-                      <option value="Reforzamiento Estructural E.060">
+                      <option value="Reforzamiento Estructural / Ampliación">
                         Reforzamiento Estructural / Ampliación
                       </option>
                       <option value="Vivienda de Lujo (Nacional / Extranjero)">
