@@ -3363,6 +3363,29 @@ export default function App() {
               </div>
 
               {/* Contenido Técnico Derecho */}
+              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6 lg:h-full lg:overflow-y-auto">
+                <div className="space-y-6">
+                  <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-[0.26em] text-[#4F9CF9] font-bold">
+                        {selectedProject.category} · {selectedProject.status}
+                      </span>
+                      <h3
+                        className="text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white mt-1.5"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {selectedProject.title}
+                      </h3>
+                      <p className="text-xs text-slate-400 mt-1">
+                        {selectedProject.location} · {selectedProject.year}
+                      </p>
+                      {selectedProject.client && (
+                        <p className="text-xs text-[#E5A93C] font-semibold mt-1.5">
+                          Cliente: {selectedProject.client}
+                        </p>
+                      )}
+                    </div>
+
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         type="button"
