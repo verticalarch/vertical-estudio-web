@@ -30,9 +30,9 @@ import {
   Users,
   MoveHorizontal,
   MessageCircle,
-  ShieldCheck,
-  Wrench,
-  Boxes
+  Boxes,
+  Share2,
+  Check
 } from 'lucide-react';
 
 // ============================================================================
@@ -1026,27 +1026,39 @@ const VERTICAL_CONCRETOS_LINES = [
     title: 'Construcción y Casco Estructural',
     subtitle: 'Cimentaciones · Columnas · Vigas · Losas de Concreto Armado',
     description:
-      'Ejecución directa de estructuras de concreto armado para viviendas, edificios multifamiliares y naves industriales con control riguroso de mezclas, encofrados y plazos.',
-    benefits: ['Control de resistencia del concreto', 'Supervisión técnica permanente en obra', 'Acabados en concreto caravista'],
+      'Ejecución directa de cimentaciones, zapatas, placas, columnas, vigas y losas aligeradas o macizas para viviendas, edificios multifamiliares y naves industriales con control de dosificación, vibrado y curado.',
+    benefits: [
+      'Control de resistencia f’c y calidad del concreto en obra',
+      'Supervisión técnica permanente en campo (Tacna y sur del Perú)',
+      'Acabados arquitectónicos en concreto caravista y losas industriales'
+    ],
     whatsappTopic: 'Construcción y Casco Estructural (Vertical Concretos)'
   },
   {
-    code: 'VC-02 · SEGURIDAD SÍSMICA',
+    code: 'VC-02 · NORMA RNE E.060',
     title: 'Reforzamiento Estructural y Ampliaciones',
-    subtitle: 'Evaluación de Viviendas · Encamisado · Nuevos Pisos',
+    subtitle: 'Evaluación Sísmica · Encamisado · Nuevos Pisos',
     description:
-      'Diagnóstico y fortalecimiento de estructuras existentes para ampliar pisos con total seguridad, corregir fallas constructivas o proteger su patrimonio frente a sismos.',
-    benefits: ['Evaluación técnica en campo', 'Refuerzo de columnas, zapatas y losas', 'Seguridad garantizada para ampliaciones'],
-    whatsappTopic: 'Reforzamiento Estructural / Ampliación (Vertical Concretos)'
+      'Diagnóstico técnico y reforzamiento sismorresistente bajo Norma RNE E.060 para ampliar niveles con total seguridad, anclajes químicos o reparar elementos afectados por corrosión y humedad.',
+    benefits: [
+      'Evaluación estructural en campo para ampliaciones y licencias',
+      'Encamisado de columnas, vigas y refuerzo de cimentaciones',
+      'Seguridad sísmica garantizada frente a solicitaciones de carga'
+    ],
+    whatsappTopic: 'Reforzamiento Estructural / Ampliación E.060 (Vertical Concretos)'
   },
   {
-    code: 'VC-03 · INSUMOS DE OBRA',
-    title: 'Separadores de Concreto y Control de Calidad',
-    subtitle: 'Protección del Acero · Durabilidad · Suministro para Obras',
+    code: 'VC-03 · INSUMOS E.060',
+    title: 'Separadores de Concreto y Control Técnico',
+    subtitle: 'Recubrimientos Normativos RNE E.060 · Protección del Acero',
     description:
-      'Fabricación y suministro de dados separadores de concreto de alta resistencia que garantizan el recubrimiento exacto del acero, evitando fisuras, humedad y corrosión.',
-    benefits: ['Alta resistencia mecánica y adherencia', 'Medida exacta para zapatas, columnas y losas', 'Despacho directo a obra en Tacna y sur del Perú'],
-    whatsappTopic: 'Cotización de Dados Separadores de Concreto (Vertical Concretos)'
+      'Fabricación y suministro de dados separadores de concreto de alta resistencia (2.0, 2.5, 4.0, 5.0 y 7.5 cm) que aseguran el recubrimiento exacto del acero en zapatas, columnas, vigas y losas.',
+    benefits: [
+      'Resistencia equivalente al concreto estructural y máxima adherencia',
+      'Medidas normativas exactas: 2.0, 2.5, 4.0, 5.0 y 7.5 cm',
+      'Abastecimiento directo para obras privadas y contratistas en Tacna'
+    ],
+    whatsappTopic: 'Cotización de Dados Separadores de Concreto E.060 (Vertical Concretos)'
   }
 ];
 
@@ -1196,54 +1208,6 @@ const STUDIO_METRICS = [
   }
 ];
 
-const VERTICAL_CONCRETOS_DIVISIONS = [
-  {
-    code: 'VC-01 · OBRA CIVIL',
-    icon: HardHat,
-    title: 'Construcción & Casco Estructural',
-    norm: 'Control Integral de Obra · Tacna & Sur del Perú',
-    description:
-      'Ejecución directa de cimentaciones, zapatas, placas, columnas, vigas y losas aligeradas o macizas. Supervisión permanente en obra de dosificación, vibrado y curado de concreto armado.',
-    specs: [
-      'Cimentaciones profundas y superficiales',
-      'Estructuras aporticadas y duales',
-      'Naves industriales y losas de alto tránsito'
-    ],
-    whatsappText:
-      'Hola VERTICAL CONCRETOS, quisiera cotizar la ejecución de obra civil / estructura en concreto armado.'
-  },
-  {
-    code: 'VC-02 · NORMA E.060',
-    icon: ShieldCheck,
-    title: 'Reforzamiento Estructural & Patologías',
-    norm: 'Evaluación Sísmica · Ampliación de Niveles',
-    description:
-      'Diagnóstico técnico y reforzamiento sismorresistente de edificaciones existentes para ampliación de pisos, cambio de uso o reparación de elementos dañados por corrosión y humedad.',
-    specs: [
-      'Encamisado de columnas y vigas con concreto y acero',
-      'Anclajes químicos certificados y calzaduras',
-      'Evaluación estructural para licencias y ampliaciones'
-    ],
-    whatsappText:
-      'Hola VERTICAL CONCRETOS, solicito evaluación técnica para reforzamiento estructural / ampliación de niveles.'
-  },
-  {
-    code: 'VC-03 · INSUMOS E.060',
-    icon: Boxes,
-    title: 'Separadores de Concreto & Control Técnico',
-    norm: 'Recubrimientos Normativos RNE E.060',
-    description:
-      'Suministro de dados separadores de concreto de alta resistencia para garantizar el recubrimiento exacto del acero de refuerzo en zapatas, columnas, vigas y losas según el Reglamento Nacional de Edificaciones.',
-    specs: [
-      'Dados de concreto para 2.0, 2.5, 4.0, 5.0 y 7.5 cm',
-      'Resistencia equivalente al concreto estructural',
-      'Abastecimiento para obras privadas y contratistas en Tacna'
-    ],
-    whatsappText:
-      'Hola VERTICAL CONCRETOS, quisiera información y precios de dados separadores de concreto normativos E.060.'
-  }
-];
-
 // Componente de Contador Animado al entrar en pantalla
 function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
   const [count, setCount] = useState(0);
@@ -1313,6 +1277,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [lightboxImage, setLightboxImage] = useState(null);
+  const [copiedProjectLink, setCopiedProjectLink] = useState(false);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [missingImages, setMissingImages] = useState({});
 
@@ -1514,6 +1479,39 @@ export default function App() {
   const openProjectModal = (project) => {
     setSelectedProject(project);
     setActiveSlideIndex(0);
+    setCopiedProjectLink(false);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('proyecto', project.id);
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // Ignorar en entornos embebidos sin historial editable
+    }
+  };
+
+  const closeProjectModal = () => {
+    setSelectedProject(null);
+    setCopiedProjectLink(false);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('proyecto');
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // Ignorar en entornos embebidos
+    }
+  };
+
+  const handleCopyProjectLink = () => {
+    if (!selectedProject) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('proyecto', selectedProject.id);
+      navigator.clipboard?.writeText(url.toString());
+      setCopiedProjectLink(true);
+      setTimeout(() => setCopiedProjectLink(false), 2400);
+    } catch {
+      setCopiedProjectLink(true);
+    }
   };
 
   const handlePrevSlide = (e) => {
@@ -1732,7 +1730,7 @@ export default function App() {
               title="Video Proyecto Cabañas Junín — Vertical Estudio"
               allow="autoplay; encrypted-media"
             />
-          ) : (
+          ) : heroStage === 'cabins' ? (
             <video
               src={STUDIO_CONFIG.heroMedia.cabinsVideoSrc}
               poster={STUDIO_CONFIG.heroMedia.initialPoster}
@@ -1757,7 +1755,7 @@ export default function App() {
                 })`
               }}
             />
-          )}
+          ) : null}
         </div>
 
         {/* Sello Central Único: Logo de Vertical Estudio (80%) + Texto (100%) */}
@@ -3104,9 +3102,9 @@ export default function App() {
                   </div>
                   <input
                     type="range"
-                    min="40"
+                    min="25"
                     max="2500"
-                    step="10"
+                    step="5"
                     value={formData.areaM2}
                     onChange={(e) =>
                       setFormData({ ...formData, areaM2: Number(e.target.value) })
@@ -3220,7 +3218,7 @@ export default function App() {
       {selectedProject && (
         <div
           className="fixed inset-0 z-50 bg-black/94 backdrop-blur-md flex items-center justify-center p-2 sm:p-5"
-          onClick={() => setSelectedProject(null)}
+          onClick={closeProjectModal}
         >
           <div
             className="bg-[#090C12] text-white max-w-6xl w-full max-h-[94vh] overflow-y-auto lg:overflow-hidden border border-white/20 shadow-2xl"
@@ -3304,6 +3302,27 @@ export default function App() {
                           </button>
                         )}
 
+                        {slides.length > 1 && !selectedProject.isPendingDesign && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={handlePrevSlide}
+                              aria-label="Vista anterior"
+                              className="absolute z-20 left-3 top-1/2 -translate-y-1/2 bg-[#050608]/85 hover:bg-[#D4A359] text-white hover:text-[#050608] p-2.5 border border-white/20 transition-colors cursor-pointer"
+                            >
+                              <ChevronLeft className="w-5 h-5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleNextSlide}
+                              aria-label="Vista siguiente"
+                              className="absolute z-20 right-3 top-1/2 -translate-y-1/2 bg-[#050608]/85 hover:bg-[#D4A359] text-white hover:text-[#050608] p-2.5 border border-white/20 transition-colors cursor-pointer"
+                            >
+                              <ChevronRight className="w-5 h-5" />
+                            </button>
+                          </>
+                        )}
+
                         <div className="absolute z-20 bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-5 py-3.5 flex items-center justify-between gap-3 text-xs">
                           <span className="text-slate-100 truncate">{currentSlide.caption}</span>
                           <span className="shrink-0 text-[#E5A93C] font-mono text-xs font-bold">
@@ -3344,34 +3363,34 @@ export default function App() {
               </div>
 
               {/* Contenido Técnico Derecho */}
-              <div className="lg:col-span-5 p-6 sm:p-8 lg:h-full lg:overflow-y-auto flex flex-col justify-between space-y-6">
-                <div className="space-y-5">
-                  <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
-                    <div>
-                      <span className="text-[11px] uppercase tracking-[0.24em] text-[#4F9CF9] font-bold">
-                        {selectedProject.category} · {selectedProject.location}
-                      </span>
-                      <h3
-                        className="text-3xl sm:text-4xl font-semibold uppercase tracking-tight text-white mt-1"
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={handleCopyProjectLink}
+                        title="Copiar enlace directo a este proyecto"
+                        className="bg-[#0E131D] hover:bg-[#162C4E] text-slate-200 hover:text-white px-3 py-2.5 border border-white/15 text-[10px] uppercase tracking-[0.18em] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        {selectedProject.title}
-                      </h3>
-                      {selectedProject.client && (
-                        <p className="text-xs uppercase tracking-[0.18em] text-slate-300 font-semibold mt-1.5">
-                          Cliente: {selectedProject.client} · Estado:{' '}
-                          <span className="text-[#E5A93C]">{selectedProject.status}</span>
-                        </p>
-                      )}
-                    </div>
+                        {copiedProjectLink ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-emerald-400" />
+                            <span className="text-emerald-400">Copiado</span>
+                          </>
+                        ) : (
+                          <>
+                            <Share2 className="w-3.5 h-3.5 text-[#D4A359]" />
+                            <span className="hidden sm:inline">Enlace</span>
+                          </>
+                        )}
+                      </button>
 
-                    <button
-                      onClick={() => setSelectedProject(null)}
-                      className="bg-[#00479B] hover:bg-[#E5A93C] text-white hover:text-[#050608] p-2.5 transition-colors cursor-pointer shrink-0"
-                      aria-label="Cerrar ficha técnica"
-                    >
-                      <X className="w-5 h-5" />
-                    </button>
+                      <button
+                        onClick={closeProjectModal}
+                        className="bg-[#00479B] hover:bg-[#E5A93C] text-white hover:text-[#050608] p-2.5 transition-colors cursor-pointer"
+                        aria-label="Cerrar ficha técnica"
+                      >
+                        <X className="w-5 h-5" />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 text-xs bg-[#0E131D] p-4 border border-white/10">
