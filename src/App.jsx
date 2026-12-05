@@ -1028,37 +1028,37 @@ const VERTICAL_CONCRETOS_LINES = [
     description:
       'Ejecución directa de cimentaciones, zapatas, placas, columnas, vigas y losas aligeradas o macizas para viviendas, edificios multifamiliares y naves industriales con control de dosificación, vibrado y curado.',
     benefits: [
-      'Control de resistencia f’c y calidad del concreto en obra',
+      'Control de resistencia y calidad del concreto certificado en obra',
       'Supervisión técnica permanente en campo (Tacna y sur del Perú)',
       'Acabados arquitectónicos en concreto caravista y losas industriales'
     ],
     whatsappTopic: 'Construcción y Casco Estructural (Vertical Concretos)'
   },
   {
-    code: 'VC-02 · NORMA RNE E.060',
+    code: 'VC-02 · SEGURIDAD SÍSMICA',
     title: 'Reforzamiento Estructural y Ampliaciones',
     subtitle: 'Evaluación Sísmica · Encamisado · Nuevos Pisos',
     description:
-      'Diagnóstico técnico y reforzamiento sismorresistente bajo Norma RNE E.060 para ampliar niveles con total seguridad, anclajes químicos o reparar elementos afectados por corrosión y humedad.',
+      'Diagnóstico técnico y reforzamiento sismorresistente para ampliar niveles con total seguridad, anclajes estructurales o rehabilitar elementos afectados por corrosión y humedad.',
     benefits: [
       'Evaluación estructural en campo para ampliaciones y licencias',
       'Encamisado de columnas, vigas y refuerzo de cimentaciones',
-      'Seguridad sísmica garantizada frente a solicitaciones de carga'
+      'Seguridad sísmica garantizada frente a nuevas cargas'
     ],
-    whatsappTopic: 'Reforzamiento Estructural / Ampliación E.060 (Vertical Concretos)'
+    whatsappTopic: 'Reforzamiento Estructural / Ampliación (Vertical Concretos)'
   },
   {
-    code: 'VC-03 · INSUMOS E.060',
-    title: 'Separadores de Concreto y Control Técnico',
-    subtitle: 'Recubrimientos Normativos RNE E.060 · Protección del Acero',
+    code: 'VC-03 · INSUMOS & CALIDAD',
+    title: 'Separadores de Concreto y Control en Obra',
+    subtitle: 'Recubrimientos Normativos · Protección del Acero',
     description:
       'Fabricación y suministro de dados separadores de concreto de alta resistencia (2.0, 2.5, 4.0, 5.0 y 7.5 cm) que aseguran el recubrimiento exacto del acero en zapatas, columnas, vigas y losas.',
     benefits: [
       'Resistencia equivalente al concreto estructural y máxima adherencia',
-      'Medidas normativas exactas: 2.0, 2.5, 4.0, 5.0 y 7.5 cm',
+      'Medidas exactas para cada elemento: 2.0, 2.5, 4.0, 5.0 y 7.5 cm',
       'Abastecimiento directo para obras privadas y contratistas en Tacna'
     ],
-    whatsappTopic: 'Cotización de Dados Separadores de Concreto E.060 (Vertical Concretos)'
+    whatsappTopic: 'Cotización de Dados Separadores de Concreto (Vertical Concretos)'
   }
 ];
 
