@@ -28,8 +28,8 @@ import {
   Menu,
   Building2,
   Users,
-  ShieldCheck,
-  MoveHorizontal
+  MoveHorizontal,
+  MessageCircle
 } from 'lucide-react';
 
 // ============================================================================
@@ -197,14 +197,16 @@ const STUDIO_CONFIG = {
   logoPng: '/logo-vertical-estudio.png',
   countries: ['PE', 'BR', 'ES', 'MX'],
   heroMedia: {
+    // Imagen panorámica inicial de portada mientras cargan y abren los videos
+    initialPoster: '/hero/portada-vertical-02.jpg',
     // 01: Video de la Piscina Infinita (Viviendas de Lujo)
     poolVideoSrc: '/hero/viviendas-lujo-junin.mp4',
-    poolPoster: '/hero/viviendas-lujo-junin-poster.jpg',
-    poolFallback: '/renders/proyecto-1017/A0.jpg',
+    poolPoster: '/hero/portada-vertical-02.jpg',
+    poolFallback: '/renders/proyecto-1042/fachada-dia.jpg',
     // 02: Video Proyecto Cabañas en Junín
     cabinsVideoSrc: '/hero/portada.mp4',
     cabinsSecondarySrc: '/hero/cabanas-junin.mp4',
-    cabinsPoster: '/hero/junin-portada.jpg',
+    cabinsPoster: '/hero/portada-vertical-02.jpg',
     cabinsFallback: '/renders/proyecto-1017/A0.jpg',
     youtubeEmbedId: ''
   },
@@ -1222,6 +1224,7 @@ export default function App() {
 
   // Estados de Secuencia Cinemática y Aclarado Progresivo en Portada ("Menos es Más")
   const [heroStage, setHeroStage] = useState('pool'); // 'pool' (01 · Piscina Infinita) -> 'cabins' (02 · Cabañas Junín)
+  const [heroVideoReady, setHeroVideoReady] = useState(false); // Muestra portada-vertical-02.jpg instantáneamente hasta que el video arranque
   const [heroClarity, setHeroClarity] = useState(0); // 0 -> 100 aclarado progresivo mientras permanece en portada
   const [pureViewMode, setPureViewMode] = useState(false); // Ocultar textos para contemplar la arquitectura limpia
 
@@ -1250,6 +1253,17 @@ export default function App() {
       'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap';
     link.rel = 'stylesheet';
     document.head.appendChild(link);
+
+    // Abrir automáticamente un proyecto si se comparte enlace directo (?proyecto=id)
+    const params = new URLSearchParams(window.location.search);
+    const sharedProjectId = params.get('proyecto');
+    if (sharedProjectId) {
+      const found = PROJECTS_DATA.find((p) => p.id === sharedProjectId);
+      if (found) {
+        setSelectedProject(found);
+        setActiveSlideIndex(0);
+      }
+    }
   }, []);
 
   // Secuencia Cinemática de Portada: 01° Video Piscina Infinita (9.5s) -> 02° Video Cabañas Junín + Aclarado Progresivo
@@ -1570,19 +1584,45 @@ export default function App() {
         onMouseMove={() => setHeroClarity((prev) => Math.min(100, prev + 1.5))}
         className="relative min-h-screen w-full flex flex-col justify-end overflow-hidden border-b border-white/[0.08]"
       >
+        {/* Capa 0 (Apertura Instantánea): Mosaico Panorámico portada-vertical-02.jpg mientras abre el video */}
+        <div
+          className={`absolute inset-0 z-0 transition-opacity duration-1000 ease-out ${
+            !heroVideoReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <img
+            src={STUDIO_CONFIG.heroMedia.initialPoster}
+            alt="Vertical Estudio — Portada Arquitectónica"
+            onError={(e) => {
+              if (
+                STUDIO_CONFIG.heroMedia.poolFallback &&
+                e.currentTarget.src !== STUDIO_CONFIG.heroMedia.poolFallback
+              ) {
+                e.currentTarget.src = STUDIO_CONFIG.heroMedia.poolFallback;
+              }
+            }}
+            className="w-full h-full object-cover transition-transform duration-1000"
+            style={{
+              transform: `scale(${1.03 - (heroClarity / 100) * 0.03})`,
+              filter: `brightness(${0.86 + (heroClarity / 100) * 0.16}) contrast(1.04)`
+            }}
+          />
+        </div>
+
         {/* Capa 1 (01): Video Piscina Infinita — Viviendas de Lujo (/hero/viviendas-lujo-junin.mp4) */}
         <div
           className={`absolute inset-0 z-0 transition-opacity duration-1500 ease-in-out ${
-            heroStage === 'pool' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            heroVideoReady && heroStage === 'pool' ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >
           <video
             src={STUDIO_CONFIG.heroMedia.poolVideoSrc}
-            poster={STUDIO_CONFIG.heroMedia.poolPoster || STUDIO_CONFIG.heroMedia.poolFallback}
+            poster={STUDIO_CONFIG.heroMedia.initialPoster}
             autoPlay
             loop
             muted
             playsInline
+            onPlaying={() => setHeroVideoReady(true)}
             className="w-full h-full object-cover transition-all duration-1000"
             style={{
               transform: `scale(${1.04 - (heroClarity / 100) * 0.04})`,
@@ -1596,7 +1636,9 @@ export default function App() {
         {/* Capa 2 (02): Video Proyecto Cabañas en Junín (/hero/portada.mp4) */}
         <div
           className={`absolute inset-0 z-0 transition-opacity duration-1500 ease-in-out ${
-            heroStage === 'cabins' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            heroVideoReady && heroStage === 'cabins'
+              ? 'opacity-100'
+              : 'opacity-0 pointer-events-none'
           }`}
         >
           {STUDIO_CONFIG.heroMedia.youtubeEmbedId ? (
@@ -1609,11 +1651,12 @@ export default function App() {
           ) : (
             <video
               src={STUDIO_CONFIG.heroMedia.cabinsVideoSrc}
-              poster={STUDIO_CONFIG.heroMedia.cabinsPoster || STUDIO_CONFIG.heroMedia.cabinsFallback}
+              poster={STUDIO_CONFIG.heroMedia.initialPoster}
               autoPlay
               loop
               muted
               playsInline
+              onPlaying={() => setHeroVideoReady(true)}
               onError={(e) => {
                 if (
                   STUDIO_CONFIG.heroMedia.cabinsSecondarySrc &&
@@ -1725,6 +1768,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => {
+                    setHeroVideoReady(true);
                     setHeroStage('pool');
                     setHeroClarity(85);
                   }}
@@ -1739,6 +1783,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => {
+                    setHeroVideoReady(true);
                     setHeroStage('cabins');
                     setHeroClarity(90);
                   }}
@@ -3287,6 +3332,26 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* =====================================================================
+          10. BOTÓN FLOTANTE DE WHATSAPP PERSISTENTE (CONVERSIÓN INMEDIATA)
+         ===================================================================== */}
+      <a
+        href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20visité%20su%20portafolio%20web%20y%20me%20gustaría%20consultar%20por%20un%20proyecto.`}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Contactar por WhatsApp a Vertical Estudio"
+        className="fixed bottom-5 right-5 z-40 group flex items-center gap-3 bg-[#090A0D]/90 hover:bg-[#00479B] backdrop-blur-md border border-[#D4A359]/60 hover:border-[#D4A359] text-white px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.75)] transition-all duration-300"
+      >
+        <span className="relative flex h-2.5 w-2.5">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
+        </span>
+        <MessageCircle className="w-4 h-4 text-[#D4A359] group-hover:text-white transition-colors" />
+        <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] font-bold">
+          WhatsApp Directo
+        </span>
+      </a>
     </div>
   );
 }
