@@ -30,7 +30,6 @@ import {
   Users,
   MoveHorizontal,
   MessageCircle,
-  Boxes,
   Share2,
   Check
 } from 'lucide-react';
@@ -2515,7 +2514,7 @@ export default function App() {
             <a
               href="https://www.youtube.com/@verticalestudio"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-[#00479B] hover:bg-[#E5A93C] text-white hover:text-[#050608] text-[11px] uppercase tracking-[0.22em] font-bold px-6 py-3.5 transition-all self-start md:self-auto"
             >
               <Youtube className="w-4 h-4" />
@@ -2586,7 +2585,7 @@ export default function App() {
                 <a
                   href={currentVideo.youtubeUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="Reproducir en YouTube"
                   className="absolute inset-0 flex items-center justify-center"
                 >
@@ -2626,7 +2625,7 @@ export default function App() {
                 <a
                   href={currentVideo.youtubeUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#E5A93C] hover:bg-white text-[#050608] text-[11px] uppercase tracking-[0.2em] font-bold px-6 py-4 transition-colors"
                 >
                   Ver en YouTube <ExternalLink className="w-3.5 h-3.5" />
@@ -2785,7 +2784,7 @@ export default function App() {
                     line.whatsappTopic
                   )}.`}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-between w-full bg-[#111622] group-hover:bg-[#00479B] border border-white/15 group-hover:border-[#7AA2F7]/50 text-white text-[11px] uppercase tracking-[0.2em] font-bold px-5 py-3.5 transition-all"
                 >
                   <span>Cotizar con Vertical Concretos</span>
@@ -2964,7 +2963,7 @@ export default function App() {
                     <a
                       href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20Vertical%20Estudio,%20quisiera%20conversar%20sobre%20un%20proyecto.`}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="text-sm font-bold text-[#E5A93C] hover:underline mt-0.5 block"
                     >
                       {STUDIO_CONFIG.contact.phoneDisplay}
@@ -3173,7 +3172,7 @@ export default function App() {
                   key={social.name}
                   href={social.url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="group border-r border-b border-white/10 bg-[#080A0F] hover:bg-[#00479B] p-5 flex flex-col justify-between transition-all"
                 >
                   <div>
@@ -3490,7 +3489,7 @@ export default function App() {
                   <a
                     href={selectedProject.externalLink}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-[#00479B] hover:bg-[#0058C2] text-white text-xs uppercase tracking-[0.18em] font-bold px-5 py-3 transition-colors"
                   >
                     <span>{selectedProject.externalLabel}</span>
@@ -3502,7 +3501,7 @@ export default function App() {
                       selectedProject.title
                     )}.`}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="text-xs uppercase tracking-[0.18em] font-bold text-[#E5A93C] hover:underline"
                   >
                     Cotizar proyecto similar →
@@ -3554,7 +3553,7 @@ export default function App() {
       <a
         href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20visité%20su%20portafolio%20web%20y%20me%20gustaría%20consultar%20por%20un%20proyecto.`}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp a Vertical Estudio"
         className="fixed bottom-5 right-5 z-40 group flex items-center gap-3 bg-[#090A0D]/90 hover:bg-[#00479B] backdrop-blur-md border border-[#D4A359]/60 hover:border-[#D4A359] text-white px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.75)] transition-all duration-300"
       >
