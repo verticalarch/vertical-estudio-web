@@ -47,7 +47,6 @@ function VerticalBrandMark({ className = 'w-10 h-10' }) {
   const [processedPngSrc, setProcessedPngSrc] = useState(null);
   const [allFailed, setAllFailed] = useState(false);
 
-  // Si el PNG cargado en public tiene fondo blanco sólido, lo vuelve transparente automáticamente
   const handleImageLoad = (e) => {
     const img = e.currentTarget;
     try {
@@ -59,7 +58,6 @@ function VerticalBrandMark({ className = 'w-10 h-10' }) {
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const data = imageData.data;
 
-      // Verificar si las esquinas son blancas; si es así, remover el fondo blanco
       const topLeftIsWhite = data[0] > 235 && data[1] > 235 && data[2] > 235 && data[3] > 235;
       if (topLeftIsWhite) {
         for (let i = 0; i < data.length; i += 4) {
@@ -101,7 +99,6 @@ function VerticalBrandMark({ className = 'w-10 h-10' }) {
     );
   }
 
-  // Respaldo SVG exacto al logotipo oficial: 2 elementos amarillos y 2 elementos azules sobre fondo 100% transparente
   return (
     <svg
       viewBox="0 0 120 120"
@@ -111,27 +108,21 @@ function VerticalBrandMark({ className = 'w-10 h-10' }) {
       aria-label="Isotipo Vertical Estudio"
     >
       <defs>
-        {/* Recorte exterior redondeado del isotipo */}
         <clipPath id="verticalOuterSquircle">
           <rect x="10" y="10" width="100" height="100" rx="22" />
         </clipPath>
 
-        {/* Máscara que deja transparentes la diagonal izquierda y el trazo de la "A" */}
         <mask id="verticalTransparentCuts">
           <rect x="0" y="0" width="120" height="120" fill="white" />
-          {/* Corte diagonal principal (transparente) */}
           <path d="M40 4H51L24 116H13L40 4Z" fill="black" />
-          {/* Contorno exterior de la "A" (transparente) */}
           <path
             d="M47 73L56 39C58.2 30.8 63.5 26 70.5 26C77.5 26 82.8 30.8 85 39L94 73C95.4 78.2 91.6 83 86.2 83H54.8C49.4 83 45.6 78.2 47 73Z"
             fill="black"
           />
-          {/* Relleno interior izquierdo de la "A" (se vuelve visible en azul) */}
           <path
             d="M59.5 72.5L65.2 46C66.2 41.5 68.5 39 71.2 39C72.6 39 73.8 39.5 74.6 40.5L66.8 72.5H59.5Z"
             fill="white"
           />
-          {/* Relleno interior derecho de la "A" (se vuelve visible en amarillo) */}
           <path
             d="M73.5 72.5L78.4 51.5L83.2 72.5H73.5Z"
             fill="white"
@@ -140,13 +131,9 @@ function VerticalBrandMark({ className = 'w-10 h-10' }) {
       </defs>
 
       <g clipPath="url(#verticalOuterSquircle)" mask="url(#verticalTransparentCuts)">
-        {/* Elemento 1 (Amarillo): Bloque lateral izquierdo */}
         <path d="M0 0H46L19 120H0V0Z" fill="#FFB400" />
-        {/* Elemento 2 (Azul): Bloque principal derecho */}
         <path d="M46 0H120V120H19L46 0Z" fill="#00479B" />
-        {/* Elemento 3 (Azul): Núcleo curvo interior izquierdo de la A */}
         <path d="M56 36H76L68 76H56V36Z" fill="#00479B" />
-        {/* Elemento 4 (Amarillo): Núcleo triangular interior derecho de la A */}
         <path d="M72 46H87V76H70L72 46Z" fill="#FFB400" />
       </g>
     </svg>
@@ -154,7 +141,116 @@ function VerticalBrandMark({ className = 'w-10 h-10' }) {
 }
 
 // ============================================================================
-// LOGOS VECTORIALES DE CLIENTES CORPORATIVOS (PARA SECCIÓN INTERACTIVA)
+// PRELOADER CINEMATOGRÁFICO CON ENSAMBLAJE ESTRUCTURAL (0% -> 100%)
+// ============================================================================
+function ArchitecturalPreloader({ onComplete }) {
+  const [progress, setProgress] = useState(0);
+  const [closing, setClosing] = useState(false);
+
+  useEffect(() => {
+    const start = performance.now();
+    const duration = 1650;
+    let rafId;
+
+    const tick = (now) => {
+      const elapsed = now - start;
+      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+      setProgress(pct);
+
+      if (pct < 100) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setTimeout(() => {
+          setClosing(true);
+          setTimeout(() => {
+            onComplete();
+          }, 550);
+        }, 180);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [onComplete]);
+
+  // Desplazamiento vertical estilo grúa/ensamblaje hasta 0px al llegar al 100%
+  const dropOffset = Math.max(0, (100 - progress) * 0.48);
+
+  return (
+    <div
+      className={`fixed inset-0 z-[100] bg-[#050608] flex flex-col justify-between p-6 sm:p-12 transition-all duration-500 ease-out ${
+        closing ? 'opacity-0 pointer-events-none scale-[1.02]' : 'opacity-100'
+      }`}
+    >
+      {/* Cabecera Técnica */}
+      <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.28em] text-zinc-500 font-mono">
+        <span>VERTICAL ESTUDIO · VERTICAL CONCRETOS</span>
+        <span className="text-[#D4A359]">BIM · ARQ · ESTRUCTURAS</span>
+      </div>
+
+      {/* Centro: Ensamblaje del Isotipo + Línea de Izaje */}
+      <div className="flex flex-col items-center justify-center relative my-auto">
+        {/* Cable / Eje vertical superior estilo grúa */}
+        <div
+          className="w-[1px] bg-gradient-to-b from-transparent via-[#D4A359] to-[#FFB400] transition-all duration-100"
+          style={{ height: `${Math.max(18, 64 - progress * 0.45)}px` }}
+        />
+
+        {/* Isotipo descendente */}
+        <div
+          className="transition-transform duration-75 ease-out"
+          style={{ transform: `translateY(-${dropOffset}px)` }}
+        >
+          <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_0_35px_rgba(0,71,155,0.45)]" />
+        </div>
+
+        {/* Base estructural de apoyo */}
+        <div className="w-36 sm:w-48 h-[1px] bg-white/15 mt-4 relative overflow-hidden">
+          <div
+            className="h-full bg-gradient-to-r from-[#00479B] via-[#7AA2F7] to-[#FFB400] transition-all duration-75"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        <div
+          className="mt-5 text-center transition-opacity duration-300"
+          style={{ opacity: progress > 25 ? 1 : 0.35 }}
+        >
+          <p
+            className="text-lg sm:text-2xl font-bold uppercase tracking-[0.38em] text-white"
+            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+          >
+            VERTICAL ESTUDIO
+          </p>
+          <p className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] mt-1.5">
+            {progress < 40
+              ? 'Cargando Modelo BIM...'
+              : progress < 80
+              ? 'Verificando Seguridad Estructural...'
+              : 'Preparando Portafolio 3D...'}
+          </p>
+        </div>
+      </div>
+
+      {/* Pie: Contador Gigante 000 -> 100% */}
+      <div className="flex items-end justify-between border-t border-white/10 pt-5">
+        <div className="text-[10px] uppercase tracking-[0.24em] text-zinc-400">
+          Tacna · Lima · PE · BR · ES · MX · EE.UU.
+        </div>
+        <div
+          className="text-5xl sm:text-7xl font-bold tracking-tighter text-white leading-none font-mono"
+          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+        >
+          {String(progress).padStart(3, '0')}
+          <span className="text-xl sm:text-2xl text-[#FFB400] ml-1">%</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// LOGOS VECTORIALES DE CLIENTES CORPORATIVOS
 // ============================================================================
 function BellaVistaLogo({ className = 'w-14 h-14' }) {
   return (
@@ -165,19 +261,16 @@ function BellaVistaLogo({ className = 'w-14 h-14' }) {
       className={className}
       aria-label="Logo Bella Vista Inmobiliaria"
     >
-      {/* Torres corporativas en azul degradado */}
       <path d="M40 24L56 14V66H40V24Z" fill="#0B5FA5" stroke="#E2E8F0" strokeWidth="1.5" />
       <path d="M56 14L65 20V66H56V14Z" fill="#38BDF8" stroke="#E2E8F0" strokeWidth="1.2" />
       <path d="M67 22L78 16V68H67V22Z" fill="#0284C7" stroke="#E2E8F0" strokeWidth="1.5" />
       <path d="M80 28L89 24V70H80V28Z" fill="#0369A1" stroke="#E2E8F0" strokeWidth="1.2" />
-      {/* Tres viviendas residenciales frontales */}
       <path d="M24 66L43 52L62 66H24Z" fill="#0284C7" stroke="#FFFFFF" strokeWidth="1.5" />
       <rect x="28" y="66" width="30" height="16" fill="#E2E8F0" />
       <path d="M58 66L77 52L96 66H58Z" fill="#0284C7" stroke="#FFFFFF" strokeWidth="1.5" />
       <rect x="62" y="66" width="30" height="16" fill="#E2E8F0" />
       <path d="M38 78L60 63L82 78H38Z" fill="#0EA5E9" stroke="#FFFFFF" strokeWidth="1.5" />
       <rect x="44" y="78" width="32" height="12" fill="#F8FAFC" />
-      {/* Swoosh envolvente azul y plata */}
       <path
         d="M28 42C10 66 18 98 54 102C82 105 104 86 112 56C98 82 76 94 50 91C26 88 18 68 28 42Z"
         fill="#0284C7"
@@ -199,13 +292,10 @@ const STUDIO_CONFIG = {
   logoPng: '/logo-vertical-estudio.png',
   countries: ['PE', 'BR', 'ES', 'MX'],
   heroMedia: {
-    // Imagen panorámica inicial de portada mientras cargan y abren los videos
     initialPoster: '/hero/portada-vertical-02.jpg',
-    // 01: Video de la Piscina Infinita (Viviendas de Lujo)
     poolVideoSrc: '/hero/viviendas-lujo-junin.mp4',
     poolPoster: '/hero/portada-vertical-02.jpg',
     poolFallback: '/renders/proyecto-1042/fachada-dia.jpg',
-    // 02: Video Proyecto Cabañas en Junín
     cabinsVideoSrc: '/hero/portada.mp4',
     cabinsSecondarySrc: '/hero/cabanas-junin.mp4',
     cabinsPoster: '/hero/portada-vertical-02.jpg',
@@ -944,6 +1034,343 @@ const PROJECTS_DATA = [
   return numB - numA;
 });
 
+// ============================================================================
+// DATOS PARA EXPLORADOR INTERACTIVO DE NIVELES Y PLANTAS BIM (ESTILO DUBAI)
+// ============================================================================
+const INTERACTIVE_EXPLORER_PROJECTS = [
+  {
+    id: 'bellavista-1044',
+    projectId: 'proyecto-1044-bellavista',
+    code: '1044 · MULTIFAMILIAR & COMERCIO',
+    title: 'MULTIFAMILIAR BELLAVISTA',
+    subtitle: 'Condominio Litoral III · Av. Litoral, Tacna',
+    renderImage: '/renders/proyecto-1044/2.jpg',
+    fallbackImage: '/renders/proyecto-1044/1.jpg',
+    levels: [
+      {
+        code: 'LEVEL 05',
+        label: 'Azotea Social & Lounge',
+        elevation: 'NPT +12.35 m',
+        area: '142.00 m²',
+        bannerTop: '11%',
+        bannerHeight: '14%',
+        summary:
+          'Terraza social panorámica con pérgola de acero y madera natural, fogatero central, zona de parrilla BBQ, lavanderías y depósitos independientes.',
+        zones: [
+          {
+            id: 'z-bbq',
+            name: 'Terraza Lounge & Fogatero',
+            area: '78.50 m²',
+            color: '#D4A359',
+            x: '18%',
+            y: '12%',
+            w: '36%',
+            h: '12%'
+          },
+          {
+            id: 'z-serv',
+            name: 'Lavanderías & Depósitos',
+            area: '63.50 m²',
+            color: '#4F9CF9',
+            x: '56%',
+            y: '12%',
+            w: '26%',
+            h: '12%'
+          }
+        ]
+      },
+      {
+        code: 'LEVEL 02–04',
+        label: 'Pisos Tipo · 6 Departamentos',
+        elevation: 'NPT +3.95 / +6.75 / +9.55 m',
+        area: '168.50 m² / piso',
+        bannerTop: '26%',
+        bannerHeight: '36%',
+        summary:
+          'Tres niveles residenciales con 2 departamentos por piso (6 unidades en total) resueltos en Tipologías I y II de 2 dormitorios, sala-comedor iluminada y balcones en vidrio templado.',
+        zones: [
+          {
+            id: 'z-tipo1',
+            name: 'Departamento Tipología I (2 Dorm + Balcón)',
+            area: '84.20 m²',
+            color: '#4F9CF9',
+            x: '16%',
+            y: '27%',
+            w: '32%',
+            h: '34%'
+          },
+          {
+            id: 'z-tipo2',
+            name: 'Departamento Tipología II (2 Dorm + Balcón)',
+            area: '84.30 m²',
+            color: '#34D399',
+            x: '52%',
+            y: '27%',
+            w: '32%',
+            h: '34%'
+          }
+        ]
+      },
+      {
+        code: 'LEVEL 01',
+        label: 'Basamento Comercial & Estacionamiento',
+        elevation: 'NPT +0.15 m',
+        area: '175.00 m²',
+        bannerTop: '63%',
+        bannerHeight: '22%',
+        summary:
+          'Primer nivel articulado en esquina con 2 locales comerciales independientes de alta exposición hacia Av. Litoral, hall de ingreso residencial y estacionamiento doble cubierto.',
+        zones: [
+          {
+            id: 'z-loc1',
+            name: 'Locales Comerciales 01 & 02',
+            area: '56.17 m²',
+            color: '#D4A359',
+            x: '16%',
+            y: '64%',
+            w: '35%',
+            h: '20%'
+          },
+          {
+            id: 'z-park',
+            name: 'Estacionamiento Doble & Hall',
+            area: '68.40 m²',
+            color: '#4F9CF9',
+            x: '53%',
+            y: '64%',
+            w: '31%',
+            h: '20%'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'castillo-1016',
+    projectId: 'proyecto-1016-casa-castillo',
+    code: '1016 · RESIDENCIAL DE AUTOR',
+    title: 'CASA CASTILLO',
+    subtitle: 'Vivienda Unifamiliar 2 Niveles + Doble Altura · Tacna',
+    renderImage: '/renders/proyecto-1016/B1.jpg',
+    fallbackImage: '/renders/proyecto-1016/B2.jpg',
+    levels: [
+      {
+        code: 'LEVEL 02',
+        label: 'Segundo Nivel · Zona Íntima & Balcones',
+        elevation: 'NPT +3.20 m',
+        area: '142.00 m²',
+        bannerTop: '34%',
+        bannerHeight: '22%',
+        summary:
+          'Dormitorio principal con walk-in closet y baño privado, dormitorio secundario de gran formato, estudio independiente, hall puente sobre doble altura y balcones con baranda de vidrio templado.',
+        zones: [
+          {
+            id: 'c-master',
+            name: 'Suite Principal + Walk-in Closet + Balcón 01',
+            area: '44.50 m²',
+            color: '#D4A359',
+            x: '22%',
+            y: '35%',
+            w: '28%',
+            h: '20%'
+          },
+          {
+            id: 'c-hab',
+            name: 'Dormitorio 04 + Estudio + Hall Puente',
+            area: '52.80 m²',
+            color: '#4F9CF9',
+            x: '52%',
+            y: '35%',
+            w: '34%',
+            h: '20%'
+          }
+        ]
+      },
+      {
+        code: 'LEVEL 01',
+        label: 'Primer Nivel · Doble Altura & Patio Comedor',
+        elevation: 'NPT +0.15 m',
+        area: '168.00 m²',
+        bannerTop: '57%',
+        bannerHeight: '21%',
+        summary:
+          'Basamento en acabado verde mate con columna de concreto caravista en el ingreso, sala en doble altura con cobertura translúcida, cocina con isla, patio-comedor interior y 2 dormitorios en planta baja.',
+        zones: [
+          {
+            id: 'c-social',
+            name: 'Sala Doble Altura + Cocina Isla + Patio Comedor',
+            area: '65.40 m²',
+            color: '#34D399',
+            x: '22%',
+            y: '58%',
+            w: '34%',
+            h: '19%'
+          },
+          {
+            id: 'c-priv1',
+            name: '2 Dormitorios Primer Piso + Estacionamiento',
+            area: '58.20 m²',
+            color: '#D4A359',
+            x: '58%',
+            y: '58%',
+            w: '28%',
+            h: '19%'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'jlhouse-1005',
+    projectId: 'proyecto-1005-jl-house',
+    code: '1005 · RESIDENCIAL CONTEMPORÁNEA',
+    title: 'JL HOUSE',
+    subtitle: 'Asoc. Viv. Sol Naciente · Viñani, Tacna',
+    renderImage: '/renders/proyecto-1005/A1.jpg',
+    fallbackImage: '/renders/proyecto-1005/A2.jpg',
+    levels: [
+      {
+        code: 'LEVEL 03',
+        label: 'Azotea · Terraza Social & Servicios',
+        elevation: 'NPT +6.05 m',
+        area: '52.02 m²',
+        bannerTop: '22%',
+        bannerHeight: '11%',
+        summary:
+          'Terraza social abierta de 27.40 m² con parapetos minimalistas, área de tendal ventilado y lavandería techada.',
+        zones: [
+          {
+            id: 'jl-ter',
+            name: 'Terraza Social Abierta',
+            area: '27.40 m²',
+            color: '#D4A359',
+            x: '22%',
+            y: '23%',
+            w: '34%',
+            h: '9%'
+          },
+          {
+            id: 'jl-lav',
+            name: 'Tendal & Lavandería Techada',
+            area: '24.62 m²',
+            color: '#4F9CF9',
+            x: '58%',
+            y: '23%',
+            w: '26%',
+            h: '9%'
+          }
+        ]
+      },
+      {
+        code: 'LEVEL 02',
+        label: 'Segundo Nivel · Dormitorios & Estar TV',
+        elevation: 'NPT +3.15 m',
+        area: '98.50 m²',
+        bannerTop: '34%',
+        bannerHeight: '18%',
+        summary:
+          'Volumen en microcemento terracota y concreto expuesto con dormitorio principal P.3 + balcón 03, dormitorio 2 + balcón 02, estar TV y vacío sobre sala de doble altura.',
+        zones: [
+          {
+            id: 'jl-d3',
+            name: 'Dormitorio Principal P.3 + Balcón 03',
+            area: '24.80 m²',
+            color: '#D4A359',
+            x: '44%',
+            y: '35%',
+            w: '38%',
+            h: '16%'
+          },
+          {
+            id: 'jl-d2',
+            name: 'Dormitorio 02 + Estar TV + Vacío Sala',
+            area: '36.40 m²',
+            color: '#4F9CF9',
+            x: '18%',
+            y: '35%',
+            w: '24%',
+            h: '16%'
+          }
+        ]
+      },
+      {
+        code: 'LEVEL 01',
+        label: 'Primer Nivel · Doble Altura & 4 Cocheras',
+        elevation: 'NPT +0.15 m',
+        area: '148.00 m²',
+        bannerTop: '53%',
+        bannerHeight: '20%',
+        summary:
+          'Sala en doble altura, comedor-cocina integrada hacia patio posterior ajardinado, dormitorio en primer nivel y amplio estacionamiento frontal para 4 vehículos (61.46 m²).',
+        zones: [
+          {
+            id: 'jl-sala',
+            name: 'Sala Doble Altura + Comedor + Cocina + Patio',
+            area: '68.90 m²',
+            color: '#34D399',
+            x: '48%',
+            y: '54%',
+            w: '36%',
+            h: '18%'
+          },
+          {
+            id: 'jl-park',
+            name: 'Acceso Peatonal + Estacionamiento (4 Autos)',
+            area: '80.84 m²',
+            color: '#D4A359',
+            x: '16%',
+            y: '54%',
+            w: '30%',
+            h: '18%'
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// ============================================================================
+// DATOS DEL COMPARADOR INTERACTIVO ANTES / DESPUÉS (ESTILO VIGA)
+// ============================================================================
+const BEFORE_AFTER_COMPARISONS = [
+  {
+    id: 'casa-roca-bim-obra',
+    code: 'CASO 01 · MODELO ESTRUCTURAL & BIM vs. OBRA TERMINADA',
+    title: 'CASA ROCA 60 · Arquitectura & Estructura',
+    subtitle: 'De la sección estructural y jardín escalonado BIM a la fachada entregada en Calle Intiorko',
+    beforeImage: '/renders/proyecto-1029/INT 02.jpg',
+    beforeFallback: '/renders/proyecto-1029/A5.jpg',
+    beforeTag: 'ANTES · SECCIÓN ESTRUCTURAL & BIM',
+    afterImage: '/renders/proyecto-1029/A5.jpg',
+    afterFallback: '/renders/proyecto-1029/INT 02.jpg',
+    afterTag: 'DESPUÉS · OBRA ENTREGADA'
+  },
+  {
+    id: 'casa-410-concreto',
+    code: 'CASO 02 · CONCRETO EXPUESTO & MEDIOS NIVELES',
+    title: 'CASA 410 · Interior Estructural vs. Fachada Curva',
+    subtitle: 'Losas de concreto armado visto en medios niveles y envolvente arquitectónica en madera',
+    beforeImage: '/renders/proyecto-957/IN 10.jpg',
+    beforeFallback: '/renders/proyecto-957/03.jpg_2K_20260917125138.jpeg',
+    beforeTag: 'ESTRUCTURA · LOSAS DE CONCRETO VISTO',
+    afterImage: '/renders/proyecto-957/03.jpg_2K_20260917125138.jpeg',
+    afterFallback: '/renders/proyecto-957/IN 10.jpg',
+    afterTag: 'ACABADO · FACHADA ESCULTÓRICA'
+  },
+  {
+    id: 'nave-moon-light-comp',
+    code: 'CASO 03 · NAVE INDUSTRIAL DE LUZ LIBRE (15×45M)',
+    title: 'MOON LIGHT · Estructura Metálica Interior vs. Exterior',
+    subtitle: 'Cobertura parabólica de luz libre, losa industrial y cerramiento térmico Termomuro 50 mm',
+    beforeImage: '/renders/proyecto-1043/interior-mezzanine.jpg',
+    beforeFallback: '/renders/proyecto-1043/fachada-perspectiva.jpg',
+    beforeTag: 'INTERIOR · COBERTURA & LOSA INDUSTRIAL',
+    afterImage: '/renders/proyecto-1043/fachada-perspectiva.jpg',
+    afterFallback: '/renders/proyecto-1043/interior-mezzanine.jpg',
+    afterTag: 'EXTERIOR · NAVE EN EJECUCIÓN'
+  }
+];
+
 const YOUTUBE_SHOWCASE = [
   {
     id: 'recorrido-3d',
@@ -1028,7 +1455,7 @@ const VERTICAL_CONCRETOS_LINES = [
       'Ejecución directa de cimentaciones, zapatas, placas, columnas, vigas y losas aligeradas o macizas para viviendas, edificios multifamiliares y naves industriales con control de dosificación, vibrado y curado.',
     benefits: [
       'Control de resistencia y calidad del concreto certificado en obra',
-      'Supervisión técnica permanente en campo (Tacna y sur del Perú)',
+      'Supervisión técnica permanente en campo (Tacna, Lima y sur del Perú)',
       'Acabados arquitectónicos en concreto caravista y losas industriales'
     ],
     whatsappTopic: 'Construcción y Casco Estructural (Vertical Concretos)'
@@ -1038,10 +1465,10 @@ const VERTICAL_CONCRETOS_LINES = [
     title: 'Reforzamiento Estructural y Ampliaciones',
     subtitle: 'Evaluación Sísmica · Encamisado · Nuevos Pisos',
     description:
-      'Diagnóstico técnico y reforzamiento sismorresistente para ampliar niveles con total seguridad, anclajes estructurales o rehabilitar elementos afectados por corrosión y humedad.',
+      'Diagnóstico técnico y reforzamiento sismorresistente para rescatar obras mal ejecutadas, ampliar niveles con total seguridad, realizar anclajes estructurales o rehabilitar elementos afectados.',
     benefits: [
-      'Evaluación estructural en campo para ampliaciones y licencias',
-      'Encamisado de columnas, vigas y refuerzo de cimentaciones',
+      'Evaluación estructural en campo para ampliaciones y edificios existentes',
+      'Encamisado de columnas robustas, vigas y refuerzo de cimentaciones',
       'Seguridad sísmica garantizada frente a nuevas cargas'
     ],
     whatsappTopic: 'Reforzamiento Estructural / Ampliación (Vertical Concretos)'
@@ -1055,7 +1482,7 @@ const VERTICAL_CONCRETOS_LINES = [
     benefits: [
       'Resistencia equivalente al concreto estructural y máxima adherencia',
       'Medidas exactas para cada elemento: 2.0, 2.5, 4.0, 5.0 y 7.5 cm',
-      'Abastecimiento directo para obras privadas y contratistas en Tacna'
+      'Abastecimiento directo para obras privadas y contratistas'
     ],
     whatsappTopic: 'Cotización de Dados Separadores de Concreto (Vertical Concretos)'
   }
@@ -1105,11 +1532,11 @@ const CORPORATE_CLIENTS = [
     name: 'Vertical Concretos & Obras',
     sector: 'Ingeniería Estructural & Seguridad Sísmica',
     projectRef: 'Supervisión en Campo, Reforzamiento Estructural y Control de Calidad',
-    location: 'Tacna · Moquegua · Ilo',
+    location: 'Tacna · Lima · Moquegua · Ilo',
     monogram: 'VC',
     accent: '#D4A359',
     summary:
-      'División especializada en ejecución de concreto armado, reforzamiento de viviendas y suministro de insumos que garantizan la durabilidad y seguridad de cada estructura.'
+      'División especializada en ejecución de concreto armado, reforzamiento de viviendas y edificios y suministro de insumos que garantizan la durabilidad y seguridad de cada estructura.'
   },
   {
     id: 'global-bim',
@@ -1207,7 +1634,6 @@ const STUDIO_METRICS = [
   }
 ];
 
-// Componente de Contador Animado al entrar en pantalla
 function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
   const [count, setCount] = useState(0);
 
@@ -1220,7 +1646,6 @@ function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
     const step = (currentTime) => {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Ease-out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(Math.round(eased * target));
       if (progress < 1) {
@@ -1242,17 +1667,29 @@ function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
 }
 
 export default function App() {
+  const [showPreloader, setShowPreloader] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
 
-  // Estados de Portafolio estilo ZHA (Vista Paneo Horizontal vs Índice Archivo ZHA)
-  const [viewMode, setViewMode] = useState('grid'); // 'grid' (Paneo Horizontal) | 'index'
+  // Estados de Portafolio estilo ZHA
+  const [viewMode, setViewMode] = useState('grid');
   const [hoveredProjectIndex, setHoveredProjectIndex] = useState(0);
   const [activeFilter, setActiveFilter] = useState('Todos');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCorporateClientIndex, setActiveCorporateClientIndex] = useState(0);
   const [missingClientLogos, setMissingClientLogos] = useState({});
+
+  // Estados del Explorador Interactivo de Niveles y Plantas BIM
+  const [explorerProjIdx, setExplorerProjIdx] = useState(0);
+  const [explorerLevelIdx, setExplorerLevelIdx] = useState(0);
+  const [hoveredZoneId, setHoveredZoneId] = useState(null);
+
+  // Estados del Comparador Interactivo Antes / Después (Estilo VIGA)
+  const [activeComparisonIdx, setActiveComparisonIdx] = useState(0);
+  const [sliderPosition, setSliderPosition] = useState(50);
+  const [isSlidingBeforeAfter, setIsSlidingBeforeAfter] = useState(false);
+  const comparisonBoxRef = useRef(null);
 
   // Refs y estados para Paneo Horizontal Interactivo
   const horizontalTrackRef = useRef(null);
@@ -1266,11 +1703,11 @@ export default function App() {
   const metricsRef = useRef(null);
   const [metricsVisible, setMetricsVisible] = useState(false);
 
-  // Estados de Secuencia Cinemática y Aclarado Progresivo en Portada ("Menos es Más")
-  const [heroStage, setHeroStage] = useState('pool'); // 'pool' (01 · Piscina Infinita) -> 'cabins' (02 · Cabañas Junín)
-  const [heroVideoReady, setHeroVideoReady] = useState(false); // Muestra portada-vertical-02.jpg instantáneamente hasta que el video arranque
-  const [heroClarity, setHeroClarity] = useState(0); // 0 -> 100 aclarado progresivo mientras permanece en portada
-  const [pureViewMode, setPureViewMode] = useState(false); // Ocultar textos para contemplar la arquitectura limpia
+  // Estados de Secuencia Cinemática y Aclarado Progresivo en Portada
+  const [heroStage, setHeroStage] = useState('pool');
+  const [heroVideoReady, setHeroVideoReady] = useState(false);
+  const [heroClarity, setHeroClarity] = useState(0);
+  const [pureViewMode, setPureViewMode] = useState(false);
 
   // Estados de Modal de Proyecto y Lightbox
   const [selectedProject, setSelectedProject] = useState(null);
@@ -1291,7 +1728,7 @@ export default function App() {
   });
   const [formSent, setFormSent] = useState(false);
 
-  // Cargar tipografía geométrica vanguardista estilo ZHA (Space Grotesk + Plus Jakarta Sans)
+  // Cargar tipografía geométrica vanguardista estilo ZHA
   useEffect(() => {
     const link = document.createElement('link');
     link.href =
@@ -1299,7 +1736,6 @@ export default function App() {
     link.rel = 'stylesheet';
     document.head.appendChild(link);
 
-    // Abrir automáticamente un proyecto si se comparte enlace directo (?proyecto=id)
     const params = new URLSearchParams(window.location.search);
     const sharedProjectId = params.get('proyecto');
     if (sharedProjectId) {
@@ -1307,11 +1743,12 @@ export default function App() {
       if (found) {
         setSelectedProject(found);
         setActiveSlideIndex(0);
+        setShowPreloader(false);
       }
     }
   }, []);
 
-  // Secuencia Cinemática de Portada: 01° Video Piscina Infinita (9.5s) -> 02° Video Cabañas Junín + Aclarado Progresivo
+  // Secuencia Cinemática de Portada
   useEffect(() => {
     const switchTimer = setTimeout(() => {
       setHeroStage('cabins');
@@ -1327,7 +1764,7 @@ export default function App() {
     };
   }, []);
 
-  // Detectar scroll para barra minimalista transparente -> sólida estilo ZHA y sección activa
+  // Detectar scroll para barra minimalista transparente -> sólida
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
@@ -1335,6 +1772,7 @@ export default function App() {
       const sectionIds = [
         'inicio',
         'proyectos',
+        'explorador-bim',
         'clientes-metricas',
         'cine-bim',
         'metodologia',
@@ -1357,7 +1795,7 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Observer para activar el conteo animado cuando el usuario baja a la sección de clientes y métricas
+  // Observer para activar el conteo animado
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -1373,7 +1811,36 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Actualizar progreso del paneo horizontal
+  // Manejadores para Comparador Interactivo Antes / Después
+  const updateComparisonSliderFromClientX = (clientX) => {
+    const box = comparisonBoxRef.current;
+    if (!box) return;
+    const rect = box.getBoundingClientRect();
+    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+    const pct = Math.round((x / rect.width) * 1000) / 10;
+    setSliderPosition(pct);
+  };
+
+  useEffect(() => {
+    if (!isSlidingBeforeAfter) return;
+    const onMove = (e) => {
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      updateComparisonSliderFromClientX(clientX);
+    };
+    const onUp = () => setIsSlidingBeforeAfter(false);
+
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    window.addEventListener('touchmove', onMove, { passive: true });
+    window.addEventListener('touchend', onUp);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('touchend', onUp);
+    };
+  }, [isSlidingBeforeAfter]);
+
   const updatePanProgress = () => {
     const el = horizontalTrackRef.current;
     if (!el) return;
@@ -1385,7 +1852,6 @@ export default function App() {
     setPanProgress(Math.min(100, Math.max(0, (el.scrollLeft / maxScroll) * 100)));
   };
 
-  // Manejadores de arrastre horizontal con ratón (Drag-to-Pan)
   const handlePanMouseDown = (e) => {
     const el = horizontalTrackRef.current;
     if (!el) return;
@@ -1418,7 +1884,6 @@ export default function App() {
     el.scrollBy({ left: offset, behavior: 'smooth' });
   };
 
-  // Teclado para navegar slides dentro del modal
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (!selectedProject || lightboxImage) return;
@@ -1475,6 +1940,14 @@ export default function App() {
   const currentVideo = YOUTUBE_SHOWCASE[activeVideoIndex];
   const previewProject = filteredProjects[hoveredProjectIndex] || filteredProjects[0];
 
+  const currentExplorerProj =
+    INTERACTIVE_EXPLORER_PROJECTS[explorerProjIdx] || INTERACTIVE_EXPLORER_PROJECTS[0];
+  const currentExplorerLevel =
+    currentExplorerProj.levels[explorerLevelIdx] || currentExplorerProj.levels[0];
+
+  const currentComparison =
+    BEFORE_AFTER_COMPARISONS[activeComparisonIdx] || BEFORE_AFTER_COMPARISONS[0];
+
   const openProjectModal = (project) => {
     setSelectedProject(project);
     setActiveSlideIndex(0);
@@ -1484,7 +1957,7 @@ export default function App() {
       url.searchParams.set('proyecto', project.id);
       window.history.replaceState({}, '', url.toString());
     } catch {
-      // Ignorar en entornos embebidos sin historial editable
+      // Ignorar en entornos embebidos
     }
   };
 
@@ -1558,6 +2031,9 @@ export default function App() {
       className="min-h-screen bg-[#090A0D] text-[#EAECEF] selection:bg-[#1E4B8F] selection:text-white overflow-x-hidden"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
+      {/* PRELOADER CINEMATOGRÁFICO (0% -> 100%) */}
+      {showPreloader && <ArchitecturalPreloader onComplete={() => setShowPreloader(false)} />}
+
       {/* =====================================================================
           1. BARRA DE NAVEGACIÓN MINIMALISTA (TIPOGRAFÍA LIMPIA ESTILO ZHA)
          ===================================================================== */}
@@ -1569,7 +2045,6 @@ export default function App() {
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex items-center justify-between gap-4">
-          {/* Identidad Tipográfica Limpia (Sin logo repetido arriba) */}
           <button
             onClick={() => scrollToSection('inicio')}
             className="text-left group cursor-pointer"
@@ -1593,10 +2068,10 @@ export default function App() {
             </div>
           </button>
 
-          {/* Navegación Desktop */}
-          <nav className="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.22em]">
+          <nav className="hidden lg:flex items-center gap-6 text-[11px] uppercase tracking-[0.2em]">
             {[
               { id: 'proyectos', label: 'Obras' },
+              { id: 'explorador-bim', label: 'Niveles BIM' },
               { id: 'clientes-metricas', label: 'Clientes' },
               { id: 'cine-bim', label: 'Cine BIM' },
               { id: 'metodologia', label: 'Metodología' },
@@ -1623,7 +2098,6 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Botón Menú Móvil */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Abrir menú"
@@ -1633,17 +2107,17 @@ export default function App() {
           </button>
         </div>
 
-        {/* Menú Desplegable Móvil */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-[#090A0D]/98 border-b border-white/15 px-6 py-6 space-y-4">
             {[
               { id: 'proyectos', label: '01 · Obras & Proyectos' },
-              { id: 'clientes-metricas', label: '02 · Clientes & Trayectoria' },
-              { id: 'cine-bim', label: '03 · Cine & Recorridos BIM' },
-              { id: 'metodologia', label: '04 · Metodología' },
-              { id: 'vertical-concretos', label: '05 · Vertical Concretos' },
-              { id: 'quienes-somos', label: '06 · Quiénes Somos' },
-              { id: 'contacto', label: '07 · Cotizar Proyecto' }
+              { id: 'explorador-bim', label: '02 · Explorador Interactivo Niveles BIM' },
+              { id: 'clientes-metricas', label: '03 · Clientes & Trayectoria' },
+              { id: 'cine-bim', label: '04 · Cine & Recorridos BIM' },
+              { id: 'metodologia', label: '05 · Metodología' },
+              { id: 'vertical-concretos', label: '06 · Vertical Concretos & Antes/Después' },
+              { id: 'quienes-somos', label: '07 · Quiénes Somos' },
+              { id: 'contacto', label: '08 · Cotizar Proyecto' }
             ].map((item) => (
               <button
                 key={item.id}
@@ -1665,7 +2139,7 @@ export default function App() {
         onMouseMove={() => setHeroClarity((prev) => Math.min(100, prev + 1.5))}
         className="relative min-h-screen w-full flex flex-col justify-end overflow-hidden border-b border-white/[0.08]"
       >
-        {/* Capa 0 (Apertura Instantánea): Mosaico Panorámico portada-vertical-02.jpg mientras abre el video */}
+        {/* Capa 0: Mosaico Panorámico portada-vertical-02.jpg mientras abre el video */}
         <div
           className={`absolute inset-0 z-0 transition-opacity duration-1000 ease-out ${
             !heroVideoReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
@@ -1690,7 +2164,7 @@ export default function App() {
           />
         </div>
 
-        {/* Capa 1 (01): Video Piscina Infinita — Viviendas de Lujo (/hero/viviendas-lujo-junin.mp4) */}
+        {/* Capa 1 (01): Video Piscina Infinita — Viviendas de Lujo */}
         <div
           className={`absolute inset-0 z-0 transition-opacity duration-1500 ease-in-out ${
             heroVideoReady && heroStage === 'pool' ? 'opacity-100' : 'opacity-0 pointer-events-none'
@@ -1714,7 +2188,7 @@ export default function App() {
           />
         </div>
 
-        {/* Capa 2 (02): Video Proyecto Cabañas en Junín (/hero/portada.mp4) */}
+        {/* Capa 2 (02): Video Proyecto Cabañas en Junín */}
         <div
           className={`absolute inset-0 z-0 transition-opacity duration-1500 ease-in-out ${
             heroVideoReady && heroStage === 'cabins'
@@ -1775,7 +2249,7 @@ export default function App() {
           </span>
         </div>
 
-        {/* Viñeta Dinámica: Se aclara suavemente mientras el visitante permanece en portada */}
+        {/* Viñeta Dinámica */}
         <div
           className="absolute inset-0 z-[1] pointer-events-none transition-opacity duration-700"
           style={{
@@ -1793,7 +2267,7 @@ export default function App() {
           }}
         />
 
-        {/* Contenido Tipográfico Minimalista ("Menos es Más") */}
+        {/* Contenido Tipográfico Minimalista */}
         <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 pt-36 pb-10 sm:pb-14">
           <div
             className={`transition-all duration-700 ${
@@ -1818,11 +2292,10 @@ export default function App() {
             </h1>
 
             <p className="text-xs sm:text-sm text-zinc-200/90 font-light tracking-wide max-w-xl mt-4 drop-shadow">
-              Diseño de autor, ingeniería BIM y ejecución de obra en Tacna, sur del Perú y proyectos internacionales.
+              Viviendas únicas de lujo, ingeniería BIM y reforzamiento estructural de alta precisión en Tacna, Lima y proyectos internacionales.
             </p>
           </div>
 
-          {/* Barra Inferior Limpia: Acciones + Selector Escena Lujo / Junín + Vista Pura */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mt-8 pt-6 border-t border-white/15">
             <div
               className={`flex flex-wrap items-center gap-3.5 transition-opacity duration-500 ${
@@ -1836,14 +2309,13 @@ export default function App() {
                 Obras <ArrowDown className="w-3.5 h-3.5 text-[#D4A359]" />
               </button>
               <button
-                onClick={() => scrollToSection('contacto')}
+                onClick={() => scrollToSection('explorador-bim')}
                 className="inline-flex items-center gap-2 bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/25 hover:border-[#D4A359] text-white hover:text-[#D4A359] text-[11px] uppercase tracking-[0.22em] px-6 py-3.5 transition-all cursor-pointer"
               >
-                Cotizar
+                Niveles BIM
               </button>
             </div>
 
-            {/* Controles Cinemáticos Minimalistas (01 Piscina · 02 Cabañas Junín · Vista Pura) */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center bg-[#090A0D]/75 backdrop-blur-md border border-white/15 p-1">
                 <button
@@ -1897,7 +2369,6 @@ export default function App() {
          ===================================================================== */}
       <section id="proyectos" className="py-24 sm:py-32 border-b border-white/[0.08]">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-          {/* Cabecera Editorial */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-10 border-b border-white/[0.08]">
             <div>
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#7AA2F7] font-bold block mb-3">
@@ -1911,9 +2382,7 @@ export default function App() {
               </h2>
             </div>
 
-            {/* Barra de herramientas: Buscador + Filtros + Selector Vista ZHA */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              {/* Buscador */}
               <div className="relative">
                 <Search className="w-4 h-4 text-[#D4A359] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -1933,7 +2402,6 @@ export default function App() {
                 )}
               </div>
 
-              {/* Filtros */}
               <div className="flex flex-wrap items-center gap-1.5">
                 {filterCategories.map((category) => (
                   <button
@@ -1950,7 +2418,6 @@ export default function App() {
                 ))}
               </div>
 
-              {/* Selector de Vista: Paneo Horizontal vs Índice ZHA */}
               <div className="flex items-center border border-white/15 bg-[#111318] self-start sm:self-auto">
                 <button
                   onClick={() => setViewMode('grid')}
@@ -1979,7 +2446,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* MODO A: CARRUSEL DE PANEO HORIZONTAL INTERACTIVO */}
         {filteredProjects.length === 0 ? (
           <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
             <div className="border border-white/10 bg-[#111318] p-14 text-center space-y-4">
@@ -2002,7 +2468,6 @@ export default function App() {
           </div>
         ) : viewMode === 'grid' ? (
           <div className="relative">
-            {/* Barra de control superior del Paneo Horizontal */}
             <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mb-6 flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-zinc-400">
                 <MoveHorizontal className="w-4 h-4 text-[#D4A359]" />
@@ -2027,7 +2492,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Pista Horizontal con Arrastre (Drag-to-Pan) y Snap Suave */}
             <div
               ref={horizontalTrackRef}
               onMouseDown={handlePanMouseDown}
@@ -2099,19 +2563,16 @@ export default function App() {
                         </>
                       )}
 
-                      {/* Etiqueta superior izquierda (Cristal oscuro elegante sin tapar la foto) */}
                       <div className="absolute top-0 left-0 bg-[#090A0D]/80 backdrop-blur-md border-r border-b border-white/15 px-3.5 py-2 text-[10px] uppercase tracking-[0.24em] font-semibold text-[#D4A359]">
                         {project.code}
                       </div>
 
-                      {/* Contador de vistas (Cristal oscuro sutil con acento acero) */}
                       {!project.isPendingDesign && project.gallery && project.gallery.length > 1 && (
                         <div className="absolute top-0 right-0 bg-[#090A0D]/80 backdrop-blur-md border-l border-b border-white/15 px-3 py-2 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#7AA2F7]">
                           {project.gallery.length} VISTAS
                         </div>
                       )}
 
-                      {/* Overlay inferior sobrio */}
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 flex items-end justify-between">
                         <div>
                           <span className="text-[10px] font-mono text-[#D4A359] block mb-0.5">
@@ -2127,7 +2588,6 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Pie editorial */}
                     <div className="pt-5">
                       <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#7AA2F7] font-semibold mb-1.5">
                         <span>{project.category}</span>
@@ -2157,7 +2617,6 @@ export default function App() {
               ))}
             </div>
 
-            {/* Barra de Progreso Horizontal Interactivo */}
             <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mt-4">
               <div className="h-[2px] w-full bg-white/10 overflow-hidden">
                 <div
@@ -2168,7 +2627,6 @@ export default function App() {
             </div>
           </div>
         ) : (
-          /* MODO B: ÍNDICE INTERACTIVO TIPO ARCHIVO ZAHA HADID ARCHITECTS */
           <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 divide-y divide-white/10 border-t border-b border-white/10">
@@ -2275,7 +2733,264 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          4. NUEVA SECCIÓN: CLIENTES, RESPALDO & CONTEO ANIMADO DE PROYECTOS
+          3.5 EXPLORADOR INTERACTIVO DE NIVELES & PLANTAS BIM (ESTILO DUBAI)
+         ===================================================================== */}
+      <section
+        id="explorador-bim"
+        className="py-24 sm:py-32 px-6 sm:px-12 bg-[#07090D] border-b border-white/[0.08]"
+      >
+        <div className="max-w-[1440px] mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-12 border-b border-white/[0.08]">
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
+                02 · Explorador Interactivo 3D & BIM
+              </span>
+              <h2
+                className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                Niveles & <span className="font-bold text-[#7AA2F7]">Zonificación BIM</span>
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {INTERACTIVE_EXPLORER_PROJECTS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setExplorerProjIdx(idx);
+                    setExplorerLevelIdx(0);
+                    setHoveredZoneId(null);
+                  }}
+                  className={`px-4 py-2.5 text-[11px] uppercase tracking-[0.18em] border transition-all cursor-pointer ${
+                    explorerProjIdx === idx
+                      ? 'bg-[#00479B] text-white border-[#7AA2F7] font-bold'
+                      : 'bg-[#0B0E14] text-zinc-400 border-white/10 hover:border-white/30 hover:text-white'
+                  }`}
+                >
+                  {item.title}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 flex flex-col justify-between bg-[#0B0E14] border border-white/15 p-6 sm:p-8 space-y-6">
+              <div>
+                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold mb-2">
+                  <span>{currentExplorerProj.code}</span>
+                  <span>{currentExplorerLevel.elevation}</span>
+                </div>
+                <h3
+                  className="text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {currentExplorerProj.title}
+                </h3>
+                <p className="text-xs text-zinc-400 mt-1">{currentExplorerProj.subtitle}</p>
+              </div>
+
+              <div className="space-y-2">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 font-semibold block mb-2">
+                  Seleccione un nivel para iluminar su distribución:
+                </span>
+                {currentExplorerProj.levels.map((lvl, lIdx) => {
+                  const isActiveLvl = explorerLevelIdx === lIdx;
+                  return (
+                    <button
+                      key={lvl.code}
+                      type="button"
+                      onClick={() => {
+                        setExplorerLevelIdx(lIdx);
+                        setHoveredZoneId(null);
+                      }}
+                      className={`w-full text-left p-4 border transition-all cursor-pointer flex items-center justify-between gap-4 ${
+                        isActiveLvl
+                          ? 'bg-[#162C4E] border-[#D4A359] text-white shadow-lg'
+                          : 'bg-[#080A0F] border-white/10 text-zinc-300 hover:border-white/30'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={`text-[10px] font-mono uppercase tracking-[0.22em] font-bold ${
+                              isActiveLvl ? 'text-[#D4A359]' : 'text-[#7AA2F7]'
+                            }`}
+                          >
+                            {lvl.code}
+                          </span>
+                          <span className="text-zinc-600">·</span>
+                          <span className="text-[10px] font-mono text-zinc-400">
+                            {lvl.elevation}
+                          </span>
+                        </div>
+                        <p
+                          className="text-sm sm:text-base font-semibold uppercase tracking-wide mt-1"
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          {lvl.label}
+                        </p>
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        <span className="text-xs font-mono font-bold text-[#D4A359] block">
+                          {lvl.area}
+                        </span>
+                        <span className="text-[9px] uppercase tracking-widest text-zinc-400">
+                          {isActiveLvl ? 'Activo' : 'Explorar'}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="bg-[#080A0F] border border-white/10 p-5 space-y-4">
+                <p className="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed">
+                  {currentExplorerLevel.summary}
+                </p>
+
+                <div className="space-y-2 pt-2 border-t border-white/10">
+                  {currentExplorerLevel.zones.map((zone) => {
+                    const isZoneHovered = hoveredZoneId === zone.id;
+                    return (
+                      <div
+                        key={zone.id}
+                        onMouseEnter={() => setHoveredZoneId(zone.id)}
+                        onMouseLeave={() => setHoveredZoneId(null)}
+                        className={`flex items-center justify-between px-3 py-2 border text-xs transition-all cursor-pointer ${
+                          isZoneHovered
+                            ? 'bg-white/10 border-white/40 text-white'
+                            : 'bg-[#0B0E14] border-white/10 text-zinc-300'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className="w-2.5 h-2.5 shrink-0"
+                            style={{ backgroundColor: zone.color }}
+                          />
+                          <span className="font-medium">{zone.name}</span>
+                        </div>
+                        <span className="font-mono font-bold text-[#D4A359] shrink-0">
+                          {zone.area}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const fullProj = PROJECTS_DATA.find(
+                      (p) => p.id === currentExplorerProj.projectId
+                    );
+                    if (fullProj) openProjectModal(fullProj);
+                  }}
+                  className="inline-flex items-center gap-2 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[10px] uppercase tracking-[0.2em] font-bold px-5 py-3 transition-colors cursor-pointer"
+                >
+                  <span>Abrir Expediente Completo</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+
+                <a
+                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20estuve%20revisando%20el%20explorador%20de%20niveles%20BIM%20de%20${encodeURIComponent(
+                    currentExplorerProj.title
+                  )}%20(${encodeURIComponent(
+                    currentExplorerLevel.code
+                  )})%20y%20quisiera%20consultar%20por%20un%20proyecto.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#D4A359] hover:underline"
+                >
+                  Consultar por WhatsApp →
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 relative min-h-[460px] sm:min-h-[580px] bg-[#040507] border border-white/15 overflow-hidden flex items-center justify-center">
+              <img
+                src={currentExplorerProj.renderImage}
+                alt={`${currentExplorerProj.title} — ${currentExplorerLevel.label}`}
+                onError={(e) => {
+                  if (
+                    currentExplorerProj.fallbackImage &&
+                    e.currentTarget.src !== currentExplorerProj.fallbackImage
+                  ) {
+                    e.currentTarget.src = currentExplorerProj.fallbackImage;
+                  }
+                }}
+                className="w-full h-full object-cover transition-all duration-700"
+                style={{ filter: 'brightness(0.84) contrast(1.06)' }}
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050608]/90 via-transparent to-[#050608]/50 pointer-events-none" />
+
+              <div
+                className="absolute inset-x-0 border-y border-[#D4A359]/60 bg-[#D4A359]/10 backdrop-blur-[1px] transition-all duration-500 pointer-events-none"
+                style={{
+                  top: currentExplorerLevel.bannerTop,
+                  height: currentExplorerLevel.bannerHeight
+                }}
+              />
+
+              {currentExplorerLevel.zones.map((zone) => {
+                const isZoneHovered = hoveredZoneId === zone.id;
+                return (
+                  <div
+                    key={zone.id}
+                    onMouseEnter={() => setHoveredZoneId(zone.id)}
+                    onMouseLeave={() => setHoveredZoneId(null)}
+                    style={{
+                      left: zone.x,
+                      top: zone.y,
+                      width: zone.w,
+                      height: zone.h,
+                      borderColor: zone.color,
+                      backgroundColor: isZoneHovered
+                        ? `${zone.color}55`
+                        : `${zone.color}28`
+                    }}
+                    className="absolute border-2 backdrop-blur-[2px] transition-all duration-300 flex flex-col items-center justify-center p-2 text-center cursor-pointer shadow-[0_0_25px_rgba(0,0,0,0.65)]"
+                  >
+                    <span className="bg-[#090A0D]/90 px-2.5 py-1 text-[9px] sm:text-[10px] uppercase tracking-[0.16em] font-bold text-white border border-white/15">
+                      {zone.name}
+                    </span>
+                    <span
+                      className="mt-1 bg-[#090A0D]/90 px-2 py-0.5 text-[10px] font-mono font-bold"
+                      style={{ color: zone.color }}
+                    >
+                      {zone.area}
+                    </span>
+                  </div>
+                );
+              })}
+
+              <div className="absolute top-4 left-4 bg-[#090A0D]/88 backdrop-blur-md border border-white/15 px-4 py-2.5">
+                <span className="text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold block">
+                  {currentExplorerLevel.code} · {currentExplorerLevel.elevation}
+                </span>
+                <span className="text-xs font-semibold text-white uppercase tracking-wide">
+                  {currentExplorerLevel.label}
+                </span>
+              </div>
+
+              <div className="absolute bottom-4 inset-x-4 flex flex-wrap items-center justify-between gap-2 bg-[#090A0D]/88 backdrop-blur-md border border-white/15 px-4 py-3 text-[10px] uppercase tracking-[0.2em] text-zinc-300">
+                <span>Modelo Coordinado BIM · Archicad 29</span>
+                <span className="text-[#7AA2F7] font-bold">
+                  Área Nivel: {currentExplorerLevel.area}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          4. CLIENTES, RESPALDO & CONTEO ANIMADO DE PROYECTOS
          ===================================================================== */}
       <section
         id="clientes-metricas"
@@ -2283,11 +2998,10 @@ export default function App() {
         className="py-24 sm:py-32 px-6 sm:px-12 bg-[#0C0E12] border-b border-white/[0.08]"
       >
         <div className="max-w-[1440px] mx-auto">
-          {/* Cabecera */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b border-white/[0.08]">
             <div>
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
-                02 · Trayectoria & Respaldo
+                03 · Trayectoria & Respaldo
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
@@ -2298,11 +3012,10 @@ export default function App() {
             </div>
 
             <p className="text-sm text-zinc-400 font-light max-w-md leading-relaxed">
-              Más de mil proyectos desarrollados entre diseño arquitectónico, modelado BIM de precisión, viviendas de lujo, naves industriales y ejecución estructural en campo.
+              Más de mil proyectos desarrollados entre diseño arquitectónico, modelado BIM de precisión, viviendas únicas de lujo y reforzamiento estructural en campo.
             </p>
           </div>
 
-          {/* Contadores Animados en Vivo */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/10 mb-16">
             {STUDIO_METRICS.map((metric, idx) => (
               <div
@@ -2336,9 +3049,7 @@ export default function App() {
             ))}
           </div>
 
-          {/* Grid Interactivo de Clientes Corporativos con Logos + Familias en Viviendas */}
           <div className="space-y-12">
-            {/* Sub-sección A: Clientes Corporativos Interactivos con Logos */}
             <div>
               <div className="flex items-center justify-between mb-6">
                 <span className="text-[11px] uppercase tracking-[0.26em] text-zinc-300 font-bold flex items-center gap-2">
@@ -2350,7 +3061,6 @@ export default function App() {
                 </span>
               </div>
 
-              {/* Selector interactivo de Logos Corporativos */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
                 {CORPORATE_CLIENTS.map((corp, idx) => {
                   const isSelected = activeCorporateClientIndex === idx;
@@ -2405,7 +3115,6 @@ export default function App() {
                 })}
               </div>
 
-              {/* Panel de detalle dinámico del Cliente Corporativo seleccionado */}
               {CORPORATE_CLIENTS[activeCorporateClientIndex] && (
                 <div className="mt-4 bg-[#111318] border border-white/15 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                   <div className="space-y-2 max-w-3xl">
@@ -2447,7 +3156,6 @@ export default function App() {
               )}
             </div>
 
-            {/* Sub-sección B: Clientes de Familias en Viviendas (Solo Texto + País) */}
             <div>
               <div className="flex items-center justify-between mb-5">
                 <span className="text-[11px] uppercase tracking-[0.26em] text-zinc-300 font-bold flex items-center gap-2">
@@ -2501,7 +3209,7 @@ export default function App() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-8 border-b border-white/[0.08]">
             <div>
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#E5A93C] font-bold block mb-3">
-                03 · Visualización 3D & Supervisión en Obra
+                04 · Visualización 3D & Supervisión en Obra
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
@@ -2524,7 +3232,6 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Selector izquierdo */}
             <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
               {YOUTUBE_SHOWCASE.map((video, idx) => {
                 const isSelected = activeVideoIndex === idx;
@@ -2564,7 +3271,6 @@ export default function App() {
               })}
             </div>
 
-            {/* Visor derecho */}
             <div className="lg:col-span-7 bg-[#0B0E14] border border-white/10 flex flex-col justify-between">
               <div className="relative aspect-[16/9] overflow-hidden group">
                 <img
@@ -2643,7 +3349,7 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto">
           <div className="mb-16">
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block mb-3">
-              04 · Disciplinas & Metodología
+              05 · Disciplinas & Metodología
             </span>
             <h2
               className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white max-w-4xl"
@@ -2708,7 +3414,7 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          6.5 DIVISIÓN ESPECIALIZADA: VERTICAL CONCRETOS (INGENIERÍA & OBRA)
+          6.5 DIVISIÓN ESPECIALIZADA: VERTICAL CONCRETOS + COMPARADOR ANTES/DESPUÉS
          ===================================================================== */}
       <section
         id="vertical-concretos"
@@ -2717,8 +3423,8 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b border-white/[0.08]">
             <div>
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
-                05 · División de Ingeniería, Obras e Insumos
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#FFB400] font-bold block mb-3">
+                06 · División de Ingeniería, Reforzamiento e Insumos
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
@@ -2731,10 +3437,122 @@ export default function App() {
             <p className="text-sm text-zinc-300 font-light max-w-lg leading-relaxed">
               Nuestro brazo ejecutor en ingeniería y construcción. Garantizamos que cada vivienda, edificio o almacén cuente con{' '}
               <strong className="text-white font-semibold">
-                seguridad sismorresistente, control de calidad del concreto y materiales certificados en obra
+                seguridad sismorresistente, columnas robustas, reforzamiento especializado e insumos certificados en obra
               </strong>
               .
             </p>
+          </div>
+
+          {/* COMPARADOR INTERACTIVO ANTES / DESPUÉS (ESTILO VIGA) */}
+          <div className="mb-16 bg-[#07090E] border border-white/15 p-6 sm:p-8">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-white/10">
+              <div>
+                <span className="text-[10px] uppercase tracking-[0.26em] text-[#FFB400] font-bold block">
+                  {currentComparison.code}
+                </span>
+                <h3
+                  className="text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white mt-1"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {currentComparison.title}
+                </h3>
+                <p className="text-xs text-zinc-400 mt-1">{currentComparison.subtitle}</p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {BEFORE_AFTER_COMPARISONS.map((comp, idx) => (
+                  <button
+                    key={comp.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveComparisonIdx(idx);
+                      setSliderPosition(50);
+                    }}
+                    className={`px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] border transition-colors cursor-pointer ${
+                      activeComparisonIdx === idx
+                        ? 'bg-[#FFB400] text-[#050608] border-[#FFB400] font-bold'
+                        : 'bg-[#0B0E14] text-zinc-300 border-white/15 hover:border-white/40'
+                    }`}
+                  >
+                    Caso 0{idx + 1}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Lienzo Deslizable Interactivo */}
+            <div
+              ref={comparisonBoxRef}
+              onMouseDown={(e) => {
+                setIsSlidingBeforeAfter(true);
+                updateComparisonSliderFromClientX(e.clientX);
+              }}
+              onTouchStart={(e) => {
+                setIsSlidingBeforeAfter(true);
+                updateComparisonSliderFromClientX(e.touches[0].clientX);
+              }}
+              className="relative aspect-[16/9] max-h-[540px] w-full overflow-hidden select-none cursor-ew-resize border border-white/15 bg-[#040507]"
+            >
+              {/* Imagen Derecha (DESPUÉS / ACABADO FINAL) */}
+              <img
+                src={currentComparison.afterImage}
+                alt={currentComparison.afterTag}
+                draggable={false}
+                onError={(e) => {
+                  if (
+                    currentComparison.afterFallback &&
+                    e.currentTarget.src !== currentComparison.afterFallback
+                  ) {
+                    e.currentTarget.src = currentComparison.afterFallback;
+                  }
+                }}
+                className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+              />
+
+              {/* Imagen Izquierda Recortada (ANTES / ESTRUCTURA & BIM) */}
+              <div
+                className="absolute inset-0 overflow-hidden pointer-events-none"
+                style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
+              >
+                <img
+                  src={currentComparison.beforeImage}
+                  alt={currentComparison.beforeTag}
+                  draggable={false}
+                  onError={(e) => {
+                    if (
+                      currentComparison.beforeFallback &&
+                      e.currentTarget.src !== currentComparison.beforeFallback
+                    ) {
+                      e.currentTarget.src = currentComparison.beforeFallback;
+                    }
+                  }}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Etiquetas Esquinas */}
+              <div className="absolute top-4 left-4 bg-[#050608]/90 backdrop-blur-md border border-[#FFB400]/60 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] font-bold text-[#FFB400] pointer-events-none">
+                {currentComparison.beforeTag}
+              </div>
+              <div className="absolute top-4 right-4 bg-[#050608]/90 backdrop-blur-md border border-[#7AA2F7]/60 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] font-bold text-[#7AA2F7] pointer-events-none">
+                {currentComparison.afterTag}
+              </div>
+
+              {/* Línea Divisoria Vertical + Controlador Central */}
+              <div
+                className="absolute inset-y-0 w-[2px] bg-[#FFB400] shadow-[0_0_20px_rgba(255,180,0,0.85)] pointer-events-none"
+                style={{ left: `${sliderPosition}%` }}
+              >
+                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#FFB400] text-[#050608] border-2 border-[#050608] shadow-2xl flex items-center justify-center">
+                  <MoveHorizontal className="w-5 h-5" />
+                </div>
+              </div>
+
+              {/* Pie de ayuda */}
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#050608]/85 backdrop-blur-md border border-white/15 px-4 py-1.5 text-[10px] uppercase tracking-[0.2em] text-zinc-200 pointer-events-none whitespace-nowrap">
+                Deslice el control central para comparar ({Math.round(sliderPosition)}%)
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -2804,25 +3622,25 @@ export default function App() {
         className="py-24 sm:py-32 px-6 sm:px-12 bg-[#080A0F] border-b border-white/[0.08]"
       >
         <div className="max-w-[1440px] mx-auto space-y-16">
-          {/* Bloque Institucional Quiénes Somos */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-white/[0.08] items-end">
             <div className="lg:col-span-7 space-y-4">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block">
-                06 · Quiénes Somos · Firma Multidisciplinaria
+                07 · Quiénes Somos · Firma Boutique Multidisciplinaria
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white leading-[1.05]"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 Arquitectura, <span className="font-bold text-[#E5A93C]">Ingeniería BIM</span> y
-                Construcción bajo un mismo estándar.
+                Reforzamiento bajo un mismo estándar.
               </h2>
             </div>
 
             <div className="lg:col-span-5 space-y-4">
               <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
                 <strong className="text-white font-semibold">VERTICAL ESTUDIO</strong> junto a{' '}
-                <span className="text-[#E5A93C] font-semibold">VERTICAL CONCRETOS</span> conforman un ecosistema especializado en proyectar, coordinar digitalmente en BIM, visualizar en tiempo real con IA y ejecutar obras de alta exigencia técnica.
+                <span className="text-[#E5A93C] font-semibold">VERTICAL CONCRETOS</span> operan bajo un modelo boutique exclusivo —atendiendo un máximo de{' '}
+                <strong className="text-white font-semibold">2 encargos integrales en simultáneo</strong>— para garantizar dirección técnica directa en viviendas únicas de lujo y reforzamiento estructural.
               </p>
               <div className="grid grid-cols-3 gap-3 pt-2">
                 <div className="bg-[#0B0E14] border border-white/10 p-3.5">
@@ -2850,7 +3668,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Sub-bloque Ejecutivo: Dirección Técnica (Sobrio y Proporcionado) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-3">
               <div className="bg-[#0B0E14] border border-white/15 p-3">
@@ -2924,11 +3741,10 @@ export default function App() {
       <footer id="contacto" className="py-24 sm:py-32 px-6 sm:px-12 bg-[#050608]">
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-20 border-b border-white/[0.08]">
-            {/* Datos de Contacto */}
             <div className="lg:col-span-5 space-y-6">
               <div>
                 <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block mb-3">
-                  07 · Contacto Directo
+                  08 · Contacto Directo
                 </span>
                 <h2
                   className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
@@ -2937,7 +3753,7 @@ export default function App() {
                   Iniciemos su <span className="font-bold text-[#E5A93C]">Proyecto</span>
                 </h2>
                 <p className="text-sm text-slate-400 font-light mt-4 leading-relaxed">
-                  Atendemos ejecución de obras y reforzamiento estructural en Tacna y el sur del Perú, y diseño BIM / arquitectura de lujo e industria a nivel internacional.
+                  Atendemos ejecución de obras y reforzamiento estructural en Tacna, Lima y el sur del Perú, y diseño BIM / arquitectura de lujo a nivel internacional.
                 </p>
               </div>
 
@@ -3000,7 +3816,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Configurador Técnico de Proyecto */}
             <div className="lg:col-span-7 bg-[#0B0E14] border border-white/15 p-8 sm:p-10">
               <div className="mb-6 pb-4 border-b border-white/10 flex items-center justify-between gap-4">
                 <div>
@@ -3120,7 +3935,7 @@ export default function App() {
                     <input
                       type="text"
                       required
-                      placeholder="Tacna / Moquegua / Ilo / Extranjero"
+                      placeholder="Tacna / Lima / Moquegua / Extranjero"
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                       className="w-full bg-[#050608] border border-white/15 focus:border-[#4F9CF9] px-4 py-3 text-sm text-white outline-none"
@@ -3161,7 +3976,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Directorio Oficial de Redes */}
           <div className="pt-14 pb-12">
             <span className="text-[10px] uppercase tracking-[0.28em] text-[#E5A93C] font-bold">
               Ecosistema Digital Oficial
@@ -3198,7 +4012,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Créditos Finales */}
           <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.22em] text-slate-500">
             <div className="flex items-center gap-3">
               <VerticalBrandMark className="w-8 h-8" />
@@ -3224,7 +4037,6 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 lg:h-[90vh]">
-              {/* Visor Izquierdo */}
               <div className="lg:col-span-7 bg-[#040507] text-white flex flex-col justify-between lg:h-full overflow-hidden">
                 {(() => {
                   const slides =
@@ -3361,7 +4173,6 @@ export default function App() {
                 })()}
               </div>
 
-              {/* Contenido Técnico Derecho */}
               <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6 lg:h-full lg:overflow-y-auto">
                 <div className="space-y-6">
                   <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
