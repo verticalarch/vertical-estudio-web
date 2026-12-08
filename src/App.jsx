@@ -145,41 +145,52 @@ function VerticalBrandMark({ className = 'w-10 h-10' }) {
 // ============================================================================
 function ArchitecturalPreloader({ onComplete }) {
   const [progress, setProgress] = useState(0);
+  const [logoLanded, setLogoLanded] = useState(false);
   const [closing, setClosing] = useState(false);
 
   useEffect(() => {
+    // Inicia el descenso continuo y suave del logotipo en el siguiente frame
+    const dropRaf = requestAnimationFrame(() => {
+      setLogoLanded(true);
+    });
+
     const start = performance.now();
-    const duration = 1650;
+    // Conteo rápido y dinámico (0% -> 100% en 850ms)
+    const countDuration = 850;
     let rafId;
 
     const tick = (now) => {
       const elapsed = now - start;
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+      const linear = Math.min(1, elapsed / countDuration);
+      // Curva ágil para el porcentaje
+      const easedPct = 1 - Math.pow(1 - linear, 1.65);
+      const pct = Math.min(100, Math.round(easedPct * 100));
       setProgress(pct);
 
-      if (pct < 100) {
+      if (linear < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
+        // Espera breve a que el descenso lento del logo termine de asentarse
         setTimeout(() => {
           setClosing(true);
           setTimeout(() => {
             onComplete();
-          }, 550);
-        }, 180);
+          }, 480);
+        }, 420);
       }
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(dropRaf);
+      cancelAnimationFrame(rafId);
+    };
   }, [onComplete]);
-
-  // Desplazamiento vertical estilo grúa/ensamblaje hasta 0px al llegar al 100%
-  const dropOffset = Math.max(0, (100 - progress) * 0.48);
 
   return (
     <div
       className={`fixed inset-0 z-[100] bg-[#050608] flex flex-col justify-between p-6 sm:p-12 transition-all duration-500 ease-out ${
-        closing ? 'opacity-0 pointer-events-none scale-[1.02]' : 'opacity-100'
+        closing ? 'opacity-0 pointer-events-none scale-[1.015]' : 'opacity-100'
       }`}
     >
       {/* Cabecera Técnica */}
@@ -190,16 +201,21 @@ function ArchitecturalPreloader({ onComplete }) {
 
       {/* Centro: Ensamblaje del Isotipo + Línea de Izaje */}
       <div className="flex flex-col items-center justify-center relative my-auto">
-        {/* Cable / Eje vertical superior estilo grúa */}
+        {/* Cable / Eje vertical superior estilo grúa con contracción continua */}
         <div
-          className="w-[1px] bg-gradient-to-b from-transparent via-[#D4A359] to-[#FFB400] transition-all duration-100"
-          style={{ height: `${Math.max(18, 64 - progress * 0.45)}px` }}
+          className="w-[1px] bg-gradient-to-b from-transparent via-[#D4A359] to-[#FFB400]"
+          style={{
+            height: logoLanded ? '22px' : '76px',
+            transition: 'height 1250ms cubic-bezier(0.22, 1, 0.36, 1)'
+          }}
         />
 
-        {/* Isotipo descendente */}
+        {/* Isotipo con caída continua, fluida y pausada (1.25s sin saltos) */}
         <div
-          className="transition-transform duration-75 ease-out"
-          style={{ transform: `translateY(-${dropOffset}px)` }}
+          style={{
+            transform: logoLanded ? 'translateY(0px)' : 'translateY(-54px)',
+            transition: 'transform 1250ms cubic-bezier(0.22, 1, 0.36, 1)'
+          }}
         >
           <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_0_35px_rgba(0,71,155,0.45)]" />
         </div>
@@ -207,14 +223,14 @@ function ArchitecturalPreloader({ onComplete }) {
         {/* Base estructural de apoyo */}
         <div className="w-36 sm:w-48 h-[1px] bg-white/15 mt-4 relative overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#00479B] via-[#7AA2F7] to-[#FFB400] transition-all duration-75"
+            className="h-full bg-gradient-to-r from-[#00479B] via-[#7AA2F7] to-[#FFB400] transition-all duration-100 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
 
         <div
-          className="mt-5 text-center transition-opacity duration-300"
-          style={{ opacity: progress > 25 ? 1 : 0.35 }}
+          className="mt-5 text-center transition-opacity duration-500"
+          style={{ opacity: logoLanded ? 1 : 0.3 }}
         >
           <p
             className="text-lg sm:text-2xl font-bold uppercase tracking-[0.38em] text-white"
@@ -223,11 +239,11 @@ function ArchitecturalPreloader({ onComplete }) {
             VERTICAL ESTUDIO
           </p>
           <p className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] mt-1.5">
-            {progress < 40
+            {progress < 45
               ? 'Cargando Modelo BIM...'
-              : progress < 80
+              : progress < 90
               ? 'Verificando Seguridad Estructural...'
-              : 'Preparando Portafolio 3D...'}
+              : 'Portafolio Listo'}
           </p>
         </div>
       </div>
@@ -446,6 +462,54 @@ const PROJECTS_DATA = [
         fallback:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
         caption: 'Terraza Lounge & BBQ en Azotea — Iluminación perimetral LED, jardineras y área social común'
+      },
+      {
+        src: '/renders/proyecto-1044/image.png_ed46b9bc_2K.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Depto. Tipología I · Sala, Comedor & Cocina Integrada — Carpintería azul pizarra, cubierta en mármol y luminaria lineal'
+      },
+      {
+        src: '/renders/proyecto-1044/image.png_6dbc5391_2K.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Depto. Tipología I · Dormitorio Principal — Clóset en L con iluminación cálida LED, centro de entretenimiento y cabecera tapizada'
+      },
+      {
+        src: '/renders/proyecto-1044/image.png_bc3a3172_2K.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Depto. Tipología I · Dormitorio Secundario con Balcón — Carpintería bicolor madera-azul y salida directa a terraza'
+      },
+      {
+        src: '/renders/proyecto-1044/image.png_14209553_2K.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Depto. Tipología I · Baño Completo — Porcelanato gris, tablero en granito negro, grifería negra mate y nicho iluminado'
+      },
+      {
+        src: '/renders/proyecto-1044/image.png_49e49fa1_2K.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Depto. Tipología II · Área Social & Barra en Mármol — Sala-comedor con doble frente de ventanas hacia el litoral'
+      },
+      {
+        src: '/renders/proyecto-1044/image.png_bd82dc03_2K.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Depto. Tipología II · Dormitorio Principal con Balcón — Mampara corrediza de piso a techo, luminaria orgánica y clóset iluminado'
+      },
+      {
+        src: '/renders/proyecto-1044/image.png_ba52ecc6_2K.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Depto. Tipología II · Dormitorio Juvenil — Clóset corredizo azul pizarra con tirador en madera y luz indirecta'
+      },
+      {
+        src: '/renders/proyecto-1044/image.png_dac35aef_2K.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Depto. Tipología II · Baño & Ducha Templada — Espejo retroiluminado LED, tablero en granito oscuro y nicho cálido'
       }
     ],
     summary:
@@ -513,6 +577,83 @@ const PROJECTS_DATA = [
     software: ['Archicad 29', 'Enscape 3D', 'BIMcloud', 'Sistema SIP'],
     externalLink: 'https://www.facebook.com/verticalconstrucciones',
     externalLabel: 'Ver Avance de Obra en Facebook'
+  },
+  {
+    id: 'proyecto-1039-villa-monterrey',
+    code: '1039 · LUJO & CONJUNTO',
+    title: 'VILLA MONTERREY · CASAS CON PISCINA',
+    category: 'Residencial',
+    secondaryCategory: 'Multifamiliar',
+    status: 'Diseño Ejecutivo & Visualización 3D',
+    location: 'Villa Monterrey · Tacna, Perú',
+    year: '2026',
+    area: 'Conjunto Residencial · Viviendas de 2 Niveles con Piscina',
+    system: 'Concreto Armado · Piedra Natural & Madera · Doble Altura con Piscina Privada',
+    image: '/renders/proyecto-1039/EXT-01.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      {
+        src: '/renders/proyecto-1039/EXT-01.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior Esquinera — Volúmenes blancos, basamento de piedra natural y portones en madera'
+      },
+      {
+        src: '/renders/proyecto-1039/EXT-02.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Elevación Frontal del Conjunto — Ritmo de fachadas contemporáneas, balcones en vidrio templado y cocheras dobles'
+      },
+      {
+        src: '/renders/proyecto-1039/EXT-03.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Urbana — Integración arquitectónica, celosías metálicas oscuras y jardines frontales'
+      },
+      {
+        src: '/renders/proyecto-1039/INT-01.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Sala Principal a Doble Altura — Puerta pivotante de madera, luminaria escultórica suspendida y vista a piscina'
+      },
+      {
+        src: '/renders/proyecto-1039/INT-02.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Área Social Integrada & Piscina — Carpintería corrediza de piso a techo con caída de agua laminar'
+      },
+      {
+        src: '/renders/proyecto-1039/INT-03.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Comedor y Escalera Escultórica — Peldaños flotantes revestidos en madera natural y muro de piedra'
+      },
+      {
+        src: '/renders/proyecto-1039/INT-04.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Cocina Gourmet con Isla — Encimeras en mármol claro, mobiliario minimalista e iluminación indirecta LED'
+      },
+      {
+        src: '/renders/proyecto-1039/INT-05.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Cocina & Barra Desayunador — Vista panorámica hacia sala principal de doble altura y jardín exterior'
+      }
+    ],
+    summary:
+      'Conjunto residencial de viviendas exclusivas de dos niveles con piscina privada en Villa Monterrey (Tacna). Su arquitectura combina volúmenes puros en blanco con planos revestidos en piedra natural, portones en madera cálida y balcones en vidrio templado. En el interior, la sala a doble altura con puerta pivotante y luminaria escultórica se integra directamente con el comedor, la cocina gourmet con isla de mármol y el patio posterior con piscina y cascada laminar.',
+    specs: [
+      'Conjunto residencial de casas unifamiliares de 2 niveles con acceso vehicular doble y fachada contemporánea',
+      'Sala principal a doble altura con puerta pivotante de gran formato, muro de piedra y escalera flotante en madera',
+      'Integración total interior-exterior mediante mamparas de piso a techo hacia terraza y piscina con cascada laminar',
+      'Cocina gourmet de diseño minimalista con isla central en mármol claro, barra desayunador e iluminación LED'
+    ],
+    tags: ['#villamonterrey', '#proyecto1039', '#casasconpiscina', '#doblealtura', '#arquitecturadelujo', '#tacna'],
+    software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer'],
+    externalLink: 'https://www.instagram.com/vertical_estudio_pe',
+    externalLabel: 'Ver Proyecto 1039 en Instagram'
   },
   {
     id: 'proyecto-1029-casaroca60',
