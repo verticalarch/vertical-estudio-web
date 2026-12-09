@@ -482,10 +482,10 @@ function BellavistaScrollytellingHero({
     <section
       id="inicio"
       ref={containerRef}
-      className="relative h-[360vh] w-full bg-[#090A0D] border-b border-white/[0.08]"
+      className="relative h-[420vh] w-full bg-[#090A0D] border-b border-white/[0.08]"
     >
-      {/* Lienzo Fijo (Sticky Viewport) mientras el usuario recorre los 147 fotogramas */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
+      {/* Lienzo Fijo (Sticky Viewport 100% Pantalla) mientras el usuario recorre los 147 fotogramas */}
+      <div className="sticky top-0 left-0 h-screen min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between">
         {/* Imagen de respaldo instantánea mientras carga el frame 000 */}
         {!firstFrameReady && (
           <img
@@ -2545,7 +2545,7 @@ export default function App() {
 
   return (
     <div
-      className="min-h-screen bg-[#090A0D] text-[#EAECEF] selection:bg-[#1E4B8F] selection:text-white overflow-x-hidden"
+      className="min-h-screen bg-[#090A0D] text-[#EAECEF] selection:bg-[#1E4B8F] selection:text-white"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       {/* PRELOADER CINEMATOGRÁFICO (0% -> 100%) */}
