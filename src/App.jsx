@@ -266,6 +266,404 @@ function ArchitecturalPreloader({ onComplete }) {
 }
 
 // ============================================================================
+// SCROLLYTELLING INTERACTIVO 3D (147 FOTOGRAMAS CONTROLADOS POR SCROLL)
+// ============================================================================
+const BELLAVISTA_FRAME_COUNT = 147;
+const getBellavistaFrameUrl = (index) => {
+  const padded = String(Math.max(0, Math.min(BELLAVISTA_FRAME_COUNT - 1, index))).padStart(3, '0');
+  return `/secuencia-bellavista/frame_${padded}_delay-0.1s.webp`;
+};
+
+function BellavistaScrollytellingHero({
+  onExploreProjects,
+  onExploreBim,
+  onOpenBellavistaProject
+}) {
+  const containerRef = useRef(null);
+  const canvasRef = useRef(null);
+  const imagesRef = useRef(new Array(BELLAVISTA_FRAME_COUNT));
+  const currentFrameRef = useRef(0);
+  const targetFrameRef = useRef(0);
+  const isAutoPlayingRef = useRef(false);
+
+  const [scrollPct, setScrollPct] = useState(0);
+  const [loadedFrames, setLoadedFrames] = useState(0);
+  const [firstFrameReady, setFirstFrameReady] = useState(false);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
+  const [pureViewMode, setPureViewMode] = useState(false);
+
+  // Dibujar un fotograma ajustado a pantalla completa (object-cover sin recortar edificio)
+  const drawFrameToCanvas = (frameIdx) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let img = imagesRef.current[frameIdx];
+    // Si el fotograma exacto aún no termina de bajar, buscar el más cercano ya cargado
+    if (!img || !img.complete || img.naturalWidth === 0) {
+      for (let offset = 1; offset < BELLAVISTA_FRAME_COUNT; offset++) {
+        const prev = imagesRef.current[frameIdx - offset];
+        if (prev && prev.complete && prev.naturalWidth > 0) {
+          img = prev;
+          break;
+        }
+        const next = imagesRef.current[frameIdx + offset];
+        if (next && next.complete && next.naturalWidth > 0) {
+          img = next;
+          break;
+        }
+      }
+    }
+    if (!img || !img.complete || img.naturalWidth === 0) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const targetW = Math.round(rect.width * dpr);
+    const targetH = Math.round(rect.height * dpr);
+
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const iw = img.naturalWidth;
+    const ih = img.naturalHeight;
+
+    const scale = Math.max(cw / iw, ch / ih);
+    const drawW = iw * scale;
+    const drawH = ih * scale;
+    const drawX = (cw - drawW) / 2;
+    const drawY = (ch - drawH) / 2;
+
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(img, drawX, drawY, drawW, drawH);
+  };
+
+  // Precarga escalonada de los 147 fotogramas .webp
+  useEffect(() => {
+    let isCancelled = false;
+    let loadedCount = 0;
+
+    const loadSingleFrame = (idx) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = getBellavistaFrameUrl(idx);
+      img.onload = () => {
+        if (isCancelled) return;
+        imagesRef.current[idx] = img;
+        loadedCount += 1;
+        if (idx === 0) {
+          setFirstFrameReady(true);
+          drawFrameToCanvas(0);
+        }
+        if (loadedCount % 5 === 0 || loadedCount === BELLAVISTA_FRAME_COUNT) {
+          setLoadedFrames(loadedCount);
+        }
+      };
+      img.onerror = () => {
+        if (isCancelled) return;
+        loadedCount += 1;
+        if (loadedCount % 10 === 0 || loadedCount === BELLAVISTA_FRAME_COUNT) {
+          setLoadedFrames(loadedCount);
+        }
+      };
+    };
+
+    // Cargar primero el cuadro 0 y fotogramas clave cada 6 cuadros para respuesta instantánea
+    loadSingleFrame(0);
+    for (let i = 1; i < BELLAVISTA_FRAME_COUNT; i += 6) {
+      loadSingleFrame(i);
+    }
+    // Cargar el resto de fotogramas intermedios
+    const restTimer = setTimeout(() => {
+      for (let i = 1; i < BELLAVISTA_FRAME_COUNT; i++) {
+        if (i % 6 !== 0) loadSingleFrame(i);
+      }
+    }, 120);
+
+    return () => {
+      isCancelled = true;
+      clearTimeout(restTimer);
+    };
+  }, []);
+
+  // Sincronización suave con la rueda del ratón (Scroll) y modo Auto-Play
+  useEffect(() => {
+    isAutoPlayingRef.current = isAutoPlaying;
+  }, [isAutoPlaying]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (isAutoPlayingRef.current) return;
+      const container = containerRef.current;
+      if (!container) return;
+
+      const rect = container.getBoundingClientRect();
+      const scrollableDistance = rect.height - window.innerHeight;
+      if (scrollableDistance <= 0) return;
+
+      const scrolledInside = Math.min(Math.max(-rect.top, 0), scrollableDistance);
+      const progress = scrolledInside / scrollableDistance;
+      targetFrameRef.current = progress * (BELLAVISTA_FRAME_COUNT - 1);
+      setScrollPct(Math.round(progress * 100));
+    };
+
+    const handleResize = () => {
+      drawFrameToCanvas(Math.round(currentFrameRef.current));
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize);
+    handleScroll();
+
+    let rafId;
+    const renderLoop = () => {
+      if (isAutoPlayingRef.current) {
+        targetFrameRef.current += 0.38;
+        if (targetFrameRef.current >= BELLAVISTA_FRAME_COUNT - 1) {
+          targetFrameRef.current = 0;
+        }
+        setScrollPct(Math.round((targetFrameRef.current / (BELLAVISTA_FRAME_COUNT - 1)) * 100));
+      }
+
+      // Interpolación física (lerp) para movimiento sedoso al girar la rueda del mouse
+      const diff = targetFrameRef.current - currentFrameRef.current;
+      if (Math.abs(diff) > 0.04) {
+        currentFrameRef.current += diff * 0.16;
+        drawFrameToCanvas(Math.round(currentFrameRef.current));
+      }
+
+      rafId = requestAnimationFrame(renderLoop);
+    };
+
+    rafId = requestAnimationFrame(renderLoop);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // Determinar etapa narrativa según el avance del scroll (0% -> 100%)
+  const currentStage =
+    scrollPct < 36
+      ? {
+          step: '01 · EJECUCIÓN EN OBRA & ACABADOS',
+          title: 'Del Casco Estructural',
+          highlight: 'a la Arquitectura Viva.',
+          subtitle:
+            'Gira la rueda del ratón para construir en tiempo real el Multifamiliar Bellavista (1044): andamios, revestimientos y control técnico en campo.',
+          accent: '#FFB400'
+        }
+      : scrollPct < 72
+      ? {
+          step: '02 · ENVOLVENTE & ÓRBITA BIM',
+          title: 'Carpintería, Luz Cálida',
+          highlight: '& Precisión Espacial.',
+          subtitle:
+            'Cristales templados, barandas limpias, iluminación LED integrada y transición orbital desde la esquina hacia la elevación frontal.',
+          accent: '#7AA2F7'
+        }
+      : {
+          step: '03 · DETALLE ARQUITECTÓNICO & AZOTEA',
+          title: 'Viviendas Únicas',
+          highlight: '& Alta Ingeniería.',
+          subtitle:
+            'Pérgola social en azotea, voladizos limpios y estándares de diseño boutique (máximo 2 proyectos en simultáneo).',
+          accent: '#D4A359'
+        };
+
+  const loadPercent = Math.round((loadedFrames / BELLAVISTA_FRAME_COUNT) * 100);
+
+  return (
+    <section
+      id="inicio"
+      ref={containerRef}
+      className="relative h-[360vh] w-full bg-[#090A0D] border-b border-white/[0.08]"
+    >
+      {/* Lienzo Fijo (Sticky Viewport) mientras el usuario recorre los 147 fotogramas */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
+        {/* Imagen de respaldo instantánea mientras carga el frame 000 */}
+        {!firstFrameReady && (
+          <img
+            src="/renders/proyecto-1044/1.jpg"
+            alt="Multifamiliar Bellavista 1044 — Vertical Estudio"
+            className="absolute inset-0 w-full h-full object-cover brightness-90"
+          />
+        )}
+
+        {/* Canvas Interactivo de 147 Fotogramas */}
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 w-full h-full block"
+        />
+
+        {/* Viñeta sutil para legibilidad tipográfica sin tapar el edificio */}
+        <div
+          className="absolute inset-0 pointer-events-none transition-opacity duration-500"
+          style={{
+            opacity: pureViewMode ? 0.1 : 0.85,
+            background:
+              'linear-gradient(to top, rgba(9,10,13,0.92) 0%, rgba(9,10,13,0.22) 38%, rgba(9,10,13,0.45) 100%)'
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none transition-opacity duration-500"
+          style={{
+            opacity: pureViewMode ? 0.05 : 0.72,
+            background:
+              'linear-gradient(to right, rgba(9,10,13,0.82) 0%, rgba(9,10,13,0.12) 48%, transparent 100%)'
+          }}
+        />
+
+        {/* Barra Superior Espaciadora + Indicador Técnico de Fotograma */}
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 pt-24 sm:pt-28 flex items-start justify-between gap-4">
+          <div
+            className={`transition-opacity duration-500 ${
+              pureViewMode ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`}
+          >
+            <div className="inline-flex items-center gap-2.5 bg-[#090A0D]/80 backdrop-blur-md border border-white/15 px-3.5 py-2">
+              <span
+                className="w-2 h-2 rounded-full animate-pulse"
+                style={{ backgroundColor: currentStage.accent }}
+              />
+              <span className="text-[10px] uppercase tracking-[0.24em] font-bold text-white">
+                {currentStage.step}
+              </span>
+            </div>
+          </div>
+
+          {/* Telemetría de Secuencia 3D en Esquina Superior Derecha */}
+          <div className="bg-[#090A0D]/80 backdrop-blur-md border border-white/15 px-3.5 py-2 text-right font-mono">
+            <div className="text-[10px] uppercase tracking-[0.2em] text-[#D4A359] font-bold">
+              FRAME {String(Math.round((scrollPct / 100) * (BELLAVISTA_FRAME_COUNT - 1)) + 1).padStart(3, '0')} / {BELLAVISTA_FRAME_COUNT}
+            </div>
+            <div className="text-[9px] uppercase tracking-[0.18em] text-zinc-400">
+              {loadPercent < 100 ? `Cargando secuencia ${loadPercent}%` : 'Scrollytelling 3D Activo'}
+            </div>
+          </div>
+        </div>
+
+        {/* Sello Discreto de Marca en la parte superior central */}
+        <div
+          className={`relative z-10 pointer-events-none flex flex-col items-center text-center px-6 transition-opacity duration-500 ${
+            pureViewMode || scrollPct > 12 ? 'opacity-0' : 'opacity-90'
+          }`}
+        >
+          <VerticalBrandMark className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)]" />
+          <span
+            className="mt-2.5 text-xs sm:text-sm font-bold uppercase tracking-[0.4em] text-white drop-shadow"
+            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+          >
+            VERTICAL ESTUDIO
+          </span>
+        </div>
+
+        {/* Contenido Inferior Dinámico + Controles Interactivos */}
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 pb-8 sm:pb-12">
+          <div
+            className={`transition-all duration-500 ${
+              pureViewMode
+                ? 'opacity-0 translate-y-4 pointer-events-none'
+                : 'opacity-100 translate-y-0'
+            }`}
+          >
+            <h1
+              className="text-3xl sm:text-5xl lg:text-[4.2rem] font-light uppercase leading-[1.02] tracking-[-0.025em] text-white max-w-4xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]"
+              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+            >
+              {currentStage.title}{' '}
+              <span className="font-bold" style={{ color: currentStage.accent }}>
+                {currentStage.highlight}
+              </span>
+            </h1>
+
+            <p className="text-xs sm:text-sm text-zinc-200 font-light tracking-wide max-w-xl mt-3 drop-shadow">
+              {currentStage.subtitle}
+            </p>
+          </div>
+
+          {/* Barra de Progreso de Construcción + Botones de Acción */}
+          <div className="mt-6 pt-5 border-t border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onOpenBellavistaProject}
+                className="inline-flex items-center gap-2.5 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[10.5px] uppercase tracking-[0.2em] font-bold px-5 py-3 transition-colors cursor-pointer"
+              >
+                <span>Ver Ficha Bellavista 1044</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onExploreProjects}
+                className="inline-flex items-center gap-2 bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/20 hover:border-[#D4A359] text-white hover:text-[#D4A359] text-[10.5px] uppercase tracking-[0.2em] px-5 py-3 transition-colors cursor-pointer"
+              >
+                <span>Más Proyectos</span>
+                <ArrowDown className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onExploreBim}
+                className="hidden sm:inline-flex items-center gap-2 bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/20 hover:border-[#7AA2F7] text-zinc-200 hover:text-[#7AA2F7] text-[10.5px] uppercase tracking-[0.2em] px-5 py-3 transition-colors cursor-pointer"
+              >
+                <span>Niveles BIM</span>
+              </button>
+            </div>
+
+            {/* Indicador de Scroll + Control Auto-Play + Vista Pura */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-3 bg-[#090A0D]/80 backdrop-blur-md border border-white/15 px-3.5 py-2">
+                <span className="text-[9.5px] uppercase tracking-[0.2em] text-zinc-400">
+                  {isAutoPlaying ? 'Reproducción Continua' : 'Mueve la rueda'}
+                </span>
+                <div className="w-24 sm:w-32 h-1.5 bg-white/15 overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-[#FFB400] via-[#7AA2F7] to-[#D4A359] transition-all duration-100"
+                    style={{ width: `${Math.max(4, scrollPct)}%` }}
+                  />
+                </div>
+                <span className="text-[10px] font-mono font-bold text-[#FFB400]">
+                  {scrollPct}%
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsAutoPlaying((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 border text-[10px] uppercase tracking-[0.2em] font-bold transition-colors cursor-pointer ${
+                  isAutoPlaying
+                    ? 'bg-[#FFB400] text-[#090A0D] border-[#FFB400]'
+                    : 'bg-[#090A0D]/80 text-white border-white/20 hover:border-[#FFB400]'
+                }`}
+              >
+                <Play className="w-3 h-3 fill-current" />
+                <span>{isAutoPlaying ? 'Pausar' : 'Auto'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPureViewMode((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 bg-[#090A0D]/80 hover:bg-[#162C4E] backdrop-blur-md border border-white/20 px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] text-zinc-200 hover:text-white transition-colors cursor-pointer"
+              >
+                <Eye className="w-3.5 h-3.5 text-[#D4A359]" />
+                <span>{pureViewMode ? 'Texto' : 'Vista Pura'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
 // LOGOS VECTORIALES DE CLIENTES CORPORATIVOS
 // ============================================================================
 function BellaVistaLogo({ className = 'w-14 h-14' }) {
@@ -1844,12 +2242,6 @@ export default function App() {
   const metricsRef = useRef(null);
   const [metricsVisible, setMetricsVisible] = useState(false);
 
-  // Estados de Secuencia Cinemática y Aclarado Progresivo en Portada
-  const [heroStage, setHeroStage] = useState('pool');
-  const [heroVideoReady, setHeroVideoReady] = useState(false);
-  const [heroClarity, setHeroClarity] = useState(0);
-  const [pureViewMode, setPureViewMode] = useState(false);
-
   // Estados de Modal de Proyecto y Lightbox
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
@@ -1887,22 +2279,6 @@ export default function App() {
         setShowPreloader(false);
       }
     }
-  }, []);
-
-  // Secuencia Cinemática de Portada
-  useEffect(() => {
-    const switchTimer = setTimeout(() => {
-      setHeroStage('cabins');
-    }, 9500);
-
-    const clarityInterval = setInterval(() => {
-      setHeroClarity((prev) => (prev < 100 ? Math.min(100, prev + 2) : 100));
-    }, 120);
-
-    return () => {
-      clearTimeout(switchTimer);
-      clearInterval(clarityInterval);
-    };
   }, []);
 
   // Detectar scroll para barra minimalista transparente -> sólida
@@ -2273,237 +2649,16 @@ export default function App() {
       </header>
 
       {/* =====================================================================
-          2. HERO FULL-SCREEN MONUMENTAL — MENOS ES MÁS & ACLARADO PROGRESIVO
+          2. HERO SCROLLYTELLING 3D INTERACTIVO (147 FOTOGRAMAS BELLAVISTA 1044)
          ===================================================================== */}
-      <section
-        id="inicio"
-        onMouseMove={() => setHeroClarity((prev) => Math.min(100, prev + 1.5))}
-        className="relative min-h-screen w-full flex flex-col justify-end overflow-hidden border-b border-white/[0.08]"
-      >
-        {/* Capa 0: Mosaico Panorámico portada-vertical-02.jpg mientras abre el video */}
-        <div
-          className={`absolute inset-0 z-0 transition-opacity duration-1000 ease-out ${
-            !heroVideoReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
-        >
-          <img
-            src={STUDIO_CONFIG.heroMedia.initialPoster}
-            alt="Vertical Estudio — Portada Arquitectónica"
-            onError={(e) => {
-              if (
-                STUDIO_CONFIG.heroMedia.poolFallback &&
-                e.currentTarget.src !== STUDIO_CONFIG.heroMedia.poolFallback
-              ) {
-                e.currentTarget.src = STUDIO_CONFIG.heroMedia.poolFallback;
-              }
-            }}
-            className="w-full h-full object-cover transition-transform duration-1000"
-            style={{
-              transform: `scale(${1.03 - (heroClarity / 100) * 0.03})`,
-              filter: `brightness(${0.86 + (heroClarity / 100) * 0.16}) contrast(1.04)`
-            }}
-          />
-        </div>
-
-        {/* Capa 1 (01): Video Piscina Infinita — Viviendas de Lujo */}
-        <div
-          className={`absolute inset-0 z-0 transition-opacity duration-1500 ease-in-out ${
-            heroVideoReady && heroStage === 'pool' ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
-        >
-          <video
-            src={STUDIO_CONFIG.heroMedia.poolVideoSrc}
-            poster={STUDIO_CONFIG.heroMedia.initialPoster}
-            autoPlay
-            loop
-            muted
-            playsInline
-            onPlaying={() => setHeroVideoReady(true)}
-            className="w-full h-full object-cover transition-all duration-1000"
-            style={{
-              transform: `scale(${1.04 - (heroClarity / 100) * 0.04})`,
-              filter: `brightness(${0.84 + (heroClarity / 100) * 0.2}) contrast(${
-                1.03 + (heroClarity / 100) * 0.04
-              })`
-            }}
-          />
-        </div>
-
-        {/* Capa 2 (02): Video Proyecto Cabañas en Junín */}
-        <div
-          className={`absolute inset-0 z-0 transition-opacity duration-1500 ease-in-out ${
-            heroVideoReady && heroStage === 'cabins'
-              ? 'opacity-100'
-              : 'opacity-0 pointer-events-none'
-          }`}
-        >
-          {STUDIO_CONFIG.heroMedia.youtubeEmbedId ? (
-            <iframe
-              className="w-full h-full object-cover pointer-events-none scale-125"
-              src={`https://www.youtube.com/embed/${STUDIO_CONFIG.heroMedia.youtubeEmbedId}?autoplay=1&mute=1&loop=1&playlist=${STUDIO_CONFIG.heroMedia.youtubeEmbedId}&controls=0&showinfo=0&rel=0&modestbranding=1`}
-              title="Video Proyecto Cabañas Junín — Vertical Estudio"
-              allow="autoplay; encrypted-media"
-            />
-          ) : heroStage === 'cabins' ? (
-            <video
-              src={STUDIO_CONFIG.heroMedia.cabinsVideoSrc}
-              poster={STUDIO_CONFIG.heroMedia.initialPoster}
-              autoPlay
-              loop
-              muted
-              playsInline
-              onPlaying={() => setHeroVideoReady(true)}
-              onError={(e) => {
-                if (
-                  STUDIO_CONFIG.heroMedia.cabinsSecondarySrc &&
-                  !e.currentTarget.src.endsWith(STUDIO_CONFIG.heroMedia.cabinsSecondarySrc)
-                ) {
-                  e.currentTarget.src = STUDIO_CONFIG.heroMedia.cabinsSecondarySrc;
-                }
-              }}
-              className="w-full h-full object-cover transition-all duration-1000"
-              style={{
-                transform: `scale(${1.04 - (heroClarity / 100) * 0.04})`,
-                filter: `brightness(${0.84 + (heroClarity / 100) * 0.2}) contrast(${
-                  1.03 + (heroClarity / 100) * 0.04
-                })`
-              }}
-            />
-          ) : null}
-        </div>
-
-        {/* Sello Central Único: Logo de Vertical Estudio (80%) + Texto (100%) */}
-        <div
-          className="absolute inset-x-0 top-[18%] sm:top-[20%] z-[2] pointer-events-none flex flex-col items-center justify-center text-center px-6 transition-all duration-1000 select-none"
-          style={{
-            opacity: pureViewMode ? 0.35 : 1
-          }}
-        >
-          <div className="opacity-80">
-            <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_12px_32px_rgba(0,0,0,0.85)]" />
-          </div>
-          <span
-            className="mt-4 text-sm sm:text-base font-bold uppercase tracking-[0.42em] text-white opacity-100 drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)]"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-          >
-            VERTICAL ESTUDIO
-          </span>
-        </div>
-
-        {/* Viñeta Dinámica */}
-        <div
-          className="absolute inset-0 z-[1] pointer-events-none transition-opacity duration-700"
-          style={{
-            opacity: pureViewMode ? 0.15 : Math.max(0.28, 0.88 - (heroClarity / 100) * 0.56),
-            background:
-              'linear-gradient(to top, #090A0D 8%, rgba(9,10,13,0.42) 48%, rgba(9,10,13,0.32) 100%)'
-          }}
-        />
-        <div
-          className="absolute inset-0 z-[1] pointer-events-none transition-opacity duration-700"
-          style={{
-            opacity: pureViewMode ? 0.1 : Math.max(0.22, 0.8 - (heroClarity / 100) * 0.52),
-            background:
-              'linear-gradient(to right, rgba(9,10,13,0.85) 0%, rgba(9,10,13,0.2) 55%, transparent 100%)'
-          }}
-        />
-
-        {/* Contenido Tipográfico Minimalista */}
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 pt-36 pb-10 sm:pb-14">
-          <div
-            className={`transition-all duration-700 ${
-              pureViewMode
-                ? 'opacity-0 translate-y-4 pointer-events-none'
-                : 'opacity-100 translate-y-0'
-            }`}
-          >
-            <div className="flex items-center gap-3 text-[10.5px] uppercase tracking-[0.28em] text-[#D4A359] font-semibold mb-4 drop-shadow">
-              <span className="w-7 h-[1.5px] bg-[#D4A359]" />
-              <span>ARCHITECTS · ENGINEERS · BIM</span>
-            </div>
-
-            <h1
-              className="text-4xl sm:text-6xl lg:text-[4.8rem] font-light uppercase leading-[0.98] tracking-[-0.025em] text-white max-w-4xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-            >
-              Arquitectura, <span className="font-bold text-[#7AA2F7]">BIM</span>{' '}
-              <span className="block sm:inline">
-                & <span className="font-semibold text-[#D4A359]">Construcción.</span>
-              </span>
-            </h1>
-
-            <p className="text-xs sm:text-sm text-zinc-200/90 font-light tracking-wide max-w-xl mt-4 drop-shadow">
-              Viviendas únicas de lujo, ingeniería BIM y reforzamiento estructural de alta precisión en Tacna, Lima y proyectos internacionales.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mt-8 pt-6 border-t border-white/15">
-            <div
-              className={`flex flex-wrap items-center gap-3.5 transition-opacity duration-500 ${
-                pureViewMode ? 'opacity-20 hover:opacity-100' : 'opacity-100'
-              }`}
-            >
-              <button
-                onClick={() => scrollToSection('proyectos')}
-                className="inline-flex items-center gap-3 bg-[#162C4E]/90 hover:bg-[#1E3F73] backdrop-blur-md border border-[#7AA2F7]/40 text-white text-[11px] uppercase tracking-[0.22em] font-bold px-6 py-3.5 transition-all cursor-pointer"
-              >
-                Obras <ArrowDown className="w-3.5 h-3.5 text-[#D4A359]" />
-              </button>
-              <button
-                onClick={() => scrollToSection('explorador-bim')}
-                className="inline-flex items-center gap-2 bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/25 hover:border-[#D4A359] text-white hover:text-[#D4A359] text-[11px] uppercase tracking-[0.22em] px-6 py-3.5 transition-all cursor-pointer"
-              >
-                Niveles BIM
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center bg-[#090A0D]/75 backdrop-blur-md border border-white/15 p-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setHeroVideoReady(true);
-                    setHeroStage('pool');
-                    setHeroClarity(85);
-                  }}
-                  className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
-                    heroStage === 'pool'
-                      ? 'bg-[#D4A359] text-[#090A0D] font-bold'
-                      : 'text-zinc-300 hover:text-white'
-                  }`}
-                >
-                  01 · Piscina Lujo
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setHeroVideoReady(true);
-                    setHeroStage('cabins');
-                    setHeroClarity(90);
-                  }}
-                  className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
-                    heroStage === 'cabins'
-                      ? 'bg-[#7AA2F7] text-[#090A0D] font-bold'
-                      : 'text-zinc-300 hover:text-white'
-                  }`}
-                >
-                  02 · Junín Cabañas
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setPureViewMode(!pureViewMode)}
-                title="Alternar vista limpia de arquitectura"
-                className="inline-flex items-center gap-2 bg-[#090A0D]/75 hover:bg-[#162C4E] backdrop-blur-md border border-white/15 px-3.5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-zinc-200 hover:text-white transition-colors cursor-pointer"
-              >
-                <Eye className="w-3.5 h-3.5 text-[#D4A359]" />
-                <span>{pureViewMode ? 'Mostrar Texto' : 'Vista Pura'}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <BellavistaScrollytellingHero
+        onExploreProjects={() => scrollToSection('proyectos')}
+        onExploreBim={() => scrollToSection('explorador-bim')}
+        onOpenBellavistaProject={() => {
+          const bellavista = PROJECTS_DATA.find((p) => p.id === 'proyecto-1044-bellavista');
+          if (bellavista) openProjectModal(bellavista);
+        }}
+      />
 
       {/* =====================================================================
           3. ARCHIVO DE PROYECTOS CON PANEO HORIZONTAL INTERACTIVO + ÍNDICE ZHA
