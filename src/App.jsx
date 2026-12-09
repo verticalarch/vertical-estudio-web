@@ -276,7 +276,6 @@ const getBellavistaFrameUrl = (index) => {
 
 function BellavistaScrollytellingHero({
   onExploreProjects,
-  onExploreBim,
   onOpenBellavistaProject
 }) {
   const containerRef = useRef(null);
@@ -606,14 +605,6 @@ function BellavistaScrollytellingHero({
               >
                 <span>Más Proyectos</span>
                 <ArrowDown className="w-3.5 h-3.5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onExploreBim}
-                className="hidden sm:inline-flex items-center gap-2 bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/20 hover:border-[#7AA2F7] text-zinc-200 hover:text-[#7AA2F7] text-[10.5px] uppercase tracking-[0.2em] px-5 py-3 transition-colors cursor-pointer"
-              >
-                <span>Niveles BIM</span>
               </button>
             </div>
 
@@ -2289,11 +2280,8 @@ export default function App() {
       const sectionIds = [
         'inicio',
         'proyectos',
-        'explorador-bim',
         'clientes-metricas',
-        'cine-bim',
         'metodologia',
-        'vertical-concretos',
         'quienes-somos',
         'contacto'
       ];
@@ -2585,14 +2573,11 @@ export default function App() {
             </div>
           </button>
 
-          <nav className="hidden lg:flex items-center gap-6 text-[11px] uppercase tracking-[0.2em]">
+          <nav className="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.2em]">
             {[
               { id: 'proyectos', label: 'Obras' },
-              { id: 'explorador-bim', label: 'Niveles BIM' },
               { id: 'clientes-metricas', label: 'Clientes' },
-              { id: 'cine-bim', label: 'Cine BIM' },
               { id: 'metodologia', label: 'Metodología' },
-              { id: 'vertical-concretos', label: 'Concretos' },
               { id: 'quienes-somos', label: 'Estudio' }
             ].map((item) => (
               <button
@@ -2628,13 +2613,10 @@ export default function App() {
           <div className="lg:hidden bg-[#090A0D]/98 border-b border-white/15 px-6 py-6 space-y-4">
             {[
               { id: 'proyectos', label: '01 · Obras & Proyectos' },
-              { id: 'explorador-bim', label: '02 · Explorador Interactivo Niveles BIM' },
-              { id: 'clientes-metricas', label: '03 · Clientes & Trayectoria' },
-              { id: 'cine-bim', label: '04 · Cine & Recorridos BIM' },
-              { id: 'metodologia', label: '05 · Metodología' },
-              { id: 'vertical-concretos', label: '06 · Vertical Concretos & Antes/Después' },
-              { id: 'quienes-somos', label: '07 · Quiénes Somos' },
-              { id: 'contacto', label: '08 · Cotizar Proyecto' }
+              { id: 'clientes-metricas', label: '02 · Clientes & Trayectoria' },
+              { id: 'metodologia', label: '03 · Disciplinas & Metodología' },
+              { id: 'quienes-somos', label: '04 · Quiénes Somos' },
+              { id: 'contacto', label: '05 · Contacto Directo' }
             ].map((item) => (
               <button
                 key={item.id}
@@ -2653,7 +2635,6 @@ export default function App() {
          ===================================================================== */}
       <BellavistaScrollytellingHero
         onExploreProjects={() => scrollToSection('proyectos')}
-        onExploreBim={() => scrollToSection('explorador-bim')}
         onOpenBellavistaProject={() => {
           const bellavista = PROJECTS_DATA.find((p) => p.id === 'proyecto-1044-bellavista');
           if (bellavista) openProjectModal(bellavista);
@@ -3029,263 +3010,6 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          3.5 EXPLORADOR INTERACTIVO DE NIVELES & PLANTAS BIM (ESTILO DUBAI)
-         ===================================================================== */}
-      <section
-        id="explorador-bim"
-        className="py-24 sm:py-32 px-6 sm:px-12 bg-[#07090D] border-b border-white/[0.08]"
-      >
-        <div className="max-w-[1440px] mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-12 border-b border-white/[0.08]">
-            <div>
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
-                02 · Explorador Interactivo 3D & BIM
-              </span>
-              <h2
-                className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                Niveles & <span className="font-bold text-[#7AA2F7]">Zonificación BIM</span>
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {INTERACTIVE_EXPLORER_PROJECTS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setExplorerProjIdx(idx);
-                    setExplorerLevelIdx(0);
-                    setHoveredZoneId(null);
-                  }}
-                  className={`px-4 py-2.5 text-[11px] uppercase tracking-[0.18em] border transition-all cursor-pointer ${
-                    explorerProjIdx === idx
-                      ? 'bg-[#00479B] text-white border-[#7AA2F7] font-bold'
-                      : 'bg-[#0B0E14] text-zinc-400 border-white/10 hover:border-white/30 hover:text-white'
-                  }`}
-                >
-                  {item.title}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-5 flex flex-col justify-between bg-[#0B0E14] border border-white/15 p-6 sm:p-8 space-y-6">
-              <div>
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold mb-2">
-                  <span>{currentExplorerProj.code}</span>
-                  <span>{currentExplorerLevel.elevation}</span>
-                </div>
-                <h3
-                  className="text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  {currentExplorerProj.title}
-                </h3>
-                <p className="text-xs text-zinc-400 mt-1">{currentExplorerProj.subtitle}</p>
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 font-semibold block mb-2">
-                  Seleccione un nivel para iluminar su distribución:
-                </span>
-                {currentExplorerProj.levels.map((lvl, lIdx) => {
-                  const isActiveLvl = explorerLevelIdx === lIdx;
-                  return (
-                    <button
-                      key={lvl.code}
-                      type="button"
-                      onClick={() => {
-                        setExplorerLevelIdx(lIdx);
-                        setHoveredZoneId(null);
-                      }}
-                      className={`w-full text-left p-4 border transition-all cursor-pointer flex items-center justify-between gap-4 ${
-                        isActiveLvl
-                          ? 'bg-[#162C4E] border-[#D4A359] text-white shadow-lg'
-                          : 'bg-[#080A0F] border-white/10 text-zinc-300 hover:border-white/30'
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-center gap-2.5">
-                          <span
-                            className={`text-[10px] font-mono uppercase tracking-[0.22em] font-bold ${
-                              isActiveLvl ? 'text-[#D4A359]' : 'text-[#7AA2F7]'
-                            }`}
-                          >
-                            {lvl.code}
-                          </span>
-                          <span className="text-zinc-600">·</span>
-                          <span className="text-[10px] font-mono text-zinc-400">
-                            {lvl.elevation}
-                          </span>
-                        </div>
-                        <p
-                          className="text-sm sm:text-base font-semibold uppercase tracking-wide mt-1"
-                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                        >
-                          {lvl.label}
-                        </p>
-                      </div>
-
-                      <div className="text-right shrink-0">
-                        <span className="text-xs font-mono font-bold text-[#D4A359] block">
-                          {lvl.area}
-                        </span>
-                        <span className="text-[9px] uppercase tracking-widest text-zinc-400">
-                          {isActiveLvl ? 'Activo' : 'Explorar'}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="bg-[#080A0F] border border-white/10 p-5 space-y-4">
-                <p className="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed">
-                  {currentExplorerLevel.summary}
-                </p>
-
-                <div className="space-y-2 pt-2 border-t border-white/10">
-                  {currentExplorerLevel.zones.map((zone) => {
-                    const isZoneHovered = hoveredZoneId === zone.id;
-                    return (
-                      <div
-                        key={zone.id}
-                        onMouseEnter={() => setHoveredZoneId(zone.id)}
-                        onMouseLeave={() => setHoveredZoneId(null)}
-                        className={`flex items-center justify-between px-3 py-2 border text-xs transition-all cursor-pointer ${
-                          isZoneHovered
-                            ? 'bg-white/10 border-white/40 text-white'
-                            : 'bg-[#0B0E14] border-white/10 text-zinc-300'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span
-                            className="w-2.5 h-2.5 shrink-0"
-                            style={{ backgroundColor: zone.color }}
-                          />
-                          <span className="font-medium">{zone.name}</span>
-                        </div>
-                        <span className="font-mono font-bold text-[#D4A359] shrink-0">
-                          {zone.area}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const fullProj = PROJECTS_DATA.find(
-                      (p) => p.id === currentExplorerProj.projectId
-                    );
-                    if (fullProj) openProjectModal(fullProj);
-                  }}
-                  className="inline-flex items-center gap-2 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[10px] uppercase tracking-[0.2em] font-bold px-5 py-3 transition-colors cursor-pointer"
-                >
-                  <span>Abrir Expediente Completo</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-
-                <a
-                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20estuve%20revisando%20el%20explorador%20de%20niveles%20BIM%20de%20${encodeURIComponent(
-                    currentExplorerProj.title
-                  )}%20(${encodeURIComponent(
-                    currentExplorerLevel.code
-                  )})%20y%20quisiera%20consultar%20por%20un%20proyecto.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#D4A359] hover:underline"
-                >
-                  Consultar por WhatsApp →
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 relative min-h-[460px] sm:min-h-[580px] bg-[#040507] border border-white/15 overflow-hidden flex items-center justify-center">
-              <img
-                src={currentExplorerProj.renderImage}
-                alt={`${currentExplorerProj.title} — ${currentExplorerLevel.label}`}
-                onError={(e) => {
-                  if (
-                    currentExplorerProj.fallbackImage &&
-                    e.currentTarget.src !== currentExplorerProj.fallbackImage
-                  ) {
-                    e.currentTarget.src = currentExplorerProj.fallbackImage;
-                  }
-                }}
-                className="w-full h-full object-cover transition-all duration-700"
-                style={{ filter: 'brightness(0.84) contrast(1.06)' }}
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050608]/90 via-transparent to-[#050608]/50 pointer-events-none" />
-
-              <div
-                className="absolute inset-x-0 border-y border-[#D4A359]/60 bg-[#D4A359]/10 backdrop-blur-[1px] transition-all duration-500 pointer-events-none"
-                style={{
-                  top: currentExplorerLevel.bannerTop,
-                  height: currentExplorerLevel.bannerHeight
-                }}
-              />
-
-              {currentExplorerLevel.zones.map((zone) => {
-                const isZoneHovered = hoveredZoneId === zone.id;
-                return (
-                  <div
-                    key={zone.id}
-                    onMouseEnter={() => setHoveredZoneId(zone.id)}
-                    onMouseLeave={() => setHoveredZoneId(null)}
-                    style={{
-                      left: zone.x,
-                      top: zone.y,
-                      width: zone.w,
-                      height: zone.h,
-                      borderColor: zone.color,
-                      backgroundColor: isZoneHovered
-                        ? `${zone.color}55`
-                        : `${zone.color}28`
-                    }}
-                    className="absolute border-2 backdrop-blur-[2px] transition-all duration-300 flex flex-col items-center justify-center p-2 text-center cursor-pointer shadow-[0_0_25px_rgba(0,0,0,0.65)]"
-                  >
-                    <span className="bg-[#090A0D]/90 px-2.5 py-1 text-[9px] sm:text-[10px] uppercase tracking-[0.16em] font-bold text-white border border-white/15">
-                      {zone.name}
-                    </span>
-                    <span
-                      className="mt-1 bg-[#090A0D]/90 px-2 py-0.5 text-[10px] font-mono font-bold"
-                      style={{ color: zone.color }}
-                    >
-                      {zone.area}
-                    </span>
-                  </div>
-                );
-              })}
-
-              <div className="absolute top-4 left-4 bg-[#090A0D]/88 backdrop-blur-md border border-white/15 px-4 py-2.5">
-                <span className="text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold block">
-                  {currentExplorerLevel.code} · {currentExplorerLevel.elevation}
-                </span>
-                <span className="text-xs font-semibold text-white uppercase tracking-wide">
-                  {currentExplorerLevel.label}
-                </span>
-              </div>
-
-              <div className="absolute bottom-4 inset-x-4 flex flex-wrap items-center justify-between gap-2 bg-[#090A0D]/88 backdrop-blur-md border border-white/15 px-4 py-3 text-[10px] uppercase tracking-[0.2em] text-zinc-300">
-                <span>Modelo Coordinado BIM · Archicad 29</span>
-                <span className="text-[#7AA2F7] font-bold">
-                  Área Nivel: {currentExplorerLevel.area}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
           4. CLIENTES, RESPALDO & CONTEO ANIMADO DE PROYECTOS
          ===================================================================== */}
       <section
@@ -3297,7 +3021,7 @@ export default function App() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b border-white/[0.08]">
             <div>
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
-                03 · Trayectoria & Respaldo
+                02 · Trayectoria & Respaldo
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
@@ -3495,157 +3219,13 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          5. CINE & RECORRIDOS BIM (YOUTUBE SHOWCASE)
-         ===================================================================== */}
-      <section
-        id="cine-bim"
-        className="py-24 sm:py-32 px-6 sm:px-12 bg-[#080A0F] border-b border-white/[0.08]"
-      >
-        <div className="max-w-[1440px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-8 border-b border-white/[0.08]">
-            <div>
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#E5A93C] font-bold block mb-3">
-                04 · Visualización 3D & Supervisión en Obra
-              </span>
-              <h2
-                className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                Cine & <span className="font-bold text-[#4F9CF9]">Recorridos BIM</span>
-              </h2>
-            </div>
-
-            <a
-              href="https://www.youtube.com/@verticalestudio"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-[#00479B] hover:bg-[#E5A93C] text-white hover:text-[#050608] text-[11px] uppercase tracking-[0.22em] font-bold px-6 py-3.5 transition-all self-start md:self-auto"
-            >
-              <Youtube className="w-4 h-4" />
-              <span>Canal @verticalestudio</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
-              {YOUTUBE_SHOWCASE.map((video, idx) => {
-                const isSelected = activeVideoIndex === idx;
-                return (
-                  <button
-                    key={video.id}
-                    onClick={() => setActiveVideoIndex(idx)}
-                    className={`text-left p-6 border transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#00479B] text-white border-[#4F9CF9]'
-                        : 'bg-[#0B0E14] text-slate-300 border-white/10 hover:border-white/30'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span
-                        className={`text-[10px] uppercase tracking-[0.24em] font-bold ${
-                          isSelected ? 'text-[#E5A93C]' : 'text-[#4F9CF9]'
-                        }`}
-                      >
-                        {video.tag}
-                      </span>
-                      <span className="text-[10px] tracking-[0.18em] text-slate-400">
-                        {video.duration}
-                      </span>
-                    </div>
-                    <h3
-                      className="text-xl sm:text-2xl font-semibold uppercase tracking-tight text-white"
-                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                    >
-                      {video.title}
-                    </h3>
-                    <p className="text-xs mt-2.5 leading-relaxed text-slate-300 font-light line-clamp-2">
-                      {video.description}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="lg:col-span-7 bg-[#0B0E14] border border-white/10 flex flex-col justify-between">
-              <div className="relative aspect-[16/9] overflow-hidden group">
-                <img
-                  src={currentVideo.thumbnail}
-                  alt={currentVideo.title}
-                  onError={(e) => {
-                    if (
-                      currentVideo.fallbackThumbnail &&
-                      e.currentTarget.src !== currentVideo.fallbackThumbnail
-                    ) {
-                      e.currentTarget.src = currentVideo.fallbackThumbnail;
-                    }
-                  }}
-                  className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E14] via-black/25 to-transparent" />
-
-                <a
-                  href={currentVideo.youtubeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Reproducir en YouTube"
-                  className="absolute inset-0 flex items-center justify-center"
-                >
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[#E5A93C] hover:bg-[#00479B] text-[#050608] hover:text-white flex items-center justify-center transition-all duration-300 group-hover:scale-110">
-                    <Play className="w-7 h-7 fill-current ml-1" />
-                  </div>
-                </a>
-
-                <div className="absolute top-0 left-0 bg-[#00479B] px-4 py-2 text-[10px] uppercase tracking-[0.24em] text-white font-bold">
-                  {currentVideo.tag}
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                <div className="space-y-2.5 max-w-xl">
-                  <h4
-                    className="text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white"
-                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                  >
-                    {currentVideo.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-                    {currentVideo.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {currentVideo.highlights.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[10px] uppercase tracking-[0.16em] border border-[#E5A93C]/40 px-3 py-1 text-slate-200"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <a
-                  href={currentVideo.youtubeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#E5A93C] hover:bg-white text-[#050608] text-[11px] uppercase tracking-[0.2em] font-bold px-6 py-4 transition-colors"
-                >
-                  Ver en YouTube <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          6. DISCIPLINAS & METODOLOGÍA (4 PILARES)
+          5. DISCIPLINAS & METODOLOGÍA (4 PILARES)
          ===================================================================== */}
       <section id="metodologia" className="py-24 sm:py-32 px-6 sm:px-12 border-b border-white/[0.08]">
         <div className="max-w-[1440px] mx-auto">
           <div className="mb-16">
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block mb-3">
-              05 · Disciplinas & Metodología
+              03 · Disciplinas & Metodología
             </span>
             <h2
               className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white max-w-4xl"
@@ -3710,208 +3290,7 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          6.5 DIVISIÓN ESPECIALIZADA: VERTICAL CONCRETOS + COMPARADOR ANTES/DESPUÉS
-         ===================================================================== */}
-      <section
-        id="vertical-concretos"
-        className="py-24 sm:py-32 px-6 sm:px-12 bg-[#0B0E14] border-b border-white/[0.08]"
-      >
-        <div className="max-w-[1440px] mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b border-white/[0.08]">
-            <div>
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#FFB400] font-bold block mb-3">
-                06 · División de Ingeniería, Reforzamiento e Insumos
-              </span>
-              <h2
-                className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                Vertical <span className="font-bold text-[#7AA2F7]">Concretos</span>
-              </h2>
-            </div>
-
-            <p className="text-sm text-zinc-300 font-light max-w-lg leading-relaxed">
-              Nuestro brazo ejecutor en ingeniería y construcción. Garantizamos que cada vivienda, edificio o almacén cuente con{' '}
-              <strong className="text-white font-semibold">
-                seguridad sismorresistente, columnas robustas, reforzamiento especializado e insumos certificados en obra
-              </strong>
-              .
-            </p>
-          </div>
-
-          {/* COMPARADOR INTERACTIVO ANTES / DESPUÉS (ESTILO VIGA) */}
-          <div className="mb-16 bg-[#07090E] border border-white/15 p-6 sm:p-8">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-white/10">
-              <div>
-                <span className="text-[10px] uppercase tracking-[0.26em] text-[#FFB400] font-bold block">
-                  {currentComparison.code}
-                </span>
-                <h3
-                  className="text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white mt-1"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  {currentComparison.title}
-                </h3>
-                <p className="text-xs text-zinc-400 mt-1">{currentComparison.subtitle}</p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {BEFORE_AFTER_COMPARISONS.map((comp, idx) => (
-                  <button
-                    key={comp.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveComparisonIdx(idx);
-                      setSliderPosition(50);
-                    }}
-                    className={`px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] border transition-colors cursor-pointer ${
-                      activeComparisonIdx === idx
-                        ? 'bg-[#FFB400] text-[#050608] border-[#FFB400] font-bold'
-                        : 'bg-[#0B0E14] text-zinc-300 border-white/15 hover:border-white/40'
-                    }`}
-                  >
-                    Caso 0{idx + 1}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Lienzo Deslizable Interactivo */}
-            <div
-              ref={comparisonBoxRef}
-              onMouseDown={(e) => {
-                setIsSlidingBeforeAfter(true);
-                updateComparisonSliderFromClientX(e.clientX);
-              }}
-              onTouchStart={(e) => {
-                setIsSlidingBeforeAfter(true);
-                updateComparisonSliderFromClientX(e.touches[0].clientX);
-              }}
-              className="relative aspect-[16/9] max-h-[540px] w-full overflow-hidden select-none cursor-ew-resize border border-white/15 bg-[#040507]"
-            >
-              {/* Imagen Derecha (DESPUÉS / ACABADO FINAL) */}
-              <img
-                src={currentComparison.afterImage}
-                alt={currentComparison.afterTag}
-                draggable={false}
-                onError={(e) => {
-                  if (
-                    currentComparison.afterFallback &&
-                    e.currentTarget.src !== currentComparison.afterFallback
-                  ) {
-                    e.currentTarget.src = currentComparison.afterFallback;
-                  }
-                }}
-                className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-              />
-
-              {/* Imagen Izquierda Recortada (ANTES / ESTRUCTURA & BIM) */}
-              <div
-                className="absolute inset-0 overflow-hidden pointer-events-none"
-                style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
-              >
-                <img
-                  src={currentComparison.beforeImage}
-                  alt={currentComparison.beforeTag}
-                  draggable={false}
-                  onError={(e) => {
-                    if (
-                      currentComparison.beforeFallback &&
-                      e.currentTarget.src !== currentComparison.beforeFallback
-                    ) {
-                      e.currentTarget.src = currentComparison.beforeFallback;
-                    }
-                  }}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Etiquetas Esquinas */}
-              <div className="absolute top-4 left-4 bg-[#050608]/90 backdrop-blur-md border border-[#FFB400]/60 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] font-bold text-[#FFB400] pointer-events-none">
-                {currentComparison.beforeTag}
-              </div>
-              <div className="absolute top-4 right-4 bg-[#050608]/90 backdrop-blur-md border border-[#7AA2F7]/60 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] font-bold text-[#7AA2F7] pointer-events-none">
-                {currentComparison.afterTag}
-              </div>
-
-              {/* Línea Divisoria Vertical + Controlador Central */}
-              <div
-                className="absolute inset-y-0 w-[2px] bg-[#FFB400] shadow-[0_0_20px_rgba(255,180,0,0.85)] pointer-events-none"
-                style={{ left: `${sliderPosition}%` }}
-              >
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#FFB400] text-[#050608] border-2 border-[#050608] shadow-2xl flex items-center justify-center">
-                  <MoveHorizontal className="w-5 h-5" />
-                </div>
-              </div>
-
-              {/* Pie de ayuda */}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#050608]/85 backdrop-blur-md border border-white/15 px-4 py-1.5 text-[10px] uppercase tracking-[0.2em] text-zinc-200 pointer-events-none whitespace-nowrap">
-                Deslice el control central para comparar ({Math.round(sliderPosition)}%)
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {VERTICAL_CONCRETOS_LINES.map((line) => (
-              <div
-                key={line.code}
-                className="bg-[#080A0F] border border-white/10 hover:border-[#D4A359]/60 p-8 flex flex-col justify-between transition-colors group"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 pb-5 mb-5 border-b border-white/10">
-                    <span className="text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold">
-                      {line.code}
-                    </span>
-                    <HardHat className="w-4 h-4 text-[#7AA2F7]" />
-                  </div>
-
-                  <h3
-                    className="text-2xl font-semibold uppercase tracking-tight text-white mb-2"
-                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                  >
-                    {line.title}
-                  </h3>
-
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#7AA2F7] font-bold mb-4">
-                    {line.subtitle}
-                  </p>
-
-                  <p className="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mb-6">
-                    {line.description}
-                  </p>
-
-                  <ul className="space-y-2.5 mb-8">
-                    {line.benefits.map((benefit, bIdx) => (
-                      <li
-                        key={bIdx}
-                        className="flex items-start gap-2.5 text-xs text-zinc-200 font-medium"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
-                        <span>{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <a
-                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20CONCRETOS,%20quisiera%20cotizar:%20${encodeURIComponent(
-                    line.whatsappTopic
-                  )}.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between w-full bg-[#111622] group-hover:bg-[#00479B] border border-white/15 group-hover:border-[#7AA2F7]/50 text-white text-[11px] uppercase tracking-[0.2em] font-bold px-5 py-3.5 transition-all"
-                >
-                  <span>Cotizar con Vertical Concretos</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#D4A359]" />
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          7. QUIÉNES SOMOS & DIRECCIÓN TÉCNICA (IDENTIDAD CORPORATIVA)
+          6. QUIÉNES SOMOS & DIRECCIÓN TÉCNICA
          ===================================================================== */}
       <section
         id="quienes-somos"
@@ -3921,7 +3300,7 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-white/[0.08] items-end">
             <div className="lg:col-span-7 space-y-4">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block">
-                07 · Quiénes Somos · Firma Boutique Multidisciplinaria
+                04 · Quiénes Somos · Firma Boutique Multidisciplinaria
               </span>
               <h2
                 className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white leading-[1.05]"
@@ -4032,7 +3411,7 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          8. COTIZADOR INTERACTIVO, REDES OFICIALES & FOOTER
+          7. COTIZADOR INTERACTIVO, REDES OFICIALES & FOOTER
          ===================================================================== */}
       <footer id="contacto" className="py-24 sm:py-32 px-6 sm:px-12 bg-[#050608]">
         <div className="max-w-[1440px] mx-auto">
@@ -4040,7 +3419,7 @@ export default function App() {
             <div className="lg:col-span-5 space-y-6">
               <div>
                 <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block mb-3">
-                  08 · Contacto Directo
+                  05 · Contacto Directo
                 </span>
                 <h2
                   className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
