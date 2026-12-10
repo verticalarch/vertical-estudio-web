@@ -90,11 +90,11 @@ function ArchitecturalPreloader({ onComplete }) {
   );
 }
 
-const BELLAVISTA_FRAME_COUNT = 150;
+const BELLAVISTA_FRAME_COUNT = 199;
 
 function getBellavistaFrameUrl(index) {
-  const padded = String(index + 1).padStart(3, '0');
-  return `/secuencia-bellavista/${padded}.png`;
+  const padded = String(index + 2).padStart(3, '0');
+  return `/secuencia-bellavista/${padded}.jpg`;
 }
 
 function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProject }) {
