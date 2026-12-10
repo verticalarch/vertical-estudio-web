@@ -35,466 +35,230 @@ import {
 } from 'lucide-react';
 
 // ============================================================================
-// LOGOTIPO OFICIAL DE VERTICAL ESTUDIO (PNG FONDO TRANSPARENTE + RESPALDO SVG)
+// LOGOS VECTORIALES DE MARCA Y CLIENTES CORPORATIVOS
 // ============================================================================
-function VerticalBrandMark({ className = 'w-10 h-10' }) {
-  const candidateSources = [
-    '/logo-vertical-estudio.png',
-    '/logo-vertical.png',
-    '/logo.png'
-  ];
-  const [sourceIndex, setSourceIndex] = useState(0);
-  const [processedPngSrc, setProcessedPngSrc] = useState(null);
-  const [allFailed, setAllFailed] = useState(false);
-
-  const handleImageLoad = (e) => {
-    const img = e.currentTarget;
-    try {
-      const canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth || 240;
-      canvas.height = img.naturalHeight || 240;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const data = imageData.data;
-
-      const topLeftIsWhite = data[0] > 235 && data[1] > 235 && data[2] > 235 && data[3] > 235;
-      if (topLeftIsWhite) {
-        for (let i = 0; i < data.length; i += 4) {
-          const r = data[i];
-          const g = data[i + 1];
-          const b = data[i + 2];
-          if (r > 235 && g > 235 && b > 235) {
-            data[i + 3] = 0;
-          }
-        }
-        ctx.putImageData(imageData, 0, 0);
-        setProcessedPngSrc(canvas.toDataURL('image/png'));
-      } else {
-        setProcessedPngSrc(img.src);
-      }
-    } catch {
-      setProcessedPngSrc(img.src);
-    }
-  };
-
-  const handleImageError = () => {
-    if (sourceIndex < candidateSources.length - 1) {
-      setSourceIndex((prev) => prev + 1);
-      setProcessedPngSrc(null);
-    } else {
-      setAllFailed(true);
-    }
-  };
-
-  if (!allFailed) {
-    return (
-      <img
-        src={processedPngSrc || candidateSources[sourceIndex]}
-        alt="VERTICAL ESTUDIO — Architects | Engineers"
-        onLoad={!processedPngSrc ? handleImageLoad : undefined}
-        onError={handleImageError}
-        className={`${className} object-contain select-none`}
-      />
-    );
-  }
-
+function VerticalBrandMark({ className = 'w-8 h-8' }) {
   return (
     <svg
-      viewBox="0 0 120 120"
+      viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="Isotipo Vertical Estudio"
+      aria-label="Vertical Estudio Brand Mark"
     >
-      <defs>
-        <clipPath id="verticalOuterSquircle">
-          <rect x="10" y="10" width="100" height="100" rx="22" />
-        </clipPath>
-
-        <mask id="verticalTransparentCuts">
-          <rect x="0" y="0" width="120" height="120" fill="white" />
-          <path d="M40 4H51L24 116H13L40 4Z" fill="black" />
-          <path
-            d="M47 73L56 39C58.2 30.8 63.5 26 70.5 26C77.5 26 82.8 30.8 85 39L94 73C95.4 78.2 91.6 83 86.2 83H54.8C49.4 83 45.6 78.2 47 73Z"
-            fill="black"
-          />
-          <path
-            d="M59.5 72.5L65.2 46C66.2 41.5 68.5 39 71.2 39C72.6 39 73.8 39.5 74.6 40.5L66.8 72.5H59.5Z"
-            fill="white"
-          />
-          <path
-            d="M73.5 72.5L78.4 51.5L83.2 72.5H73.5Z"
-            fill="white"
-          />
-        </mask>
-      </defs>
-
-      <g clipPath="url(#verticalOuterSquircle)" mask="url(#verticalTransparentCuts)">
-        <path d="M0 0H46L19 120H0V0Z" fill="#FFB400" />
-        <path d="M46 0H120V120H19L46 0Z" fill="#00479B" />
-        <path d="M56 36H76L68 76H56V36Z" fill="#00479B" />
-        <path d="M72 46H87V76H70L72 46Z" fill="#FFB400" />
-      </g>
+      <rect x="4" y="4" width="56" height="56" stroke="#D4A359" strokeWidth="2" />
+      <path d="M18 18L32 46L46 18H39L32 33L25 18H18Z" fill="#EAECEF" />
+      <path d="M29 14H35V22H29V14Z" fill="#00479B" />
     </svg>
   );
 }
 
-// ============================================================================
-// PRELOADER CINEMATOGRÁFICO CON ENSAMBLAJE ESTRUCTURAL (0% -> 100%)
-// ============================================================================
 function ArchitecturalPreloader({ onComplete }) {
   const [progress, setProgress] = useState(0);
-  const [logoLanded, setLogoLanded] = useState(false);
-  const [closing, setClosing] = useState(false);
 
   useEffect(() => {
-    // Inicia el descenso continuo y suave del logotipo en el siguiente frame
-    const dropRaf = requestAnimationFrame(() => {
-      setLogoLanded(true);
-    });
-
-    const start = performance.now();
-    // Conteo rápido y dinámico (0% -> 100% en 850ms)
-    const countDuration = 850;
-    let rafId;
-
-    const tick = (now) => {
-      const elapsed = now - start;
-      const linear = Math.min(1, elapsed / countDuration);
-      // Curva ágil para el porcentaje
-      const easedPct = 1 - Math.pow(1 - linear, 1.65);
-      const pct = Math.min(100, Math.round(easedPct * 100));
-      setProgress(pct);
-
-      if (linear < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        // Espera breve a que el descenso lento del logo termine de asentarse
-        setTimeout(() => {
-          setClosing(true);
-          setTimeout(() => {
-            onComplete();
-          }, 480);
-        }, 420);
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(dropRaf);
-      cancelAnimationFrame(rafId);
-    };
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setTimeout(() => onComplete?.(), 220);
+          return 100;
+        }
+        return Math.min(100, prev + 12);
+      });
+    }, 45);
+    return () => clearInterval(interval);
   }, [onComplete]);
 
   return (
-    <div
-      className={`fixed inset-0 z-[100] bg-[#050608] flex flex-col justify-between p-6 sm:p-12 transition-all duration-500 ease-out ${
-        closing ? 'opacity-0 pointer-events-none scale-[1.015]' : 'opacity-100'
-      }`}
-    >
-      {/* Cabecera Técnica */}
-      <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.28em] text-zinc-500 font-mono">
-        <span>VERTICAL ESTUDIO · VERTICAL CONCRETOS</span>
-        <span className="text-[#D4A359]">BIM · ARQ · ESTRUCTURAS</span>
-      </div>
-
-      {/* Centro: Ensamblaje del Isotipo + Línea de Izaje */}
-      <div className="flex flex-col items-center justify-center relative my-auto">
-        {/* Cable / Eje vertical superior estilo grúa con contracción continua */}
+    <div className="fixed inset-0 z-[100] bg-[#050608] flex flex-col items-center justify-center p-6">
+      <VerticalBrandMark className="w-12 h-12 mb-5 animate-pulse" />
+      <p
+        className="text-xs uppercase tracking-[0.34em] text-white font-semibold mb-4"
+        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+      >
+        VERTICAL ESTUDIO
+      </p>
+      <div className="w-56 h-[2px] bg-white/10 overflow-hidden">
         <div
-          className="w-[1px] bg-gradient-to-b from-transparent via-[#D4A359] to-[#FFB400]"
-          style={{
-            height: logoLanded ? '22px' : '76px',
-            transition: 'height 1250ms cubic-bezier(0.22, 1, 0.36, 1)'
-          }}
+          className="h-full bg-gradient-to-r from-[#00479B] to-[#D4A359] transition-all duration-100"
+          style={{ width: `${progress}%` }}
         />
-
-        {/* Isotipo con caída continua, fluida y pausada (1.25s sin saltos) */}
-        <div
-          style={{
-            transform: logoLanded ? 'translateY(0px)' : 'translateY(-54px)',
-            transition: 'transform 1250ms cubic-bezier(0.22, 1, 0.36, 1)'
-          }}
-        >
-          <VerticalBrandMark className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_0_35px_rgba(0,71,155,0.45)]" />
-        </div>
-
-        {/* Base estructural de apoyo */}
-        <div className="w-36 sm:w-48 h-[1px] bg-white/15 mt-4 relative overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-[#00479B] via-[#7AA2F7] to-[#FFB400] transition-all duration-100 ease-out"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-
-        <div
-          className="mt-5 text-center transition-opacity duration-500"
-          style={{ opacity: logoLanded ? 1 : 0.3 }}
-        >
-          <p
-            className="text-lg sm:text-2xl font-bold uppercase tracking-[0.38em] text-white"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-          >
-            VERTICAL ESTUDIO
-          </p>
-          <p className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] mt-1.5">
-            {progress < 45
-              ? 'Cargando Modelo BIM...'
-              : progress < 90
-              ? 'Verificando Seguridad Estructural...'
-              : 'Portafolio Listo'}
-          </p>
-        </div>
       </div>
-
-      {/* Pie: Contador Gigante 000 -> 100% */}
-      <div className="flex items-end justify-between border-t border-white/10 pt-5">
-        <div className="text-[10px] uppercase tracking-[0.24em] text-zinc-400">
-          Tacna · Lima · PE · BR · ES · MX · EE.UU.
-        </div>
-        <div
-          className="text-5xl sm:text-7xl font-bold tracking-tighter text-white leading-none font-mono"
-          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-        >
-          {String(progress).padStart(3, '0')}
-          <span className="text-xl sm:text-2xl text-[#FFB400] ml-1">%</span>
-        </div>
-      </div>
+      <span className="text-[10px] font-mono text-[#D4A359] mt-2.5">{progress}%</span>
     </div>
   );
 }
 
-// ============================================================================
-// SCROLLYTELLING INTERACTIVO 3D (147 FOTOGRAMAS CONTROLADOS POR SCROLL)
-// ============================================================================
-const BELLAVISTA_FRAME_COUNT = 147;
-const getBellavistaFrameUrl = (index) => {
-  const padded = String(Math.max(0, Math.min(BELLAVISTA_FRAME_COUNT - 1, index))).padStart(3, '0');
-  return `/secuencia-bellavista/frame_${padded}_delay-0.1s.webp`;
-};
+const BELLAVISTA_FRAME_COUNT = 150;
 
-function BellavistaScrollytellingHero({
-  onExploreProjects,
-  onOpenBellavistaProject
-}) {
+function getBellavistaFrameUrl(index) {
+  const padded = String(index + 1).padStart(3, '0');
+  return `/secuencia-bellavista/${padded}.png`;
+}
+
+function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProject }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
-  const imagesRef = useRef(new Array(BELLAVISTA_FRAME_COUNT));
-  const currentFrameRef = useRef(0);
-  const targetFrameRef = useRef(0);
+  const imagesRef = useRef([]);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [fallbackActive, setFallbackActive] = useState(false);
 
-  const [scrollPct, setScrollPct] = useState(0);
-  const [firstFrameReady, setFirstFrameReady] = useState(false);
-
-  // Dibujar un fotograma ajustado a pantalla completa (object-cover sin recortar edificio)
-  const drawFrameToCanvas = (frameIdx) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let img = imagesRef.current[frameIdx];
-    // Si el fotograma exacto aún no termina de bajar, buscar el más cercano ya cargado
-    if (!img || !img.complete || img.naturalWidth === 0) {
-      for (let offset = 1; offset < BELLAVISTA_FRAME_COUNT; offset++) {
-        const prev = imagesRef.current[frameIdx - offset];
-        if (prev && prev.complete && prev.naturalWidth > 0) {
-          img = prev;
-          break;
-        }
-        const next = imagesRef.current[frameIdx + offset];
-        if (next && next.complete && next.naturalWidth > 0) {
-          img = next;
-          break;
-        }
-      }
-    }
-    if (!img || !img.complete || img.naturalWidth === 0) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-    const targetW = Math.round(rect.width * dpr);
-    const targetH = Math.round(rect.height * dpr);
-
-    if (canvas.width !== targetW || canvas.height !== targetH) {
-      canvas.width = targetW;
-      canvas.height = targetH;
-    }
-
-    const cw = canvas.width;
-    const ch = canvas.height;
-    const iw = img.naturalWidth;
-    const ih = img.naturalHeight;
-
-    const scale = Math.max(cw / iw, ch / ih);
-    const drawW = iw * scale;
-    const drawH = ih * scale;
-    const drawX = (cw - drawW) / 2;
-    const drawY = (ch - drawH) / 2;
-
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.drawImage(img, drawX, drawY, drawW, drawH);
-  };
-
-  // Precarga escalonada de los 147 fotogramas .webp
   useEffect(() => {
-    let isCancelled = false;
+    let isMounted = true;
+    const loadedImages = new Array(BELLAVISTA_FRAME_COUNT);
+    imagesRef.current = loadedImages;
 
-    const loadSingleFrame = (idx) => {
+    const drawFrame = (frameIndex) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const img = imagesRef.current[frameIndex];
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      if (
+        canvas.width !== Math.round(rect.width * dpr) ||
+        canvas.height !== Math.round(rect.height * dpr)
+      ) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      const scale = Math.max(rect.width / img.naturalWidth, rect.height / img.naturalHeight);
+      const drawW = img.naturalWidth * scale;
+      const drawH = img.naturalHeight * scale;
+      const offsetX = (rect.width - drawW) / 2;
+      const offsetY = (rect.height - drawH) / 2;
+
+      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      ctx.restore();
+    };
+
+    const firstImg = new Image();
+    firstImg.src = getBellavistaFrameUrl(0);
+    firstImg.onload = () => {
+      if (!isMounted) return;
+      loadedImages[0] = firstImg;
+      drawFrame(0);
+    };
+    firstImg.onerror = () => {
+      if (!isMounted) return;
+      setFallbackActive(true);
+    };
+
+    for (let i = 1; i < BELLAVISTA_FRAME_COUNT; i++) {
       const img = new Image();
-      img.decoding = 'async';
-      img.src = getBellavistaFrameUrl(idx);
+      img.src = getBellavistaFrameUrl(i);
       img.onload = () => {
-        if (isCancelled) return;
-        imagesRef.current[idx] = img;
-        if (idx === 0) {
-          setFirstFrameReady(true);
-          drawFrameToCanvas(0);
-        }
+        if (!isMounted) return;
+        loadedImages[i] = img;
       };
-    };
-
-    // Cargar primero el cuadro 0 y fotogramas clave cada 6 cuadros para respuesta instantánea
-    loadSingleFrame(0);
-    for (let i = 1; i < BELLAVISTA_FRAME_COUNT; i += 6) {
-      loadSingleFrame(i);
     }
-    // Cargar el resto de fotogramas intermedios
-    const restTimer = setTimeout(() => {
-      for (let i = 1; i < BELLAVISTA_FRAME_COUNT; i++) {
-        if (i % 6 !== 0) loadSingleFrame(i);
-      }
-    }, 120);
 
-    return () => {
-      isCancelled = true;
-      clearTimeout(restTimer);
-    };
-  }, []);
-
-  // Sincronización suave con la rueda del ratón (Scroll)
-  useEffect(() => {
-    const handleScroll = () => {
+    const handleScrollAndResize = () => {
       const container = containerRef.current;
       if (!container) return;
-
       const rect = container.getBoundingClientRect();
       const scrollableDistance = rect.height - window.innerHeight;
       if (scrollableDistance <= 0) return;
 
-      const scrolledInside = Math.min(Math.max(-rect.top, 0), scrollableDistance);
-      const progress = scrolledInside / scrollableDistance;
-      targetFrameRef.current = progress * (BELLAVISTA_FRAME_COUNT - 1);
-      setScrollPct(Math.round(progress * 100));
+      const scrolledInHero = Math.min(Math.max(-rect.top, 0), scrollableDistance);
+      const progress = scrolledInHero / scrollableDistance;
+      setScrollProgress(progress);
+
+      const frameIndex = Math.min(
+        BELLAVISTA_FRAME_COUNT - 1,
+        Math.max(0, Math.round(progress * (BELLAVISTA_FRAME_COUNT - 1)))
+      );
+      drawFrame(frameIndex);
     };
 
-    const handleResize = () => {
-      drawFrameToCanvas(Math.round(currentFrameRef.current));
-    };
+    window.addEventListener('scroll', handleScrollAndResize, { passive: true });
+    window.addEventListener('resize', handleScrollAndResize);
+    handleScrollAndResize();
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleResize);
-    handleScroll();
-
-    let rafId;
-    const renderLoop = () => {
-      // Interpolación física (lerp) para movimiento sedoso al girar la rueda del mouse
-      const diff = targetFrameRef.current - currentFrameRef.current;
-      if (Math.abs(diff) > 0.04) {
-        currentFrameRef.current += diff * 0.16;
-        drawFrameToCanvas(Math.round(currentFrameRef.current));
-      }
-
-      rafId = requestAnimationFrame(renderLoop);
-    };
-
-    rafId = requestAnimationFrame(renderLoop);
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
-      cancelAnimationFrame(rafId);
+      isMounted = false;
+      window.removeEventListener('scroll', handleScrollAndResize);
+      window.removeEventListener('resize', handleScrollAndResize);
     };
   }, []);
 
-  // Los textos y botones aparecen únicamente en el tramo final de la secuencia (88% -> 100%)
-  const showFinalOverlay = scrollPct >= 88;
+  const revealFinalOverlay = scrollProgress >= 0.88;
+  const overlayOpacity = revealFinalOverlay
+    ? Math.min(1, (scrollProgress - 0.88) / 0.1)
+    : 0;
 
   return (
     <section
       id="inicio"
       ref={containerRef}
-      className="relative h-[420vh] w-full bg-[#090A0D] border-b border-white/[0.08]"
+      className="relative h-[380vh] w-full bg-[#090A0D]"
     >
-      {/* Lienzo Fijo (Sticky Viewport 100% Pantalla) en Vista Pura */}
-      <div className="sticky top-0 left-0 h-screen min-h-[100dvh] w-full overflow-hidden flex flex-col justify-end">
-        {/* Imagen de respaldo instantánea mientras carga el frame 000 */}
-        {!firstFrameReady && (
+      <div className="sticky top-0 h-screen min-h-[100dvh] w-full overflow-hidden bg-[#090A0D]">
+        {fallbackActive ? (
           <img
             src="/renders/proyecto-1044/1.jpg"
-            alt="Multifamiliar Bellavista 1044 — Vertical Estudio"
-            className="absolute inset-0 w-full h-full object-cover"
+            alt="Multifamiliar Bellavista 1044"
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <canvas
+            ref={canvasRef}
+            className="block w-full h-full"
           />
         )}
 
-        {/* Canvas Interactivo de 147 Fotogramas en Vista 100% Pura */}
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 w-full h-full block"
-        />
-
-        {/* Degradado inferior que aparece suavemente solo junto con el texto final */}
         <div
-          className="absolute inset-0 pointer-events-none transition-opacity duration-700"
+          className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/90 via-[#090A0D]/25 to-transparent flex flex-col justify-end p-6 sm:p-12 lg:p-16 transition-opacity duration-300"
           style={{
-            opacity: showFinalOverlay ? 0.92 : 0,
-            background:
-              'linear-gradient(to top, rgba(9,10,13,0.95) 0%, rgba(9,10,13,0.45) 36%, transparent 72%)'
+            opacity: overlayOpacity,
+            pointerEvents: revealFinalOverlay ? 'auto' : 'none'
           }}
-        />
-
-        {/* Textos y Acciones: ocultos durante la construcción y visibles solo al llegar al final */}
-        <div
-          className={`relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 pb-10 sm:pb-14 transition-all duration-700 ${
-            showFinalOverlay
-              ? 'opacity-100 translate-y-0 pointer-events-auto'
-              : 'opacity-0 translate-y-6 pointer-events-none'
-          }`}
         >
-          <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
-            PROYECTO 1044 · MULTIFAMILIAR BELLAVISTA · TACNA
-          </span>
+          <div className="max-w-[1440px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="space-y-3 max-w-3xl">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block">
+                1044 · MULTIFAMILIAR BELLAVISTA · TACNA
+              </span>
+              <h1
+                className="text-3xl sm:text-5xl lg:text-6xl font-light uppercase tracking-[-0.02em] text-white leading-[1.05]"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                DEL CASCO ESTRUCTURAL{' '}
+                <span className="font-bold text-[#D4A359]">A LA ARQUITECTURA VIVA.</span>
+              </h1>
+            </div>
 
-          <h1
-            className="text-3xl sm:text-5xl lg:text-[4.2rem] font-light uppercase leading-[1.02] tracking-[-0.025em] text-white max-w-4xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-          >
-            Arquitectura Viva{' '}
-            <span className="font-bold text-[#D4A359]">& Alta Ingeniería.</span>
-          </h1>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={onOpenBellavistaProject}
+                className="inline-flex items-center gap-2.5 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.2em] font-bold px-6 py-4 transition-colors cursor-pointer"
+              >
+                <span>Ver Ficha Bellavista 1044</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
 
-          <p className="text-xs sm:text-sm text-zinc-200 font-light tracking-wide max-w-xl mt-3 drop-shadow">
-            Diseño arquitectónico integral, coordinación BIM y ejecución directa en obra por Vertical Estudio y Vertical Concretos.
-          </p>
-
-          <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onOpenBellavistaProject}
-              className="inline-flex items-center gap-2.5 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[10.5px] uppercase tracking-[0.2em] font-bold px-5 py-3 transition-colors cursor-pointer"
-            >
-              <span>Ver Ficha Bellavista 1044</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onExploreProjects}
-              className="inline-flex items-center gap-2 bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/20 hover:border-[#D4A359] text-white hover:text-[#D4A359] text-[10.5px] uppercase tracking-[0.2em] px-5 py-3 transition-colors cursor-pointer"
-            >
-              <span>Más Proyectos</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </button>
+              <button
+                type="button"
+                onClick={onExploreProjects}
+                className="inline-flex items-center gap-2.5 bg-[#090A0D]/85 hover:bg-white/10 text-white border border-white/20 text-xs uppercase tracking-[0.2em] font-bold px-6 py-4 transition-colors cursor-pointer"
+              >
+                <span>Más Proyectos</span>
+                <ArrowDown className="w-4 h-4 text-[#D4A359]" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -502,9 +266,6 @@ function BellavistaScrollytellingHero({
   );
 }
 
-// ============================================================================
-// LOGOS VECTORIALES DE CLIENTES CORPORATIVOS
-// ============================================================================
 function BellaVistaLogo({ className = 'w-14 h-14' }) {
   return (
     <svg
