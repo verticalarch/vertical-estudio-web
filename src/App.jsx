@@ -44,11 +44,11 @@ function VerticalBrandMark({ className = 'w-8 h-8' }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="Vertical Estudio Brand Mark"
+      aria-label="Vertical Estudio Marca"
     >
-      <rect x="4" y="4" width="56" height="56" stroke="#D4A359" strokeWidth="2" />
-      <path d="M18 18L32 46L46 18H39L32 33L25 18H18Z" fill="#EAECEF" />
-      <path d="M29 14H35V22H29V14Z" fill="#00479B" />
+      <rect x="6" y="10" width="16" height="44" rx="2" fill="#00479B" />
+      <path d="M26 10H42L58 54H42L26 10Z" fill="#D4A359" />
+      <rect x="26" y="10" width="10" height="44" fill="#4F9CF9" fillOpacity="0.85" />
     </svg>
   );
 }
@@ -57,43 +57,50 @@ function ArchitecturalPreloader({ onComplete }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(() => onComplete?.(), 220);
-          return 100;
-        }
-        return Math.min(100, prev + 12);
-      });
-    }, 45);
-    return () => clearInterval(interval);
+    let rafId;
+    const start = performance.now();
+    const duration = 900;
+
+    const tick = (now) => {
+      const pct = Math.min(100, Math.round(((now - start) / duration) * 100));
+      setProgress(pct);
+      if (pct < 100) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setTimeout(() => onComplete?.(), 150);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, [onComplete]);
 
   return (
-    <div className="fixed inset-0 z-[100] bg-[#050608] flex flex-col items-center justify-center p-6">
+    <div className="fixed inset-0 z-[70] bg-[#090A0D] flex flex-col items-center justify-center p-6 select-none">
       <VerticalBrandMark className="w-12 h-12 mb-5 animate-pulse" />
       <p
-        className="text-xs uppercase tracking-[0.34em] text-white font-semibold mb-4"
+        className="text-xs uppercase tracking-[0.34em] text-white font-semibold"
         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
       >
         VERTICAL ESTUDIO
       </p>
-      <div className="w-56 h-[2px] bg-white/10 overflow-hidden">
+      <div className="w-48 h-[2px] bg-white/10 mt-4 overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-[#00479B] to-[#D4A359] transition-all duration-100"
+          className="h-full bg-gradient-to-r from-[#00479B] via-[#4F9CF9] to-[#D4A359] transition-all duration-75"
           style={{ width: `${progress}%` }}
         />
       </div>
-      <span className="text-[10px] font-mono text-[#D4A359] mt-2.5">{progress}%</span>
+      <span className="text-[10px] font-mono text-[#D4A359] mt-2.5 tracking-widest">
+        {progress}%
+      </span>
     </div>
   );
 }
 
-const BELLAVISTA_FRAME_COUNT = 199;
+const BELLAVISTA_FRAME_COUNT = 300;
 
 function getBellavistaFrameUrl(index) {
-  const padded = String(index + 2).padStart(3, '0');
+  const padded = String(index + 1).padStart(3, '0');
   return `/secuencia-bellavista/${padded}.jpg`;
 }
 
@@ -194,16 +201,40 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
     };
   }, []);
 
-  const revealFinalOverlay = scrollProgress >= 0.88;
+  const getStageCaption = () => {
+    if (scrollProgress < 0.35) {
+      return {
+        step: '01 · INGENIERÍA & CONTROL ESTRUCTURAL',
+        title: 'Dado Separador Vertical Concretos',
+        subtitle: 'Recubrimiento normativo y protección real del acero en cimentación'
+      };
+    }
+    if (scrollProgress < 0.62) {
+      return {
+        step: '02 · EJECUCIÓN EN CAMPO & CASCO ARMADO',
+        title: 'Construcción & Acabados de Obra',
+        subtitle: 'De la estructura en concreto armado al revestimiento arquitectónico'
+      };
+    }
+    return {
+      step: '03 · ARQUITECTURA DE AUTOR & BIM',
+      title: 'Multifamiliar Bellavista · Litoral III',
+      subtitle: 'Envolvente contemporánea, carpintería en vidrio e iluminación integrada'
+    };
+  };
+
+  const stageCaption = getStageCaption();
+  const showStageCaption = scrollProgress < 0.85;
+  const revealFinalOverlay = scrollProgress >= 0.86;
   const overlayOpacity = revealFinalOverlay
-    ? Math.min(1, (scrollProgress - 0.88) / 0.1)
+    ? Math.min(1, (scrollProgress - 0.86) / 0.1)
     : 0;
 
   return (
     <section
       id="inicio"
       ref={containerRef}
-      className="relative h-[380vh] w-full bg-[#090A0D]"
+      className="relative h-[460vh] w-full bg-[#090A0D]"
     >
       <div className="sticky top-0 h-screen min-h-[100dvh] w-full overflow-hidden bg-[#090A0D]">
         {fallbackActive ? (
@@ -219,8 +250,30 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
           />
         )}
 
+        {/* Etiqueta minimalista sincronizada con cada escena (0% -> 85%) sin obstruir el centro */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/90 via-[#090A0D]/25 to-transparent flex flex-col justify-end p-6 sm:p-12 lg:p-16 transition-opacity duration-300"
+          className="pointer-events-none absolute bottom-6 left-6 sm:bottom-10 sm:left-12 z-20 max-w-md transition-opacity duration-300"
+          style={{ opacity: showStageCaption ? 1 : 0 }}
+        >
+          <div className="bg-[#090A0D]/80 backdrop-blur-md border-l-2 border-[#D4A359] px-4 py-3 sm:px-5 sm:py-3.5 shadow-2xl">
+            <span className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.26em] text-[#D4A359] font-bold block">
+              {stageCaption.step}
+            </span>
+            <p
+              className="text-base sm:text-lg font-semibold uppercase tracking-tight text-white mt-0.5"
+              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+            >
+              {stageCaption.title}
+            </p>
+            <p className="text-[11px] sm:text-xs text-zinc-300 font-light mt-0.5">
+              {stageCaption.subtitle}
+            </p>
+          </div>
+        </div>
+
+        {/* Cierre cinematográfico al llegar al remate final (86% -> 100%) */}
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/92 via-[#090A0D]/30 to-transparent flex flex-col justify-end p-6 sm:p-12 lg:p-16 transition-opacity duration-300"
           style={{
             opacity: overlayOpacity,
             pointerEvents: revealFinalOverlay ? 'auto' : 'none'
@@ -229,13 +282,13 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
           <div className="max-w-[1440px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="space-y-3 max-w-3xl">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block">
-                1044 · MULTIFAMILIAR BELLAVISTA · TACNA
+                VERTICAL ESTUDIO · VERTICAL CONCRETOS · PROYECTO 1044
               </span>
               <h1
                 className="text-3xl sm:text-5xl lg:text-6xl font-light uppercase tracking-[-0.02em] text-white leading-[1.05]"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                DEL CASCO ESTRUCTURAL{' '}
+                DEL DADO DE CONCRETO{' '}
                 <span className="font-bold text-[#D4A359]">A LA ARQUITECTURA VIVA.</span>
               </h1>
             </div>
