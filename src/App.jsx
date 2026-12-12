@@ -273,19 +273,19 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
 
         {/* Cierre cinematográfico al llegar al remate final (86% -> 100%) */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/92 via-[#090A0D]/30 to-transparent flex flex-col justify-end p-6 sm:p-12 lg:p-16 transition-opacity duration-300"
+          className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/95 via-[#090A0D]/45 to-transparent flex flex-col justify-end p-6 sm:p-12 lg:p-16 transition-opacity duration-300"
           style={{
             opacity: overlayOpacity,
             pointerEvents: revealFinalOverlay ? 'auto' : 'none'
           }}
         >
           <div className="max-w-[1440px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="space-y-3 max-w-3xl">
+            <div className="space-y-3 max-w-3xl bg-[#090A0D]/80 backdrop-blur-md border-l-2 border-[#D4A359] p-5 sm:p-7 shadow-2xl">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block">
                 VERTICAL ESTUDIO · VERTICAL CONCRETOS · PROYECTO 1044
               </span>
               <h1
-                className="text-3xl sm:text-5xl lg:text-6xl font-light uppercase tracking-[-0.02em] text-white leading-[1.05]"
+                className="text-3xl sm:text-5xl lg:text-[3.35rem] font-light uppercase tracking-[-0.02em] text-white leading-[1.05] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 DEL DADO DE CONCRETO{' '}
@@ -297,7 +297,7 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
               <button
                 type="button"
                 onClick={onOpenBellavistaProject}
-                className="inline-flex items-center gap-2.5 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.2em] font-bold px-6 py-4 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.2em] font-bold px-6 py-4 shadow-xl transition-colors cursor-pointer"
               >
                 <span>Ver Ficha Bellavista 1044</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -306,7 +306,7 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
               <button
                 type="button"
                 onClick={onExploreProjects}
-                className="inline-flex items-center gap-2.5 bg-[#090A0D]/85 hover:bg-white/10 text-white border border-white/20 text-xs uppercase tracking-[0.2em] font-bold px-6 py-4 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 bg-[#090A0D]/90 hover:bg-white/10 text-white border border-white/25 text-xs uppercase tracking-[0.2em] font-bold px-6 py-4 shadow-xl transition-colors cursor-pointer"
               >
                 <span>Más Proyectos</span>
                 <ArrowDown className="w-4 h-4 text-[#D4A359]" />
@@ -2202,13 +2202,13 @@ export default function App() {
       {showPreloader && <ArchitecturalPreloader onComplete={() => setShowPreloader(false)} />}
 
       {/* =====================================================================
-          1. BARRA DE NAVEGACIÓN MINIMALISTA (TIPOGRAFÍA LIMPIA ESTILO ZHA)
+          1. BARRA DE NAVEGACIÓN MINIMALISTA (CONTRASTE GARANTIZADO SOBRE CIELO CLARO)
          ===================================================================== */}
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#090A0D]/92 backdrop-blur-md border-b border-white/10 py-3.5'
-            : 'bg-gradient-to-b from-black/75 via-black/35 to-transparent py-6'
+            ? 'bg-[#090A0D]/95 backdrop-blur-md border-b border-white/10 py-3.5 shadow-lg'
+            : 'bg-[#090A0D]/80 backdrop-blur-md border-b border-white/10 py-4'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex items-center justify-between gap-4">
@@ -2221,12 +2221,12 @@ export default function App() {
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             >
               <span className="text-[#4F9CF9]">VER</span>TICAL{' '}
-              <span className="font-light text-zinc-300 group-hover:text-white transition-colors">
+              <span className="font-light text-zinc-200 group-hover:text-white transition-colors">
                 ESTUDIO
               </span>
             </div>
             <div className="flex items-center gap-2 mt-1.5">
-              <span className="text-[9px] uppercase tracking-[0.24em] text-zinc-400">
+              <span className="text-[9px] uppercase tracking-[0.24em] text-zinc-300">
                 Architects | Engineers
               </span>
               <span className="text-[9px] font-bold tracking-[0.16em] text-[#D4A359]">
@@ -2248,7 +2248,7 @@ export default function App() {
                 className={`transition-colors cursor-pointer ${
                   activeSection === item.id
                     ? 'text-[#D4A359] font-bold'
-                    : 'text-zinc-300 hover:text-white'
+                    : 'text-zinc-200 hover:text-white'
                 }`}
               >
                 {item.label}
