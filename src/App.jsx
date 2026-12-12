@@ -37,18 +37,48 @@ import {
 // ============================================================================
 // LOGOS VECTORIALES DE MARCA Y CLIENTES CORPORATIVOS
 // ============================================================================
-function VerticalBrandMark({ className = 'w-8 h-8' }) {
+function VerticalBrandMark({ className = 'w-10 h-10', usePngFirst = true }) {
+  const [pngFailed, setPngFailed] = useState(false);
+
+  if (usePngFirst && !pngFailed) {
+    return (
+      <img
+        src="/logo-vertical-estudio.png"
+        alt="Vertical Estudio — Architects | Engineers"
+        onError={() => setPngFailed(true)}
+        className={`${className} object-contain select-none`}
+      />
+    );
+  }
+
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 200 200"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="Vertical Estudio Marca"
+      aria-label="Logo Oficial Vertical Estudio"
     >
-      <rect x="6" y="10" width="16" height="44" rx="2" fill="#00479B" />
-      <path d="M26 10H42L58 54H42L26 10Z" fill="#D4A359" />
-      <rect x="26" y="10" width="10" height="44" fill="#4F9CF9" fillOpacity="0.85" />
+      <defs>
+        <clipPath id="verticalRoundedBox">
+          <rect x="8" y="8" width="184" height="184" rx="42" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#verticalRoundedBox)">
+        {/* Fondo azul institucional */}
+        <rect x="8" y="8" width="184" height="184" fill="#004B9B" />
+        {/* Franja izquierda amarillo dorado */}
+        <polygon points="8,8 68,8 26,192 8,192" fill="#FFB000" />
+        {/* Corte diagonal blanco */}
+        <polygon points="64,8 82,8 40,192 22,192" fill="#FFFFFF" />
+        {/* Triángulo interior amarillo dorado dentro del arco */}
+        <polygon points="131,55 113,130 156,130" fill="#FFB000" />
+        {/* Arco / A geométrica en blanco */}
+        <path
+          d="M114 42C94 42 84 56 79 78L68 128C66 138 72 145 82 145H157C167 145 173 138 170 128L154 78C147 56 135 42 114 42ZM113 58C124 58 131 66 135 80L151 129H116L131 64L117 61L101 129H84L95 79C98 65 103 58 113 58Z"
+          fill="#FFFFFF"
+        />
+      </g>
     </svg>
   );
 }
@@ -77,20 +107,24 @@ function ArchitecturalPreloader({ onComplete }) {
 
   return (
     <div className="fixed inset-0 z-[70] bg-[#090A0D] flex flex-col items-center justify-center p-6 select-none">
-      <VerticalBrandMark className="w-12 h-12 mb-5 animate-pulse" />
+      <VerticalBrandMark className="w-20 h-20 mb-5 animate-pulse" />
       <p
-        className="text-xs uppercase tracking-[0.34em] text-white font-semibold"
+        className="text-sm uppercase tracking-[0.26em] text-white font-bold"
         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
       >
-        VERTICAL ESTUDIO
+        <span className="text-[#4F9CF9]">VER</span>TICAL{' '}
+        <span className="font-light text-zinc-200">ESTUDIO</span>
       </p>
+      <span className="text-[9.5px] uppercase tracking-[0.26em] text-zinc-400 mt-1">
+        Architects | Engineers · PE · BR · ES · MX
+      </span>
       <div className="w-48 h-[2px] bg-white/10 mt-4 overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-[#00479B] via-[#4F9CF9] to-[#D4A359] transition-all duration-75"
+          className="h-full bg-gradient-to-r from-[#004B9B] via-[#4F9CF9] to-[#FFB000] transition-all duration-75"
           style={{ width: `${progress}%` }}
         />
       </div>
-      <span className="text-[10px] font-mono text-[#D4A359] mt-2.5 tracking-widest">
+      <span className="text-[10px] font-mono text-[#FFB000] mt-2.5 tracking-widest">
         {progress}%
       </span>
     </div>
@@ -1886,6 +1920,7 @@ export default function App() {
   // Refs y estados para Paneo Horizontal Interactivo
   const horizontalTrackRef = useRef(null);
   const [isDraggingPan, setIsDraggingPan] = useState(false);
+  const [isHoveringPan, setIsHoveringPan] = useState(false);
   const [dragMoved, setDragMoved] = useState(false);
   const [panStartX, setPanStartX] = useState(0);
   const [panScrollLeft, setPanScrollLeft] = useState(0);
@@ -2051,6 +2086,35 @@ export default function App() {
     el.scrollBy({ left: offset, behavior: 'smooth' });
   };
 
+  // Órbita continua automática hacia la derecha (estilo selección de película)
+  useEffect(() => {
+    if (viewMode !== 'grid' || selectedProject || lightboxImage) return;
+    let rafId;
+    let lastTime = performance.now();
+
+    const orbitStep = (now) => {
+      const dt = Math.min(now - lastTime, 50);
+      lastTime = now;
+
+      const el = horizontalTrackRef.current;
+      if (el && !isDraggingPan && !isHoveringPan) {
+        const halfScroll = el.scrollWidth / 2;
+        if (halfScroll > 0) {
+          el.scrollLeft += dt * 0.055;
+          if (el.scrollLeft >= halfScroll) {
+            el.scrollLeft -= halfScroll;
+          }
+          const pct = Math.min(100, Math.max(0, (el.scrollLeft / halfScroll) * 100));
+          setPanProgress(pct);
+        }
+      }
+      rafId = requestAnimationFrame(orbitStep);
+    };
+
+    rafId = requestAnimationFrame(orbitStep);
+    return () => cancelAnimationFrame(rafId);
+  }, [viewMode, isDraggingPan, isHoveringPan, selectedProject, lightboxImage]);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (!selectedProject || lightboxImage) return;
@@ -2214,24 +2278,27 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex items-center justify-between gap-4">
           <button
             onClick={() => scrollToSection('inicio')}
-            className="text-left group cursor-pointer"
+            className="flex items-center gap-3.5 text-left group cursor-pointer"
           >
-            <div
-              className="text-base sm:text-lg font-bold tracking-[0.18em] text-white leading-none"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-            >
-              <span className="text-[#4F9CF9]">VER</span>TICAL{' '}
-              <span className="font-light text-zinc-200 group-hover:text-white transition-colors">
-                ESTUDIO
-              </span>
-            </div>
-            <div className="flex items-center gap-2 mt-1.5">
-              <span className="text-[9px] uppercase tracking-[0.24em] text-zinc-300">
-                Architects | Engineers
-              </span>
-              <span className="text-[9px] font-bold tracking-[0.16em] text-[#D4A359]">
-                PE · BR · ES · MX
-              </span>
+            <VerticalBrandMark className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+            <div>
+              <div
+                className="text-base sm:text-lg font-bold tracking-[0.18em] text-white leading-none"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                <span className="text-[#4F9CF9]">VER</span>TICAL{' '}
+                <span className="font-light text-zinc-200 group-hover:text-white transition-colors">
+                  ESTUDIO
+                </span>
+              </div>
+              <div className="flex items-center gap-2 mt-1.5">
+                <span className="text-[9px] uppercase tracking-[0.24em] text-zinc-300">
+                  Architects | Engineers
+                </span>
+                <span className="text-[9px] font-bold tracking-[0.16em] text-[#FFB000]">
+                  PE · BR · ES · MX
+                </span>
+              </div>
             </div>
           </button>
 
@@ -2410,7 +2477,7 @@ export default function App() {
             <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mb-6 flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-zinc-400">
                 <MoveHorizontal className="w-4 h-4 text-[#D4A359]" />
-                <span>Arrastra o desliza horizontalmente para recorrer los proyectos</span>
+                <span>Órbita continua · Pasa el cursor para pausar o arrastra para explorar</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -2433,23 +2500,31 @@ export default function App() {
 
             <div
               ref={horizontalTrackRef}
+              onMouseEnter={() => setIsHoveringPan(true)}
               onMouseDown={handlePanMouseDown}
               onMouseMove={handlePanMouseMove}
               onMouseUp={handlePanMouseUpOrLeave}
-              onMouseLeave={handlePanMouseUpOrLeave}
+              onMouseLeave={() => {
+                setIsHoveringPan(false);
+                handlePanMouseUpOrLeave();
+              }}
+              onTouchStart={() => setIsHoveringPan(true)}
+              onTouchEnd={() => setIsHoveringPan(false)}
               onScroll={updatePanProgress}
-              className={`flex gap-7 overflow-x-auto px-6 sm:px-12 pb-6 select-none scroll-smooth ${
+              className={`flex gap-7 overflow-x-auto px-6 sm:px-12 pb-6 select-none ${
                 isDraggingPan ? 'cursor-grabbing' : 'cursor-grab'
               }`}
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
-              {filteredProjects.map((project, index) => (
+              {[...filteredProjects, ...filteredProjects].map((project, loopIdx) => {
+                const index = loopIdx % filteredProjects.length;
+                return (
                 <article
-                  key={project.id}
+                  key={`${project.id}-${loopIdx}`}
                   onClick={() => {
                     if (!dragMoved) openProjectModal(project);
                   }}
-                  className="group shrink-0 w-[84vw] sm:w-[400px] lg:w-[430px] flex flex-col justify-between"
+                  className="group shrink-0 w-[84vw] sm:w-[400px] lg:w-[430px] flex flex-col justify-between transition-transform duration-500 hover:-translate-y-1.5"
                 >
                   <div>
                     <div className="relative aspect-[3/4] overflow-hidden bg-[#050608] border border-white/10 group-hover:border-[#D4A359]/70 transition-colors">
@@ -2553,7 +2628,8 @@ export default function App() {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
 
             <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mt-4">
@@ -3350,8 +3426,8 @@ export default function App() {
           </div>
 
           <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.22em] text-slate-500">
-            <div className="flex items-center gap-3">
-              <VerticalBrandMark className="w-8 h-8" />
+            <div className="flex items-center gap-3.5">
+              <VerticalBrandMark className="w-10 h-10 shrink-0" />
               <span>
                 © {new Date().getFullYear()} VERTICAL ESTUDIO · VERTICAL CONCRETOS
               </span>
