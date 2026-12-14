@@ -84,34 +84,24 @@ function VerticalBrandMark({ className = 'w-10 h-10', usePngFirst = true }) {
 }
 
 function ArchitecturalPreloader({ onComplete }) {
-  const [progress, setProgress] = useState(0);
+  const [logoVisible, setLogoVisible] = useState(true);
   const [isSplitting, setIsSplitting] = useState(false);
 
   useEffect(() => {
-    let rafId;
-    let splitTimer;
-    let finishTimer;
-    const start = performance.now();
-    const duration = 850;
+    const fadeLogoTimer = setTimeout(() => {
+      setLogoVisible(false);
+    }, 950);
 
-    const tick = (now) => {
-      const pct = Math.min(100, Math.round(((now - start) / duration) * 100));
-      setProgress(pct);
-      if (pct < 100) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        splitTimer = setTimeout(() => {
-          setIsSplitting(true);
-        }, 120);
-        finishTimer = setTimeout(() => {
-          onComplete?.();
-        }, 1050);
-      }
-    };
+    const splitTimer = setTimeout(() => {
+      setIsSplitting(true);
+    }, 1150);
 
-    rafId = requestAnimationFrame(tick);
+    const finishTimer = setTimeout(() => {
+      onComplete?.();
+    }, 1900);
+
     return () => {
-      cancelAnimationFrame(rafId);
+      clearTimeout(fadeLogoTimer);
       clearTimeout(splitTimer);
       clearTimeout(finishTimer);
     };
@@ -136,31 +126,22 @@ function ArchitecturalPreloader({ onComplete }) {
         }`}
       />
 
-      {/* Logo centrado que se desvanece justo antes de que se abran ambas mitades */}
+      {/* Logo centrado sobre fondo blanco puro durante 1s antes de desvanecerse */}
       <div
-        className={`relative z-10 w-full h-full flex flex-col items-center justify-center p-6 transition-opacity duration-300 ${
-          isSplitting ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
+        className={`relative z-10 w-full h-full flex flex-col items-center justify-center p-6 transition-all duration-300 ${
+          logoVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
         }`}
       >
-        <VerticalBrandMark className="w-20 h-20 mb-5" />
+        <VerticalBrandMark className="w-24 h-24 sm:w-28 sm:h-28 mb-5" />
         <p
-          className="text-sm uppercase tracking-[0.26em] text-[#090A0D] font-bold"
+          className="text-base sm:text-lg uppercase tracking-[0.26em] text-[#090A0D] font-bold"
           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
         >
           <span className="text-[#004B9B]">VER</span>TICAL{' '}
           <span className="font-light text-zinc-700">ESTUDIO</span>
         </p>
-        <span className="text-[9.5px] uppercase tracking-[0.26em] text-zinc-500 mt-1">
+        <span className="text-[9.5px] uppercase tracking-[0.26em] text-zinc-500 mt-1.5">
           Architects | Engineers · PE · BR · ES · MX
-        </span>
-        <div className="w-48 h-[2px] bg-zinc-200 mt-4 overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-[#004B9B] via-[#4F9CF9] to-[#FFB000] transition-all duration-75"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-        <span className="text-[10px] font-mono text-[#004B9B] font-bold mt-2.5 tracking-widest">
-          {progress}%
         </span>
       </div>
     </div>
