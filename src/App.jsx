@@ -1931,14 +1931,15 @@ function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
 
 export default function App() {
   const [showPreloader, setShowPreloader] = useState(true);
+  const [themeMode, setThemeMode] = useState('light'); // 'light' (blanco puro + sombras) | 'dark'
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
 
-  // Estados de Portafolio estilo ZHA
-  const [viewMode, setViewMode] = useState('grid');
+  const isLight = themeMode === 'light';
   const [hoveredProjectIndex, setHoveredProjectIndex] = useState(0);
   const [activeFilter, setActiveFilter] = useState('Todos');
+  const [viewMode, setViewMode] = useState('grid');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCorporateClientIndex, setActiveCorporateClientIndex] = useState(0);
   const [missingClientLogos, setMissingClientLogos] = useState({});
@@ -1956,6 +1957,7 @@ export default function App() {
 
   // Refs y estados para Paneo Horizontal Interactivo
   const horizontalTrackRef = useRef(null);
+  const orbitAccumRef = useRef(0);
   const [isDraggingPan, setIsDraggingPan] = useState(false);
   const [isHoveringPan, setIsHoveringPan] = useState(false);
   const [dragMoved, setDragMoved] = useState(false);
@@ -2098,6 +2100,7 @@ export default function App() {
     setDragMoved(false);
     setPanStartX(e.pageX - el.offsetLeft);
     setPanScrollLeft(el.scrollLeft);
+    orbitAccumRef.current = el.scrollLeft;
   };
 
   const handlePanMouseMove = (e) => {
@@ -2109,6 +2112,7 @@ export default function App() {
     const walk = (x - panStartX) * 1.35;
     if (Math.abs(walk) > 6) setDragMoved(true);
     el.scrollLeft = panScrollLeft - walk;
+    orbitAccumRef.current = el.scrollLeft;
     updatePanProgress();
   };
 
@@ -2121,62 +2125,11 @@ export default function App() {
     const el = horizontalTrackRef.current;
     if (!el) return;
     el.scrollBy({ left: offset, behavior: 'smooth' });
-  };
-
-  // Órbita continua automática hacia la derecha (estilo selección de película)
-  useEffect(() => {
-    if (viewMode !== 'grid' || selectedProject || lightboxImage) return;
-    let rafId;
-    let lastTime = performance.now();
-
-    const orbitStep = (now) => {
-      const dt = Math.min(now - lastTime, 50);
-      lastTime = now;
-
-      const el = horizontalTrackRef.current;
-      if (el && !isDraggingPan && !isHoveringPan) {
-        const halfScroll = el.scrollWidth / 2;
-        if (halfScroll > 0) {
-          el.scrollLeft += dt * 0.055;
-          if (el.scrollLeft >= halfScroll) {
-            el.scrollLeft -= halfScroll;
-          }
-          const pct = Math.min(100, Math.max(0, (el.scrollLeft / halfScroll) * 100));
-          setPanProgress(pct);
-        }
+    setTimeout(() => {
+      if (horizontalTrackRef.current) {
+        orbitAccumRef.current = horizontalTrackRef.current.scrollLeft;
       }
-      rafId = requestAnimationFrame(orbitStep);
-    };
-
-    rafId = requestAnimationFrame(orbitStep);
-    return () => cancelAnimationFrame(rafId);
-  }, [viewMode, isDraggingPan, isHoveringPan, selectedProject, lightboxImage]);
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (!selectedProject || lightboxImage) return;
-      if (e.key === 'Escape') setSelectedProject(null);
-      if (e.key === 'ArrowRight') {
-        setActiveSlideIndex((prev) =>
-          prev === selectedProject.gallery.length - 1 ? 0 : prev + 1
-        );
-      }
-      if (e.key === 'ArrowLeft') {
-        setActiveSlideIndex((prev) =>
-          prev === 0 ? selectedProject.gallery.length - 1 : prev - 1
-        );
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject, lightboxImage]);
-
-  const scrollToSection = (id) => {
-    setMobileMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    }, 350);
   };
 
   const filterCategories = ['Todos', 'Residencial', 'Comercial & Industrial', 'Multifamiliar'];
@@ -2204,6 +2157,74 @@ export default function App() {
 
     return matchesCategory && searchableText.includes(q);
   });
+
+  // Órbita continua automática hacia la derecha (con acumulador sub-píxel fiable)
+  useEffect(() => {
+    if (viewMode !== 'grid' || selectedProject || lightboxImage) return;
+    let rafId;
+    let lastTime = performance.now();
+
+    const orbitStep = (now) => {
+      const dt = Math.min(now - lastTime, 60);
+      lastTime = now;
+
+      const el = horizontalTrackRef.current;
+      if (el && !isDraggingPan && !isHoveringPan) {
+        const halfScroll = el.scrollWidth / 2;
+        if (halfScroll > 50) {
+          if (Math.abs(el.scrollLeft - orbitAccumRef.current) > 4) {
+            orbitAccumRef.current = el.scrollLeft;
+          }
+          orbitAccumRef.current += dt * 0.085;
+          if (orbitAccumRef.current >= halfScroll) {
+            orbitAccumRef.current -= halfScroll;
+          }
+          el.scrollLeft = orbitAccumRef.current;
+          const pct = Math.min(100, Math.max(0, (orbitAccumRef.current / halfScroll) * 100));
+          setPanProgress(pct);
+        }
+      }
+      rafId = requestAnimationFrame(orbitStep);
+    };
+
+    rafId = requestAnimationFrame(orbitStep);
+    return () => cancelAnimationFrame(rafId);
+  }, [viewMode, isDraggingPan, isHoveringPan, selectedProject, lightboxImage, filteredProjects.length]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (lightboxImage) {
+          setLightboxImage(null);
+          return;
+        }
+        if (selectedProject) {
+          closeProjectModal();
+          return;
+        }
+      }
+      if (!selectedProject?.gallery?.length || lightboxImage) return;
+      if (e.key === 'ArrowRight') {
+        setActiveSlideIndex((prev) =>
+          prev === selectedProject.gallery.length - 1 ? 0 : prev + 1
+        );
+      } else if (e.key === 'ArrowLeft') {
+        setActiveSlideIndex((prev) =>
+          prev === 0 ? selectedProject.gallery.length - 1 : prev - 1
+        );
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedProject, lightboxImage]);
+
+  const scrollToSection = (id) => {
+    setMobileMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const currentVideo = YOUTUBE_SHOWCASE[activeVideoIndex];
   const previewProject = filteredProjects[hoveredProjectIndex] || filteredProjects[0];
@@ -2296,18 +2317,24 @@ export default function App() {
 
   return (
     <div
-      className="min-h-screen bg-[#090A0D] text-[#EAECEF] selection:bg-[#1E4B8F] selection:text-white"
+      className={`min-h-screen transition-colors duration-500 selection:bg-[#00479B] selection:text-white ${
+        isLight ? 'bg-white text-[#090A0D]' : 'bg-[#090A0D] text-[#EAECEF]'
+      }`}
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
-      {/* PRELOADER CINEMATOGRÁFICO (0% -> 100%) */}
+      {/* PRELOADER BLANCO PURO CON APERTURA EN DOS HOJAS */}
       {showPreloader && <ArchitecturalPreloader onComplete={() => setShowPreloader(false)} />}
 
       {/* =====================================================================
-          1. BARRA DE NAVEGACIÓN MINIMALISTA (CONTRASTE GARANTIZADO SOBRE CIELO CLARO)
+          1. BARRA DE NAVEGACIÓN MINIMALISTA (ADAPTABLE BLANCO PURO / OSCURO)
          ===================================================================== */}
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
-          scrolled
+          isLight
+            ? scrolled
+              ? 'bg-white/95 backdrop-blur-md border-b border-zinc-200/90 py-3.5 shadow-[0_8px_30px_rgba(0,0,0,0.06)]'
+              : 'bg-white/85 backdrop-blur-md border-b border-zinc-200/70 py-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)]'
+            : scrolled
             ? 'bg-[#090A0D]/95 backdrop-blur-md border-b border-white/10 py-3.5 shadow-lg'
             : 'bg-[#090A0D]/80 backdrop-blur-md border-b border-white/10 py-4'
         }`}
@@ -2320,26 +2347,38 @@ export default function App() {
             <VerticalBrandMark className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" />
             <div>
               <div
-                className="text-base sm:text-lg font-bold tracking-[0.18em] text-white leading-none"
+                className={`text-base sm:text-lg font-bold tracking-[0.18em] leading-none ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                <span className="text-[#4F9CF9]">VER</span>TICAL{' '}
-                <span className="font-light text-zinc-200 group-hover:text-white transition-colors">
+                <span className="text-[#004B9B]">VER</span>TICAL{' '}
+                <span
+                  className={`font-light transition-colors ${
+                    isLight
+                      ? 'text-zinc-700 group-hover:text-black'
+                      : 'text-zinc-200 group-hover:text-white'
+                  }`}
+                >
                   ESTUDIO
                 </span>
               </div>
               <div className="flex items-center gap-2 mt-1.5">
-                <span className="text-[9px] uppercase tracking-[0.24em] text-zinc-300">
+                <span
+                  className={`text-[9px] uppercase tracking-[0.24em] ${
+                    isLight ? 'text-zinc-500' : 'text-zinc-300'
+                  }`}
+                >
                   Architects | Engineers
                 </span>
-                <span className="text-[9px] font-bold tracking-[0.16em] text-[#FFB000]">
+                <span className="text-[9px] font-bold tracking-[0.16em] text-[#D4A359]">
                   PE · BR · ES · MX
                 </span>
               </div>
             </div>
           </button>
 
-          <nav className="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.2em]">
+          <nav className="hidden lg:flex items-center gap-6 text-[11px] uppercase tracking-[0.2em]">
             {[
               { id: 'proyectos', label: 'Obras' },
               { id: 'clientes-metricas', label: 'Clientes' },
@@ -2351,32 +2390,71 @@ export default function App() {
                 onClick={() => scrollToSection(item.id)}
                 className={`transition-colors cursor-pointer ${
                   activeSection === item.id
-                    ? 'text-[#D4A359] font-bold'
+                    ? 'text-[#004B9B] font-bold'
+                    : isLight
+                    ? 'text-zinc-600 hover:text-[#090A0D]'
                     : 'text-zinc-200 hover:text-white'
                 }`}
               >
                 {item.label}
               </button>
             ))}
+
+            <button
+              type="button"
+              onClick={() => setThemeMode(isLight ? 'dark' : 'light')}
+              title="Cambiar entre Fondo Blanco Puro y Modo Oscuro"
+              className={`px-3 py-2 border text-[10px] font-bold tracking-[0.18em] transition-all cursor-pointer ${
+                isLight
+                  ? 'bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border-zinc-300'
+                  : 'bg-white/5 hover:bg-white/15 text-zinc-200 border-white/15'
+              }`}
+            >
+              {isLight ? '◐ OSCURO' : '☀ BLANCO'}
+            </button>
+
             <button
               onClick={() => scrollToSection('contacto')}
-              className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] font-bold px-5 py-2.5 transition-colors cursor-pointer"
+              className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] font-bold px-5 py-2.5 shadow-sm transition-colors cursor-pointer"
             >
               Cotizar
             </button>
           </nav>
 
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Abrir menú"
-            className="lg:hidden p-2.5 bg-black/50 border border-white/15 text-white cursor-pointer"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setThemeMode(isLight ? 'dark' : 'light')}
+              className={`px-2.5 py-2 border text-[10px] font-bold uppercase tracking-wider cursor-pointer ${
+                isLight
+                  ? 'bg-zinc-100 text-zinc-800 border-zinc-300'
+                  : 'bg-black/50 text-white border-white/15'
+              }`}
+            >
+              {isLight ? 'Oscuro' : 'Blanco'}
+            </button>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Abrir menú"
+              className={`p-2.5 border cursor-pointer ${
+                isLight
+                  ? 'bg-white border-zinc-300 text-[#090A0D]'
+                  : 'bg-black/50 border-white/15 text-white'
+              }`}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#090A0D]/98 border-b border-white/15 px-6 py-6 space-y-4">
+          <div
+            className={`lg:hidden border-b px-6 py-6 space-y-4 ${
+              isLight
+                ? 'bg-white/98 border-zinc-200 text-[#090A0D]'
+                : 'bg-[#090A0D]/98 border-white/15 text-zinc-200'
+            }`}
+          >
             {[
               { id: 'proyectos', label: '01 · Obras & Proyectos' },
               { id: 'clientes-metricas', label: '02 · Clientes & Trayectoria' },
@@ -2387,7 +2465,11 @@ export default function App() {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left text-xs uppercase tracking-[0.22em] text-zinc-200 hover:text-[#D4A359] py-2 border-b border-white/5 cursor-pointer"
+                className={`block w-full text-left text-xs uppercase tracking-[0.22em] py-2 border-b cursor-pointer ${
+                  isLight
+                    ? 'text-zinc-700 hover:text-[#004B9B] border-zinc-200'
+                    : 'text-zinc-200 hover:text-[#D4A359] border-white/5'
+                }`}
               >
                 {item.label}
               </button>
@@ -2397,7 +2479,7 @@ export default function App() {
       </header>
 
       {/* =====================================================================
-          2. HERO SCROLLYTELLING 3D INTERACTIVO (147 FOTOGRAMAS BELLAVISTA 1044)
+          2. HERO SCROLLYTELLING 3D INTERACTIVO (300 FOTOGRAMAS BELLAVISTA 1044)
          ===================================================================== */}
       <BellavistaScrollytellingHero
         onExploreProjects={() => scrollToSection('proyectos')}
@@ -2408,17 +2490,28 @@ export default function App() {
       />
 
       {/* =====================================================================
-          3. ARCHIVO DE PROYECTOS CON PANEO HORIZONTAL INTERACTIVO + ÍNDICE ZHA
+          3. ARCHIVO DE PROYECTOS CON ÓRBITA CONTINUA + ÍNDICE ZHA
          ===================================================================== */}
-      <section id="proyectos" className="py-24 sm:py-32 border-b border-white/[0.08]">
+      <section
+        id="proyectos"
+        className={`py-24 sm:py-32 border-b ${
+          isLight ? 'bg-white border-zinc-200/80' : 'border-white/[0.08]'
+        }`}
+      >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-10 border-b border-white/[0.08]">
+          <div
+            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-10 border-b ${
+              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+            }`}
+          >
             <div>
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#7AA2F7] font-bold block mb-3">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                 01 · Portafolio Seleccionado
               </span>
               <h2
-                className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
+                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 Obras & <span className="font-bold text-[#D4A359]">Proyectos</span>
@@ -2433,12 +2526,18 @@ export default function App() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar código, SIP, lujo..."
-                  className="w-full sm:w-56 bg-[#111318] border border-white/15 focus:border-[#7AA2F7] pl-10 pr-8 py-2.5 text-xs text-white placeholder:text-zinc-500 outline-none transition-colors"
+                  className={`w-full sm:w-56 border pl-10 pr-8 py-2.5 text-xs outline-none transition-colors ${
+                    isLight
+                      ? 'bg-white border-zinc-300 focus:border-[#004B9B] text-[#090A0D] placeholder:text-zinc-400 shadow-sm'
+                      : 'bg-[#111318] border-white/15 focus:border-[#7AA2F7] text-white placeholder:text-zinc-500'
+                  }`}
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer"
+                    className={`absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer ${
+                      isLight ? 'text-zinc-500 hover:text-black' : 'text-zinc-400 hover:text-white'
+                    }`}
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -2452,7 +2551,11 @@ export default function App() {
                     onClick={() => setActiveFilter(category)}
                     className={`text-[11px] uppercase tracking-[0.18em] px-4 py-2.5 border transition-all cursor-pointer ${
                       activeFilter === category
-                        ? 'bg-[#162C4E] text-white border-[#7AA2F7]/50 font-bold'
+                        ? isLight
+                          ? 'bg-[#004B9B] text-white border-[#004B9B] font-bold shadow-sm'
+                          : 'bg-[#162C4E] text-white border-[#7AA2F7]/50 font-bold'
+                        : isLight
+                        ? 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400 hover:text-[#090A0D]'
                         : 'bg-transparent text-zinc-400 border-white/10 hover:border-white/30 hover:text-white'
                     }`}
                   >
@@ -2461,13 +2564,19 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="flex items-center border border-white/15 bg-[#111318] self-start sm:self-auto">
+              <div
+                className={`flex items-center border self-start sm:self-auto ${
+                  isLight ? 'border-zinc-200 bg-white shadow-sm' : 'border-white/15 bg-[#111318]'
+                }`}
+              >
                 <button
                   onClick={() => setViewMode('grid')}
-                  title="Vista Paneo Horizontal"
+                  title="Vista Órbita Horizontal"
                   className={`p-2.5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
                     viewMode === 'grid'
                       ? 'bg-[#D4A359] text-[#090A0D] font-bold'
+                      : isLight
+                      ? 'text-zinc-500 hover:text-black'
                       : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -2479,6 +2588,8 @@ export default function App() {
                   className={`p-2.5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
                     viewMode === 'index'
                       ? 'bg-[#D4A359] text-[#090A0D] font-bold'
+                      : isLight
+                      ? 'text-zinc-500 hover:text-black'
                       : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -2491,9 +2602,17 @@ export default function App() {
 
         {filteredProjects.length === 0 ? (
           <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-            <div className="border border-white/10 bg-[#111318] p-14 text-center space-y-4">
+            <div
+              className={`border p-14 text-center space-y-4 ${
+                isLight
+                  ? 'border-zinc-200 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.06)]'
+                  : 'border-white/10 bg-[#111318]'
+              }`}
+            >
               <p
-                className="text-2xl text-white uppercase tracking-wide"
+                className={`text-2xl uppercase tracking-wide ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 Sin resultados para “{searchQuery}”
@@ -2503,7 +2622,7 @@ export default function App() {
                   setSearchQuery('');
                   setActiveFilter('Todos');
                 }}
-                className="bg-[#162C4E] text-white text-xs uppercase tracking-[0.2em] px-6 py-3 cursor-pointer"
+                className="bg-[#004B9B] text-white text-xs uppercase tracking-[0.2em] px-6 py-3 cursor-pointer"
               >
                 Restablecer filtros
               </button>
@@ -2512,23 +2631,35 @@ export default function App() {
         ) : viewMode === 'grid' ? (
           <div className="relative">
             <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mb-6 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-zinc-400">
+              <div
+                className={`flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] ${
+                  isLight ? 'text-zinc-500' : 'text-zinc-400'
+                }`}
+              >
                 <MoveHorizontal className="w-4 h-4 text-[#D4A359]" />
-                <span>Órbita continua · Pasa el cursor para pausar o arrastra para explorar</span>
+                <span>Órbita automática activa · Pasa el cursor para pausar o arrastra</span>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => panByOffset(-460)}
                   aria-label="Desplazar proyectos a la izquierda"
-                  className="p-3 bg-[#111318] hover:bg-[#162C4E] border border-white/15 text-white transition-colors cursor-pointer"
+                  className={`p-3 border transition-colors cursor-pointer ${
+                    isLight
+                      ? 'bg-white hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white shadow-sm'
+                      : 'bg-[#111318] hover:bg-[#162C4E] border-white/15 text-white'
+                  }`}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => panByOffset(460)}
                   aria-label="Desplazar proyectos a la derecha"
-                  className="p-3 bg-[#111318] hover:bg-[#162C4E] border border-white/15 text-white transition-colors cursor-pointer"
+                  className={`p-3 border transition-colors cursor-pointer ${
+                    isLight
+                      ? 'bg-white hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white shadow-sm'
+                      : 'bg-[#111318] hover:bg-[#162C4E] border-white/15 text-white'
+                  }`}
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -2548,7 +2679,7 @@ export default function App() {
               onTouchStart={() => setIsHoveringPan(true)}
               onTouchEnd={() => setIsHoveringPan(false)}
               onScroll={updatePanProgress}
-              className={`flex gap-7 overflow-x-auto px-6 sm:px-12 pb-6 select-none ${
+              className={`flex gap-7 overflow-x-auto px-6 sm:px-12 py-4 select-none ${
                 isDraggingPan ? 'cursor-grabbing' : 'cursor-grab'
               }`}
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -2556,123 +2687,177 @@ export default function App() {
               {[...filteredProjects, ...filteredProjects].map((project, loopIdx) => {
                 const index = loopIdx % filteredProjects.length;
                 return (
-                <article
-                  key={`${project.id}-${loopIdx}`}
-                  onClick={() => {
-                    if (!dragMoved) openProjectModal(project);
-                  }}
-                  className="group shrink-0 w-[84vw] sm:w-[400px] lg:w-[430px] flex flex-col justify-between transition-transform duration-500 hover:-translate-y-1.5"
-                >
-                  <div>
-                    <div className="relative aspect-[3/4] overflow-hidden bg-[#050608] border border-white/10 group-hover:border-[#D4A359]/70 transition-colors">
-                      {project.isPendingDesign ? (
-                        <div className="w-full h-full bg-[#050608] flex flex-col items-center justify-center p-8 text-center select-none relative overflow-hidden">
-                          <div className="absolute inset-5 border border-white/[0.07] pointer-events-none" />
-                          <div className="w-12 h-[1px] bg-[#D4A359]/70 mb-5" />
-                          <span className="text-[10px] uppercase tracking-[0.34em] text-[#D4A359] font-bold mb-2">
-                            EN PROCESO DE DISEÑO
-                          </span>
-                          <p
-                            className="text-2xl sm:text-3xl font-light uppercase tracking-[0.22em] text-white"
-                            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                          >
-                            {project.title}
-                          </p>
-                          <p className="text-[10px] uppercase tracking-[0.24em] text-zinc-500 mt-3 max-w-[240px] leading-relaxed">
-                            Luxury Home · Tendencia Japonesa · 140 m²
-                          </p>
-                          <div className="mt-6 inline-flex items-center gap-2 px-3 py-1 border border-white/10 bg-white/[0.02] text-[9px] uppercase tracking-[0.26em] text-zinc-400">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#D4A359] animate-pulse" />
-                            <span>Próximamente</span>
-                          </div>
-                        </div>
-                      ) : (
-                        <>
-                          <img
-                            src={project.image}
-                            alt={project.title}
-                            draggable={false}
-                            onError={(e) => {
-                              setMissingImages((prev) => ({
-                                ...prev,
-                                [project.id]: project.image
-                              }));
-                              if (
-                                project.fallbackImage &&
-                                e.currentTarget.src !== project.fallbackImage
-                              ) {
-                                e.currentTarget.src = project.fallbackImage;
-                              }
-                            }}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out pointer-events-none"
-                          />
-                          {missingImages[project.id] && (
-                            <div className="absolute inset-x-3 bottom-12 bg-black/90 border border-[#D4A359] px-2.5 py-1.5 text-[10px] font-mono text-white">
-                              Ruta esperada en public: {missingImages[project.id]}
-                            </div>
-                          )}
-                        </>
-                      )}
-
-                      <div className="absolute top-0 left-0 bg-[#090A0D]/80 backdrop-blur-md border-r border-b border-white/15 px-3.5 py-2 text-[10px] uppercase tracking-[0.24em] font-semibold text-[#D4A359]">
-                        {project.code}
-                      </div>
-
-                      {!project.isPendingDesign && project.gallery && project.gallery.length > 1 && (
-                        <div className="absolute top-0 right-0 bg-[#090A0D]/80 backdrop-blur-md border-l border-b border-white/15 px-3 py-2 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#7AA2F7]">
-                          {project.gallery.length} VISTAS
-                        </div>
-                      )}
-
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 flex items-end justify-between">
-                        <div>
-                          <span className="text-[10px] font-mono text-[#D4A359] block mb-0.5">
-                            0{index + 1} / 0{filteredProjects.length}
-                          </span>
-                          <span className="text-[11px] uppercase tracking-[0.2em] text-zinc-200 font-medium">
-                            {project.area}
-                          </span>
-                        </div>
-                        <span className="bg-[#090A0D]/85 backdrop-blur-md border border-white/20 group-hover:bg-[#D4A359] group-hover:border-[#D4A359] text-white group-hover:text-[#090A0D] p-2.5 transition-all duration-300">
-                          <ArrowUpRight className="w-4 h-4" />
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="pt-5">
-                      <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#7AA2F7] font-semibold mb-1.5">
-                        <span>{project.category}</span>
-                        <span className="text-zinc-500">{project.location}</span>
-                      </div>
-
-                      <h3
-                        className="text-2xl sm:text-[1.65rem] font-semibold uppercase tracking-[-0.01em] text-white group-hover:text-[#D4A359] transition-colors"
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  <article
+                    key={`${project.id}-${loopIdx}`}
+                    onClick={() => {
+                      if (!dragMoved) openProjectModal(project);
+                    }}
+                    className={`group shrink-0 w-[84vw] sm:w-[400px] lg:w-[430px] flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 ${
+                      isLight
+                        ? 'bg-white p-4 border border-zinc-200/80 shadow-[0_20px_50px_rgba(15,23,42,0.08)] hover:shadow-[0_28px_60px_rgba(0,75,155,0.16)]'
+                        : ''
+                    }`}
+                  >
+                    <div>
+                      <div
+                        className={`relative aspect-[3/4] overflow-hidden border transition-colors ${
+                          isLight
+                            ? 'bg-zinc-100 border-zinc-200 group-hover:border-[#004B9B]'
+                            : 'bg-[#050608] border-white/10 group-hover:border-[#D4A359]/70'
+                        }`}
                       >
-                        {project.title}
-                      </h3>
+                        {project.isPendingDesign ? (
+                          <div
+                            className={`w-full h-full flex flex-col items-center justify-center p-8 text-center select-none relative overflow-hidden ${
+                              isLight ? 'bg-zinc-50' : 'bg-[#050608]'
+                            }`}
+                          >
+                            <div
+                              className={`absolute inset-5 border pointer-events-none ${
+                                isLight ? 'border-zinc-200' : 'border-white/[0.07]'
+                              }`}
+                            />
+                            <div className="w-12 h-[1px] bg-[#D4A359] mb-5" />
+                            <span className="text-[10px] uppercase tracking-[0.34em] text-[#D4A359] font-bold mb-2">
+                              EN PROCESO DE DISEÑO
+                            </span>
+                            <p
+                              className={`text-2xl sm:text-3xl font-light uppercase tracking-[0.22em] ${
+                                isLight ? 'text-[#090A0D]' : 'text-white'
+                              }`}
+                              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                            >
+                              {project.title}
+                            </p>
+                            <p className="text-[10px] uppercase tracking-[0.24em] text-zinc-500 mt-3 max-w-[240px] leading-relaxed">
+                              Luxury Home · Tendencia Japonesa · 140 m²
+                            </p>
+                            <div
+                              className={`mt-6 inline-flex items-center gap-2 px-3 py-1 border text-[9px] uppercase tracking-[0.26em] ${
+                                isLight
+                                  ? 'border-zinc-300 bg-white text-zinc-600 shadow-sm'
+                                  : 'border-white/10 bg-white/[0.02] text-zinc-400'
+                              }`}
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#D4A359] animate-pulse" />
+                              <span>Próximamente</span>
+                            </div>
+                          </div>
+                        ) : (
+                          <>
+                            <img
+                              src={project.image}
+                              alt={project.title}
+                              draggable={false}
+                              onError={(e) => {
+                                setMissingImages((prev) => ({
+                                  ...prev,
+                                  [project.id]: project.image
+                                }));
+                                if (
+                                  project.fallbackImage &&
+                                  e.currentTarget.src !== project.fallbackImage
+                                ) {
+                                  e.currentTarget.src = project.fallbackImage;
+                                }
+                              }}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out pointer-events-none"
+                            />
+                            {missingImages[project.id] && (
+                              <div className="absolute inset-x-3 bottom-12 bg-black/90 border border-[#D4A359] px-2.5 py-1.5 text-[10px] font-mono text-white">
+                                Ruta esperada en public: {missingImages[project.id]}
+                              </div>
+                            )}
+                          </>
+                        )}
 
-                      {project.client && (
-                        <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-400 mt-1 flex items-center gap-1.5">
-                          <UserCheck className="w-3.5 h-3.5 text-[#D4A359]" />
-                          Cliente: {project.client}
+                        <div
+                          className={`absolute top-0 left-0 px-3.5 py-2 text-[10px] uppercase tracking-[0.24em] font-bold ${
+                            isLight
+                              ? 'bg-white/95 text-[#004B9B] border-r border-b border-zinc-200 shadow-sm'
+                              : 'bg-[#090A0D]/80 backdrop-blur-md border-r border-b border-white/15 text-[#D4A359]'
+                          }`}
+                        >
+                          {project.code}
+                        </div>
+
+                        {!project.isPendingDesign && project.gallery && project.gallery.length > 1 && (
+                          <div
+                            className={`absolute top-0 right-0 px-3 py-2 text-[10px] uppercase tracking-[0.2em] font-bold ${
+                              isLight
+                                ? 'bg-[#004B9B] text-white'
+                                : 'bg-[#090A0D]/80 backdrop-blur-md border-l border-b border-white/15 text-[#7AA2F7]'
+                            }`}
+                          >
+                            {project.gallery.length} VISTAS
+                          </div>
+                        )}
+
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-5 flex items-end justify-between">
+                          <div>
+                            <span className="text-[10px] font-mono text-[#D4A359] block mb-0.5">
+                              0{index + 1} / 0{filteredProjects.length}
+                            </span>
+                            <span className="text-[11px] uppercase tracking-[0.2em] text-zinc-100 font-medium">
+                              {project.area}
+                            </span>
+                          </div>
+                          <span className="bg-white/95 group-hover:bg-[#D4A359] text-[#090A0D] p-2.5 shadow-md transition-all duration-300">
+                            <ArrowUpRight className="w-4 h-4" />
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="pt-5">
+                        <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#004B9B] font-bold mb-1.5">
+                          <span>{project.category}</span>
+                          <span className="text-zinc-500">{project.location}</span>
+                        </div>
+
+                        <h3
+                          className={`text-2xl sm:text-[1.65rem] font-semibold uppercase tracking-[-0.01em] transition-colors ${
+                            isLight
+                              ? 'text-[#090A0D] group-hover:text-[#004B9B]'
+                              : 'text-white group-hover:text-[#D4A359]'
+                          }`}
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          {project.title}
+                        </h3>
+
+                        {project.client && (
+                          <p
+                            className={`text-[11px] uppercase tracking-[0.18em] mt-1 flex items-center gap-1.5 ${
+                              isLight ? 'text-zinc-600' : 'text-zinc-400'
+                            }`}
+                          >
+                            <UserCheck className="w-3.5 h-3.5 text-[#D4A359]" />
+                            Cliente: {project.client}
+                          </p>
+                        )}
+
+                        <p
+                          className={`text-xs sm:text-sm font-light mt-2.5 leading-relaxed line-clamp-2 ${
+                            isLight ? 'text-zinc-600' : 'text-zinc-400'
+                          }`}
+                        >
+                          {project.summary}
                         </p>
-                      )}
-
-                      <p className="text-xs sm:text-sm text-zinc-400 font-light mt-2.5 leading-relaxed line-clamp-2">
-                        {project.summary}
-                      </p>
+                      </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
                 );
               })}
             </div>
 
             <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mt-4">
-              <div className="h-[2px] w-full bg-white/10 overflow-hidden">
+              <div
+                className={`h-[2px] w-full overflow-hidden ${
+                  isLight ? 'bg-zinc-200' : 'bg-white/10'
+                }`}
+              >
                 <div
-                  className="h-full bg-gradient-to-r from-[#1E4B8F] via-[#7AA2F7] to-[#D4A359] transition-all duration-150"
+                  className="h-full bg-gradient-to-r from-[#004B9B] via-[#7AA2F7] to-[#D4A359] transition-all duration-150"
                   style={{ width: `${Math.max(18, panProgress)}%` }}
                 />
               </div>
@@ -2681,7 +2866,11 @@ export default function App() {
         ) : (
           <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-7 divide-y divide-white/10 border-t border-b border-white/10">
+              <div
+                className={`lg:col-span-7 divide-y border-t border-b ${
+                  isLight ? 'divide-zinc-200 border-zinc-200' : 'divide-white/10 border-white/10'
+                }`}
+              >
                 {filteredProjects.map((project, idx) => {
                   const isHighlighted = hoveredProjectIndex === idx;
                   return (
@@ -2690,18 +2879,30 @@ export default function App() {
                       onMouseEnter={() => setHoveredProjectIndex(idx)}
                       onClick={() => openProjectModal(project)}
                       className={`py-5 px-4 flex items-center justify-between gap-4 cursor-pointer transition-all ${
-                        isHighlighted ? 'bg-[#00479B]/22 pl-6' : 'hover:bg-white/[0.02]'
+                        isHighlighted
+                          ? isLight
+                            ? 'bg-zinc-50 pl-6 shadow-sm'
+                            : 'bg-[#00479B]/22 pl-6'
+                          : isLight
+                          ? 'hover:bg-zinc-50/70'
+                          : 'hover:bg-white/[0.02]'
                       }`}
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em]">
-                          <span className="text-[#E5A93C] font-bold">{project.code}</span>
-                          <span className="text-slate-500">·</span>
-                          <span className="text-[#4F9CF9] font-semibold">{project.category}</span>
+                          <span className="text-[#D4A359] font-bold">{project.code}</span>
+                          <span className="text-zinc-400">·</span>
+                          <span className="text-[#004B9B] font-semibold">{project.category}</span>
                         </div>
                         <h3
                           className={`text-xl sm:text-3xl uppercase tracking-tight transition-colors ${
-                            isHighlighted ? 'text-white font-bold' : 'text-slate-300 font-light'
+                            isHighlighted
+                              ? isLight
+                                ? 'text-[#090A0D] font-bold'
+                                : 'text-white font-bold'
+                              : isLight
+                              ? 'text-zinc-600 font-light'
+                              : 'text-slate-300 font-light'
                           }`}
                           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                         >
@@ -2710,14 +2911,14 @@ export default function App() {
                       </div>
 
                       <div className="flex items-center gap-4 shrink-0">
-                        <span className="hidden sm:inline text-xs text-slate-400 font-mono">
+                        <span className="hidden sm:inline text-xs text-zinc-500 font-mono">
                           {project.year}
                         </span>
                         <ArrowUpRight
                           className={`w-5 h-5 transition-transform ${
                             isHighlighted
-                              ? 'text-[#E5A93C] translate-x-0.5 -translate-y-0.5'
-                              : 'text-slate-600'
+                              ? 'text-[#004B9B] translate-x-0.5 -translate-y-0.5'
+                              : 'text-zinc-400'
                           }`}
                         />
                       </div>
@@ -2729,16 +2930,26 @@ export default function App() {
               {previewProject && (
                 <div
                   onClick={() => openProjectModal(previewProject)}
-                  className="lg:col-span-5 sticky top-28 bg-[#0B0E14] border border-white/15 cursor-pointer group overflow-hidden"
+                  className={`lg:col-span-5 sticky top-28 border cursor-pointer group overflow-hidden ${
+                    isLight
+                      ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(0,0,0,0.1)]'
+                      : 'bg-[#0B0E14] border-white/15'
+                  }`}
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#050608]">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-zinc-100">
                     {previewProject.isPendingDesign ? (
-                      <div className="w-full h-full bg-[#050608] flex flex-col items-center justify-center p-8 text-center">
+                      <div
+                        className={`w-full h-full flex flex-col items-center justify-center p-8 text-center ${
+                          isLight ? 'bg-zinc-50' : 'bg-[#050608]'
+                        }`}
+                      >
                         <span className="text-[10px] uppercase tracking-[0.32em] text-[#D4A359] font-bold mb-2">
                           EN PROCESO DE DISEÑO
                         </span>
                         <p
-                          className="text-3xl font-light uppercase tracking-[0.2em] text-white"
+                          className={`text-3xl font-light uppercase tracking-[0.2em] ${
+                            isLight ? 'text-[#090A0D]' : 'text-white'
+                          }`}
                           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                         >
                           {previewProject.title}
@@ -2762,13 +2973,13 @@ export default function App() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050608] via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
                       <div>
-                        <span className="text-[10px] uppercase tracking-[0.24em] text-[#E5A93C] font-bold">
+                        <span className="text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold">
                           {previewProject.area}
                         </span>
-                        <p className="text-xs text-slate-300 mt-1 line-clamp-2">
+                        <p className="text-xs text-zinc-200 mt-1 line-clamp-2">
                           {previewProject.system}
                         </p>
                       </div>
@@ -2790,38 +3001,62 @@ export default function App() {
       <section
         id="clientes-metricas"
         ref={metricsRef}
-        className="py-24 sm:py-32 px-6 sm:px-12 bg-[#0C0E12] border-b border-white/[0.08]"
+        className={`py-24 sm:py-32 px-6 sm:px-12 border-b ${
+          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#0C0E12] border-white/[0.08]'
+        }`}
       >
         <div className="max-w-[1440px] mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b border-white/[0.08]">
+          <div
+            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b ${
+              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+            }`}
+          >
             <div>
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
                 02 · Trayectoria & Respaldo
               </span>
               <h2
-                className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
+                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Clientes & <span className="font-bold text-[#7AA2F7]">Trayectoria</span>
+                Clientes & <span className="font-bold text-[#004B9B]">Trayectoria</span>
               </h2>
             </div>
 
-            <p className="text-sm text-zinc-400 font-light max-w-md leading-relaxed">
+            <p
+              className={`text-sm font-light max-w-md leading-relaxed ${
+                isLight ? 'text-zinc-600' : 'text-zinc-400'
+              }`}
+            >
               Más de mil proyectos desarrollados entre diseño arquitectónico, modelado BIM de precisión, viviendas únicas de lujo y reforzamiento estructural en campo.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/10 mb-16">
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 ${
+              isLight ? '' : 'border-t border-l border-white/10 gap-0'
+            }`}
+          >
             {STUDIO_METRICS.map((metric, idx) => (
               <div
                 key={idx}
-                className="border-r border-b border-white/10 bg-[#111318] p-8 sm:p-10 flex flex-col justify-between group hover:bg-[#161922] transition-colors"
+                className={`p-8 sm:p-10 flex flex-col justify-between group transition-all ${
+                  isLight
+                    ? 'bg-white border border-zinc-200/80 shadow-[0_18px_45px_rgba(15,23,42,0.06)] hover:shadow-[0_24px_55px_rgba(0,75,155,0.12)] hover:-translate-y-1'
+                    : 'border-r border-b border-white/10 bg-[#111318] hover:bg-[#161922]'
+                }`}
               >
-                <span className="text-[10px] uppercase tracking-[0.25em] text-[#7AA2F7] font-bold">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#004B9B] font-bold">
                   0{idx + 1} · Indicador
                 </span>
                 <div
-                  className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-white my-4 tracking-tight group-hover:text-[#D4A359] transition-colors"
+                  className={`text-4xl sm:text-5xl lg:text-[3.4rem] font-bold my-4 tracking-tight transition-colors ${
+                    isLight
+                      ? 'text-[#090A0D] group-hover:text-[#004B9B]'
+                      : 'text-white group-hover:text-[#D4A359]'
+                  }`}
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   <AnimatedMetricCounter
@@ -2832,12 +3067,18 @@ export default function App() {
                   />
                 </div>
                 <h3
-                  className="text-base sm:text-lg font-semibold uppercase tracking-wide text-white"
+                  className={`text-base sm:text-lg font-semibold uppercase tracking-wide ${
+                    isLight ? 'text-[#090A0D]' : 'text-white'
+                  }`}
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   {metric.label}
                 </h3>
-                <p className="text-xs text-zinc-400 font-light mt-1.5 leading-relaxed">
+                <p
+                  className={`text-xs font-light mt-1.5 leading-relaxed ${
+                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                  }`}
+                >
                   {metric.detail}
                 </p>
               </div>
@@ -2847,7 +3088,11 @@ export default function App() {
           <div className="space-y-12">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="text-[11px] uppercase tracking-[0.26em] text-zinc-300 font-bold flex items-center gap-2">
+                <span
+                  className={`text-[11px] uppercase tracking-[0.26em] font-bold flex items-center gap-2 ${
+                    isLight ? 'text-zinc-800' : 'text-zinc-300'
+                  }`}
+                >
                   <Building2 className="w-4 h-4 text-[#D4A359]" />
                   Clientes Corporativos & Inmobiliarias (Seleccione un logo para ver alcance)
                 </span>
@@ -2867,7 +3112,11 @@ export default function App() {
                       onMouseEnter={() => setActiveCorporateClientIndex(idx)}
                       className={`p-5 border text-left flex flex-col items-center justify-center gap-3 transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-[#161B26] border-[#D4A359] shadow-lg'
+                          ? isLight
+                            ? 'bg-white border-[#004B9B] shadow-[0_18px_40px_rgba(0,75,155,0.14)] -translate-y-0.5'
+                            : 'bg-[#161B26] border-[#D4A359] shadow-lg'
+                          : isLight
+                          ? 'bg-white border-zinc-200 hover:border-zinc-400 shadow-[0_8px_24px_rgba(0,0,0,0.04)] opacity-85 hover:opacity-100'
                           : 'bg-[#111318] border-white/10 hover:border-white/30 opacity-80 hover:opacity-100'
                       }`}
                     >
@@ -2885,7 +3134,11 @@ export default function App() {
                           <BellaVistaLogo className="w-14 h-14" />
                         ) : (
                           <div
-                            className="w-14 h-14 border border-white/15 bg-[#090A0D] flex items-center justify-center font-bold text-lg tracking-wider"
+                            className={`w-14 h-14 border flex items-center justify-center font-bold text-lg tracking-wider ${
+                              isLight
+                                ? 'border-zinc-200 bg-zinc-50'
+                                : 'border-white/15 bg-[#090A0D]'
+                            }`}
                             style={{
                               fontFamily: "'Space Grotesk', sans-serif",
                               color: corp.accent
@@ -2898,12 +3151,14 @@ export default function App() {
 
                       <div className="text-center">
                         <p
-                          className="text-xs sm:text-sm font-bold uppercase tracking-wide text-white"
+                          className={`text-xs sm:text-sm font-bold uppercase tracking-wide ${
+                            isLight ? 'text-[#090A0D]' : 'text-white'
+                          }`}
                           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                         >
                           {corp.name}
                         </p>
-                        <p className="text-[10px] text-zinc-400 mt-0.5">{corp.location}</p>
+                        <p className="text-[10px] text-zinc-500 mt-0.5">{corp.location}</p>
                       </div>
                     </button>
                   );
@@ -2911,39 +3166,59 @@ export default function App() {
               </div>
 
               {CORPORATE_CLIENTS[activeCorporateClientIndex] && (
-                <div className="mt-4 bg-[#111318] border border-white/15 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div
+                  className={`mt-5 border p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 ${
+                    isLight
+                      ? 'bg-white border-zinc-200 shadow-[0_20px_50px_rgba(15,23,42,0.07)]'
+                      : 'bg-[#111318] border-white/15'
+                  }`}
+                >
                   <div className="space-y-2 max-w-3xl">
                     <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.22em]">
                       <span className="text-[#D4A359] font-mono font-bold">
                         {CORPORATE_CLIENTS[activeCorporateClientIndex].code}
                       </span>
-                      <span className="text-zinc-600">·</span>
-                      <span className="text-[#7AA2F7] font-bold">
+                      <span className="text-zinc-400">·</span>
+                      <span className="text-[#004B9B] font-bold">
                         {CORPORATE_CLIENTS[activeCorporateClientIndex].sector}
                       </span>
-                      <span className="text-zinc-600">·</span>
-                      <span className="text-zinc-400">
+                      <span className="text-zinc-400">·</span>
+                      <span className="text-zinc-500">
                         {CORPORATE_CLIENTS[activeCorporateClientIndex].location}
                       </span>
                     </div>
 
                     <h4
-                      className="text-2xl sm:text-3xl font-semibold uppercase text-white"
+                      className={`text-2xl sm:text-3xl font-semibold uppercase ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
                       style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                     >
                       {CORPORATE_CLIENTS[activeCorporateClientIndex].name}
                     </h4>
 
-                    <p className="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed">
+                    <p
+                      className={`text-xs sm:text-sm font-light leading-relaxed ${
+                        isLight ? 'text-zinc-600' : 'text-zinc-300'
+                      }`}
+                    >
                       {CORPORATE_CLIENTS[activeCorporateClientIndex].summary}
                     </p>
                   </div>
 
-                  <div className="shrink-0 bg-[#090A0D] border border-white/10 p-4 lg:max-w-xs">
+                  <div
+                    className={`shrink-0 border p-4 lg:max-w-xs ${
+                      isLight ? 'bg-zinc-50 border-zinc-200' : 'bg-[#090A0D] border-white/10'
+                    }`}
+                  >
                     <span className="text-[9.5px] uppercase tracking-[0.22em] text-[#D4A359] font-bold block">
                       Proyecto de Referencia
                     </span>
-                    <p className="text-xs text-white font-medium mt-1">
+                    <p
+                      className={`text-xs font-medium mt-1 ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
+                    >
                       {CORPORATE_CLIENTS[activeCorporateClientIndex].projectRef}
                     </p>
                   </div>
@@ -2953,8 +3228,12 @@ export default function App() {
 
             <div>
               <div className="flex items-center justify-between mb-5">
-                <span className="text-[11px] uppercase tracking-[0.26em] text-zinc-300 font-bold flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#7AA2F7]" />
+                <span
+                  className={`text-[11px] uppercase tracking-[0.26em] font-bold flex items-center gap-2 ${
+                    isLight ? 'text-zinc-800' : 'text-zinc-300'
+                  }`}
+                >
+                  <Users className="w-4 h-4 text-[#004B9B]" />
                   Clientes Particulares & Familias en Viviendas
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
@@ -2962,27 +3241,41 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="border-t border-white/10 divide-y divide-white/10 bg-[#111318]">
+              <div
+                className={`border divide-y ${
+                  isLight
+                    ? 'border-zinc-200 divide-zinc-200 bg-white shadow-[0_16px_45px_rgba(15,23,42,0.05)]'
+                    : 'border-white/10 divide-white/10 bg-[#111318]'
+                }`}
+              >
                 {RESIDENTIAL_FAMILIES.map((item, idx) => (
                   <div
                     key={idx}
-                    className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#161922] transition-colors"
+                    className={`px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors ${
+                      isLight ? 'hover:bg-zinc-50' : 'hover:bg-[#161922]'
+                    }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
                       <span
-                        className="text-sm sm:text-base font-semibold uppercase text-white min-w-[210px]"
+                        className={`text-sm sm:text-base font-semibold uppercase min-w-[210px] ${
+                          isLight ? 'text-[#090A0D]' : 'text-white'
+                        }`}
                         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                       >
                         {item.family}
                       </span>
-                      <span className="text-xs sm:text-sm text-zinc-400 font-light">
+                      <span
+                        className={`text-xs sm:text-sm font-light ${
+                          isLight ? 'text-zinc-600' : 'text-zinc-400'
+                        }`}
+                      >
                         {item.project}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] shrink-0">
                       <span className="text-zinc-500">{item.city}</span>
-                      <span className="text-zinc-700">·</span>
+                      <span className="text-zinc-400">·</span>
                       <span className="text-[#D4A359] font-bold">{item.country}</span>
                     </div>
                   </div>
@@ -2996,63 +3289,108 @@ export default function App() {
       {/* =====================================================================
           5. DISCIPLINAS & METODOLOGÍA (4 PILARES)
          ===================================================================== */}
-      <section id="metodologia" className="py-24 sm:py-32 px-6 sm:px-12 border-b border-white/[0.08]">
+      <section
+        id="metodologia"
+        className={`py-24 sm:py-32 px-6 sm:px-12 border-b ${
+          isLight ? 'bg-white border-zinc-200/80' : 'border-white/[0.08]'
+        }`}
+      >
         <div className="max-w-[1440px] mx-auto">
           <div className="mb-16">
-            <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block mb-3">
+            <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
               03 · Disciplinas & Metodología
             </span>
             <h2
-              className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white max-w-4xl"
+              className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] max-w-4xl ${
+                isLight ? 'text-[#090A0D]' : 'text-white'
+              }`}
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             >
               Cuatro pilares que conectan el{' '}
-              <span className="font-bold text-[#E5A93C]">diseño de vanguardia</span> con la obra
+              <span className="font-bold text-[#D4A359]">diseño de vanguardia</span> con la obra
               real.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/10">
+          <div
+            className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 ${
+              isLight ? 'gap-6' : 'border-t border-l border-white/10'
+            }`}
+          >
             {METHODOLOGY_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={pillar.number}
-                  className="border-r border-b border-white/10 bg-[#080A0F] hover:bg-[#0D1119] p-8 flex flex-col justify-between transition-colors group"
+                  className={`p-8 flex flex-col justify-between transition-all group ${
+                    isLight
+                      ? 'bg-white border border-zinc-200/80 shadow-[0_20px_50px_rgba(15,23,42,0.06)] hover:shadow-[0_28px_60px_rgba(0,75,155,0.12)] hover:-translate-y-1'
+                      : 'border-r border-b border-white/10 bg-[#080A0F] hover:bg-[#0D1119]'
+                  }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between pb-6 mb-6 border-b border-white/10">
+                    <div
+                      className={`flex items-center justify-between pb-6 mb-6 border-b ${
+                        isLight ? 'border-zinc-200' : 'border-white/10'
+                      }`}
+                    >
                       <span
-                        className="text-3xl font-bold text-[#4F9CF9]"
+                        className="text-3xl font-bold text-[#004B9B]"
                         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                       >
                         {pillar.number}
                       </span>
-                      <div className="p-2.5 border border-white/10 group-hover:bg-[#E5A93C] group-hover:border-[#E5A93C] transition-colors">
-                        <Icon className="w-5 h-5 text-[#E5A93C] group-hover:text-[#050608]" />
+                      <div
+                        className={`p-2.5 border transition-colors ${
+                          isLight
+                            ? 'border-zinc-200 bg-zinc-50 group-hover:bg-[#004B9B] group-hover:border-[#004B9B]'
+                            : 'border-white/10 group-hover:bg-[#E5A93C] group-hover:border-[#E5A93C]'
+                        }`}
+                      >
+                        <Icon
+                          className={`w-5 h-5 ${
+                            isLight
+                              ? 'text-[#004B9B] group-hover:text-white'
+                              : 'text-[#E5A93C] group-hover:text-[#050608]'
+                          }`}
+                        />
                       </div>
                     </div>
 
                     <h3
-                      className="text-xl sm:text-2xl font-semibold uppercase tracking-tight text-white mb-2.5 leading-snug"
+                      className={`text-xl sm:text-2xl font-semibold uppercase tracking-tight mb-2.5 leading-snug ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
                       style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                     >
                       {pillar.title}
                     </h3>
 
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-[#E5A93C] font-bold mb-4">
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-[#D4A359] font-bold mb-4">
                       {pillar.subtitle}
                     </p>
 
-                    <p className="text-xs sm:text-sm text-slate-400 font-light leading-relaxed">
+                    <p
+                      className={`text-xs sm:text-sm font-light leading-relaxed ${
+                        isLight ? 'text-zinc-600' : 'text-slate-400'
+                      }`}
+                    >
                       {pillar.description}
                     </p>
                   </div>
 
-                  <div className="pt-8 mt-8 border-t border-white/10">
+                  <div
+                    className={`pt-8 mt-8 border-t ${
+                      isLight ? 'border-zinc-200' : 'border-white/10'
+                    }`}
+                  >
                     <button
                       onClick={() => scrollToSection('contacto')}
-                      className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-bold text-slate-300 group-hover:text-[#E5A93C] transition-colors cursor-pointer"
+                      className={`inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-bold transition-colors cursor-pointer ${
+                        isLight
+                          ? 'text-zinc-700 group-hover:text-[#004B9B]'
+                          : 'text-slate-300 group-hover:text-[#E5A93C]'
+                      }`}
                     >
                       Solicitar Alcance <ArrowRight className="w-3.5 h-3.5" />
                     </button>
@@ -3069,50 +3407,98 @@ export default function App() {
          ===================================================================== */}
       <section
         id="quienes-somos"
-        className="py-24 sm:py-32 px-6 sm:px-12 bg-[#080A0F] border-b border-white/[0.08]"
+        className={`py-24 sm:py-32 px-6 sm:px-12 border-b ${
+          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#080A0F] border-white/[0.08]'
+        }`}
       >
         <div className="max-w-[1440px] mx-auto space-y-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-white/[0.08] items-end">
+          <div
+            className={`grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b items-end ${
+              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+            }`}
+          >
             <div className="lg:col-span-7 space-y-4">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block">
                 04 · Quiénes Somos · Firma Boutique Multidisciplinaria
               </span>
               <h2
-                className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white leading-[1.05]"
+                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.05] ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Arquitectura, <span className="font-bold text-[#E5A93C]">Ingeniería BIM</span> y
+                Arquitectura, <span className="font-bold text-[#D4A359]">Ingeniería BIM</span> y
                 Reforzamiento bajo un mismo estándar.
               </h2>
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
-                <strong className="text-white font-semibold">VERTICAL ESTUDIO</strong> junto a{' '}
-                <span className="text-[#E5A93C] font-semibold">VERTICAL CONCRETOS</span> operan bajo un modelo boutique exclusivo —atendiendo un máximo de{' '}
-                <strong className="text-white font-semibold">2 encargos integrales en simultáneo</strong>— para garantizar dirección técnica directa en viviendas únicas de lujo y reforzamiento estructural.
+              <p
+                className={`text-sm sm:text-base font-light leading-relaxed ${
+                  isLight ? 'text-zinc-600' : 'text-slate-300'
+                }`}
+              >
+                <strong className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}>
+                  VERTICAL ESTUDIO
+                </strong>{' '}
+                junto a{' '}
+                <span className="text-[#D4A359] font-semibold">VERTICAL CONCRETOS</span> operan bajo un modelo boutique exclusivo —atendiendo un máximo de{' '}
+                <strong className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}>
+                  2 encargos integrales en simultáneo
+                </strong>
+                — para garantizar dirección técnica directa en viviendas únicas de lujo y reforzamiento estructural.
               </p>
               <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="bg-[#0B0E14] border border-white/10 p-3.5">
-                  <Building2 className="w-4 h-4 text-[#E5A93C] mb-1.5" />
-                  <p className="text-[10px] uppercase tracking-wider text-white font-bold">
+                <div
+                  className={`border p-3.5 ${
+                    isLight
+                      ? 'bg-white border-zinc-200 shadow-[0_10px_25px_rgba(0,0,0,0.05)]'
+                      : 'bg-[#0B0E14] border-white/10'
+                  }`}
+                >
+                  <Building2 className="w-4 h-4 text-[#D4A359] mb-1.5" />
+                  <p
+                    className={`text-[10px] uppercase tracking-wider font-bold ${
+                      isLight ? 'text-[#090A0D]' : 'text-white'
+                    }`}
+                  >
                     Vertical Estudio
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Arquitectura & BIM</p>
+                  <p className="text-[10px] text-zinc-500 mt-0.5">Arquitectura & BIM</p>
                 </div>
-                <div className="bg-[#0B0E14] border border-white/10 p-3.5">
-                  <HardHat className="w-4 h-4 text-[#4F9CF9] mb-1.5" />
-                  <p className="text-[10px] uppercase tracking-wider text-white font-bold">
+                <div
+                  className={`border p-3.5 ${
+                    isLight
+                      ? 'bg-white border-zinc-200 shadow-[0_10px_25px_rgba(0,0,0,0.05)]'
+                      : 'bg-[#0B0E14] border-white/10'
+                  }`}
+                >
+                  <HardHat className="w-4 h-4 text-[#004B9B] mb-1.5" />
+                  <p
+                    className={`text-[10px] uppercase tracking-wider font-bold ${
+                      isLight ? 'text-[#090A0D]' : 'text-white'
+                    }`}
+                  >
                     Vertical Concretos
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Obras & Reforzamiento</p>
+                  <p className="text-[10px] text-zinc-500 mt-0.5">Obras & Reforzamiento</p>
                 </div>
-                <div className="bg-[#0B0E14] border border-white/10 p-3.5">
-                  <Layers className="w-4 h-4 text-[#E5A93C] mb-1.5" />
-                  <p className="text-[10px] uppercase tracking-wider text-white font-bold">
+                <div
+                  className={`border p-3.5 ${
+                    isLight
+                      ? 'bg-white border-zinc-200 shadow-[0_10px_25px_rgba(0,0,0,0.05)]'
+                      : 'bg-[#0B0E14] border-white/10'
+                  }`}
+                >
+                  <Layers className="w-4 h-4 text-[#D4A359] mb-1.5" />
+                  <p
+                    className={`text-[10px] uppercase tracking-wider font-bold ${
+                      isLight ? 'text-[#090A0D]' : 'text-white'
+                    }`}
+                  >
                     3D · UE · IA
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Anthropic & Google</p>
+                  <p className="text-[10px] text-zinc-500 mt-0.5">Anthropic & Google</p>
                 </div>
               </div>
             </div>
@@ -3120,8 +3506,14 @@ export default function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-3">
-              <div className="bg-[#0B0E14] border border-white/15 p-3">
-                <div className="aspect-[4/5] overflow-hidden bg-[#050608]">
+              <div
+                className={`border p-3 ${
+                  isLight
+                    ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.1)]'
+                    : 'bg-[#0B0E14] border-white/15'
+                }`}
+              >
+                <div className="aspect-[4/5] overflow-hidden bg-zinc-100">
                   <img
                     src={STUDIO_CONFIG.director.photo}
                     onError={(e) => {
@@ -3135,23 +3527,25 @@ export default function App() {
                 </div>
                 <div className="bg-[#00479B] text-white p-3.5 flex items-center justify-between mt-3">
                   <div>
-                    <p className="text-[9px] uppercase tracking-[0.24em] text-[#E5A93C] font-bold">
+                    <p className="text-[9px] uppercase tracking-[0.24em] text-[#D4A359] font-bold">
                       Dirección Técnica
                     </p>
                     <p className="text-xs font-bold mt-0.5">{STUDIO_CONFIG.director.cap}</p>
                   </div>
-                  <Award className="w-5 h-5 text-[#E5A93C]" />
+                  <Award className="w-5 h-5 text-[#D4A359]" />
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-9 space-y-5">
               <div>
-                <span className="text-[10px] uppercase tracking-[0.26em] text-[#E5A93C] font-bold">
+                <span className="text-[10px] uppercase tracking-[0.26em] text-[#D4A359] font-bold">
                   Fundador & Coordinador BIM Certificado Autodesk
                 </span>
                 <h3
-                  className="text-3xl sm:text-4xl font-semibold uppercase tracking-tight text-white mt-1"
+                  className={`text-3xl sm:text-4xl font-semibold uppercase tracking-tight mt-1 ${
+                    isLight ? 'text-[#090A0D]' : 'text-white'
+                  }`}
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   {STUDIO_CONFIG.director.name}
@@ -3159,13 +3553,19 @@ export default function App() {
               </div>
 
               <blockquote
-                className="text-lg sm:text-xl font-light text-slate-200 border-l-2 border-[#E5A93C] pl-5 py-1 leading-relaxed"
+                className={`text-lg sm:text-xl font-light border-l-2 border-[#D4A359] pl-5 py-1 leading-relaxed ${
+                  isLight ? 'text-zinc-800' : 'text-slate-200'
+                }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 “Un buen proyecto arquitectónico une la belleza espacial con la constructibilidad real en obra: cada línea en el modelo BIM debe responder a cómo se va a ejecutar en campo.”
               </blockquote>
 
-              <p className="text-sm text-slate-400 font-light leading-relaxed">
+              <p
+                className={`text-sm font-light leading-relaxed ${
+                  isLight ? 'text-zinc-600' : 'text-slate-400'
+                }`}
+              >
                 {STUDIO_CONFIG.director.bio}
               </p>
 
@@ -3173,10 +3573,20 @@ export default function App() {
                 {STUDIO_CONFIG.director.highlights.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-3 p-3.5 bg-[#0B0E14] border border-white/10"
+                    className={`flex items-start gap-3 p-3.5 border ${
+                      isLight
+                        ? 'bg-white border-zinc-200 shadow-[0_8px_24px_rgba(0,0,0,0.04)]'
+                        : 'bg-[#0B0E14] border-white/10'
+                    }`}
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#E5A93C] shrink-0 mt-0.5" />
-                    <span className="text-xs text-slate-200 font-medium leading-snug">{item}</span>
+                    <CheckCircle2 className="w-4 h-4 text-[#004B9B] shrink-0 mt-0.5" />
+                    <span
+                      className={`text-xs font-medium leading-snug ${
+                        isLight ? 'text-zinc-800' : 'text-slate-200'
+                      }`}
+                    >
+                      {item}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -3188,49 +3598,70 @@ export default function App() {
       {/* =====================================================================
           7. COTIZADOR INTERACTIVO, REDES OFICIALES & FOOTER
          ===================================================================== */}
-      <footer id="contacto" className="py-24 sm:py-32 px-6 sm:px-12 bg-[#050608]">
+      <footer
+        id="contacto"
+        className={`py-24 sm:py-32 px-6 sm:px-12 ${isLight ? 'bg-white' : 'bg-[#050608]'}`}
+      >
         <div className="max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-20 border-b border-white/[0.08]">
+          <div
+            className={`grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-20 border-b ${
+              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+            }`}
+          >
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <span className="text-[11px] uppercase tracking-[0.28em] text-[#4F9CF9] font-bold block mb-3">
+                <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                   05 · Contacto Directo
                 </span>
                 <h2
-                  className="text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] text-white"
+                  className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
+                    isLight ? 'text-[#090A0D]' : 'text-white'
+                  }`}
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
-                  Iniciemos su <span className="font-bold text-[#E5A93C]">Proyecto</span>
+                  Iniciemos su <span className="font-bold text-[#D4A359]">Proyecto</span>
                 </h2>
-                <p className="text-sm text-slate-400 font-light mt-4 leading-relaxed">
+                <p
+                  className={`text-sm font-light mt-4 leading-relaxed ${
+                    isLight ? 'text-zinc-600' : 'text-slate-400'
+                  }`}
+                >
                   Atendemos ejecución de obras y reforzamiento estructural en Tacna, Lima y el sur del Perú, y diseño BIM / arquitectura de lujo a nivel internacional.
                 </p>
               </div>
 
-              <div className="space-y-5 pt-6 border-t border-white/[0.08]">
+              <div
+                className={`space-y-5 pt-6 border-t ${
+                  isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+                }`}
+              >
                 <div className="flex items-start gap-4">
-                  <MapPin className="w-5 h-5 text-[#E5A93C] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-slate-500">
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
                       Estudio Principal
                     </p>
-                    <p className="text-sm font-medium text-white mt-0.5">
+                    <p
+                      className={`text-sm font-medium mt-0.5 ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
+                    >
                       {STUDIO_CONFIG.contact.address}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Phone className="w-5 h-5 text-[#4F9CF9] shrink-0 mt-0.5" />
+                  <Phone className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-slate-500">
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
                       WhatsApp Directo
                     </p>
                     <a
                       href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20Vertical%20Estudio,%20quisiera%20conversar%20sobre%20un%20proyecto.`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-bold text-[#E5A93C] hover:underline mt-0.5 block"
+                      className="text-sm font-bold text-[#D4A359] hover:underline mt-0.5 block"
                     >
                       {STUDIO_CONFIG.contact.phoneDisplay}
                     </a>
@@ -3238,14 +3669,16 @@ export default function App() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Mail className="w-5 h-5 text-[#4F9CF9] shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-slate-500">
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
                       Correo Electrónico
                     </p>
                     <a
                       href={`mailto:${STUDIO_CONFIG.contact.email}`}
-                      className="text-sm font-medium text-white hover:text-[#4F9CF9] mt-0.5 block"
+                      className={`text-sm font-medium hover:text-[#004B9B] mt-0.5 block ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
                     >
                       {STUDIO_CONFIG.contact.email}
                     </a>
@@ -3253,12 +3686,16 @@ export default function App() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Globe className="w-5 h-5 text-[#E5A93C] shrink-0 mt-0.5" />
+                  <Globe className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-slate-500">
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
                       Cobertura Regional e Internacional
                     </p>
-                    <p className="text-xs font-semibold text-slate-300 mt-0.5">
+                    <p
+                      className={`text-xs font-semibold mt-0.5 ${
+                        isLight ? 'text-zinc-700' : 'text-slate-300'
+                      }`}
+                    >
                       Tacna · Moquegua · Ilo · Arequipa · Lima · PE · BR · ES · MX · EE.UU.
                     </p>
                   </div>
@@ -3266,26 +3703,38 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-[#0B0E14] border border-white/15 p-8 sm:p-10">
-              <div className="mb-6 pb-4 border-b border-white/10 flex items-center justify-between gap-4">
+            <div
+              className={`lg:col-span-7 border p-8 sm:p-10 ${
+                isLight
+                  ? 'bg-white border-zinc-200 shadow-[0_24px_65px_rgba(15,23,42,0.08)]'
+                  : 'bg-[#0B0E14] border-white/15'
+              }`}
+            >
+              <div
+                className={`mb-6 pb-4 border-b flex items-center justify-between gap-4 ${
+                  isLight ? 'border-zinc-200' : 'border-white/10'
+                }`}
+              >
                 <div>
                   <h3
-                    className="text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white"
+                    className={`text-2xl sm:text-3xl font-semibold uppercase tracking-tight ${
+                      isLight ? 'text-[#090A0D]' : 'text-white'
+                    }`}
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   >
                     Configurador Técnico de Cotización
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-zinc-500 mt-1">
                     Seleccione especialidad, modalidad y área para enviar su ficha directa a WhatsApp.
                   </p>
                 </div>
-                <Calculator className="w-6 h-6 text-[#E5A93C] shrink-0 hidden sm:block" />
+                <Calculator className="w-6 h-6 text-[#D4A359] shrink-0 hidden sm:block" />
               </div>
 
               <form onSubmit={handleWhatsAppSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold mb-2">
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
                       Nombre o Empresa *
                     </label>
                     <input
@@ -3294,12 +3743,16 @@ export default function App() {
                       placeholder="Ej. Sr. Carlos Mendoza"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-[#050608] border border-white/15 focus:border-[#4F9CF9] px-4 py-3 text-sm text-white outline-none"
+                      className={`w-full border px-4 py-3 text-sm outline-none ${
+                        isLight
+                          ? 'bg-zinc-50/70 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                          : 'bg-[#050608] border-white/15 focus:border-[#4F9CF9] text-white'
+                      }`}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold mb-2">
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
                       Especialidad / Obra *
                     </label>
                     <select
@@ -3307,7 +3760,11 @@ export default function App() {
                       onChange={(e) =>
                         setFormData({ ...formData, projectType: e.target.value })
                       }
-                      className="w-full bg-[#050608] border border-white/15 focus:border-[#4F9CF9] px-4 py-3 text-sm text-white outline-none"
+                      className={`w-full border px-4 py-3 text-sm outline-none ${
+                        isLight
+                          ? 'bg-zinc-50/70 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                          : 'bg-[#050608] border-white/15 focus:border-[#4F9CF9] text-white'
+                      }`}
                     >
                       <option value="Obra Nueva / Vivienda Unifamiliar">
                         Obra Nueva / Vivienda Unifamiliar
@@ -3330,7 +3787,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold mb-2">
+                  <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
                     Modalidad de Servicio
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -3345,7 +3802,9 @@ export default function App() {
                         onClick={() => setFormData({ ...formData, scope: scopeOption })}
                         className={`px-3 py-3 text-xs font-semibold border text-center transition-all cursor-pointer ${
                           formData.scope === scopeOption
-                            ? 'bg-[#00479B] text-white border-[#4F9CF9]'
+                            ? 'bg-[#00479B] text-white border-[#00479B] shadow-sm'
+                            : isLight
+                            ? 'bg-white text-zinc-600 border-zinc-300 hover:border-zinc-500 hover:text-[#090A0D]'
                             : 'bg-[#050608] text-slate-400 border-white/10 hover:border-white/30 hover:text-white'
                         }`}
                       >
@@ -3355,12 +3814,16 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="bg-[#050608] border border-white/10 p-4">
+                <div
+                  className={`border p-4 ${
+                    isLight ? 'bg-zinc-50/70 border-zinc-200' : 'bg-[#050608] border-white/10'
+                  }`}
+                >
                   <div className="flex items-center justify-between text-xs mb-2">
-                    <span className="uppercase tracking-[0.18em] font-semibold text-slate-400">
+                    <span className="uppercase tracking-[0.18em] font-semibold text-zinc-500">
                       Superficie Estimada
                     </span>
-                    <span className="font-mono font-bold text-sm text-[#E5A93C]">
+                    <span className="font-mono font-bold text-sm text-[#D4A359]">
                       {formData.areaM2} m²
                     </span>
                   </div>
@@ -3373,13 +3836,13 @@ export default function App() {
                     onChange={(e) =>
                       setFormData({ ...formData, areaM2: Number(e.target.value) })
                     }
-                    className="w-full accent-[#E5A93C] cursor-pointer"
+                    className="w-full accent-[#004B9B] cursor-pointer"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold mb-2">
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
                       Ubicación del Proyecto *
                     </label>
                     <input
@@ -3388,12 +3851,16 @@ export default function App() {
                       placeholder="Tacna / Lima / Moquegua / Extranjero"
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                      className="w-full bg-[#050608] border border-white/15 focus:border-[#4F9CF9] px-4 py-3 text-sm text-white outline-none"
+                      className={`w-full border px-4 py-3 text-sm outline-none ${
+                        isLight
+                          ? 'bg-zinc-50/70 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                          : 'bg-[#050608] border-white/15 focus:border-[#4F9CF9] text-white'
+                      }`}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold mb-2">
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
                       Detalle Técnico
                     </label>
                     <input
@@ -3401,7 +3868,11 @@ export default function App() {
                       placeholder="Niveles, reforzamiento, licencia o BIM..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-[#050608] border border-white/15 focus:border-[#4F9CF9] px-4 py-3 text-sm text-white outline-none"
+                      className={`w-full border px-4 py-3 text-sm outline-none ${
+                        isLight
+                          ? 'bg-zinc-50/70 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                          : 'bg-[#050608] border-white/15 focus:border-[#4F9CF9] text-white'
+                      }`}
                     />
                   </div>
                 </div>
@@ -3409,14 +3880,14 @@ export default function App() {
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-3 bg-[#00479B] hover:bg-[#E5A93C] text-white hover:text-[#050608] text-xs uppercase tracking-[0.22em] font-bold px-8 py-4 transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-3 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#050608] text-xs uppercase tracking-[0.22em] font-bold px-8 py-4 shadow-md transition-all cursor-pointer"
                   >
                     <span>Enviar Ficha a WhatsApp (+51 937 388 308)</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
 
                   {formSent && (
-                    <span className="text-xs text-[#E5A93C] flex items-center gap-1.5 font-semibold">
+                    <span className="text-xs text-[#D4A359] flex items-center gap-1.5 font-semibold">
                       <CheckCircle2 className="w-4 h-4" />
                       Abriendo WhatsApp...
                     </span>
@@ -3427,33 +3898,57 @@ export default function App() {
           </div>
 
           <div className="pt-14 pb-12">
-            <span className="text-[10px] uppercase tracking-[0.28em] text-[#E5A93C] font-bold">
+            <span className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] font-bold">
               Ecosistema Digital Oficial
             </span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-white/10 mt-5">
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 mt-5 ${
+                isLight ? 'gap-4' : 'border-t border-l border-white/10'
+              }`}
+            >
               {STUDIO_CONFIG.socials.map((social) => (
                 <a
                   key={social.name}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group border-r border-b border-white/10 bg-[#080A0F] hover:bg-[#00479B] p-5 flex flex-col justify-between transition-all"
+                  className={`group p-5 flex flex-col justify-between transition-all ${
+                    isLight
+                      ? 'bg-white border border-zinc-200 hover:bg-[#00479B] shadow-[0_12px_30px_rgba(15,23,42,0.05)] hover:-translate-y-0.5'
+                      : 'border-r border-b border-white/10 bg-[#080A0F] hover:bg-[#00479B]'
+                  }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#4F9CF9] group-hover:text-[#E5A93C] font-bold">
+                      <span
+                        className={`text-[10px] uppercase tracking-[0.2em] font-bold ${
+                          isLight
+                            ? 'text-[#004B9B] group-hover:text-[#D4A359]'
+                            : 'text-[#4F9CF9] group-hover:text-[#E5A93C]'
+                        }`}
+                      >
                         {social.tag}
                       </span>
-                      <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-[#E5A93C]" />
+                      <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-[#D4A359]" />
                     </div>
                     <h4
-                      className="text-xl font-semibold uppercase text-white"
+                      className={`text-xl font-semibold uppercase ${
+                        isLight
+                          ? 'text-[#090A0D] group-hover:text-white'
+                          : 'text-white'
+                      }`}
                       style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                     >
                       {social.name}
                     </h4>
-                    <p className="text-xs text-[#E5A93C] font-mono mt-0.5">{social.handle}</p>
-                    <p className="text-xs text-slate-400 group-hover:text-white/90 mt-2.5 font-light leading-relaxed">
+                    <p className="text-xs text-[#D4A359] font-mono mt-0.5">{social.handle}</p>
+                    <p
+                      className={`text-xs mt-2.5 font-light leading-relaxed ${
+                        isLight
+                          ? 'text-zinc-600 group-hover:text-white/90'
+                          : 'text-slate-400 group-hover:text-white/90'
+                      }`}
+                    >
                       {social.description}
                     </p>
                   </div>
@@ -3462,7 +3957,11 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.22em] text-slate-500">
+          <div
+            className={`pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.22em] ${
+              isLight ? 'border-zinc-200 text-zinc-500' : 'border-white/10 text-slate-500'
+            }`}
+          >
             <div className="flex items-center gap-3.5">
               <VerticalBrandMark className="w-10 h-10 shrink-0" />
               <span>
@@ -3816,7 +4315,11 @@ export default function App() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp a Vertical Estudio"
-        className="fixed bottom-5 right-5 z-40 group flex items-center gap-3 bg-[#090A0D]/90 hover:bg-[#00479B] backdrop-blur-md border border-[#D4A359]/60 hover:border-[#D4A359] text-white px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.75)] transition-all duration-300"
+        className={`fixed bottom-5 right-5 z-40 group flex items-center gap-3 backdrop-blur-md border px-4 py-3 transition-all duration-300 ${
+          isLight
+            ? 'bg-white/95 hover:bg-[#00479B] border-zinc-300 hover:border-[#00479B] text-[#090A0D] hover:text-white shadow-[0_12px_35px_rgba(15,23,42,0.16)]'
+            : 'bg-[#090A0D]/90 hover:bg-[#00479B] border-[#D4A359]/60 hover:border-[#D4A359] text-white shadow-[0_10px_30px_rgba(0,0,0,0.75)]'
+        }`}
       >
         <span className="relative flex h-2.5 w-2.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
