@@ -86,26 +86,35 @@ function VerticalBrandMark({ className = 'w-10 h-10', usePngFirst = true }) {
 function ArchitecturalPreloader({ onComplete }) {
   const [logoVisible, setLogoVisible] = useState(true);
   const [isSplitting, setIsSplitting] = useState(false);
+  const [isDone, setIsDone] = useState(false);
+  const onCompleteRef = useRef(onComplete);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     const fadeLogoTimer = setTimeout(() => {
       setLogoVisible(false);
-    }, 950);
+    }, 650);
 
     const splitTimer = setTimeout(() => {
       setIsSplitting(true);
-    }, 1150);
+    }, 800);
 
     const finishTimer = setTimeout(() => {
-      onComplete?.();
-    }, 1900);
+      setIsDone(true);
+      onCompleteRef.current?.();
+    }, 1550);
 
     return () => {
       clearTimeout(fadeLogoTimer);
       clearTimeout(splitTimer);
       clearTimeout(finishTimer);
     };
-  }, [onComplete]);
+  }, []);
+
+  if (isDone) return null;
 
   return (
     <div
@@ -126,21 +135,21 @@ function ArchitecturalPreloader({ onComplete }) {
         }`}
       />
 
-      {/* Logo centrado sobre fondo blanco puro durante 1s antes de desvanecerse */}
+      {/* Logo centrado sobre fondo blanco puro antes de abrirse a los lados */}
       <div
-        className={`relative z-10 w-full h-full flex flex-col items-center justify-center p-6 transition-all duration-300 ${
+        className={`relative z-10 w-full h-full flex flex-col items-center justify-center p-6 transition-all duration-200 ${
           logoVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
         }`}
       >
-        <VerticalBrandMark className="w-24 h-24 sm:w-28 sm:h-28 mb-5" />
+        <VerticalBrandMark className="w-20 h-20 sm:w-28 sm:h-28 mb-4 sm:mb-5" />
         <p
-          className="text-base sm:text-lg uppercase tracking-[0.26em] text-[#090A0D] font-bold"
+          className="text-sm sm:text-lg uppercase tracking-[0.24em] text-[#090A0D] font-bold text-center"
           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
         >
           <span className="text-[#004B9B]">VER</span>TICAL{' '}
           <span className="font-light text-zinc-700">ESTUDIO</span>
         </p>
-        <span className="text-[9.5px] uppercase tracking-[0.26em] text-zinc-500 mt-1.5">
+        <span className="text-[9px] sm:text-[9.5px] uppercase tracking-[0.22em] text-zinc-500 mt-1.5 text-center">
           Architects | Engineers · PE · BR · ES · MX
         </span>
       </div>
@@ -206,11 +215,16 @@ function BellavistaScrollytellingHero({
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      const scale = Math.max(rect.width / img.naturalWidth, rect.height / img.naturalHeight);
+      const isMobileViewport = rect.width < 640;
+      const scale = isMobileViewport
+        ? Math.max(rect.width / img.naturalWidth, (rect.height * 0.72) / img.naturalHeight)
+        : Math.max(rect.width / img.naturalWidth, rect.height / img.naturalHeight);
       const drawW = img.naturalWidth * scale;
       const drawH = img.naturalHeight * scale;
       const offsetX = (rect.width - drawW) / 2;
-      const offsetY = (rect.height - drawH) / 2;
+      const offsetY = isMobileViewport
+        ? Math.max(68, (rect.height - drawH) * 0.34)
+        : (rect.height - drawH) / 2;
 
       ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
       ctx.restore();
@@ -345,9 +359,9 @@ function BellavistaScrollytellingHero({
     <section
       id="inicio"
       ref={containerRef}
-      className="relative h-[360vh] w-full bg-white"
+      className="relative h-[300vh] sm:h-[360vh] w-full bg-white"
     >
-      <div className="sticky top-0 h-screen min-h-[100dvh] w-full overflow-hidden bg-white">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-white">
         {fallbackActive ? (
           <img
             src="/renders/proyecto-1044/1.jpg"
@@ -366,15 +380,15 @@ function BellavistaScrollytellingHero({
           />
         )}
 
-        {/* Indicador superior discreto de progreso de secuencia (300 frames) */}
+        {/* Indicador superior discreto de progreso de secuencia (adaptado a móvil y escritorio) */}
         <div
-          className="pointer-events-none absolute top-20 right-6 sm:right-12 z-20 flex items-center gap-3 bg-white/90 backdrop-blur-md border border-zinc-200 px-3.5 py-2 shadow-sm transition-opacity duration-300"
+          className="pointer-events-none absolute top-[88px] sm:top-24 right-4 sm:right-12 z-20 flex items-center gap-2.5 bg-white/92 backdrop-blur-md border border-zinc-200 px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-sm transition-opacity duration-300"
           style={{ opacity: showStageCaption ? 1 : 0 }}
         >
-          <span className="text-[9.5px] font-mono uppercase tracking-[0.22em] text-zinc-700 font-bold">
-            SCROLL · {String(Math.min(BELLAVISTA_FRAME_COUNT, Math.max(1, Math.round(scrollProgress * (BELLAVISTA_FRAME_COUNT - 1)) + 1))).padStart(3, '0')}/{BELLAVISTA_FRAME_COUNT}
+          <span className="text-[9px] sm:text-[9.5px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-800 font-bold">
+            {String(Math.min(BELLAVISTA_FRAME_COUNT, Math.max(1, Math.round(scrollProgress * (BELLAVISTA_FRAME_COUNT - 1)) + 1))).padStart(3, '0')}/{BELLAVISTA_FRAME_COUNT}
           </span>
-          <div className="w-16 h-1 bg-zinc-200 overflow-hidden">
+          <div className="w-12 sm:w-16 h-1 bg-zinc-200 overflow-hidden">
             <div
               className="h-full bg-[#004B9B] transition-all duration-75"
               style={{ width: `${Math.max(4, scrollProgress * 100)}%` }}
@@ -382,22 +396,22 @@ function BellavistaScrollytellingHero({
           </div>
         </div>
 
-        {/* Etiqueta minimalista sincronizada con cada escena (0% -> 85%) sin obstruir el centro */}
+        {/* Etiqueta minimalista sincronizada con cada escena (0% -> 85%) optimizada para pantallas móviles */}
         <div
-          className="pointer-events-none absolute bottom-6 left-6 sm:bottom-10 sm:left-12 z-20 max-w-md transition-opacity duration-300"
+          className="pointer-events-none absolute bottom-16 sm:bottom-10 left-4 right-4 sm:right-auto sm:left-12 z-20 sm:max-w-md transition-opacity duration-300"
           style={{ opacity: showStageCaption ? 1 : 0 }}
         >
-          <div className="bg-[#090A0D]/85 backdrop-blur-md border-l-2 border-[#D4A359] px-4 py-3 sm:px-5 sm:py-3.5 shadow-2xl">
-            <span className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.26em] text-[#D4A359] font-bold block">
+          <div className="bg-[#090A0D]/90 backdrop-blur-md border-l-2 border-[#D4A359] px-3.5 py-2.5 sm:px-5 sm:py-3.5 shadow-2xl">
+            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#D4A359] font-bold block">
               {stageCaption.step}
             </span>
             <p
-              className="text-base sm:text-lg font-semibold uppercase tracking-tight text-white mt-0.5"
+              className="text-sm sm:text-lg font-semibold uppercase tracking-tight text-white mt-0.5 leading-snug"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             >
               {stageCaption.title}
             </p>
-            <p className="text-[11px] sm:text-xs text-zinc-300 font-light mt-0.5">
+            <p className="text-[11px] sm:text-xs text-zinc-200 font-light mt-0.5 leading-snug">
               {stageCaption.subtitle}
             </p>
           </div>
@@ -405,21 +419,21 @@ function BellavistaScrollytellingHero({
 
         {/* Cierre cinematográfico al llegar al remate final (86% -> 100%) */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/95 via-[#090A0D]/45 to-transparent flex flex-col justify-end p-6 sm:p-12 lg:p-16 transition-opacity duration-300"
+          className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/95 via-[#090A0D]/55 to-transparent flex flex-col justify-end p-4 pb-20 sm:p-12 lg:p-16 transition-opacity duration-300"
           style={{
             opacity: overlayOpacity,
             pointerEvents: revealFinalOverlay ? 'auto' : 'none'
           }}
         >
-          <div className="max-w-[1440px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="space-y-3 max-w-3xl bg-[#090A0D]/85 backdrop-blur-md border-l-2 border-[#D4A359] p-5 sm:p-7 shadow-2xl">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block">
+          <div className="max-w-[1440px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-8">
+            <div className="space-y-2 sm:space-y-3 max-w-3xl bg-[#090A0D]/90 backdrop-blur-md border-l-2 border-[#D4A359] p-4 sm:p-7 shadow-2xl">
+              <span className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#D4A359] font-bold block">
                 {lang === 'en'
                   ? 'VERTICAL ESTUDIO · PROJECT 1044 · BELLA VISTA REAL ESTATE'
                   : 'VERTICAL ESTUDIO · PROYECTO 1044 · BELLA VISTA INMOBILIARIA'}
               </span>
               <h1
-                className="text-3xl sm:text-5xl lg:text-[3.35rem] font-light uppercase tracking-[-0.02em] text-white leading-[1.05] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+                className="text-2xl sm:text-5xl lg:text-[3.35rem] font-light uppercase tracking-[-0.02em] text-white leading-[1.08] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 {lang === 'en' ? (
@@ -436,23 +450,23 @@ function BellavistaScrollytellingHero({
               </h1>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
               <button
                 type="button"
                 onClick={onOpenBellavistaProject}
-                className="inline-flex items-center gap-2.5 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.2em] font-bold px-6 py-4 shadow-xl transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-bold px-5 py-3.5 sm:px-6 sm:py-4 shadow-xl transition-colors cursor-pointer"
               >
                 <span>{lang === 'en' ? 'View Bellavista 1044 Sheet' : 'Ver Ficha Bellavista 1044'}</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
               </button>
 
               <button
                 type="button"
                 onClick={onExploreProjects}
-                className="inline-flex items-center gap-2.5 bg-[#090A0D]/90 hover:bg-white/10 text-white border border-white/25 text-xs uppercase tracking-[0.2em] font-bold px-6 py-4 shadow-xl transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#090A0D]/95 hover:bg-white/10 text-white border border-white/25 text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-bold px-5 py-3.5 sm:px-6 sm:py-4 shadow-xl transition-colors cursor-pointer"
               >
                 <span>{lang === 'en' ? 'More Projects' : 'Más Proyectos'}</span>
-                <ArrowDown className="w-4 h-4 text-[#D4A359]" />
+                <ArrowDown className="w-4 h-4 text-[#D4A359] shrink-0" />
               </button>
             </div>
           </div>
@@ -2479,15 +2493,15 @@ export default function App() {
             : 'bg-[#090A0D]/80 backdrop-blur-md border-white/10'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-12 h-20 flex items-center justify-between gap-2 sm:gap-4">
           <button
             onClick={() => scrollToSection('inicio')}
-            className="flex items-center gap-3.5 text-left group cursor-pointer"
+            className="flex items-center gap-2.5 sm:gap-3.5 text-left group cursor-pointer min-w-0"
           >
-            <VerticalBrandMark className="w-10 h-10 shrink-0" />
-            <div>
+            <VerticalBrandMark className="w-9 h-9 sm:w-10 sm:h-10 shrink-0" />
+            <div className="min-w-0">
               <span
-                className={`text-base sm:text-lg font-bold tracking-[0.22em] uppercase block leading-none ${
+                className={`text-sm sm:text-lg font-bold tracking-[0.18em] sm:tracking-[0.22em] uppercase block leading-none truncate ${
                   isLight ? 'text-[#090A0D]' : 'text-white'
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
@@ -2495,7 +2509,7 @@ export default function App() {
                 <span className="text-[#004B9B]">VER</span>TICAL{' '}
                 <span className="font-light">ESTUDIO</span>
               </span>
-              <span className="text-[9px] uppercase tracking-[0.24em] text-zinc-500 mt-1 block">
+              <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.18em] sm:tracking-[0.24em] text-zinc-500 mt-1 block truncate">
                 Architects | Engineers · PE · BR · ES · MX
               </span>
             </div>
@@ -2584,7 +2598,7 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
             <button
               type="button"
               onClick={() => setLang(isEn ? 'es' : 'en')}
@@ -4627,7 +4641,7 @@ export default function App() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={isEn ? 'Contact Vertical Estudio on WhatsApp' : 'Contactar por WhatsApp a Vertical Estudio'}
-        className={`fixed bottom-5 right-5 z-40 group flex items-center gap-3 backdrop-blur-md border px-4 py-3 transition-all duration-300 ${
+        className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 group flex items-center gap-2.5 sm:gap-3 backdrop-blur-md border px-3.5 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 ${
           isLight
             ? 'bg-white/95 hover:bg-[#00479B] border-zinc-300 hover:border-[#00479B] text-[#090A0D] hover:text-white shadow-[0_12px_35px_rgba(15,23,42,0.16)]'
             : 'bg-[#090A0D]/90 hover:bg-[#00479B] border-[#D4A359]/60 hover:border-[#D4A359] text-white shadow-[0_10px_30px_rgba(0,0,0,0.75)]'
@@ -4638,8 +4652,8 @@ export default function App() {
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
         </span>
         <MessageCircle className="w-4 h-4 text-[#D4A359] group-hover:text-white transition-colors" />
-        <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] font-bold">
-          {isEn ? 'Direct WhatsApp' : 'WhatsApp Directo'}
+        <span className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] font-bold">
+          {isEn ? 'WhatsApp' : 'WhatsApp Directo'}
         </span>
       </a>
     </div>
