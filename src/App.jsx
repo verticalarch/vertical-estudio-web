@@ -155,7 +155,11 @@ function getBellavistaFrameUrl(index) {
   return `/secuencia-bellavista/${padded}.jpg`;
 }
 
-function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProject }) {
+function BellavistaScrollytellingHero({
+  lang = 'es',
+  onExploreProjects,
+  onOpenBellavistaProject
+}) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const imagesRef = useRef([]);
@@ -273,24 +277,60 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
   }, []);
 
   const getStageCaption = () => {
-    if (scrollProgress < 0.35) {
+    if (lang === 'en') {
+      if (scrollProgress < 0.28) {
+        return {
+          step: '01 · STRUCTURAL SHELL & RAW CONCRETE',
+          title: 'Reinforced Concrete Structure · 4 Floors + Rooftop',
+          subtitle: 'Direct on-site execution · Litoral III Condominium, Tacna'
+        };
+      }
+      if (scrollProgress < 0.56) {
+        return {
+          step: '02 · ENVELOPE, FINISHES & PERGOLA',
+          title: 'Exterior Cladding & Tempered Glass Glazing',
+          subtitle: 'Crisp white volumes, charcoal bands & frameless glass balustrades'
+        };
+      }
+      if (scrollProgress < 0.78) {
+        return {
+          step: '03 · ARCHITECTURAL LIGHTING & URBAN CONTEXT',
+          title: 'Bellavista Multifamily · Litoral Ave.',
+          subtitle: '2 corner retail spaces, double garage & 6 contemporary apartments'
+        };
+      }
       return {
-        step: '01 · INGENIERÍA & CONTROL ESTRUCTURAL',
-        title: 'Dado Separador Vertical Concretos',
-        subtitle: 'Recubrimiento normativo y protección real del acero en cimentación'
+        step: '04 · ROOFTOP SOCIAL DECK & BIM DETAIL',
+        title: 'Project 1044 · Bella Vista Real Estate',
+        subtitle: 'Panoramic lounge terrace with steel & natural timber pergola'
       };
     }
-    if (scrollProgress < 0.62) {
+
+    if (scrollProgress < 0.28) {
       return {
-        step: '02 · EJECUCIÓN EN CAMPO & CASCO ARMADO',
-        title: 'Construcción & Acabados de Obra',
-        subtitle: 'De la estructura en concreto armado al revestimiento arquitectónico'
+        step: '01 · CASCO ESTRUCTURAL & OBRA GRIS',
+        title: 'Estructura en Concreto Armado · 4 Pisos + Azotea',
+        subtitle: 'Ejecución directa en campo · Condominio Litoral III, Tacna'
+      };
+    }
+    if (scrollProgress < 0.56) {
+      return {
+        step: '02 · ENVOLVENTE, PINTURA & PÉRGOLA',
+        title: 'Acabados Exteriores & Carpintería de Vidrio',
+        subtitle: 'Volúmenes blancos, franjas grafito y barandas en vidrio templado'
+      };
+    }
+    if (scrollProgress < 0.78) {
+      return {
+        step: '03 · ILUMINACIÓN ARQUITECTÓNICA & ENTORNO',
+        title: 'Multifamiliar Bellavista · Av. Litoral',
+        subtitle: '2 locales comerciales en esquina, estacionamiento doble y 6 departamentos'
       };
     }
     return {
-      step: '03 · ARQUITECTURA DE AUTOR & BIM',
-      title: 'Multifamiliar Bellavista · Litoral III',
-      subtitle: 'Envolvente contemporánea, carpintería en vidrio e iluminación integrada'
+      step: '04 · DETALLE DE AZOTEA SOCIAL & BIM',
+      title: 'Proyecto 1044 · Bella Vista Inmobiliaria',
+      subtitle: 'Terraza lounge panorámica con pérgola de acero y madera natural'
     };
   };
 
@@ -311,7 +351,12 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
         {fallbackActive ? (
           <img
             src="/renders/proyecto-1044/1.jpg"
-            alt="Multifamiliar Bellavista 1044"
+            alt="Multifamiliar Bellavista 1044 — Condominio Litoral III, Tacna"
+            onError={(e) => {
+              if (e.currentTarget.src !== '/renders/proyecto-1044/2.jpg') {
+                e.currentTarget.src = '/renders/proyecto-1044/2.jpg';
+              }
+            }}
             className="w-full h-full object-cover"
           />
         ) : (
@@ -321,12 +366,28 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
           />
         )}
 
+        {/* Indicador superior discreto de progreso de secuencia (300 frames) */}
+        <div
+          className="pointer-events-none absolute top-20 right-6 sm:right-12 z-20 flex items-center gap-3 bg-white/90 backdrop-blur-md border border-zinc-200 px-3.5 py-2 shadow-sm transition-opacity duration-300"
+          style={{ opacity: showStageCaption ? 1 : 0 }}
+        >
+          <span className="text-[9.5px] font-mono uppercase tracking-[0.22em] text-zinc-700 font-bold">
+            SCROLL · {String(Math.min(BELLAVISTA_FRAME_COUNT, Math.max(1, Math.round(scrollProgress * (BELLAVISTA_FRAME_COUNT - 1)) + 1))).padStart(3, '0')}/{BELLAVISTA_FRAME_COUNT}
+          </span>
+          <div className="w-16 h-1 bg-zinc-200 overflow-hidden">
+            <div
+              className="h-full bg-[#004B9B] transition-all duration-75"
+              style={{ width: `${Math.max(4, scrollProgress * 100)}%` }}
+            />
+          </div>
+        </div>
+
         {/* Etiqueta minimalista sincronizada con cada escena (0% -> 85%) sin obstruir el centro */}
         <div
           className="pointer-events-none absolute bottom-6 left-6 sm:bottom-10 sm:left-12 z-20 max-w-md transition-opacity duration-300"
           style={{ opacity: showStageCaption ? 1 : 0 }}
         >
-          <div className="bg-[#090A0D]/80 backdrop-blur-md border-l-2 border-[#D4A359] px-4 py-3 sm:px-5 sm:py-3.5 shadow-2xl">
+          <div className="bg-[#090A0D]/85 backdrop-blur-md border-l-2 border-[#D4A359] px-4 py-3 sm:px-5 sm:py-3.5 shadow-2xl">
             <span className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.26em] text-[#D4A359] font-bold block">
               {stageCaption.step}
             </span>
@@ -351,16 +412,27 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
           }}
         >
           <div className="max-w-[1440px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="space-y-3 max-w-3xl bg-[#090A0D]/80 backdrop-blur-md border-l-2 border-[#D4A359] p-5 sm:p-7 shadow-2xl">
+            <div className="space-y-3 max-w-3xl bg-[#090A0D]/85 backdrop-blur-md border-l-2 border-[#D4A359] p-5 sm:p-7 shadow-2xl">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block">
-                VERTICAL ESTUDIO · VERTICAL CONCRETOS · PROYECTO 1044
+                {lang === 'en'
+                  ? 'VERTICAL ESTUDIO · PROJECT 1044 · BELLA VISTA REAL ESTATE'
+                  : 'VERTICAL ESTUDIO · PROYECTO 1044 · BELLA VISTA INMOBILIARIA'}
               </span>
               <h1
                 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-light uppercase tracking-[-0.02em] text-white leading-[1.05] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                DEL DADO DE CONCRETO{' '}
-                <span className="font-bold text-[#D4A359]">A LA ARQUITECTURA VIVA.</span>
+                {lang === 'en' ? (
+                  <>
+                    FROM STRUCTURAL SHELL{' '}
+                    <span className="font-bold text-[#D4A359]">TO FINISHED ARCHITECTURE.</span>
+                  </>
+                ) : (
+                  <>
+                    DEL CASCO ESTRUCTURAL{' '}
+                    <span className="font-bold text-[#D4A359]">A LA ARQUITECTURA TERMINADA.</span>
+                  </>
+                )}
               </h1>
             </div>
 
@@ -370,7 +442,7 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
                 onClick={onOpenBellavistaProject}
                 className="inline-flex items-center gap-2.5 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.2em] font-bold px-6 py-4 shadow-xl transition-colors cursor-pointer"
               >
-                <span>Ver Ficha Bellavista 1044</span>
+                <span>{lang === 'en' ? 'View Bellavista 1044 Sheet' : 'Ver Ficha Bellavista 1044'}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
@@ -379,7 +451,7 @@ function BellavistaScrollytellingHero({ onExploreProjects, onOpenBellavistaProje
                 onClick={onExploreProjects}
                 className="inline-flex items-center gap-2.5 bg-[#090A0D]/90 hover:bg-white/10 text-white border border-white/25 text-xs uppercase tracking-[0.2em] font-bold px-6 py-4 shadow-xl transition-colors cursor-pointer"
               >
-                <span>Más Proyectos</span>
+                <span>{lang === 'en' ? 'More Projects' : 'Más Proyectos'}</span>
                 <ArrowDown className="w-4 h-4 text-[#D4A359]" />
               </button>
             </div>
@@ -1872,28 +1944,73 @@ const STUDIO_METRICS = [
     prefix: '+',
     suffix: '',
     label: 'Proyectos Desarrollados',
-    detail: 'Arquitectura, ingeniería, modelado BIM y obras ejecutadas'
+    labelEn: 'Completed & Active Projects',
+    detail: 'Arquitectura, ingeniería, modelado BIM y obras ejecutadas',
+    detailEn: 'Architecture, structural engineering, BIM modeling & built works'
   },
   {
     target: 100,
     prefix: '',
     suffix: '%',
     label: 'Compatibilización BIM',
-    detail: 'Cero interferencias antes de iniciar obra en campo'
+    labelEn: 'BIM Clash-Free Coordination',
+    detail: 'Cero interferencias antes de iniciar obra en campo',
+    detailEn: 'Zero discipline clashes before breaking ground on site'
   },
   {
     target: 5,
     prefix: '',
     suffix: ' Países',
+    suffixEn: ' Countries',
     label: 'Alcance Internacional',
-    detail: 'Perú · Brasil · España · México · EE.UU.'
+    labelEn: 'International Reach',
+    detail: 'Perú · Brasil · España · México · EE.UU.',
+    detailEn: 'Peru · Brazil · Spain · Mexico · USA'
   },
   {
     target: 15,
     prefix: '+',
     suffix: ' Años',
+    suffixEn: ' Years',
     label: 'Experiencia Técnica',
-    detail: 'Diseño de autor, seguridad estructural y dirección de obra'
+    labelEn: 'Technical Experience',
+    detail: 'Diseño de autor, seguridad estructural y dirección de obra',
+    detailEn: 'Signature architecture, seismic safety & site direction'
+  }
+];
+
+const METHODOLOGY_PILLARS_EN = [
+  {
+    number: '01',
+    icon: Compass,
+    title: 'Comprehensive Architectural Design',
+    subtitle: 'Concept · Construction Documents · Permitting',
+    description:
+      'We design contemporary, bioclimatic, and high-return architecture—covering spatial feasibility, schematic design, full construction documents, municipal permitting, and technical coordination.'
+  },
+  {
+    number: '02',
+    icon: Layers,
+    title: 'BIM Management & Modeling',
+    subtitle: 'Autodesk Revit · Archicad · BIMcloud · Clash Audit',
+    description:
+      'We build the project digitally prior to construction using Autodesk Revit and Archicad—coordinating architecture, structures, and MEP in cloud environments to eliminate clashes and optimize budgets.'
+  },
+  {
+    number: '03',
+    icon: Eye,
+    title: '3D Visualization, Unreal Engine & AI',
+    subtitle: '3ds Max · Corona Renderer · Unreal Engine · AI (Anthropic & Google)',
+    description:
+      'We craft photorealistic imagery with 3ds Max and Corona Renderer, real-time interactive walkthroughs in Unreal Engine (UE), and integrated AI workflows powered by Anthropic and Google.'
+  },
+  {
+    number: '04',
+    icon: HardHat,
+    title: 'Construction & Structural Retrofitting',
+    subtitle: 'Vertical Estudio · Vertical Concretos · Seismic Safety',
+    description:
+      'We execute new builds and structural strengthening under continuous field engineering supervision—reinforced concrete, steel cover protection, MEP systems, and durable finishes.'
   }
 ];
 
@@ -1931,14 +2048,14 @@ function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
 
 export default function App() {
   const [showPreloader, setShowPreloader] = useState(true);
+  const [lang, setLang] = useState('es'); // 'es' | 'en'
   const [themeMode, setThemeMode] = useState('light'); // 'light' (blanco puro + sombras) | 'dark'
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
 
   const isLight = themeMode === 'light';
-  const [hoveredProjectIndex, setHoveredProjectIndex] = useState(0);
-  const [activeFilter, setActiveFilter] = useState('Todos');
+  const isEn = lang === 'en';
   const [viewMode, setViewMode] = useState('grid');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCorporateClientIndex, setActiveCorporateClientIndex] = useState(0);
@@ -2124,15 +2241,23 @@ export default function App() {
   const panByOffset = (offset) => {
     const el = horizontalTrackRef.current;
     if (!el) return;
-    el.scrollBy({ left: offset, behavior: 'smooth' });
-    setTimeout(() => {
-      if (horizontalTrackRef.current) {
-        orbitAccumRef.current = horizontalTrackRef.current.scrollLeft;
-      }
-    }, 350);
+    const nextScroll = el.scrollLeft + offset;
+    el.scrollTo({ left: nextScroll, behavior: 'smooth' });
+    orbitAccumRef.current = nextScroll;
   };
 
-  const filterCategories = ['Todos', 'Residencial', 'Comercial & Industrial', 'Multifamiliar'];
+  const [activeFilter, setActiveFilter] = useState('Todos');
+  const [hoveredProjectIndex, setHoveredProjectIndex] = useState(0);
+
+  const filterCategories = [
+    { id: 'Todos', label: isEn ? 'All' : 'Todos' },
+    { id: 'Residencial', label: isEn ? 'Residential' : 'Residencial' },
+    {
+      id: 'Comercial & Industrial',
+      label: isEn ? 'Commercial & Industrial' : 'Comercial & Industrial'
+    },
+    { id: 'Multifamiliar', label: isEn ? 'Multifamily' : 'Multifamiliar' }
+  ];
 
   const filteredProjects = PROJECTS_DATA.filter((project) => {
     const matchesCategory =
@@ -2293,19 +2418,33 @@ export default function App() {
 
   const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
-    const formattedMsg = `Hola *VERTICAL ESTUDIO*, me gustaría solicitar una cotización:%0A%0A• *Nombre:* ${encodeURIComponent(
-      formData.name
-    )}%0A• *Tipo de Proyecto:* ${encodeURIComponent(
-      formData.projectType
-    )}%0A• *Alcance Requerido:* ${encodeURIComponent(
-      formData.scope
-    )}%0A• *Área Estimada:* ${encodeURIComponent(
-      `${formData.areaM2} m²`
-    )}%0A• *Ubicación:* ${encodeURIComponent(
-      formData.location || 'Tacna / Sur del Perú'
-    )}%0A• *Detalle:* ${encodeURIComponent(
-      formData.message || 'Solicito evaluación técnica y presupuesto.'
-    )}`;
+    const formattedMsg = isEn
+      ? `Hello *VERTICAL ESTUDIO*, I would like to request a technical quote:%0A%0A• *Name / Company:* ${encodeURIComponent(
+          formData.name
+        )}%0A• *Project Type:* ${encodeURIComponent(
+          formData.projectType
+        )}%0A• *Required Scope:* ${encodeURIComponent(
+          formData.scope
+        )}%0A• *Estimated Area:* ${encodeURIComponent(
+          `${formData.areaM2} m²`
+        )}%0A• *Location:* ${encodeURIComponent(
+          formData.location || 'Peru / International'
+        )}%0A• *Technical Notes:* ${encodeURIComponent(
+          formData.message || 'Requesting technical evaluation and fee proposal.'
+        )}`
+      : `Hola *VERTICAL ESTUDIO*, me gustaría solicitar una cotización:%0A%0A• *Nombre:* ${encodeURIComponent(
+          formData.name
+        )}%0A• *Tipo de Proyecto:* ${encodeURIComponent(
+          formData.projectType
+        )}%0A• *Alcance Requerido:* ${encodeURIComponent(
+          formData.scope
+        )}%0A• *Área Estimada:* ${encodeURIComponent(
+          `${formData.areaM2} m²`
+        )}%0A• *Ubicación:* ${encodeURIComponent(
+          formData.location || 'Tacna / Sur del Perú'
+        )}%0A• *Detalle:* ${encodeURIComponent(
+          formData.message || 'Solicito evaluación técnica y presupuesto.'
+        )}`;
 
     setFormSent(true);
     window.open(
@@ -2317,73 +2456,57 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-500 selection:bg-[#00479B] selection:text-white ${
-        isLight ? 'bg-white text-[#090A0D]' : 'bg-[#090A0D] text-[#EAECEF]'
+      className={`min-h-screen transition-colors duration-300 selection:bg-[#D4A359] selection:text-[#090A0D] ${
+        isLight ? 'bg-white text-[#090A0D]' : 'bg-[#090A0D] text-white'
       }`}
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
-      {/* PRELOADER BLANCO PURO CON APERTURA EN DOS HOJAS */}
-      {showPreloader && <ArchitecturalPreloader onComplete={() => setShowPreloader(false)} />}
+      {showPreloader && (
+        <ArchitecturalPreloader onComplete={() => setShowPreloader(false)} />
+      )}
 
       {/* =====================================================================
-          1. BARRA DE NAVEGACIÓN MINIMALISTA (ADAPTABLE BLANCO PURO / OSCURO)
+          1. BARRA DE NAVEGACIÓN MINIMALISTA (BLANCA / OSCURA + SELECTOR ES|EN)
          ===================================================================== */}
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b ${
           isLight
             ? scrolled
-              ? 'bg-white/95 backdrop-blur-md border-b border-zinc-200/90 py-3.5 shadow-[0_8px_30px_rgba(0,0,0,0.06)]'
-              : 'bg-white/85 backdrop-blur-md border-b border-zinc-200/70 py-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)]'
+              ? 'bg-white/95 backdrop-blur-md border-zinc-200 shadow-sm'
+              : 'bg-white/90 backdrop-blur-md border-zinc-200/80'
             : scrolled
-            ? 'bg-[#090A0D]/95 backdrop-blur-md border-b border-white/10 py-3.5 shadow-lg'
-            : 'bg-[#090A0D]/80 backdrop-blur-md border-b border-white/10 py-4'
+            ? 'bg-[#090A0D]/95 backdrop-blur-md border-white/10 shadow-lg'
+            : 'bg-[#090A0D]/80 backdrop-blur-md border-white/10'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 h-20 flex items-center justify-between gap-4">
           <button
             onClick={() => scrollToSection('inicio')}
             className="flex items-center gap-3.5 text-left group cursor-pointer"
           >
-            <VerticalBrandMark className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+            <VerticalBrandMark className="w-10 h-10 shrink-0" />
             <div>
-              <div
-                className={`text-base sm:text-lg font-bold tracking-[0.18em] leading-none ${
+              <span
+                className={`text-base sm:text-lg font-bold tracking-[0.22em] uppercase block leading-none ${
                   isLight ? 'text-[#090A0D]' : 'text-white'
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 <span className="text-[#004B9B]">VER</span>TICAL{' '}
-                <span
-                  className={`font-light transition-colors ${
-                    isLight
-                      ? 'text-zinc-700 group-hover:text-black'
-                      : 'text-zinc-200 group-hover:text-white'
-                  }`}
-                >
-                  ESTUDIO
-                </span>
-              </div>
-              <div className="flex items-center gap-2 mt-1.5">
-                <span
-                  className={`text-[9px] uppercase tracking-[0.24em] ${
-                    isLight ? 'text-zinc-500' : 'text-zinc-300'
-                  }`}
-                >
-                  Architects | Engineers
-                </span>
-                <span className="text-[9px] font-bold tracking-[0.16em] text-[#D4A359]">
-                  PE · BR · ES · MX
-                </span>
-              </div>
+                <span className="font-light">ESTUDIO</span>
+              </span>
+              <span className="text-[9px] uppercase tracking-[0.24em] text-zinc-500 mt-1 block">
+                Architects | Engineers · PE · BR · ES · MX
+              </span>
             </div>
           </button>
 
-          <nav className="hidden lg:flex items-center gap-6 text-[11px] uppercase tracking-[0.2em]">
+          <nav className="hidden lg:flex items-center gap-5 text-[11px] uppercase tracking-[0.2em]">
             {[
-              { id: 'proyectos', label: 'Obras' },
-              { id: 'clientes-metricas', label: 'Clientes' },
-              { id: 'metodologia', label: 'Metodología' },
-              { id: 'quienes-somos', label: 'Estudio' }
+              { id: 'proyectos', label: isEn ? 'Projects' : 'Obras' },
+              { id: 'clientes-metricas', label: isEn ? 'Clients' : 'Clientes' },
+              { id: 'metodologia', label: isEn ? 'Methodology' : 'Metodología' },
+              { id: 'quienes-somos', label: isEn ? 'Studio' : 'Estudio' }
             ].map((item) => (
               <button
                 key={item.id}
@@ -2400,28 +2523,79 @@ export default function App() {
               </button>
             ))}
 
+            {/* Selector Bilingüe ES | EN */}
+            <div
+              className={`flex items-center border text-[10px] font-bold tracking-[0.16em] ${
+                isLight ? 'border-zinc-300 bg-zinc-100' : 'border-white/15 bg-white/5'
+              }`}
+              role="group"
+              aria-label="Language selector"
+            >
+              <button
+                type="button"
+                onClick={() => setLang('es')}
+                className={`px-2.5 py-2 transition-colors cursor-pointer ${
+                  lang === 'es'
+                    ? 'bg-[#004B9B] text-white'
+                    : isLight
+                    ? 'text-zinc-600 hover:text-[#090A0D]'
+                    : 'text-zinc-300 hover:text-white'
+                }`}
+              >
+                ES
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-2.5 py-2 transition-colors cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-[#004B9B] text-white'
+                    : isLight
+                    ? 'text-zinc-600 hover:text-[#090A0D]'
+                    : 'text-zinc-300 hover:text-white'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() => setThemeMode(isLight ? 'dark' : 'light')}
-              title="Cambiar entre Fondo Blanco Puro y Modo Oscuro"
+              title={
+                isEn
+                  ? 'Switch between Pure White and Dark Mode'
+                  : 'Cambiar entre Fondo Blanco Puro y Modo Oscuro'
+              }
               className={`px-3 py-2 border text-[10px] font-bold tracking-[0.18em] transition-all cursor-pointer ${
                 isLight
                   ? 'bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border-zinc-300'
                   : 'bg-white/5 hover:bg-white/15 text-zinc-200 border-white/15'
               }`}
             >
-              {isLight ? '◐ OSCURO' : '☀ BLANCO'}
+              {isLight ? (isEn ? '◐ DARK' : '◐ OSCURO') : isEn ? '☀ LIGHT' : '☀ BLANCO'}
             </button>
 
             <button
               onClick={() => scrollToSection('contacto')}
               className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] font-bold px-5 py-2.5 shadow-sm transition-colors cursor-pointer"
             >
-              Cotizar
+              {isEn ? 'Quote' : 'Cotizar'}
             </button>
           </nav>
 
           <div className="flex items-center gap-2 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setLang(isEn ? 'es' : 'en')}
+              className={`px-2.5 py-2 border text-[10px] font-bold uppercase tracking-wider cursor-pointer ${
+                isLight
+                  ? 'bg-zinc-100 text-[#004B9B] border-zinc-300'
+                  : 'bg-black/50 text-[#D4A359] border-white/15'
+              }`}
+            >
+              {isEn ? 'ES' : 'EN'}
+            </button>
             <button
               type="button"
               onClick={() => setThemeMode(isLight ? 'dark' : 'light')}
@@ -2431,11 +2605,11 @@ export default function App() {
                   : 'bg-black/50 text-white border-white/15'
               }`}
             >
-              {isLight ? 'Oscuro' : 'Blanco'}
+              {isLight ? (isEn ? 'Dark' : 'Oscuro') : isEn ? 'Light' : 'Blanco'}
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Abrir menú"
+              aria-label={isEn ? 'Open menu' : 'Abrir menú'}
               className={`p-2.5 border cursor-pointer ${
                 isLight
                   ? 'bg-white border-zinc-300 text-[#090A0D]'
@@ -2456,11 +2630,17 @@ export default function App() {
             }`}
           >
             {[
-              { id: 'proyectos', label: '01 · Obras & Proyectos' },
-              { id: 'clientes-metricas', label: '02 · Clientes & Trayectoria' },
-              { id: 'metodologia', label: '03 · Disciplinas & Metodología' },
-              { id: 'quienes-somos', label: '04 · Quiénes Somos' },
-              { id: 'contacto', label: '05 · Contacto Directo' }
+              { id: 'proyectos', label: isEn ? '01 · Selected Works & Projects' : '01 · Obras & Proyectos' },
+              {
+                id: 'clientes-metricas',
+                label: isEn ? '02 · Clients & Track Record' : '02 · Clientes & Trayectoria'
+              },
+              {
+                id: 'metodologia',
+                label: isEn ? '03 · Disciplines & Methodology' : '03 · Disciplinas & Metodología'
+              },
+              { id: 'quienes-somos', label: isEn ? '04 · About the Studio' : '04 · Quiénes Somos' },
+              { id: 'contacto', label: isEn ? '05 · Direct Contact' : '05 · Contacto Directo' }
             ].map((item) => (
               <button
                 key={item.id}
@@ -2482,6 +2662,7 @@ export default function App() {
           2. HERO SCROLLYTELLING 3D INTERACTIVO (300 FOTOGRAMAS BELLAVISTA 1044)
          ===================================================================== */}
       <BellavistaScrollytellingHero
+        lang={lang}
         onExploreProjects={() => scrollToSection('proyectos')}
         onOpenBellavistaProject={() => {
           const bellavista = PROJECTS_DATA.find((p) => p.id === 'proyecto-1044-bellavista');
@@ -2506,7 +2687,7 @@ export default function App() {
           >
             <div>
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-                01 · Portafolio Seleccionado
+                {isEn ? '01 · Selected Portfolio' : '01 · Portafolio Seleccionado'}
               </span>
               <h2
                 className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
@@ -2514,7 +2695,15 @@ export default function App() {
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Obras & <span className="font-bold text-[#D4A359]">Proyectos</span>
+                {isEn ? (
+                  <>
+                    Selected <span className="font-bold text-[#D4A359]">Works</span>
+                  </>
+                ) : (
+                  <>
+                    Obras & <span className="font-bold text-[#D4A359]">Proyectos</span>
+                  </>
+                )}
               </h2>
             </div>
 
@@ -2525,7 +2714,7 @@ export default function App() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar código, SIP, lujo..."
+                  placeholder={isEn ? 'Search code, SIP, luxury...' : 'Buscar código, SIP, lujo...'}
                   className={`w-full sm:w-56 border pl-10 pr-8 py-2.5 text-xs outline-none transition-colors ${
                     isLight
                       ? 'bg-white border-zinc-300 focus:border-[#004B9B] text-[#090A0D] placeholder:text-zinc-400 shadow-sm'
@@ -2547,10 +2736,10 @@ export default function App() {
               <div className="flex flex-wrap items-center gap-1.5">
                 {filterCategories.map((category) => (
                   <button
-                    key={category}
-                    onClick={() => setActiveFilter(category)}
+                    key={category.id}
+                    onClick={() => setActiveFilter(category.id)}
                     className={`text-[11px] uppercase tracking-[0.18em] px-4 py-2.5 border transition-all cursor-pointer ${
-                      activeFilter === category
+                      activeFilter === category.id
                         ? isLight
                           ? 'bg-[#004B9B] text-white border-[#004B9B] font-bold shadow-sm'
                           : 'bg-[#162C4E] text-white border-[#7AA2F7]/50 font-bold'
@@ -2559,7 +2748,7 @@ export default function App() {
                         : 'bg-transparent text-zinc-400 border-white/10 hover:border-white/30 hover:text-white'
                     }`}
                   >
-                    {category}
+                    {category.label}
                   </button>
                 ))}
               </div>
@@ -2571,7 +2760,7 @@ export default function App() {
               >
                 <button
                   onClick={() => setViewMode('grid')}
-                  title="Vista Órbita Horizontal"
+                  title={isEn ? 'Horizontal Orbit View' : 'Vista Órbita Horizontal'}
                   className={`p-2.5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
                     viewMode === 'grid'
                       ? 'bg-[#D4A359] text-[#090A0D] font-bold'
@@ -2584,7 +2773,7 @@ export default function App() {
                 </button>
                 <button
                   onClick={() => setViewMode('index')}
-                  title="Vista Índice Archivo ZHA"
+                  title={isEn ? 'ZHA Archive Index View' : 'Vista Índice Archivo ZHA'}
                   className={`p-2.5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
                     viewMode === 'index'
                       ? 'bg-[#D4A359] text-[#090A0D] font-bold'
@@ -2615,7 +2804,7 @@ export default function App() {
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Sin resultados para “{searchQuery}”
+                {isEn ? `No results for “${searchQuery}”` : `Sin resultados para “${searchQuery}”`}
               </p>
               <button
                 onClick={() => {
@@ -2624,7 +2813,7 @@ export default function App() {
                 }}
                 className="bg-[#004B9B] text-white text-xs uppercase tracking-[0.2em] px-6 py-3 cursor-pointer"
               >
-                Restablecer filtros
+                {isEn ? 'Reset filters' : 'Restablecer filtros'}
               </button>
             </div>
           </div>
@@ -2637,13 +2826,17 @@ export default function App() {
                 }`}
               >
                 <MoveHorizontal className="w-4 h-4 text-[#D4A359]" />
-                <span>Órbita automática activa · Pasa el cursor para pausar o arrastra</span>
+                <span>
+                  {isEn
+                    ? 'Auto-orbit active · Hover to pause or drag horizontally'
+                    : 'Órbita automática activa · Pasa el cursor para pausar o arrastra'}
+                </span>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => panByOffset(-460)}
-                  aria-label="Desplazar proyectos a la izquierda"
+                  aria-label={isEn ? 'Pan projects left' : 'Desplazar proyectos a la izquierda'}
                   className={`p-3 border transition-colors cursor-pointer ${
                     isLight
                       ? 'bg-white hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white shadow-sm'
@@ -2654,7 +2847,7 @@ export default function App() {
                 </button>
                 <button
                   onClick={() => panByOffset(460)}
-                  aria-label="Desplazar proyectos a la derecha"
+                  aria-label={isEn ? 'Pan projects right' : 'Desplazar proyectos a la derecha'}
                   className={`p-3 border transition-colors cursor-pointer ${
                     isLight
                       ? 'bg-white hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white shadow-sm'
@@ -2789,7 +2982,7 @@ export default function App() {
                                 : 'bg-[#090A0D]/80 backdrop-blur-md border-l border-b border-white/15 text-[#7AA2F7]'
                             }`}
                           >
-                            {project.gallery.length} VISTAS
+                            {project.gallery.length} {isEn ? 'VIEWS' : 'VISTAS'}
                           </div>
                         )}
 
@@ -2832,7 +3025,7 @@ export default function App() {
                             }`}
                           >
                             <UserCheck className="w-3.5 h-3.5 text-[#D4A359]" />
-                            Cliente: {project.client}
+                            {isEn ? 'Client:' : 'Cliente:'} {project.client}
                           </p>
                         )}
 
@@ -2984,7 +3177,7 @@ export default function App() {
                         </p>
                       </div>
                       <span className="bg-[#00479B] text-white text-[10px] uppercase tracking-[0.2em] font-bold px-3.5 py-2 shrink-0">
-                        Abrir Ficha
+                        {isEn ? 'Open Sheet' : 'Abrir Ficha'}
                       </span>
                     </div>
                   </div>
@@ -3013,7 +3206,7 @@ export default function App() {
           >
             <div>
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
-                02 · Trayectoria & Respaldo
+                {isEn ? '02 · Track Record & Credentials' : '02 · Trayectoria & Respaldo'}
               </span>
               <h2
                 className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
@@ -3021,7 +3214,15 @@ export default function App() {
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Clientes & <span className="font-bold text-[#004B9B]">Trayectoria</span>
+                {isEn ? (
+                  <>
+                    Clients & <span className="font-bold text-[#004B9B]">Track Record</span>
+                  </>
+                ) : (
+                  <>
+                    Clientes & <span className="font-bold text-[#004B9B]">Trayectoria</span>
+                  </>
+                )}
               </h2>
             </div>
 
@@ -3030,7 +3231,9 @@ export default function App() {
                 isLight ? 'text-zinc-600' : 'text-zinc-400'
               }`}
             >
-              Más de mil proyectos desarrollados entre diseño arquitectónico, modelado BIM de precisión, viviendas únicas de lujo y reforzamiento estructural en campo.
+              {isEn
+                ? 'Over a thousand projects delivered spanning architectural design, precision BIM modeling, bespoke luxury residences, and on-site structural engineering.'
+                : 'Más de mil proyectos desarrollados entre diseño arquitectónico, modelado BIM de precisión, viviendas únicas de lujo y reforzamiento estructural en campo.'}
             </p>
           </div>
 
@@ -3049,7 +3252,7 @@ export default function App() {
                 }`}
               >
                 <span className="text-[10px] uppercase tracking-[0.25em] text-[#004B9B] font-bold">
-                  0{idx + 1} · Indicador
+                  0{idx + 1} · {isEn ? 'Metric' : 'Indicador'}
                 </span>
                 <div
                   className={`text-4xl sm:text-5xl lg:text-[3.4rem] font-bold my-4 tracking-tight transition-colors ${
@@ -3062,7 +3265,7 @@ export default function App() {
                   <AnimatedMetricCounter
                     target={metric.target}
                     prefix={metric.prefix}
-                    suffix={metric.suffix}
+                    suffix={isEn && metric.suffixEn ? metric.suffixEn : metric.suffix}
                     start={metricsVisible}
                   />
                 </div>
@@ -3072,14 +3275,14 @@ export default function App() {
                   }`}
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
-                  {metric.label}
+                  {isEn ? metric.labelEn : metric.label}
                 </h3>
                 <p
                   className={`text-xs font-light mt-1.5 leading-relaxed ${
                     isLight ? 'text-zinc-500' : 'text-zinc-400'
                   }`}
                 >
-                  {metric.detail}
+                  {isEn ? metric.detailEn : metric.detail}
                 </p>
               </div>
             ))}
@@ -3094,7 +3297,9 @@ export default function App() {
                   }`}
                 >
                   <Building2 className="w-4 h-4 text-[#D4A359]" />
-                  Clientes Corporativos & Inmobiliarias (Seleccione un logo para ver alcance)
+                  {isEn
+                    ? 'Corporate Clients & Real Estate Developers (Select a logo to inspect scope)'
+                    : 'Clientes Corporativos & Inmobiliarias (Seleccione un logo para ver alcance)'}
                 </span>
                 <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] text-zinc-500">
                   PE · BR · ES · MX · EE.UU.
@@ -3212,7 +3417,7 @@ export default function App() {
                     }`}
                   >
                     <span className="text-[9.5px] uppercase tracking-[0.22em] text-[#D4A359] font-bold block">
-                      Proyecto de Referencia
+                      {isEn ? 'Reference Project' : 'Proyecto de Referencia'}
                     </span>
                     <p
                       className={`text-xs font-medium mt-1 ${
@@ -3234,10 +3439,12 @@ export default function App() {
                   }`}
                 >
                   <Users className="w-4 h-4 text-[#004B9B]" />
-                  Clientes Particulares & Familias en Viviendas
+                  {isEn
+                    ? 'Private Clients & Bespoke Residential Families'
+                    : 'Clientes Particulares & Familias en Viviendas'}
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                  Registro Residencial
+                  {isEn ? 'Residential Registry' : 'Registro Residencial'}
                 </span>
               </div>
 
@@ -3298,7 +3505,7 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto">
           <div className="mb-16">
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-              03 · Disciplinas & Metodología
+              {isEn ? '03 · Disciplines & Methodology' : '03 · Disciplinas & Metodología'}
             </span>
             <h2
               className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] max-w-4xl ${
@@ -3306,9 +3513,19 @@ export default function App() {
               }`}
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             >
-              Cuatro pilares que conectan el{' '}
-              <span className="font-bold text-[#D4A359]">diseño de vanguardia</span> con la obra
-              real.
+              {isEn ? (
+                <>
+                  Four pillars connecting{' '}
+                  <span className="font-bold text-[#D4A359]">avant-garde design</span> with real
+                  construction.
+                </>
+              ) : (
+                <>
+                  Cuatro pilares que conectan el{' '}
+                  <span className="font-bold text-[#D4A359]">diseño de vanguardia</span> con la obra
+                  real.
+                </>
+              )}
             </h2>
           </div>
 
@@ -3317,7 +3534,7 @@ export default function App() {
               isLight ? 'gap-6' : 'border-t border-l border-white/10'
             }`}
           >
-            {METHODOLOGY_PILLARS.map((pillar) => {
+            {(isEn ? METHODOLOGY_PILLARS_EN : METHODOLOGY_PILLARS).map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
@@ -3392,7 +3609,8 @@ export default function App() {
                           : 'text-slate-300 group-hover:text-[#E5A93C]'
                       }`}
                     >
-                      Solicitar Alcance <ArrowRight className="w-3.5 h-3.5" />
+                      {isEn ? 'Request Scope' : 'Solicitar Alcance'}{' '}
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -3419,7 +3637,9 @@ export default function App() {
           >
             <div className="lg:col-span-7 space-y-4">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block">
-                04 · Quiénes Somos · Firma Boutique Multidisciplinaria
+                {isEn
+                  ? '04 · About Us · Multidisciplinary Boutique Practice'
+                  : '04 · Quiénes Somos · Firma Boutique Multidisciplinaria'}
               </span>
               <h2
                 className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.05] ${
@@ -3427,8 +3647,17 @@ export default function App() {
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Arquitectura, <span className="font-bold text-[#D4A359]">Ingeniería BIM</span> y
-                Reforzamiento bajo un mismo estándar.
+                {isEn ? (
+                  <>
+                    Architecture, <span className="font-bold text-[#D4A359]">BIM Engineering</span> &
+                    Retrofitting under one standard.
+                  </>
+                ) : (
+                  <>
+                    Arquitectura, <span className="font-bold text-[#D4A359]">Ingeniería BIM</span> y
+                    Reforzamiento bajo un mismo estándar.
+                  </>
+                )}
               </h2>
             </div>
 
@@ -3438,15 +3667,43 @@ export default function App() {
                   isLight ? 'text-zinc-600' : 'text-slate-300'
                 }`}
               >
-                <strong className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}>
-                  VERTICAL ESTUDIO
-                </strong>{' '}
-                junto a{' '}
-                <span className="text-[#D4A359] font-semibold">VERTICAL CONCRETOS</span> operan bajo un modelo boutique exclusivo —atendiendo un máximo de{' '}
-                <strong className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}>
-                  2 encargos integrales en simultáneo
-                </strong>
-                — para garantizar dirección técnica directa en viviendas únicas de lujo y reforzamiento estructural.
+                {isEn ? (
+                  <>
+                    <strong
+                      className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}
+                    >
+                      VERTICAL ESTUDIO
+                    </strong>{' '}
+                    alongside{' '}
+                    <span className="text-[#D4A359] font-semibold">VERTICAL CONCRETOS</span> operates
+                    under an exclusive boutique model—taking on a maximum of{' '}
+                    <strong
+                      className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}
+                    >
+                      2 comprehensive commissions simultaneously
+                    </strong>
+                    —to ensure direct principal oversight on bespoke luxury residences and
+                    structural retrofitting.
+                  </>
+                ) : (
+                  <>
+                    <strong
+                      className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}
+                    >
+                      VERTICAL ESTUDIO
+                    </strong>{' '}
+                    junto a{' '}
+                    <span className="text-[#D4A359] font-semibold">VERTICAL CONCRETOS</span> operan
+                    bajo un modelo boutique exclusivo —atendiendo un máximo de{' '}
+                    <strong
+                      className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}
+                    >
+                      2 encargos integrales en simultáneo
+                    </strong>
+                    — para garantizar dirección técnica directa en viviendas únicas de lujo y
+                    reforzamiento estructural.
+                  </>
+                )}
               </p>
               <div className="grid grid-cols-3 gap-3 pt-2">
                 <div
@@ -3540,7 +3797,9 @@ export default function App() {
             <div className="lg:col-span-9 space-y-5">
               <div>
                 <span className="text-[10px] uppercase tracking-[0.26em] text-[#D4A359] font-bold">
-                  Fundador & Coordinador BIM Certificado Autodesk
+                  {isEn
+                    ? 'Founder & Autodesk Certified BIM Coordinator'
+                    : 'Fundador & Coordinador BIM Certificado Autodesk'}
                 </span>
                 <h3
                   className={`text-3xl sm:text-4xl font-semibold uppercase tracking-tight mt-1 ${
@@ -3558,7 +3817,9 @@ export default function App() {
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                “Un buen proyecto arquitectónico une la belleza espacial con la constructibilidad real en obra: cada línea en el modelo BIM debe responder a cómo se va a ejecutar en campo.”
+                {isEn
+                  ? '“Great architecture unites spatial beauty with real constructability on site: every line in the BIM model must answer how it will be built in the field.”'
+                  : '“Un buen proyecto arquitectónico une la belleza espacial con la constructibilidad real en obra: cada línea en el modelo BIM debe responder a cómo se va a ejecutar en campo.”'}
               </blockquote>
 
               <p
@@ -3566,7 +3827,9 @@ export default function App() {
                   isLight ? 'text-zinc-600' : 'text-slate-400'
                 }`}
               >
-                {STUDIO_CONFIG.director.bio}
+                {isEn
+                  ? 'Licensed architect with international experience across Brazil, the USA, Spain, and Mexico, and extensive leadership in architectural design, high-complexity BIM coordination, structural strengthening, and direct construction execution in Tacna, Southern Peru, and Lima.'
+                  : STUDIO_CONFIG.director.bio}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -3611,7 +3874,7 @@ export default function App() {
             <div className="lg:col-span-5 space-y-6">
               <div>
                 <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-                  05 · Contacto Directo
+                  {isEn ? '05 · Direct Contact' : '05 · Contacto Directo'}
                 </span>
                 <h2
                   className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
@@ -3619,14 +3882,24 @@ export default function App() {
                   }`}
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
-                  Iniciemos su <span className="font-bold text-[#D4A359]">Proyecto</span>
+                  {isEn ? (
+                    <>
+                      Start Your <span className="font-bold text-[#D4A359]">Project</span>
+                    </>
+                  ) : (
+                    <>
+                      Iniciemos su <span className="font-bold text-[#D4A359]">Proyecto</span>
+                    </>
+                  )}
                 </h2>
                 <p
                   className={`text-sm font-light mt-4 leading-relaxed ${
                     isLight ? 'text-zinc-600' : 'text-slate-400'
                   }`}
                 >
-                  Atendemos ejecución de obras y reforzamiento estructural en Tacna, Lima y el sur del Perú, y diseño BIM / arquitectura de lujo a nivel internacional.
+                  {isEn
+                    ? 'We execute construction and structural retrofitting across Tacna, Lima, and Southern Peru, and provide international BIM coordination & luxury architectural design worldwide.'
+                    : 'Atendemos ejecución de obras y reforzamiento estructural en Tacna, Lima y el sur del Perú, y diseño BIM / arquitectura de lujo a nivel internacional.'}
                 </p>
               </div>
 
@@ -3722,10 +3995,14 @@ export default function App() {
                     }`}
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   >
-                    Configurador Técnico de Cotización
+                    {isEn
+                      ? 'Technical Fee & Scope Configurator'
+                      : 'Configurador Técnico de Cotización'}
                   </h3>
                   <p className="text-xs text-zinc-500 mt-1">
-                    Seleccione especialidad, modalidad y área para enviar su ficha directa a WhatsApp.
+                    {isEn
+                      ? 'Select discipline, delivery mode, and surface area to send your brief directly via WhatsApp.'
+                      : 'Seleccione especialidad, modalidad y área para enviar su ficha directa a WhatsApp.'}
                   </p>
                 </div>
                 <Calculator className="w-6 h-6 text-[#D4A359] shrink-0 hidden sm:block" />
@@ -3735,12 +4012,12 @@ export default function App() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
-                      Nombre o Empresa *
+                      {isEn ? 'Full Name or Company *' : 'Nombre o Empresa *'}
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="Ej. Sr. Carlos Mendoza"
+                      placeholder={isEn ? 'e.g. Mr. Carlos Mendoza' : 'Ej. Sr. Carlos Mendoza'}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className={`w-full border px-4 py-3 text-sm outline-none ${
@@ -3753,7 +4030,7 @@ export default function App() {
 
                   <div>
                     <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
-                      Especialidad / Obra *
+                      {isEn ? 'Specialty / Project Type *' : 'Especialidad / Obra *'}
                     </label>
                     <select
                       value={formData.projectType}
@@ -3767,20 +4044,30 @@ export default function App() {
                       }`}
                     >
                       <option value="Obra Nueva / Vivienda Unifamiliar">
-                        Obra Nueva / Vivienda Unifamiliar
+                        {isEn
+                          ? 'New Build / Single-Family Residence'
+                          : 'Obra Nueva / Vivienda Unifamiliar'}
                       </option>
                       <option value="Reforzamiento Estructural / Ampliación">
-                        Reforzamiento Estructural / Ampliación
+                        {isEn
+                          ? 'Structural Retrofitting / Expansion'
+                          : 'Reforzamiento Estructural / Ampliación'}
                       </option>
                       <option value="Vivienda de Lujo (Nacional / Extranjero)">
-                        Vivienda de Lujo (Nacional / Extranjero)
+                        {isEn
+                          ? 'Bespoke Luxury Home (Peru / International)'
+                          : 'Vivienda de Lujo (Nacional / Extranjero)'}
                       </option>
                       <option value="Nave Industrial / Almacén">
-                        Nave Industrial / Almacén
+                        {isEn ? 'Industrial Warehouse / Logistics' : 'Nave Industrial / Almacén'}
                       </option>
-                      <option value="Edificio Multifamiliar">Edificio Multifamiliar</option>
+                      <option value="Edificio Multifamiliar">
+                        {isEn ? 'Multifamily Residential Building' : 'Edificio Multifamiliar'}
+                      </option>
                       <option value="Consultoría BIM / Modelado Archicad">
-                        Consultoría BIM / Modelado Archicad
+                        {isEn
+                          ? 'BIM Consulting / Revit & Archicad Modeling'
+                          : 'Consultoría BIM / Modelado Archicad'}
                       </option>
                     </select>
                   </div>
@@ -3788,27 +4075,40 @@ export default function App() {
 
                 <div>
                   <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
-                    Modalidad de Servicio
+                    {isEn ? 'Service Delivery Mode' : 'Modalidad de Servicio'}
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {[
-                      'Diseño + BIM + Render',
-                      'Ejecución de Obra / Reforzamiento',
-                      'Diseño + BIM + Construcción'
+                      {
+                        val: 'Diseño + BIM + Render',
+                        label: isEn ? 'Design + BIM + 3D Render' : 'Diseño + BIM + Render'
+                      },
+                      {
+                        val: 'Ejecución de Obra / Reforzamiento',
+                        label: isEn
+                          ? 'Construction / Retrofitting'
+                          : 'Ejecución de Obra / Reforzamiento'
+                      },
+                      {
+                        val: 'Diseño + BIM + Construcción',
+                        label: isEn
+                          ? 'Design + BIM + Turnkey Build'
+                          : 'Diseño + BIM + Construcción'
+                      }
                     ].map((scopeOption) => (
                       <button
                         type="button"
-                        key={scopeOption}
-                        onClick={() => setFormData({ ...formData, scope: scopeOption })}
+                        key={scopeOption.val}
+                        onClick={() => setFormData({ ...formData, scope: scopeOption.val })}
                         className={`px-3 py-3 text-xs font-semibold border text-center transition-all cursor-pointer ${
-                          formData.scope === scopeOption
+                          formData.scope === scopeOption.val
                             ? 'bg-[#00479B] text-white border-[#00479B] shadow-sm'
                             : isLight
                             ? 'bg-white text-zinc-600 border-zinc-300 hover:border-zinc-500 hover:text-[#090A0D]'
                             : 'bg-[#050608] text-slate-400 border-white/10 hover:border-white/30 hover:text-white'
                         }`}
                       >
-                        {scopeOption}
+                        {scopeOption.label}
                       </button>
                     ))}
                   </div>
@@ -3821,7 +4121,7 @@ export default function App() {
                 >
                   <div className="flex items-center justify-between text-xs mb-2">
                     <span className="uppercase tracking-[0.18em] font-semibold text-zinc-500">
-                      Superficie Estimada
+                      {isEn ? 'Estimated Floor Area' : 'Superficie Estimada'}
                     </span>
                     <span className="font-mono font-bold text-sm text-[#D4A359]">
                       {formData.areaM2} m²
@@ -3843,12 +4143,16 @@ export default function App() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
-                      Ubicación del Proyecto *
+                      {isEn ? 'Project Location *' : 'Ubicación del Proyecto *'}
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="Tacna / Lima / Moquegua / Extranjero"
+                      placeholder={
+                        isEn
+                          ? 'Tacna / Lima / USA / International'
+                          : 'Tacna / Lima / Moquegua / Extranjero'
+                      }
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                       className={`w-full border px-4 py-3 text-sm outline-none ${
@@ -3861,11 +4165,15 @@ export default function App() {
 
                   <div>
                     <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
-                      Detalle Técnico
+                      {isEn ? 'Technical Notes' : 'Detalle Técnico'}
                     </label>
                     <input
                       type="text"
-                      placeholder="Niveles, reforzamiento, licencia o BIM..."
+                      placeholder={
+                        isEn
+                          ? 'Floors, structural audit, permits or BIM...'
+                          : 'Niveles, reforzamiento, licencia o BIM...'
+                      }
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className={`w-full border px-4 py-3 text-sm outline-none ${
@@ -3882,14 +4190,18 @@ export default function App() {
                     type="submit"
                     className="inline-flex items-center justify-center gap-3 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#050608] text-xs uppercase tracking-[0.22em] font-bold px-8 py-4 shadow-md transition-all cursor-pointer"
                   >
-                    <span>Enviar Ficha a WhatsApp (+51 937 388 308)</span>
+                    <span>
+                      {isEn
+                        ? 'Send Brief via WhatsApp (+51 937 388 308)'
+                        : 'Enviar Ficha a WhatsApp (+51 937 388 308)'}
+                    </span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
 
                   {formSent && (
                     <span className="text-xs text-[#D4A359] flex items-center gap-1.5 font-semibold">
                       <CheckCircle2 className="w-4 h-4" />
-                      Abriendo WhatsApp...
+                      {isEn ? 'Opening WhatsApp...' : 'Abriendo WhatsApp...'}
                     </span>
                   )}
                 </div>
@@ -4314,7 +4626,7 @@ export default function App() {
         href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20visité%20su%20portafolio%20web%20y%20me%20gustaría%20consultar%20por%20un%20proyecto.`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Contactar por WhatsApp a Vertical Estudio"
+        aria-label={isEn ? 'Contact Vertical Estudio on WhatsApp' : 'Contactar por WhatsApp a Vertical Estudio'}
         className={`fixed bottom-5 right-5 z-40 group flex items-center gap-3 backdrop-blur-md border px-4 py-3 transition-all duration-300 ${
           isLight
             ? 'bg-white/95 hover:bg-[#00479B] border-zinc-300 hover:border-[#00479B] text-[#090A0D] hover:text-white shadow-[0_12px_35px_rgba(15,23,42,0.16)]'
@@ -4327,7 +4639,7 @@ export default function App() {
         </span>
         <MessageCircle className="w-4 h-4 text-[#D4A359] group-hover:text-white transition-colors" />
         <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] font-bold">
-          WhatsApp Directo
+          {isEn ? 'Direct WhatsApp' : 'WhatsApp Directo'}
         </span>
       </a>
     </div>
