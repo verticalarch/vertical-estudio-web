@@ -64,15 +64,10 @@ function VerticalBrandMark({ className = 'w-10 h-10', usePngFirst = true }) {
         </clipPath>
       </defs>
       <g clipPath="url(#verticalRoundedBox)">
-        {/* Fondo azul institucional */}
         <rect x="8" y="8" width="184" height="184" fill="#004B9B" />
-        {/* Franja izquierda amarillo dorado */}
         <polygon points="8,8 68,8 26,192 8,192" fill="#FFB000" />
-        {/* Corte diagonal blanco */}
         <polygon points="64,8 82,8 40,192 22,192" fill="#FFFFFF" />
-        {/* Triángulo interior amarillo dorado dentro del arco */}
         <polygon points="131,55 113,130 156,130" fill="#FFB000" />
-        {/* Arco / A geométrica en blanco */}
         <path
           d="M114 42C94 42 84 56 79 78L68 128C66 138 72 145 82 145H157C167 145 173 138 170 128L154 78C147 56 135 42 114 42ZM113 58C124 58 131 66 135 80L151 129H116L131 64L117 61L101 129H84L95 79C98 65 103 58 113 58Z"
           fill="#FFFFFF"
@@ -120,21 +115,18 @@ function ArchitecturalPreloader({ onComplete }) {
       className="fixed inset-0 z-[70] pointer-events-none select-none overflow-hidden"
       aria-hidden="true"
     >
-      {/* Mitad izquierda del telón blanco puro */}
       <div
         className={`absolute inset-y-0 left-0 w-1/2 bg-white transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] ${
           isSplitting ? '-translate-x-full' : 'translate-x-0'
         }`}
       />
 
-      {/* Mitad derecha del telón blanco puro */}
       <div
         className={`absolute inset-y-0 right-0 w-1/2 bg-white transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] ${
           isSplitting ? 'translate-x-full' : 'translate-x-0'
         }`}
       />
 
-      {/* Logo centrado sobre fondo blanco puro antes de abrirse a los lados */}
       <div
         className={`relative z-10 w-full h-full flex flex-col items-center justify-center p-6 transition-all duration-200 ${
           logoVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
@@ -377,7 +369,6 @@ function BellavistaScrollytellingHero({
           />
         )}
 
-        {/* Indicador superior discreto de progreso de secuencia */}
         <div
           className="pointer-events-none absolute top-[88px] sm:top-24 right-4 sm:right-12 z-20 flex items-center gap-2.5 bg-white/92 backdrop-blur-md border border-zinc-200 px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-sm transition-opacity duration-300"
           style={{ opacity: showStageCaption ? 1 : 0 }}
@@ -393,7 +384,6 @@ function BellavistaScrollytellingHero({
           </div>
         </div>
 
-        {/* Etiqueta minimalista sincronizada con cada escena (0% -> 85%) */}
         <div
           className="pointer-events-none absolute bottom-16 sm:bottom-10 left-4 right-4 sm:right-auto sm:left-12 z-20 sm:max-w-md transition-opacity duration-300"
           style={{ opacity: showStageCaption ? 1 : 0 }}
@@ -414,7 +404,6 @@ function BellavistaScrollytellingHero({
           </div>
         </div>
 
-        {/* Cierre cinematográfico al llegar al remate final (86% -> 100%) */}
         <div
           className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/95 via-[#090A0D]/55 to-transparent flex flex-col justify-end p-4 pb-20 sm:p-12 lg:p-16 transition-opacity duration-300"
           style={{
@@ -729,6 +718,65 @@ const PROJECTS_DATA = [
     software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer', 'IA Render'],
     externalLink: 'https://www.facebook.com/verticalconstrucciones',
     externalLabel: 'Ver Avance de Obra en Redes'
+  },
+  {
+    id: 'proyecto-casa-libano',
+    code: '1043B · EN EJECUCIÓN',
+    title: 'CASA LÍBANO',
+    category: 'Residencial',
+    status: 'En Ejecución',
+    client: 'Proyecto Residencial Privado',
+    location: 'Tacna, Perú',
+    year: '2026',
+    area: '3 Niveles + Azotea Terraza · Lote Entre Medianeras',
+    system: 'Concreto Armado · Tabiquería de Ladrillo · Doble Altura & Terraza Social',
+    image: '/renders/casa-libano/1.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      {
+        src: '/renders/casa-libano/1.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior Frontal — Volúmenes blancos, detalles en azul pizarra, doble portón y balcón en vidrio'
+      },
+      {
+        src: '/renders/casa-libano/2.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Elevación Frontal — Composición asimétrica en 3 niveles + azotea con pérgola y cerramiento en vidrio templado'
+      },
+      {
+        src: '/renders/casa-libano/3.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Vista Interior desde Mezanine — Doble altura con vacíos circulares, escalera de concreto y luz natural'
+      },
+      {
+        src: '/renders/casa-libano/4.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Área Social Integrada — Sala, comedor, escalera central escultórica e integración visual hacia cocina'
+      },
+      {
+        src: '/renders/casa-libano/5.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Sala Principal a Doble Altura — Ingreso con mampara, jardineras interiores y plafones suspendidos con luz cálida'
+      }
+    ],
+    summary:
+      'Vivienda unifamiliar contemporánea de 3 niveles más azotea actualmente en ejecución en Tacna. Su fachada entre medianeras equilibra planos blancos puros, acentos en azul pizarra, doble acceso vehicular y balcones en vidrio templado. En el interior destaca una sala principal a doble altura con jardineras integradas, plafones suspendidos con iluminación lineal cálida, escalera central y puente en segundo nivel con perforaciones circulares.',
+    specs: [
+      'Fachada contemporánea de 3 pisos + azotea con balcones en vidrio templado y doble portón de acceso',
+      'Sala principal a doble altura con plafones suspendidos retroiluminados LED y jardineras interiores',
+      'Puente y mezanine superior con vacíos circulares que articulan iluminación natural entre niveles',
+      'Coordinación BIM y ejecución directa en campo por Vertical Estudio en Tacna'
+    ],
+    tags: ['#casalibano', '#enejecucion', '#residencial', '#doblealtura', '#arquitectura', '#tacna'],
+    software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer'],
+    externalLink: 'https://www.facebook.com/verticalconstrucciones',
+    externalLabel: 'Ver Avance de Obra en Facebook'
   },
   {
     id: 'proyecto-1042-sip',
@@ -1210,10 +1258,19 @@ const PROJECTS_DATA = [
     year: '2025 — 2026',
     area: '640 m² · Residencia de Autor',
     system: 'Concreto Armado · Voladizos Angulares · Acabados de Lujo',
+    coverVideo: '/renders/proyecto-1017/1017_portada.mp4',
     image: '/renders/proyecto-1017/A0.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
     gallery: [
+      {
+        type: 'video',
+        src: '/renders/proyecto-1017/1017_portada.mp4',
+        poster: '/renders/proyecto-1017/A0.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Video de Portada — Proyecto 1017 · Casa Angular (Piscina, cascada y acceso iluminado)'
+      },
       {
         src: '/renders/proyecto-1017/A0.jpg',
         fallback:
@@ -1688,8 +1745,8 @@ function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
 
 export default function App() {
   const [showPreloader, setShowPreloader] = useState(true);
-  const [lang, setLang] = useState('es'); // 'es' | 'en'
-  const [themeMode, setThemeMode] = useState('light'); // 'light' | 'dark'
+  const [lang, setLang] = useState('es');
+  const [themeMode, setThemeMode] = useState('light');
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
@@ -1701,7 +1758,6 @@ export default function App() {
   const [activeCorporateClientIndex, setActiveCorporateClientIndex] = useState(0);
   const [missingClientLogos, setMissingClientLogos] = useState({});
 
-  // Refs y estados para Paneo Horizontal Interactivo
   const horizontalTrackRef = useRef(null);
   const orbitAccumRef = useRef(0);
   const [isDraggingPan, setIsDraggingPan] = useState(false);
@@ -1711,7 +1767,6 @@ export default function App() {
   const [panScrollLeft, setPanScrollLeft] = useState(0);
   const [panProgress, setPanProgress] = useState(0);
 
-  // Refs y estados para Órbita Horizontal de Servicios Especializados
   const servicesTrackRef = useRef(null);
   const servicesOrbitAccumRef = useRef(0);
   const [isDraggingServicesPan, setIsDraggingServicesPan] = useState(false);
@@ -1723,11 +1778,9 @@ export default function App() {
   const [failedServiceVideos, setFailedServiceVideos] = useState({});
   const [selectedServicePreview, setSelectedServicePreview] = useState(null);
 
-  // Ref y estado para animación de conteo de proyectos
   const metricsRef = useRef(null);
   const [metricsVisible, setMetricsVisible] = useState(false);
 
-  // Estados de Modal de Proyecto y Lightbox
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [lightboxImage, setLightboxImage] = useState(null);
@@ -1735,7 +1788,6 @@ export default function App() {
   const [missingImages, setMissingImages] = useState({});
   const [failedCoverVideos, setFailedCoverVideos] = useState({});
 
-  // Estado del formulario de cotización interactivo
   const [formData, setFormData] = useState({
     name: '',
     projectType: 'Obra Nueva / Vivienda Unifamiliar',
@@ -2216,7 +2268,6 @@ export default function App() {
               </button>
             ))}
 
-            {/* Selector Bilingüe ES | EN */}
             <div
               className={`flex items-center border text-[10px] font-bold tracking-[0.16em] ${
                 isLight ? 'border-zinc-300 bg-zinc-100' : 'border-white/15 bg-white/5'
@@ -3645,7 +3696,6 @@ export default function App() {
                 ))}
               </div>
 
-              {/* Ecosistema de Redes Oficiales */}
               <div className="pt-4">
                 <span className="text-[10px] uppercase tracking-[0.24em] text-zinc-500 font-bold block mb-3">
                   {isEn ? 'Official Channels & Technical Reels' : 'Canales Oficiales & Cápsulas Técnicas'}
@@ -3795,7 +3845,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Formulario Cotizador */}
             <div className="lg:col-span-7">
               <form
                 onSubmit={handleWhatsAppSubmit}
@@ -4018,7 +4067,6 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Columna Izquierda: Visor Principal (Video o Imagen) + Miniaturas */}
               <div className="lg:col-span-7 bg-[#040507] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
                 <div className="relative aspect-[4/3] bg-[#040507] overflow-hidden group">
                   {selectedProject.isPendingDesign ? (
@@ -4131,7 +4179,6 @@ export default function App() {
                   )}
                 </div>
 
-                {/* Tira de Miniaturas */}
                 {!selectedProject.isPendingDesign &&
                   selectedProject.gallery &&
                   selectedProject.gallery.length > 1 && (
@@ -4174,7 +4221,6 @@ export default function App() {
                   )}
               </div>
 
-              {/* Columna Derecha: Memoria Técnica */}
               <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between max-h-[85vh] overflow-y-auto">
                 <div className="space-y-5">
                   <div className="flex items-start justify-between gap-4">
