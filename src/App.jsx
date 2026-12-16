@@ -3171,111 +3171,1145 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          9B. MODAL DE PRESENTACIÓN AUDIOVISUAL DE SERVICIO
+          4. CLIENTES CORPORATIVOS & MÉTRICAS DE TRAYECTORIA (+1045 PROYECTOS)
          ===================================================================== */}
-      {selectedServicePreview && (
-        <div
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
-          onClick={() => setSelectedServicePreview(null)}
-        >
+      <section
+        id="clientes-metricas"
+        ref={metricsRef}
+        className={`py-24 sm:py-32 border-b ${
+          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#090A0D] border-white/[0.08]'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
           <div
-            className="bg-[#090C12] text-white max-w-4xl w-full border border-white/20 shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b ${
+              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+            }`}
           >
-            <div className="relative aspect-[16/9] bg-[#040507] overflow-hidden">
-              {selectedServicePreview.mediaType === 'video' &&
-              !failedServiceVideos[selectedServicePreview.code] ? (
-                <video
-                  src={selectedServicePreview.videoSrc}
-                  poster={selectedServicePreview.posterSrc}
-                  autoPlay
-                  loop
-                  muted
-                  controls
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <img
-                  src={selectedServicePreview.posterSrc}
-                  alt={isEn ? selectedServicePreview.titleEn : selectedServicePreview.title}
-                  onError={(e) => {
-                    if (
-                      selectedServicePreview.fallbackImage &&
-                      e.currentTarget.src !== selectedServicePreview.fallbackImage
-                    ) {
-                      e.currentTarget.src = selectedServicePreview.fallbackImage;
-                    }
-                  }}
-                  className="w-full h-full object-cover"
-                />
-              )}
-
-              <div className="absolute top-0 left-0 bg-[#00479B] px-4 py-2 text-[10px] font-mono uppercase tracking-[0.24em] font-bold text-white">
-                {selectedServicePreview.code}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedServicePreview(null)}
-                aria-label={isEn ? 'Close service preview' : 'Cerrar presentación'}
-                className="absolute top-0 right-0 bg-[#050608]/90 hover:bg-[#D4A359] text-white hover:text-[#050608] p-3 border-l border-b border-white/15 transition-colors cursor-pointer"
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
+                {isEn
+                  ? '02 · Corporate Backing & Track Record'
+                  : '02 · Respaldo Corporativo & Trayectoria'}
+              </span>
+              <h2
+                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                <X className="w-5 h-5" />
-              </button>
+                {isEn ? (
+                  <>
+                    Clients & <span className="font-bold text-[#D4A359]">Metrics</span>
+                  </>
+                ) : (
+                  <>
+                    Clientes & <span className="font-bold text-[#D4A359]">Métricas</span>
+                  </>
+                )}
+              </h2>
             </div>
+            <p
+              className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
+                isLight ? 'text-zinc-600' : 'text-slate-400'
+              }`}
+            >
+              {isEn
+                ? 'Proven track record supporting real estate developers, industrial companies, and private families across Tacna, Southern Peru, Lima, and international BIM markets.'
+                : 'Trayectoria comprobada respaldando a inmobiliarias, empresas industriales y familias en Tacna, sur del Perú, Lima y el mercado internacional BIM.'}
+            </p>
+          </div>
 
-            <div className="p-6 sm:p-8 space-y-5">
-              <div>
-                <span className="text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold">
-                  {isEn ? selectedServicePreview.subtitleEn : selectedServicePreview.subtitle}
-                </span>
-                <h3
-                  className="text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white mt-1"
+          {/* Contadores Animados */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            {STUDIO_METRICS.map((metric, idx) => (
+              <div
+                key={idx}
+                className={`p-7 border transition-all ${
+                  isLight
+                    ? 'bg-zinc-50/80 border-zinc-200 shadow-[0_12px_35px_rgba(15,23,42,0.05)]'
+                    : 'bg-[#0D1017] border-white/10'
+                }`}
+              >
+                <div
+                  className={`text-3xl sm:text-5xl font-bold tracking-tight mb-2 ${
+                    idx === 0
+                      ? 'text-[#004B9B]'
+                      : idx === 1
+                      ? 'text-[#D4A359]'
+                      : isLight
+                      ? 'text-[#090A0D]'
+                      : 'text-white'
+                  }`}
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
-                  {isEn ? selectedServicePreview.titleEn : selectedServicePreview.title}
-                </h3>
-                <p className="text-sm text-slate-300 font-light leading-relaxed mt-3">
-                  {isEn ? selectedServicePreview.descriptionEn : selectedServicePreview.description}
+                  <AnimatedMetricCounter
+                    target={metric.target}
+                    prefix={metric.prefix}
+                    suffix={isEn && metric.suffixEn ? metric.suffixEn : metric.suffix}
+                    start={metricsVisible}
+                  />
+                </div>
+                <p
+                  className={`text-xs uppercase tracking-[0.2em] font-bold mb-1.5 ${
+                    isLight ? 'text-[#090A0D]' : 'text-white'
+                  }`}
+                >
+                  {isEn ? metric.labelEn : metric.label}
+                </p>
+                <p
+                  className={`text-xs font-light leading-relaxed ${
+                    isLight ? 'text-zinc-600' : 'text-slate-400'
+                  }`}
+                >
+                  {isEn ? metric.detailEn : metric.detail}
                 </p>
               </div>
+            ))}
+          </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                {(isEn ? selectedServicePreview.benefitsEn : selectedServicePreview.benefits).map(
-                  (b, i) => (
-                    <div
-                      key={i}
-                      className="bg-[#0E131D] border border-white/10 p-3.5 flex items-start gap-2.5 text-xs text-slate-200"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
-                      <span>{b}</span>
+          {/* Selector Interactivo de Clientes Corporativos */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 flex flex-col gap-2.5">
+              {CORPORATE_CLIENTS.map((client, idx) => {
+                const isSelected = activeCorporateClientIndex === idx;
+                return (
+                  <button
+                    key={client.id}
+                    type="button"
+                    onClick={() => setActiveCorporateClientIndex(idx)}
+                    className={`w-full text-left p-5 border transition-all flex items-center justify-between gap-4 cursor-pointer ${
+                      isSelected
+                        ? isLight
+                          ? 'bg-[#004B9B] text-white border-[#004B9B] shadow-lg'
+                          : 'bg-[#162C4E] text-white border-[#7AA2F7]/60'
+                        : isLight
+                        ? 'bg-white hover:bg-zinc-50 text-[#090A0D] border-zinc-200'
+                        : 'bg-[#0D1017] hover:bg-white/[0.03] text-slate-300 border-white/10'
+                    }`}
+                  >
+                    <div>
+                      <span
+                        className={`text-[10px] font-mono uppercase tracking-[0.24em] block mb-1 ${
+                          isSelected ? 'text-[#D4A359] font-bold' : 'text-zinc-500'
+                        }`}
+                      >
+                        {client.code} · {client.location}
+                      </span>
+                      <span
+                        className="text-base sm:text-lg font-semibold uppercase tracking-tight block"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {client.name}
+                      </span>
                     </div>
-                  )
+                    <ArrowRight
+                      className={`w-4 h-4 shrink-0 transition-transform ${
+                        isSelected ? 'text-[#D4A359] translate-x-1' : 'text-zinc-400'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {CORPORATE_CLIENTS[activeCorporateClientIndex] && (() => {
+              const activeClient = CORPORATE_CLIENTS[activeCorporateClientIndex];
+              return (
+                <div
+                  className={`lg:col-span-7 border p-8 sm:p-10 flex flex-col justify-between ${
+                    isLight
+                      ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]'
+                      : 'bg-[#0B0E14] border-white/15'
+                  }`}
+                >
+                  <div className="space-y-6">
+                    <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-zinc-200/80 dark:border-white/10">
+                      <div className="flex items-center gap-4">
+                        {activeClient.customVectorLogo && !missingClientLogos[activeClient.id] ? (
+                          <div className="w-16 h-16 bg-white border border-zinc-200 p-1.5 flex items-center justify-center shrink-0">
+                            {activeClient.logoImage ? (
+                              <img
+                                src={activeClient.logoImage}
+                                alt={activeClient.name}
+                                onError={() =>
+                                  setMissingClientLogos((prev) => ({
+                                    ...prev,
+                                    [activeClient.id]: true
+                                  }))
+                                }
+                                className="w-full h-full object-contain"
+                              />
+                            ) : (
+                              <BellaVistaLogo className="w-12 h-12" />
+                            )}
+                          </div>
+                        ) : activeClient.customVectorLogo ? (
+                          <div className="w-16 h-16 bg-white border border-zinc-200 p-1.5 flex items-center justify-center shrink-0">
+                            <BellaVistaLogo className="w-12 h-12" />
+                          </div>
+                        ) : (
+                          <div
+                            className="w-16 h-16 flex items-center justify-center font-bold text-lg tracking-widest border shrink-0"
+                            style={{
+                              borderColor: activeClient.accent,
+                              color: activeClient.accent,
+                              fontFamily: "'Space Grotesk', sans-serif"
+                            }}
+                          >
+                            {activeClient.monogram}
+                          </div>
+                        )}
+
+                        <div>
+                          <span className="text-[10px] uppercase tracking-[0.24em] text-[#004B9B] font-bold block">
+                            {activeClient.sector}
+                          </span>
+                          <h3
+                            className={`text-2xl sm:text-3xl font-bold uppercase tracking-tight ${
+                              isLight ? 'text-[#090A0D]' : 'text-white'
+                            }`}
+                            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                          >
+                            {activeClient.name}
+                          </h3>
+                        </div>
+                      </div>
+
+                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] px-3 py-1.5 border border-[#D4A359]/50 text-[#D4A359] font-bold">
+                        {activeClient.code}
+                      </span>
+                    </div>
+
+                    <div className="space-y-3">
+                      <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
+                        {isEn ? 'Reference Project / Division' : 'Proyecto / División de Referencia'}
+                      </span>
+                      <p
+                        className={`text-base sm:text-lg font-medium ${
+                          isLight ? 'text-[#004B9B]' : 'text-[#7AA2F7]'
+                        }`}
+                      >
+                        {activeClient.projectRef}
+                      </p>
+                      <p
+                        className={`text-sm font-light leading-relaxed ${
+                          isLight ? 'text-zinc-600' : 'text-slate-300'
+                        }`}
+                      >
+                        {activeClient.summary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-8 mt-8 border-t border-zinc-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+                    <span className="text-xs font-mono text-zinc-500 flex items-center gap-2">
+                      <Building2 className="w-4 h-4 text-[#D4A359]" />
+                      {activeClient.location}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('proyectos')}
+                      className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold text-[#004B9B] hover:text-[#D4A359] transition-colors cursor-pointer"
+                    >
+                      <span>{isEn ? 'Explore Portfolio Works' : 'Explorar Obras en Portafolio'}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          5. METODOLOGÍA DE TRABAJO (4 PILARES BIM, UE, IA & CONSTRUCCIÓN)
+         ===================================================================== */}
+      <section
+        id="metodologia"
+        className={`py-24 sm:py-32 border-b ${
+          isLight ? 'bg-zinc-50/60 border-zinc-200/80' : 'bg-[#07090E] border-white/[0.08]'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
+          <div
+            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b ${
+              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+            }`}
+          >
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
+                {isEn
+                  ? '03 · Integrated Workflow · Design to Site'
+                  : '03 · Flujo Integral · Del Diseño a la Obra'}
+              </span>
+              <h2
+                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                {isEn ? (
+                  <>
+                    Disciplines & <span className="font-bold text-[#D4A359]">Methodology</span>
+                  </>
+                ) : (
+                  <>
+                    Disciplinas & <span className="font-bold text-[#D4A359]">Metodología</span>
+                  </>
                 )}
+              </h2>
+            </div>
+
+            <p
+              className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
+                isLight ? 'text-zinc-600' : 'text-slate-400'
+              }`}
+            >
+              {isEn
+                ? 'Every project is digitally built and clash-checked in BIM before breaking ground, ensuring budget certainty, structural safety, and visual precision.'
+                : 'Cada proyecto se construye digitalmente y se compatibiliza en BIM antes de iniciar obra, garantizando control presupuestal, seguridad sísmica y precisión visual.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {(isEn ? METHODOLOGY_PILLARS_EN : METHODOLOGY_PILLARS).map((pillar) => {
+              const IconComponent = pillar.icon;
+              return (
+                <div
+                  key={pillar.number}
+                  className={`p-7 border flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 ${
+                    isLight
+                      ? 'bg-white border-zinc-200 shadow-[0_18px_45px_rgba(15,23,42,0.06)] hover:border-[#004B9B]'
+                      : 'bg-[#0B0E14] border-white/10 hover:border-[#D4A359]/60'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <span
+                        className="text-3xl font-bold text-[#D4A359]"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {pillar.number}
+                      </span>
+                      <div
+                        className={`p-3 border ${
+                          isLight
+                            ? 'bg-zinc-50 border-zinc-200 text-[#004B9B]'
+                            : 'bg-[#121722] border-white/10 text-[#7AA2F7]'
+                        }`}
+                      >
+                        <IconComponent className="w-5 h-5" />
+                      </div>
+                    </div>
+
+                    <h3
+                      className={`text-xl font-semibold uppercase tracking-tight mb-2 ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
+                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                    >
+                      {pillar.title}
+                    </h3>
+
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-[#004B9B] font-bold mb-4">
+                      {pillar.subtitle}
+                    </p>
+
+                    <p
+                      className={`text-xs sm:text-sm font-light leading-relaxed ${
+                        isLight ? 'text-zinc-600' : 'text-slate-400'
+                      }`}
+                    >
+                      {pillar.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-6 mt-6 border-t border-zinc-200/70 dark:border-white/10 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                    <span>VERTICAL BIM</span>
+                    <span className="text-[#D4A359]">ISO 19650</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          6. QUIÉNES SOMOS & DIRECCIÓN TÉCNICA (ARQ. ALBERTO AGUILAR CHANINI)
+         ===================================================================== */}
+      <section
+        id="quienes-somos"
+        className={`py-24 sm:py-32 border-b ${
+          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#090A0D] border-white/[0.08]'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-5">
+              <div
+                className={`relative border overflow-hidden ${
+                  isLight
+                    ? 'bg-zinc-100 border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.12)]'
+                    : 'bg-[#0D1017] border-white/15'
+                }`}
+              >
+                <div className="aspect-[4/5] overflow-hidden">
+                  <img
+                    src={STUDIO_CONFIG.director.photo}
+                    alt={STUDIO_CONFIG.director.name}
+                    onError={(e) => {
+                      if (
+                        STUDIO_CONFIG.director.fallbackPhoto &&
+                        e.currentTarget.src !== STUDIO_CONFIG.director.fallbackPhoto
+                      ) {
+                        e.currentTarget.src = STUDIO_CONFIG.director.fallbackPhoto;
+                      }
+                    }}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="bg-[#090A0D] text-white p-6 border-t border-white/15">
+                  <span className="text-[10px] uppercase tracking-[0.26em] text-[#D4A359] font-bold block">
+                    {STUDIO_CONFIG.director.cap} · AUTODESK BIM CERTIFIED
+                  </span>
+                  <h3
+                    className="text-xl sm:text-2xl font-bold uppercase tracking-tight mt-1"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {STUDIO_CONFIG.director.name}
+                  </h3>
+                  <p className="text-xs text-zinc-300 mt-1">{STUDIO_CONFIG.director.role}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-8">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
+                  {isEn ? '05 · About the Studio & Leadership' : '05 · Quiénes Somos & Dirección'}
+                </span>
+                <h2
+                  className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.06] ${
+                    isLight ? 'text-[#090A0D]' : 'text-white'
+                  }`}
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {isEn ? (
+                    <>
+                      INTERNATIONAL VISION,{' '}
+                      <span className="font-bold text-[#D4A359]">ON-SITE PRECISION.</span>
+                    </>
+                  ) : (
+                    <>
+                      VISIÓN INTERNACIONAL,{' '}
+                      <span className="font-bold text-[#D4A359]">PRECISIÓN EN OBRA.</span>
+                    </>
+                  )}
+                </h2>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-                <span className="text-[11px] font-mono text-zinc-400">
-                  {isEn
-                    ? 'Tip: Drop your MP4 clips in public/servicios/ to play custom reels'
-                    : 'Tip: Coloca tus clips .mp4 en public/servicios/ para reproducir tus videos propios'}
-                </span>
+              <p
+                className={`text-sm sm:text-base font-light leading-relaxed ${
+                  isLight ? 'text-zinc-600' : 'text-slate-300'
+                }`}
+              >
+                {STUDIO_CONFIG.director.bio}
+              </p>
 
-                <a
-                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre:%20${encodeURIComponent(
-                    selectedServicePreview.whatsappTopic
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.2em] font-bold px-6 py-3.5 transition-colors"
-                >
-                  <span>{isEn ? 'Quote This Service' : 'Cotizar Este Servicio'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {STUDIO_CONFIG.director.highlights.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className={`p-4 border flex items-start gap-3 ${
+                      isLight
+                        ? 'bg-zinc-50 border-zinc-200 text-zinc-800'
+                        : 'bg-[#0D1017] border-white/10 text-slate-200'
+                    }`}
+                  >
+                    <Award className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
+                    <span className="text-xs leading-relaxed">{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Ecosistema de Redes Oficiales */}
+              <div className="pt-4">
+                <span className="text-[10px] uppercase tracking-[0.24em] text-zinc-500 font-bold block mb-3">
+                  {isEn ? 'Official Channels & Technical Reels' : 'Canales Oficiales & Cápsulas Técnicas'}
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                  {STUDIO_CONFIG.socials.map((soc) => (
+                    <a
+                      key={soc.name}
+                      href={soc.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`p-3 border transition-all group ${
+                        isLight
+                          ? 'bg-white hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white shadow-sm'
+                          : 'bg-[#0D1017] hover:bg-[#162C4E] border-white/10 text-white'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-xs font-bold uppercase tracking-wider">
+                          {soc.name}
+                        </span>
+                        <ExternalLink className="w-3 h-3 text-[#D4A359] group-hover:text-white" />
+                      </div>
+                      <span className="text-[10px] text-zinc-500 group-hover:text-zinc-200 block truncate">
+                        {soc.handle}
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          7. CONTACTO DIRECTO & COTIZADOR INTERACTIVO WHATSAPP
+         ===================================================================== */}
+      <section
+        id="contacto"
+        className={`py-24 sm:py-32 ${isLight ? 'bg-zinc-50/80' : 'bg-[#06080C]'}`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-5 space-y-8">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
+                  {isEn ? '06 · Direct Contact & Consultation' : '06 · Contacto Directo & Evaluación'}
+                </span>
+                <h2
+                  className={`text-4xl sm:text-5xl font-light uppercase tracking-[-0.02em] leading-[1.08] ${
+                    isLight ? 'text-[#090A0D]' : 'text-white'
+                  }`}
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {isEn ? (
+                    <>
+                      START YOUR <span className="font-bold text-[#D4A359]">PROJECT</span>
+                    </>
+                  ) : (
+                    <>
+                      INICIA TU <span className="font-bold text-[#D4A359]">PROYECTO</span>
+                    </>
+                  )}
+                </h2>
+                <p
+                  className={`text-xs sm:text-sm font-light mt-4 leading-relaxed ${
+                    isLight ? 'text-zinc-600' : 'text-slate-400'
+                  }`}
+                >
+                  {isEn
+                    ? 'Configure your project scope and estimated area to receive a direct technical assessment via WhatsApp from Arq. Alberto Aguilar.'
+                    : 'Configura el alcance y metraje estimado de tu proyecto para recibir una evaluación técnica directa por WhatsApp con el Arq. Alberto Aguilar.'}
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <div
+                  className={`p-5 border flex items-start gap-4 ${
+                    isLight
+                      ? 'bg-white border-zinc-200 shadow-sm'
+                      : 'bg-[#0B0E14] border-white/10'
+                  }`}
+                >
+                  <MapPin className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
+                      {isEn ? 'Headquarters Studio' : 'Oficina Principal'}
+                    </span>
+                    <p
+                      className={`text-sm font-medium mt-0.5 ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
+                    >
+                      {STUDIO_CONFIG.contact.address}
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href={STUDIO_CONFIG.contact.whatsappBase}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`p-5 border flex items-start gap-4 transition-colors ${
+                    isLight
+                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 shadow-sm'
+                      : 'bg-[#0B0E14] hover:border-[#D4A359] border-white/10'
+                  }`}
+                >
+                  <Phone className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
+                      WhatsApp & {isEn ? 'Technical Line' : 'Línea Técnica'}
+                    </span>
+                    <p
+                      className={`text-sm font-bold mt-0.5 ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
+                    >
+                      {STUDIO_CONFIG.contact.phoneDisplay}
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href={`mailto:${STUDIO_CONFIG.contact.email}`}
+                  className={`p-5 border flex items-start gap-4 transition-colors ${
+                    isLight
+                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 shadow-sm'
+                      : 'bg-[#0B0E14] hover:border-[#D4A359] border-white/10'
+                  }`}
+                >
+                  <Mail className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
+                      {isEn ? 'Corporate Email' : 'Correo Corporativo'}
+                    </span>
+                    <p
+                      className={`text-sm font-medium mt-0.5 ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
+                    >
+                      {STUDIO_CONFIG.contact.email}
+                    </p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            {/* Formulario Cotizador */}
+            <div className="lg:col-span-7">
+              <form
+                onSubmit={handleWhatsAppSubmit}
+                className={`p-6 sm:p-10 border space-y-6 ${
+                  isLight
+                    ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]'
+                    : 'bg-[#0B0E14] border-white/15'
+                }`}
+              >
+                <div className="flex items-center justify-between pb-4 border-b border-zinc-200/80 dark:border-white/10">
+                  <div className="flex items-center gap-2.5">
+                    <Calculator className="w-5 h-5 text-[#004B9B]" />
+                    <span
+                      className={`text-sm font-bold uppercase tracking-[0.18em] ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
+                    >
+                      {isEn ? 'Interactive Project Configurator' : 'Cotizador Técnico Interactivo'}
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4A359] font-bold">
+                    PE · BR · ES · MX · USA
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
+                      {isEn ? 'Your Name or Company *' : 'Tu Nombre o Empresa *'}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder={isEn ? 'e.g. Bella Vista Real Estate' : 'Ej. Familia Ventura / Inmobiliaria'}
+                      className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                          : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
+                      }`}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
+                      {isEn ? 'City / Country' : 'Ciudad / Ubicación del Predio'}
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.location}
+                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                      placeholder={isEn ? 'Tacna, Lima, USA...' : 'Tacna, Moquegua, Lima...'}
+                      className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                          : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
+                      {isEn ? 'Project Typology' : 'Tipología de Proyecto'}
+                    </label>
+                    <select
+                      value={formData.projectType}
+                      onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                      className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                          : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
+                      }`}
+                    >
+                      <option>Vivienda de Lujo / Residencia de Autor</option>
+                      <option>Obra Nueva / Vivienda Unifamiliar</option>
+                      <option>Edificio Multifamiliar / Uso Mixto</option>
+                      <option>Nave Industrial / Almacén Metálico</option>
+                      <option>Reforzamiento Estructural / Ampliación</option>
+                      <option>Supervisión Técnica de Obra</option>
+                      <option>Consultoría BIM / Render 3D / Unreal Engine</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
+                      {isEn ? 'Required Scope' : 'Alcance Requerido'}
+                    </label>
+                    <select
+                      value={formData.scope}
+                      onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
+                      className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                          : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
+                      }`}
+                    >
+                      <option>Diseño + BIM + Construcción Llave en Mano</option>
+                      <option>Anteproyecto + Expediente Técnico + BIM</option>
+                      <option>Evaluación y Reforzamiento Estructural</option>
+                      <option>Supervisión Técnica en Campo</option>
+                      <option>Modelado BIM / Visualización 3D & UE</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">
+                      {isEn ? 'Estimated Built Area' : 'Área Estimada a Intervenir'}
+                    </label>
+                    <span className="text-sm font-mono font-bold text-[#004B9B]">
+                      {formData.areaM2} m²
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min="25"
+                    max="2500"
+                    step="5"
+                    value={formData.areaM2}
+                    onChange={(e) =>
+                      setFormData({ ...formData, areaM2: Number(e.target.value) })
+                    }
+                    className="w-full accent-[#004B9B] cursor-pointer"
+                  />
+                  <div className="flex justify-between text-[10px] font-mono text-zinc-400 mt-1">
+                    <span>25 m²</span>
+                    <span>500 m²</span>
+                    <span>1,500 m²</span>
+                    <span>2,500 m²</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
+                    {isEn ? 'Project Brief / Technical Requirements' : 'Detalle o Requerimientos del Proyecto'}
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder={
+                      isEn
+                        ? 'Tell us about your lot dimensions, number of levels, or structural requirements...'
+                        : 'Cuéntanos medidas del terreno, número de pisos o requerimientos estructurales...'
+                    }
+                    className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
+                      isLight
+                        ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                        : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
+                    }`}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.22em] font-bold py-4 px-6 flex items-center justify-center gap-3 shadow-lg transition-colors cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>
+                    {formSent
+                      ? isEn
+                        ? 'Opening WhatsApp Consultation...'
+                        : 'Abriendo Cotización en WhatsApp...'
+                      : isEn
+                      ? 'Send Quote Request via WhatsApp'
+                      : 'Enviar Solicitud de Cotización por WhatsApp'}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          8. FOOTER INSTITUCIONAL
+         ===================================================================== */}
+      <footer className="bg-[#090A0D] text-white border-t border-white/10 py-14">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="flex items-center gap-4">
+            <VerticalBrandMark className="w-10 h-10 shrink-0" />
+            <div>
+              <p
+                className="text-base font-bold uppercase tracking-[0.22em]"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                VERTICAL <span className="font-light text-zinc-400">ESTUDIO</span>
+              </p>
+              <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 mt-1">
+                Vertical Estudio · Vertical Concretos · CAP N° 25735
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+            <span className="flex items-center gap-1.5">
+              <Globe className="w-3.5 h-3.5 text-[#D4A359]" />
+              PE · BR · ES · MX · USA
+            </span>
+            <span>© {new Date().getFullYear()} Vertical Estudio</span>
+          </div>
+        </div>
+      </footer>
+
+      {/* =====================================================================
+          9. MODAL DE FICHA TÉCNICA Y GALERÍA INTERACTIVA DEL PROYECTO
+         ===================================================================== */}
+      {selectedProject && (
+        <div
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto"
+          onClick={closeProjectModal}
+        >
+          <div
+            className="bg-[#090C12] text-white max-w-6xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* Columna Izquierda: Visor Principal + Miniaturas */}
+              <div className="lg:col-span-7 bg-[#040507] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+                <div className="relative aspect-[4/3] bg-[#040507] overflow-hidden group">
+                  {selectedProject.isPendingDesign ? (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center">
+                      <span className="text-[10px] uppercase tracking-[0.32em] text-[#D4A359] font-bold mb-2">
+                        {selectedProject.pendingMessage}
+                      </span>
+                      <p
+                        className="text-3xl font-light uppercase tracking-[0.2em] text-white"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {selectedProject.title}
+                      </p>
+                      <p className="text-xs text-zinc-400 mt-2">
+                        {selectedProject.pendingSubtitle}
+                      </p>
+                    </div>
+                  ) : (
+                    (() => {
+                      const currentSlide =
+                        selectedProject.gallery?.[activeSlideIndex] || {
+                          src: selectedProject.image,
+                          fallback: selectedProject.fallbackImage,
+                          caption: selectedProject.title
+                        };
+                      return (
+                        <>
+                          <img
+                            src={currentSlide.src}
+                            alt={currentSlide.caption || selectedProject.title}
+                            onClick={() =>
+                              setLightboxImage({
+                                src: currentSlide.src,
+                                fallback: currentSlide.fallback,
+                                caption: currentSlide.caption
+                              })
+                            }
+                            onError={(e) => {
+                              if (
+                                currentSlide.fallback &&
+                                e.currentTarget.src !== currentSlide.fallback
+                              ) {
+                                e.currentTarget.src = currentSlide.fallback;
+                              }
+                            }}
+                            className="w-full h-full object-cover cursor-zoom-in"
+                          />
+
+                          {selectedProject.gallery && selectedProject.gallery.length > 1 && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={handlePrevSlide}
+                                aria-label="Anterior"
+                                className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-2.5 border border-white/15 transition-colors cursor-pointer"
+                              >
+                                <ChevronLeft className="w-5 h-5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={handleNextSlide}
+                                aria-label="Siguiente"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-2.5 border border-white/15 transition-colors cursor-pointer"
+                              >
+                                <ChevronRight className="w-5 h-5" />
+                              </button>
+                            </>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setLightboxImage({
+                                src: currentSlide.src,
+                                fallback: currentSlide.fallback,
+                                caption: currentSlide.caption
+                              })
+                            }
+                            className="absolute top-3 right-3 bg-black/75 hover:bg-[#00479B] text-white px-3 py-1.5 border border-white/15 text-[10px] uppercase tracking-widest flex items-center gap-1.5 cursor-pointer"
+                          >
+                            <Maximize2 className="w-3.5 h-3.5 text-[#D4A359]" />
+                            <span>HD</span>
+                          </button>
+
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4">
+                            <p className="text-xs text-zinc-200">{currentSlide.caption}</p>
+                          </div>
+                        </>
+                      );
+                    })()
+                  )}
+                </div>
+
+                {/* Tira de Miniaturas */}
+                {!selectedProject.isPendingDesign &&
+                  selectedProject.gallery &&
+                  selectedProject.gallery.length > 1 && (
+                    <div className="p-3 bg-[#06080D] flex gap-2 overflow-x-auto border-t border-white/10">
+                      {selectedProject.gallery.map((item, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setActiveSlideIndex(idx)}
+                          className={`shrink-0 w-20 h-14 overflow-hidden border-2 transition-all cursor-pointer ${
+                            activeSlideIndex === idx
+                              ? 'border-[#D4A359] opacity-100'
+                              : 'border-transparent opacity-50 hover:opacity-90'
+                          }`}
+                        >
+                          <img
+                            src={item.src}
+                            alt={item.caption}
+                            onError={(e) => {
+                              if (item.fallback && e.currentTarget.src !== item.fallback) {
+                                e.currentTarget.src = item.fallback;
+                              }
+                            }}
+                            className="w-full h-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+              </div>
+
+              {/* Columna Derecha: Memoria Técnica */}
+              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between max-h-[85vh] overflow-y-auto">
+                <div className="space-y-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D4A359] font-bold block">
+                        {selectedProject.code} · {selectedProject.status}
+                      </span>
+                      <h3
+                        className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mt-1"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {selectedProject.title}
+                      </h3>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={closeProjectModal}
+                      aria-label="Cerrar ficha"
+                      className="p-2.5 bg-white/5 hover:bg-[#D4A359] text-white hover:text-[#090A0D] border border-white/15 transition-colors cursor-pointer shrink-0"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 text-xs border-y border-white/10 py-3.5">
+                    <div>
+                      <span className="text-[9.5px] uppercase tracking-widest text-zinc-500 block">
+                        {isEn ? 'Location' : 'Ubicación'}
+                      </span>
+                      <span className="text-zinc-200 font-medium">{selectedProject.location}</span>
+                    </div>
+                    <div>
+                      <span className="text-[9.5px] uppercase tracking-widest text-zinc-500 block">
+                        {isEn ? 'Scale / Area' : 'Escala / Área'}
+                      </span>
+                      <span className="text-zinc-200 font-medium">{selectedProject.area}</span>
+                    </div>
+                    {selectedProject.client && (
+                      <div className="col-span-2">
+                        <span className="text-[9.5px] uppercase tracking-widest text-zinc-500 block">
+                          {isEn ? 'Client' : 'Cliente'}
+                        </span>
+                        <span className="text-[#D4A359] font-semibold">
+                          {selectedProject.client}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                    {selectedProject.summary}
+                  </p>
+
+                  <div className="space-y-2">
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#7AA2F7] font-bold block">
+                      {isEn ? 'Technical Specifications' : 'Especificaciones Técnicas'}
+                    </span>
+                    <ul className="space-y-2">
+                      {selectedProject.specs?.map((spec, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-xs text-slate-300 leading-snug"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {selectedProject.software && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {selectedProject.software.map((sw) => (
+                        <span
+                          key={sw}
+                          className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 bg-white/5 border border-white/10 text-zinc-300"
+                        >
+                          {sw}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-white/10 space-y-2.5">
+                  <a
+                    href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20me%20interesa%20cotizar%20un%20proyecto%20similar%20a:%20*${encodeURIComponent(
+                      selectedProject.title
+                    )}*`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.2em] font-bold py-3.5 px-5 flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <span>
+                      {isEn ? 'Quote Similar Project' : 'Cotizar Proyecto Similar'}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={handleCopyProjectLink}
+                      className="border border-white/15 hover:border-[#D4A359] text-zinc-200 text-[10px] uppercase tracking-[0.18em] font-bold py-3 px-3 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      {copiedProjectLink ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <span>{isEn ? 'Link Copied' : 'Enlace Copiado'}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Share2 className="w-3.5 h-3.5 text-[#D4A359]" />
+                          <span>{isEn ? 'Share Sheet' : 'Compartir Ficha'}</span>
+                        </>
+                      )}
+                    </button>
+
+                    {selectedProject.externalLink && (
+                      <a
+                        href={selectedProject.externalLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border border-white/15 hover:border-[#7AA2F7] text-zinc-200 text-[10px] uppercase tracking-[0.18em] font-bold py-3 px-3 flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <Youtube className="w-3.5 h-3.5 text-[#7AA2F7]" />
+                        <span className="truncate">
+                          {isEn ? 'External Link' : 'Ver en Redes'}
+                        </span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          9C. LIGHTBOX PANTALLA COMPLETA
+         ===================================================================== */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/96 flex flex-col items-center justify-center p-4"
+          onClick={() => setLightboxImage(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxImage(null)}
+            className="absolute top-5 right-5 bg-white/10 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-3 border border-white/20 cursor-pointer"
+          >
+            <X className="w-6 h-6" />
+          </button>
+          <img
+            src={lightboxImage.src}
+            alt={lightboxImage.caption}
+            onClick={(e) => e.stopPropagation()}
+            onError={(e) => {
+              if (
+                lightboxImage.fallback &&
+                e.currentTarget.src !== lightboxImage.fallback
+              ) {
+                e.currentTarget.src = lightboxImage.fallback;
+              }
+            }}
+            className="max-h-[84vh] max-w-[94vw] object-contain border border-white/15"
+          />
+          {lightboxImage.caption && (
+            <p className="text-xs sm:text-sm text-zinc-300 mt-4 text-center max-w-3xl">
+              {lightboxImage.caption}
+            </p>
+          )}
         </div>
       )}
 
