@@ -531,6 +531,7 @@ const STUDIO_CONFIG = {
   },
   contact: {
     address: 'Calle Elías Bodero 012 (GAL-Tacna), Tacna, Perú',
+    mapsUrl: 'https://maps.app.goo.gl/wncWNLQa2QjuCk5v9',
     phoneDisplay: '+51 937 388 308',
     phoneRaw: '51937388308',
     email: 'agarchviz@gmail.com',
@@ -3768,51 +3769,36 @@ export default function App() {
               </div>
 
               <div className="space-y-4">
-                <div
-                  className={`p-5 border flex items-start gap-4 ${
-                    isLight
-                      ? 'bg-white border-zinc-200 shadow-sm'
-                      : 'bg-[#0B0E14] border-white/10'
-                  }`}
-                >
-                  <MapPin className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
-                      {isEn ? 'Headquarters Studio' : 'Oficina Principal'}
-                    </span>
-                    <p
-                      className={`text-sm font-medium mt-0.5 ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                    >
-                      {STUDIO_CONFIG.contact.address}
-                    </p>
-                  </div>
-                </div>
-
                 <a
-                  href={STUDIO_CONFIG.contact.whatsappBase}
+                  href={STUDIO_CONFIG.contact.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`p-5 border flex items-start gap-4 transition-colors ${
+                  title={isEn ? 'Open location in Google Maps' : 'Abrir ubicación en Google Maps'}
+                  className={`p-5 border flex items-start justify-between gap-4 transition-colors group ${
                     isLight
                       ? 'bg-white hover:border-[#004B9B] border-zinc-200 shadow-sm'
                       : 'bg-[#0B0E14] hover:border-[#D4A359] border-white/10'
                   }`}
                 >
-                  <Phone className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
-                      WhatsApp & {isEn ? 'Technical Line' : 'Línea Técnica'}
-                    </span>
-                    <p
-                      className={`text-sm font-bold mt-0.5 ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                    >
-                      {STUDIO_CONFIG.contact.phoneDisplay}
-                    </p>
+                  <div className="flex items-start gap-4">
+                    <MapPin className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
+                        {isEn ? 'Headquarters Studio' : 'Oficina Principal'}
+                      </span>
+                      <p
+                        className={`text-sm font-medium mt-0.5 group-hover:text-[#004B9B] transition-colors ${
+                          isLight ? 'text-[#090A0D]' : 'text-white'
+                        }`}
+                      >
+                        {STUDIO_CONFIG.contact.address}
+                      </p>
+                      <span className="text-[10px] uppercase tracking-[0.18em] text-[#004B9B] font-bold mt-1.5 inline-flex items-center gap-1">
+                        {isEn ? 'Open in Google Maps' : 'Ver ubicación en Google Maps'}
+                      </span>
+                    </div>
                   </div>
+                  <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-[#004B9B] shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
 
                 <a
