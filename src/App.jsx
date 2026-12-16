@@ -293,23 +293,23 @@ function BellavistaScrollytellingHero({
     if (lang === 'en') {
       if (scrollProgress < 0.28) {
         return {
-          step: '01 · STRUCTURAL SHELL & RAW CONCRETE',
-          title: 'Reinforced Concrete Structure · 4 Floors + Rooftop',
+          step: '01 · REINFORCED CONCRETE SHELL',
+          title: 'Structural Frame · 4 Stories + Rooftop',
           subtitle: 'Direct on-site execution · Litoral III Condominium, Tacna'
         };
       }
       if (scrollProgress < 0.56) {
         return {
-          step: '02 · ENVELOPE, FINISHES & PERGOLA',
-          title: 'Exterior Cladding & Tempered Glass Glazing',
+          step: '02 · ENVELOPE, CLADDING & PERGOLA',
+          title: 'Exterior Finishes & Tempered Glass Glazing',
           subtitle: 'Crisp white volumes, charcoal bands & frameless glass balustrades'
         };
       }
       if (scrollProgress < 0.78) {
         return {
-          step: '03 · ARCHITECTURAL LIGHTING & URBAN CONTEXT',
+          step: '03 · ARCHITECTURAL LIGHTING & URBAN FRONT',
           title: 'Bellavista Multifamily · Litoral Ave.',
-          subtitle: '2 corner retail spaces, double garage & 6 contemporary apartments'
+          subtitle: '2 corner retail units, double parking & 6 contemporary apartments'
         };
       }
       return {
@@ -322,26 +322,26 @@ function BellavistaScrollytellingHero({
     if (scrollProgress < 0.28) {
       return {
         step: '01 · CASCO ESTRUCTURAL & OBRA GRIS',
-        title: 'Estructura en Concreto Armado · 4 Pisos + Azotea',
-        subtitle: 'Ejecución directa en campo · Condominio Litoral III, Tacna'
+        title: 'Pórticos y Losas de Concreto Armado · 4 Pisos + Azotea',
+        subtitle: 'Ejecución directa en obra · Condominio Litoral III, Tacna'
       };
     }
     if (scrollProgress < 0.56) {
       return {
-        step: '02 · ENVOLVENTE, PINTURA & PÉRGOLA',
-        title: 'Acabados Exteriores & Carpintería de Vidrio',
+        step: '02 · ENVOLVENTE, REVESTIMIENTOS & PÉRGOLA',
+        title: 'Acabados Exteriores & Carpintería de Vidrio Templado',
         subtitle: 'Volúmenes blancos, franjas grafito y barandas en vidrio templado'
       };
     }
     if (scrollProgress < 0.78) {
       return {
-        step: '03 · ILUMINACIÓN ARQUITECTÓNICA & ENTORNO',
+        step: '03 · ILUMINACIÓN ARQUITECTÓNICA & FRENTE URBANO',
         title: 'Multifamiliar Bellavista · Av. Litoral',
         subtitle: '2 locales comerciales en esquina, estacionamiento doble y 6 departamentos'
       };
     }
     return {
-      step: '04 · DETALLE DE AZOTEA SOCIAL & BIM',
+      step: '04 · AZOTEA SOCIAL & DETALLE BIM',
       title: 'Proyecto 1044 · Bella Vista Inmobiliaria',
       subtitle: 'Terraza lounge panorámica con pérgola de acero y madera natural'
     };
@@ -521,12 +521,12 @@ const STUDIO_CONFIG = {
     photo: '/director/alberto-aguilar.jpg',
     fallbackPhoto:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85',
-    bio: 'Arquitecto colegiado con trayectoria internacional en Brasil, EE.UU., España y México, y sólida experiencia en el desarrollo de proyectos arquitectónicos, coordinación BIM de alta complejidad, reforzamiento estructural y ejecución directa en obra en Tacna, sur del Perú y Lima. Combina la sensibilidad espacial del diseño contemporáneo con la rigurosidad técnica de la ingeniería, visualización en tiempo real y constructibilidad real.',
+    bio: 'Arquitecto colegiado con trayectoria internacional en Brasil, EE.UU., España y México, y sólida experiencia en el desarrollo de expedientes técnicos de arquitectura, coordinación BIM de alta complejidad, reforzamiento estructural y ejecución directa en obra en Tacna, sur del Perú y Lima. Integra la sensibilidad espacial del diseño contemporáneo con la rigurosidad normativa de la ingeniería, visualización en tiempo real y constructibilidad.',
     highlights: [
       'Colegiatura Oficial CAP N° 25735 — Colegio de Arquitectos del Perú',
       'Coordinador BIM & Modelador BIM Certificado por Autodesk (Revit & Archicad)',
       'Experiencia Internacional en Arquitectura e Ingeniería (PE · BR · ES · MX · EE.UU.)',
-      'Fundador de Vertical Estudio (Arquitectura & BIM) y Vertical Concretos (Obras & Seguridad Estructural)'
+      'Fundador de Vertical Estudio (Arquitectura & BIM) y Vertical Concretos (Ejecución de Obra & Seguridad Estructural)'
     ]
   },
   contact: {
@@ -586,8 +586,8 @@ const PROJECTS_DATA = [
     location: 'Condominio María Luisa Morris · Tacna, Perú',
     mapUrl: 'https://www.google.com/maps/place/Condominio+Mar%C3%ADa+Luisa+Morris/@-18.0301953,-70.2604244,17z',
     year: '2026',
-    area: 'Predio 140 m² · Lote Entre Medianeras (2 Personas)',
-    system: 'Luxury Home · Tendencia Japonesa (Japandi) · Concreto, Madera & Luz Zen',
+    area: 'Predio 140 m² · Lote Entre Medianeras (2 Usuarios)',
+    system: 'Luxury Home · Estética Japandi · Concreto Arquitectónico, Madera & Luz Zen',
     isPendingDesign: true,
     pendingMessage: 'EN PROCESO DE DISEÑO · PRÓXIMAMENTE',
     pendingSubtitle: 'CASA MOR · LUXURY HOME · CONDOMINIO MARÍA LUISA MORRIS',
@@ -596,18 +596,18 @@ const PROJECTS_DATA = [
     gallery: [
       {
         isPendingDesign: true,
-        caption: 'CASA MOR (Proyecto 1045) — En proceso de diseño arquitectónico y modelado BIM'
+        caption: 'CASA MOR (Proyecto 1045) — En proceso de anteproyecto arquitectónico y modelado BIM'
       }
     ],
     summary:
-      'Residencia tipo Luxury Home actualmente en proceso de diseño en el Condominio María Luisa Morris (Tacna, Perú), implantada en un predio de 140 m² entre medianeras y concebida especialmente para 2 personas. Desarrollada bajo una estética contemporánea de tendencia japonesa (Japandi), prioriza el silencio visual, jardines interiores zen, carpintería cálida en madera natural, planos puros y una atmósfera íntima de alta sofisticación.',
+      'Residencia tipo Luxury Home actualmente en etapa de anteproyecto en el Condominio María Luisa Morris (Tacna, Perú), implantada sobre un predio de 140 m² entre medianeras y concebida a medida para 2 usuarios. Desarrollada bajo una estética contemporánea de inspiración japonesa (Japandi), prioriza el silencio visual, patios interiores zen, carpintería cálida en madera natural, planos puros y control bioclimático de la luz.',
     specs: [
-      'Tipología Luxury Home de autor diseñada a medida para 2 personas en predio de 140 m² entre medianeras',
+      'Tipología Luxury Home de autor diseñada a medida para 2 usuarios en predio de 140 m² entre medianeras',
       'Ubicación exclusiva: Condominio María Luisa Morris, Tacna, Perú',
-      'Lenguaje arquitectónico de tendencia japonesa: patios interiores zen, fluidez espacial, madera natural y control de luz',
-      'Actualmente en etapa de desarrollo arquitectónico, coordinación BIM y visualización 3D en Vertical Estudio'
+      'Lenguaje arquitectónico de inspiración japonesa (Japandi): patios interiores zen, fluidez espacial, madera natural y tamizado de luz',
+      'Actualmente en fase de desarrollo arquitectónico, coordinación BIM y visualización 3D en Vertical Estudio'
     ],
-    tags: ['#casamor', '#proyecto1045', '#luxuryhome', '#tendenciajaponesa', '#marialuisamorris', '#tacna'],
+    tags: ['#casamor', '#proyecto1045', '#luxuryhome', '#japandi', '#marialuisamorris', '#tacna'],
     software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer'],
     externalLink:
       'https://www.google.com/maps/place/Condominio+Mar%C3%ADa+Luisa+Morris/@-18.0301953,-70.2604244,17z',
@@ -709,12 +709,12 @@ const PROJECTS_DATA = [
       }
     ],
     summary:
-      'Edificio multifamiliar y comercial de 4 pisos más azotea social actualmente en ejecución en Condominio Litoral III (Av. Litoral, Tacna), desarrollado para Bella Vista Inmobiliaria. El primer nivel (NPT +0.15) integra 2 locales comerciales independientes en esquina y estacionamiento cubierto; los niveles 2, 3 y 4 albergan 6 departamentos resueltos en dos tipologías funcionales de 2 dormitorios con balcones; y la azotea (NPT +12.35) remata con terraza lounge, fogatero, parrilla, depósitos y lavanderías.',
+      'Edificio multifamiliar y comercial de 4 niveles más azotea social actualmente en ejecución en Condominio Litoral III (Av. Litoral, Tacna), desarrollado para Bella Vista Inmobiliaria. El primer nivel (NPT +0.15) integra 2 locales comerciales independientes en esquina y estacionamiento cubierto; los niveles 2, 3 y 4 albergan 6 departamentos resueltos en dos tipologías funcionales de 2 dormitorios con balcones; y la azotea (NPT +12.35) remata con terraza lounge, fogatero, zona de parrilla, depósitos y tendales/lavanderías.',
     specs: [
-      '1er Piso (NPT +0.15): 2 Locales Comerciales (28.13 m² y 28.04 m²), hall de ingreso y estacionamiento doble (50.41 m²)',
-      'Pisos 2, 3 y 4 (NPT +3.95 / +6.75 / +9.55): 2 departamentos por piso (6 unidades en total) en Tipologías I y II de 2 dormitorios + balcones',
-      'Azotea Social (NPT +12.35): Terraza estar con pérgola de madera y acero, fogatero, parrilla, lavanderías y depósitos',
-      'Expediente técnico integral, coordinación BIM y ejecución directa en campo por Vertical Estudio en Tacna'
+      '1er Nivel (NPT +0.15): 2 Locales Comerciales (28.13 m² y 28.04 m²), hall de ingreso y estacionamiento doble (50.41 m²)',
+      'Niveles 2, 3 y 4 (NPT +3.95 / +6.75 / +9.55): 2 departamentos por piso (6 unidades en total) en Tipologías I y II de 2 dormitorios + balcones',
+      'Azotea Social (NPT +12.35): Terraza estar con pérgola de acero y madera, fogatero, parrilla, lavanderías y depósitos',
+      'Expediente técnico integral, coordinación BIM y ejecución directa en obra por Vertical Estudio en Tacna'
     ],
     tags: ['#multifamiliarbellavista', '#proyecto1044', '#enejecucion', '#litoral3', '#bellavistainmobiliaria', '#tacna'],
     software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer', 'IA Render'],
@@ -762,12 +762,12 @@ const PROJECTS_DATA = [
       }
     ],
     summary:
-      'Vivienda unifamiliar entre medianeras en Tacna para la Familia Ventura, ejecutada con sistema constructivo prefabricado de paneles estructurales aislantes SIP (SIPLAVAROCK) y estructura metálica. Maximiza el confort térmico y acústico con velocidad de montaje, fachada minimalista, pérgola de policarbonato en azotea e interiores cálidos de madera natural.',
+      'Vivienda unifamiliar entre medianeras en Tacna para la Familia Ventura, ejecutada con sistema constructivo no convencional de paneles estructurales aislantes SIP (SIPLAVAROCK) y pórticos de acero estructural. Maximiza el aislamiento térmico y acústico con montaje en seco de alta velocidad, fachada minimalista, pérgola de policarbonato en azotea e interiores cálidos en madera natural.',
     specs: [
-      'Sistema constructivo prefabricado SIP (SIPLAVAROCK) de alta eficiencia termoacústica',
-      'Estructura metálica aporticada y escalera interior con peldaños de madera natural',
-      'Azotea social con cobertura ligera en estructura metálica y policarbonato',
-      'Ejecución directa en campo con control técnico de Vertical Estudio en Tacna'
+      'Sistema constructivo de paneles estructurales aislantes SIP (SIPLAVAROCK) de alta eficiencia termoacústica',
+      'Estructura metálica aporticada y escalera interior autoportante con peldaños de madera natural',
+      'Azotea social con cobertura ligera en estructura metálica y policarbonato alveolar/compacto',
+      'Ejecución directa en obra con supervisión técnica de Vertical Estudio en Tacna'
     ],
     tags: ['#viviendanueva', '#siplavarock', '#sip', '#prefabricados', '#arquitectura'],
     software: ['Archicad 29', 'Enscape 3D', 'BIMcloud', 'Sistema SIP'],
@@ -844,7 +844,7 @@ const PROJECTS_DATA = [
     location: 'Calle Intiorko · Tacna, Perú',
     year: '2026',
     area: '185 m² · Lote Entre Medianeras en Pendiente (2 Niveles + Azotea)',
-    system: 'Concreto Caravista · Torre de Piedra Natural · Jardín Interior Escalonado',
+    system: 'Concreto Caravista · Muro Portante de Piedra Natural · Patio Interior Escalonado',
     image: '/renders/proyecto-1029/A5.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
@@ -853,40 +853,40 @@ const PROJECTS_DATA = [
         src: '/renders/proyecto-1029/A5.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Elevación Frontal — Basamento en concreto caravista, volumen blanco y torre vertical en piedra rústica'
+        caption: 'Elevación Frontal — Basamento en concreto caravista, volumen blanco y torre vertical en piedra natural'
       },
       {
         src: '/renders/proyecto-1029/B3.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Perspectiva Exterior Lateral — Adaptación a la pendiente de Calle Intiorko y celosías en azotea'
+        caption: 'Perspectiva Exterior Lateral — Escalonamiento topográfico en Calle Intiorko y celosías en azotea'
       },
       {
         src: '/renders/proyecto-1029/C3.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Perspectiva Peatonal — Ingreso vehicular y peatonal integrado con señalética Casa Roca 60'
+        caption: 'Perspectiva Peatonal — Acceso vehicular y peatonal integrado con señalética Casa Roca 60'
       },
       {
         src: '/renders/proyecto-1029/INT 01.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Cocina y Comedor Integrado — Estética minimalista cálida con vista directa al patio ajardinado'
+        caption: 'Cocina y Comedor Integrado — Estética minimalista cálida con visual directa al patio ajardinado'
       },
       {
         src: '/renders/proyecto-1029/INT 02.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Axonometría Seccionada BIM — Jardín interior escalonado en doble nivel, hall arbolado y terraza superior'
+        caption: 'Axonometría Seccionada BIM — Patio interior escalonado en doble nivel, hall iluminado y terraza superior'
       }
     ],
     summary:
-      'Vivienda unifamiliar ejecutada y entregada en Calle Intiorko (Tacna), implantada sobre un lote angosto entre medianeras (3.94 m de frente) y topografía en pendiente. Combina un basamento sólido de concreto expuesto caravista con estacionamiento, un volumen superior blanco puro atravesado por una torre monolítica de piedra natural y un corazón bioclimático interior escalonado con vegetación natural.',
+      'Vivienda unifamiliar ejecutada y entregada en Calle Intiorko (Tacna), implantada sobre un lote angosto entre medianeras (3.94 m de frente) y topografía en pendiente. Articula un basamento sólido de concreto expuesto caravista con cochera, un volumen superior blanco puro atravesado por una torre monolítica de piedra natural y un corazón bioclimático interior escalonado con vegetación nativa.',
     specs: [
-      '1er Piso (NPT +0.10): Estacionamiento (22.98 m²), comedor-cocina lineal integrada (26.02 m²) y patio jardín escalonado en pendiente',
-      '2do Piso (NPT +3.10): Hall central iluminado con árbol interior, sala social (15.43 m²) y 3 dormitorios con 2 baños completos',
+      '1er Nivel (NPT +0.10): Estacionamiento (22.98 m²), comedor-cocina lineal integrada (26.02 m²) y patio jardín escalonado en pendiente',
+      '2do Nivel (NPT +3.10): Hall central con iluminación cenital, sala social (15.43 m²) y 3 dormitorios con 2 baños completos',
       'Azotea (NPT +5.85): Terraza social al aire libre (15.80 m²), estudio independiente, baño y lavandería',
-      'Obra ejecutada y entregada llave en mano con control técnico de Vertical Estudio en Tacna'
+      'Obra ejecutada y entregada llave en mano con dirección técnica de Vertical Estudio en Tacna'
     ],
     tags: ['#casaroca60', '#proyecto1029', '#entregado', '#concretovisto', '#piedranatural', '#tacna'],
     software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer', 'IA Render'],
@@ -1086,11 +1086,11 @@ const PROJECTS_DATA = [
       }
     ],
     summary:
-      'Vivienda unifamiliar de diseño contemporáneo implantada en un lote urbano compacto de 4×10 metros (40 m²) en Tacna. Resuelta mediante estructura de concreto armado expuesto caravista, albañilería confinada y una fachada escultórica curva con celosías verticales de madera. En su interior, un esquema espacial en medios niveles (split-level) multiplica la amplitud visual con losas de concreto visto, carpintería cálida en madera, barandas de vidrio templado e iluminación cenital.',
+      'Vivienda unifamiliar de diseño contemporáneo implantada en un lote urbano compacto de 4×10 metros (40 m² de terreno) en Tacna. Resuelta mediante estructura de concreto armado expuesto caravista, albañilería confinada y una fachada escultórica curva con lamas verticales de madera. En su interior, un esquema espacial en medios niveles (split-level) multiplica la amplitud visual con losas de concreto visto, carpintería cálida en madera, barandas de vidrio templado e iluminación cenital.',
     specs: [
-      'Optimización arquitectónica integral sobre terreno compacto de 4.00 × 10.00 m (40 m² de planta)',
-      'Sistema constructivo de concreto expuesto caravista y albañilería con acabados de alto contraste',
-      'Espacialidad interior en medios niveles (split-level) que integra sala, comedor, cocina y estar',
+      'Optimización espacial integral sobre lote urbano compacto de 4.00 × 10.00 m (40 m² de área de terreno)',
+      'Sistema estructural de concreto expuesto caravista y albañilería confinada con acabados de alto contraste',
+      'Espacialidad interior en medios niveles (split-level) que articula sala, comedor, cocina y estar íntimo',
       'Fachada con volúmenes curvos y lamas verticales de madera para control solar y privacidad'
     ],
     tags: ['#casa410', '#lotepequeño', '#concretovisto', '#arquitecturacontemporanea', '#tacna'],
@@ -1103,11 +1103,11 @@ const PROJECTS_DATA = [
     code: '0924 · EJECUTADO · BRASIL',
     title: 'MT3 HOUSE',
     category: 'Residencial',
-    status: 'Proyecto Ejecutado',
+    status: 'Obra Ejecutada',
     location: 'Brasil',
     year: '2024',
-    area: 'Vivienda Unifamiliar · 1 Nivel con Doble Altura & Patio Posterior',
-    system: 'Concreto Armado · Volúmenes Grafito & Blanco · Madera Natural · Garaje Doble',
+    area: 'Vivienda Unifamiliar · Doble Altura & Garaje Cubierto',
+    system: 'Concreto Armado · Pórtico Gris Grafito · Revestimiento Amaderado & Doble Altura',
     image: '/renders/proyecto-924/924 G.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
@@ -1116,67 +1116,67 @@ const PROJECTS_DATA = [
         src: '/renders/proyecto-924/924 G.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Elevación Frontal Renderizada — Volumen en doble altura con pórtico grafito, madera cálida y garaje doble'
+        caption: 'Elevación Frontal — Pórtico volumétrico a doble altura, revestimiento amaderado y cochera doble cubierta'
       },
       {
         src: '/renders/proyecto-924/r4.jpeg',
         fallback:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Obra Terminada (Foto Real Exterior) — Fidelidad constructiva entre el proyecto BIM y la ejecución en Brasil'
+        caption: 'Obra Terminada (Vista Exterior) — Fidelidad constructiva en voladizo de garaje, revestimiento cerámico tipo madera y acceso peatonal'
       },
       {
         src: '/renders/proyecto-924/r2.jpeg',
         fallback:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Obra Terminada (Vista Ventanal Doble Altura) — Carpintería negra de piso a techo, textura cementicia y madera'
+        caption: 'Obra Terminada (Ventanal Doble Altura) — Carpintería negra de piso a techo, acabado texturizado cementicio e iluminación natural'
       },
       {
         src: '/renders/proyecto-924/r3.jpeg',
         fallback:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Obra Terminada (Interior Doble Altura) — Sala-comedor con cielo raso suspendido con luz LED indirecta y salida a patio'
+        caption: 'Obra Terminada (Interior Sala-Comedor) — Espacio social a doble altura con cielo raso suspendido, luz indirecta LED y salida al patio'
       },
       {
         src: '/renders/proyecto-924/924 E.jpg',
         fallback:
-          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Perspectiva Exterior Derecha — Escalones ajardinados de acceso, iluminación lineal y garaje cubierto'
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior Izquierda — Escalinata flotante ajardinada, marco perimetral iluminado y volumen de madera'
       },
       {
         src: '/renders/proyecto-924/924 F.jpg',
         fallback:
-          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Perspectiva Exterior Izquierda — Integración paisajística y contraste entre marco gris y revestimiento de madera'
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior Derecha — Integración de rampa vehicular con huellas de concreto y césped'
       },
       {
         src: '/renders/proyecto-924/924 D.jpg',
         fallback:
-          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Detalle de Garaje e Ingreso Principal — Iluminación lineal empotrada en losa y acceso peatonal en madera'
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Detalle de Ingreso & Garaje Cubierto — Cielo raso con luminarias lineales empotradas y acceso principal en madera'
       },
       {
         src: '/renders/proyecto-924/924 A (2).jpg',
         fallback:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Planta Arquitectónica (Esc. 1/75) — Distribución funcional de 11 ambientes: área social integrada, 2 dormitorios, garaje y patio'
+        caption: 'Planta Arquitectónica (Esc. 1/75) — Zonificación funcional: cochera doble, área social integrada, 2 dormitorios, lavandería y patio posterior'
       },
       {
         src: '/renders/proyecto-924/924 B (2).jpg',
         fallback:
-          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Elevación Frontal Técnica (Esc. 1/50) — Proporción geométrica entre el cuerpo social a doble altura y el ala horizontal'
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Elevación Frontal Técnica (Esc. 1/50) — Proporción geométrica de pórticos, altura jerárquica y plano de celosía'
       }
     ],
     summary:
-      'Vivienda unifamiliar contemporánea ya ejecutada en Brasil (MT3 House · Proyecto 924), donde Vertical Estudio desarrolló el diseño arquitectónico, documentación técnica y visualización fotorrealista. Articulada en un solo nivel mediante dos volúmenes ortogonales entrelazados: un cuerpo izquierdo a doble altura que jerarquiza la sala-comedor con un ventanal vertical de piso a techo, y un volumen horizontal que cobija el acceso principal en madera y el garaje doble, abriéndose hacia un amplio patio posterior privado.',
+      'Vivienda unifamiliar contemporánea diseñada y ejecutada en Brasil (MT3 House). Su composición volumétrica articula un pórtico vertical de doble altura en tono gris grafito con acabado texturizado cementicio y paños cálidos tipo madera, intersectado por la losa horizontal en voladizo de la cochera doble. En el interior, el área social de sala, comedor y cocina con isla disfruta de gran amplitud espacial e iluminación cenital con salida directa al patio posterior, complementada por dos dormitorios privados y circulación lateral.',
     specs: [
-      'Proyecto residencial ejecutado en Brasil — Correspondencia fiel entre visualización BIM y obra terminada',
-      'Zonificación funcional en planta única (11 ambientes): garaje doble frontal, sala a doble altura, cocina con isla y patio posterior',
-      'Área íntima resguardada con 2 dormitorios, 2 baños completos, lavandería y circulación lateral independiente',
-      'Materialidad contemporánea en marcos gris grafito, textura cementicia clara, revestimientos de madera e iluminación LED indirecta'
+      'Proyecto residencial ejecutado en Brasil — Fidelidad integral entre visualización arquitectónica 3D y obra terminada',
+      'Volumetría contemporánea en dos alturas: pórtico principal con ventanal vertical de piso a techo y losa volada para 2 vehículos',
+      'Programa arquitectónico en un nivel: cochera doble, sala-comedor-cocina integrada a doble altura, 2 dormitorios, 2 baños, lavandería y patio posterior',
+      'Acabados exteriores en revestimiento texturizado cementicio, paños cerámicos amaderados e iluminación lineal LED integrada'
     ],
-    tags: ['#mt3house', '#proyecto924', '#brasil', '#proyectoejecutado', '#doblealtura', '#arquitecturacontemporanea'],
-    software: ['Archicad 29', 'BIM Colaborativo', '3ds Max', 'Corona Renderer'],
+    tags: ['#mt3house', '#proyecto924', '#brasil', '#obraejecutada', '#doblealtura', '#arquitecturacontemporanea'],
+    software: ['Archicad', '3ds Max', 'Corona Renderer', 'Ejecución de Obra'],
     externalLink: 'https://www.instagram.com/vertical_estudio_pe',
     externalLabel: 'Ver Proyecto 924 en Instagram'
   },
@@ -1300,7 +1300,7 @@ const PROJECTS_DATA = [
         src: '/renders/proyecto-1017/A0.jpg',
         fallback:
           'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Perspectiva Nocturna — Volumetría angular, pérgola con cascada y piscina'
+        caption: 'Perspectiva Nocturna — Volumetría angular, pérgola con cascada laminar y piscina'
       },
       {
         src: '/renders/proyecto-1017/B0.jpg',
@@ -1318,7 +1318,7 @@ const PROJECTS_DATA = [
         src: '/renders/proyecto-1017/D0.jpg',
         fallback:
           'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Acceso Vehicular & Fachada Lateral — Revestimiento marmoleado e iluminación'
+        caption: 'Acceso Vehicular & Fachada Lateral — Revestimiento tipo mármol e iluminación'
       },
       {
         src: '/renders/proyecto-1017/03.jpg',
@@ -1334,7 +1334,7 @@ const PROJECTS_DATA = [
       }
     ],
     summary:
-      'Residencia contemporánea de alta gama desarrollada en volumetría angular que abraza un patio central con piscina orgánica y caída de agua laminar integrada a la pérgola. Destaca por sus voladizos con iluminación lineal empotrada, revestimientos de mármol oscuro, sala a doble altura con escalera escultórica curva en acabado cobrizo y cocina gourmet con isla central.',
+      'Residencia contemporánea de alta gama desarrollada en volumetría angular que abraza un patio central con piscina orgánica y caída de agua laminar integrada a la pérgola. Destaca por sus voladizos con iluminación lineal empotrada, revestimientos tipo mármol oscuro, sala a doble altura con escalera escultórica curva en acabado cobrizo y cocina gourmet con isla central.',
     specs: [
       'Volumetría arquitectónica en escuadra con voladizos e iluminación lineal empotrada',
       'Piscina orgánica con cascada laminar integrada en pérgola y terraza social exterior',
@@ -1383,8 +1383,8 @@ const PROJECTS_DATA = [
     summary:
       'Vivienda unifamiliar contemporánea desarrollada a nivel de expediente técnico y modelado BIM en Tacna para la Familia Castillo. Se articula mediante un basamento sólido en acabado verde bosque mate con columna de concreto caravista en el ingreso, coronado por volúmenes puros en blanco y voladizos negros con balcones en vidrio templado. Su programa integra sala a doble altura con cobertura translúcida, comedor-patio interior con vacío vertical, cocina con isla y 4 dormitorios más estudio.',
     specs: [
-      '1er Piso (NPT +0.15): Hall de ingreso, sala a doble altura (26.74 m²), cocina con isla (16.43 m²), patio-comedor con vacío vertical (12.24 m²) y 2 dormitorios',
-      '2do Piso (NPT +3.20): Dormitorio principal (14.94 m²) con walk-in closet y baño, dormitorio 4 (17.64 m²), estudio (13.37 m²), hall puente y balcones 01 y 02',
+      '1er Nivel (NPT +0.15): Hall de ingreso, sala a doble altura (26.74 m²), cocina con isla (16.43 m²), patio-comedor con vacío vertical (12.24 m²) y 2 dormitorios',
+      '2do Nivel (NPT +3.20): Dormitorio principal (14.94 m²) con walk-in closet y baño, dormitorio 4 (17.64 m²), estudio (13.37 m²), hall puente y balcones 01 y 02',
       'Exterior: Sendero peatonal de concreto arquitectónico, jardines perimetrales y estacionamiento amplio para 2 vehículos',
       'Expediente técnico completo (láminas A-01 a A-07) y coordinación BIM desarrollada por Vertical Estudio'
     ],
@@ -1424,14 +1424,14 @@ const PROJECTS_DATA = [
         src: '/renders/proyecto-1005/A3.jpg',
         fallback:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Perspectiva Exterior Derecha — Amplio patio de estacionamiento para 4 vehículos y cerramiento en ladrillo caravista'
+        caption: 'Perspectiva Exterior Derecha — Amplio patio de maniobras y estacionamiento para 4 vehículos con cerramiento en ladrillo caravista'
       }
     ],
     summary:
-      'Vivienda unifamiliar contemporánea desarrollada en Asoc. Viv. Sol Naciente (Viñani, Tacna) para Javier Ccallohuanca y Lidia. Su arquitectura contrasta volúmenes monolíticos revestidos en microcemento color ladrillo terracota con losas y pantallas de concreto expuesto y balcones en vidrio templado laminado. Cuenta con un amplio retiro frontal con acceso peatonal ajardinado y estacionamiento para 4 vehículos (61.46 m²), sala en doble altura, cocina-comedor integrada hacia patio posterior, 3 dormitorios y azotea social con terraza.',
+      'Vivienda unifamiliar contemporánea desarrollada en Asoc. Viv. Sol Naciente (Viñani, Tacna) para Javier Ccallohuanca y Lidia. Su arquitectura contrasta volúmenes monolíticos revestidos en microcemento color ladrillo terracota con losas y muros pantalla de concreto expuesto y balcones en vidrio templado laminado. Cuenta con un amplio retiro frontal con acceso peatonal ajardinado y estacionamiento para 4 vehículos (61.46 m²), sala en doble altura, cocina-comedor integrada hacia patio posterior, 3 dormitorios y azotea social con terraza.',
     specs: [
-      '1er Piso (NPT +0.15): Acceso peatonal (19.38 m²), estacionamiento para 4 vehículos (61.46 m²), sala en doble altura (17.62 m²), comedor (13.18 m²), cocina (10.82 m²), dormitorio 1 con baño y patio posterior (14.64 m²)',
-      '2do Piso (NPT +3.15): Dormitorio principal P.3 (16.75 m²) con balcón 03, dormitorio 2 (11.73 m²) con baño y balcón 02, estar TV (6.44 m²), baño 4 y vacío sobre sala',
+      '1er Nivel (NPT +0.15): Acceso peatonal (19.38 m²), estacionamiento para 4 vehículos (61.46 m²), sala en doble altura (17.62 m²), comedor (13.18 m²), cocina (10.82 m²), dormitorio 1 con baño y patio posterior (14.64 m²)',
+      '2do Nivel (NPT +3.15): Dormitorio principal P.3 (16.75 m²) con balcón 03, dormitorio 2 (11.73 m²) con baño y balcón 02, estar TV (6.44 m²), baño 4 y vacío sobre sala',
       'Azotea (NPT +6.05): Terraza social abierta (27.40 m²), tendal (16.18 m²) y lavandería techada (8.44 m²)',
       'Expediente técnico completo (láminas A-04 y A-05) con acabados en microcemento terracota y concreto expuesto por Vertical Estudio'
     ],
@@ -1451,17 +1451,17 @@ const METHODOLOGY_PILLARS = [
     number: '01',
     icon: Compass,
     title: 'Diseño Arquitectónico Integral',
-    subtitle: 'Anteproyecto · Expediente Técnico · Licencias',
+    subtitle: 'Cabida · Anteproyecto · Expediente Técnico · Licencias',
     description:
-      'Desarrollamos arquitectura contemporánea funcional, bioclimática y rentable. Abarcamos desde la cabida arquitectónica y el anteproyecto hasta el expediente técnico completo, trámites de licencia y compatibilización.'
+      'Desarrollamos arquitectura contemporánea funcional, bioclimática y rentable. Abarcamos desde el estudio de cabida normativa y el anteproyecto hasta el expediente técnico completo, gestión de licencias de edificación y compatibilización.'
   },
   {
     number: '02',
     icon: Layers,
     title: 'Gestión y Modelado BIM',
-    subtitle: 'Autodesk Revit · Archicad · BIMcloud · Auditoría',
+    subtitle: 'Autodesk Revit · Archicad · BIMcloud · Detección de Interferencias',
     description:
-      'Construimos digitalmente el proyecto antes de iniciar obra con Autodesk Revit y Archicad. Coordinamos arquitectura, estructuras e instalaciones en entornos colaborativos para detectar interferencias y optimizar presupuestos.'
+      'Construimos digitalmente el gemelo BIM del proyecto antes de iniciar obra con Autodesk Revit y Archicad. Coordinamos arquitectura, estructuras e instalaciones (MEP) en entornos colaborativos para eliminar interferencias y optimizar metrados y presupuestos.'
   },
   {
     number: '03',
@@ -1469,15 +1469,15 @@ const METHODOLOGY_PILLARS = [
     title: 'Visualización 3D, UE & IA',
     subtitle: '3ds Max · Corona Renderer · Unreal Engine · IA (Anthropic & Google)',
     description:
-      'Creamos imágenes fotorrealistas con 3ds Max y Corona Renderer, experiencias interactivas en tiempo real con Unreal Engine (UE) y flujos avanzados de Inteligencia Artificial integrada mediante Anthropic y Google.'
+      'Producimos visualización arquitectónica fotorrealista con 3ds Max y Corona Renderer, recorridos interactivos en tiempo real con Unreal Engine (UE) y flujos avanzados de Inteligencia Artificial aplicada mediante Anthropic y Google.'
   },
   {
     number: '04',
     icon: HardHat,
     title: 'Construcción y Reforzamiento',
-    subtitle: 'Vertical Estudio · Vertical Concretos · Seguridad Estructural',
+    subtitle: 'Vertical Estudio · Vertical Concretos · Seguridad Sismorresistente',
     description:
-      'Ejecutamos obras nuevas y reforzamiento estructural con supervisión técnica permanente en concreto armado, protección del acero, instalaciones y acabados de alta durabilidad.'
+      'Ejecutamos obras nuevas y reforzamiento estructural con residencia y supervisión técnica permanente en concreto armado (RNE E.060), recubrimiento normativo del acero, instalaciones y acabados de alta durabilidad.'
   }
 ];
 
@@ -2534,7 +2534,7 @@ export default function App() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={isEn ? 'Search code, SIP, Brazil...' : 'Buscar código, SIP, Brasil...'}
+                  placeholder={isEn ? 'Search code, SIP, Spain...' : 'Buscar código, SIP, Brasil...'}
                   className={`w-full sm:w-56 border pl-10 pr-8 py-2.5 text-xs outline-none transition-colors ${
                     isLight
                       ? 'bg-white border-zinc-300 focus:border-[#004B9B] text-[#090A0D] placeholder:text-zinc-400 shadow-sm'
@@ -2754,7 +2754,7 @@ export default function App() {
                               {project.title}
                             </p>
                             <p className="text-[10px] uppercase tracking-[0.24em] text-zinc-500 mt-3 max-w-[240px] leading-relaxed">
-                              Luxury Home · Tendencia Japonesa · 140 m²
+                              Luxury Home · Estética Japandi · 140 m²
                             </p>
                             <div
                               className={`mt-6 inline-flex items-center gap-2 px-3 py-1 border text-[9px] uppercase tracking-[0.26em] ${
@@ -2842,8 +2842,7 @@ export default function App() {
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-5 flex items-end justify-between">
                           <div>
                             <span className="text-[10px] font-mono text-[#D4A359] block mb-0.5">
-                              {String(index + 1).padStart(2, '0')} /{' '}
-                              {String(filteredProjects.length).padStart(2, '0')}
+                              {String(index + 1).padStart(2, '0')} / {String(filteredProjects.length).padStart(2, '0')}
                             </span>
                             <span className="text-[11px] uppercase tracking-[0.2em] text-zinc-100 font-medium">
                               {project.area}
@@ -3963,7 +3962,7 @@ export default function App() {
                       type="text"
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                      placeholder={isEn ? 'Tacna, Lima, Spain, USA...' : 'Tacna, Moquegua, Lima, España...'}
+                      placeholder={isEn ? 'Tacna, Lima, Spain, USA...' : 'Tacna, Moquegua, Lima, Brasil...'}
                       className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
                         isLight
                           ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
