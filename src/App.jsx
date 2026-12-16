@@ -1419,37 +1419,49 @@ const METHODOLOGY_PILLARS = [
 
 const VERTICAL_CONCRETOS_LINES = [
   {
-    code: 'VC-01 · OBRA CIVIL',
-    title: 'Construcción y Casco Estructural',
-    titleEn: 'Civil Works & Structural Shell',
-    subtitle: 'Cimentaciones · Columnas · Vigas · Losas de Concreto Armado (RNE E.060)',
-    subtitleEn: 'Foundations · Columns · Beams · Reinforced Concrete Slabs (RNE E.060)',
+    code: 'SRV-01 · ARQUITECTURA & OBRA',
+    badge: 'VIDEO 3D · LLAVE EN MANO',
+    badgeEn: '3D VIDEO · TURNKEY',
+    mediaType: 'video',
+    videoSrc: '/servicios/viviendas-lujo.mp4',
+    posterSrc: '/renders/proyecto-1017/A0.jpg',
+    fallbackImage: '/renders/proyecto-1039/EXT-01.jpg',
+    title: 'Diseño y Construcción de Viviendas de Lujo',
+    titleEn: 'Luxury Home Design & Turnkey Construction',
+    subtitle: 'Arquitectura de Autor · Modelado BIM · Ejecución Llave en Mano',
+    subtitleEn: 'Bespoke Architecture · BIM Modeling · Turnkey Execution',
     description:
-      'Ejecución directa de cimentaciones, zapatas, placas, columnas, vigas y losas aligeradas o macizas para viviendas, edificios multifamiliares y naves industriales con control de dosificación, vibrado y curado.',
+      'Concebimos y construimos residencias exclusivas a medida con atención boutique personalizada. Integramos diseño contemporáneo, visualización 3D/UE, coordinación BIM sin interferencias y ejecución directa con acabados de alto estándar.',
     descriptionEn:
-      'Direct field execution of foundations, footings, shear walls, columns, beams, and reinforced concrete slabs for residences, multifamily buildings, and warehouses with strict mix, vibration, and curing control.',
+      'We design and build bespoke luxury residences with personalized boutique oversight—integrating contemporary architecture, 3D/Unreal Engine visualization, clash-free BIM coordination, and high-end turnkey construction.',
     benefits: [
-      'Control de resistencia f’c y calidad del concreto certificado en obra',
-      'Supervisión técnica permanente en campo (Tacna, Lima y sur del Perú)',
-      'Acabados arquitectónicos en concreto caravista y losas industriales'
+      'Diseño arquitectónico exclusivo y compatibilización BIM previa a obra',
+      'Ejecución integral desde cimentación hasta interiores y paisajismo',
+      'Atención boutique limitada para garantizar control directo en cada detalle'
     ],
     benefitsEn: [
-      'Certified concrete compressive strength f’c and quality control on site',
-      'Continuous field engineering supervision (Tacna, Lima & Southern Peru)',
-      'Architectural fair-faced concrete finishes and heavy industrial slabs'
+      'Signature architectural design and full BIM coordination prior to construction',
+      'End-to-end execution from foundations through bespoke interiors and landscaping',
+      'Limited boutique capacity ensuring direct principal oversight on every detail'
     ],
-    whatsappTopic: 'Construcción y Casco Estructural (Vertical Concretos)'
+    whatsappTopic: 'Diseño y Construcción de Vivienda de Lujo (Vertical Estudio)'
   },
   {
-    code: 'VC-02 · SEGURIDAD SÍSMICA',
+    code: 'SRV-02 · SEGURIDAD SÍSMICA',
+    badge: 'INGENIERÍA E.030 · E.060',
+    badgeEn: 'SEISMIC RNE E.030 · E.060',
+    mediaType: 'video',
+    videoSrc: '/servicios/reforzamiento-estructural.mp4',
+    posterSrc: '/renders/proyecto-1044/1.jpg',
+    fallbackImage: '/renders/proyecto-1029/A5.jpg',
     title: 'Reforzamiento Estructural y Ampliaciones',
     titleEn: 'Structural Retrofitting & Expansions',
-    subtitle: 'Evaluación Sísmica · Encamisado · Nuevos Pisos',
-    subtitleEn: 'Seismic Assessment · Column Jacketing · Additional Stories',
+    subtitle: 'Evaluación Sísmica · Encamisado · Nuevos Pisos (RNE E.030 / E.060)',
+    subtitleEn: 'Seismic Assessment · Column Jacketing · Additional Stories (RNE E.030 / E.060)',
     description:
-      'Diagnóstico técnico y reforzamiento sismorresistente para rescatar obras mal ejecutadas, ampliar niveles con total seguridad, realizar anclajes estructurales o rehabilitar elementos afectados.',
+      'Diagnóstico técnico y reforzamiento sismorresistente para rescatar obras mal ejecutadas, ampliar niveles con total seguridad, realizar anclajes estructurales o rehabilitar elementos afectados en viviendas y edificios.',
     descriptionEn:
-      'Technical diagnosis and seismic retrofitting to rescue compromised structures, safely add upper stories, install structural anchors, or rehabilitate damaged concrete elements.',
+      'Technical diagnosis and seismic retrofitting to rescue compromised structures, safely add upper stories, install structural anchors, or rehabilitate damaged concrete elements in homes and buildings.',
     benefits: [
       'Evaluación estructural en campo para ampliaciones y edificios existentes',
       'Encamisado de columnas robustas, vigas y refuerzo de cimentaciones',
@@ -1463,26 +1475,60 @@ const VERTICAL_CONCRETOS_LINES = [
     whatsappTopic: 'Reforzamiento Estructural / Ampliación (Vertical Concretos)'
   },
   {
-    code: 'VC-03 · INSUMOS & CALIDAD E.060',
-    title: 'Separadores de Concreto y Control en Obra',
-    titleEn: 'Concrete Spacers & On-Site QA/QC',
-    subtitle: 'Recubrimientos Normativos · Protección del Acero (2.0 a 7.5 cm)',
-    subtitleEn: 'Code-Compliant Cover · Rebar Corrosion Protection (2.0 to 7.5 cm)',
+    code: 'SRV-03 · CONTROL & AUDITORÍA EN CAMPO',
+    badge: 'SUPERVISIÓN VIVIENDA E INDUSTRIA',
+    badgeEn: 'RESIDENTIAL & INDUSTRIAL AUDIT',
+    mediaType: 'video',
+    videoSrc: '/servicios/supervision-obras.mp4',
+    posterSrc: '/renders/proyecto-1043/fachada-perspectiva.jpg',
+    fallbackImage: '/renders/proyecto-1042/fachada-dia.jpg',
+    title: 'Supervisión Técnica de Obras (Vivienda e Industria)',
+    titleEn: 'Technical Construction Supervision (Residential & Industrial)',
+    subtitle: 'Control de Calidad E.060 · Auditoría BIM · Defensa de Inversión',
+    subtitleEn: 'E.060 Quality Control · BIM Field Audit · Investment Protection',
     description:
-      'Fabricación y suministro de dados separadores de concreto de alta resistencia (2.0, 2.5, 4.0, 5.0 y 7.5 cm) que aseguran el recubrimiento exacto del acero en zapatas, columnas, vigas y losas.',
+      'Representamos técnicamente al propietario o inversionista durante la ejecución de viviendas, multifamiliares y naves industriales. Fiscalizamos trazos, armado de acero, recubrimientos normativos, dosificación de concreto y avance real.',
     descriptionEn:
-      'Manufacturing and supply of high-strength concrete rebar spacers (2.0, 2.5, 4.0, 5.0, and 7.5 cm) ensuring exact code-mandated concrete cover in footings, columns, beams, and slabs.',
+      'We act as the owner’s technical representative during residential, multifamily, and industrial warehouse construction—auditing layout, rebar detailing, concrete cover, mix quality, and schedule compliance.',
     benefits: [
-      'Resistencia equivalente al concreto estructural y máxima adherencia monolítica',
-      'Medidas exactas para cada elemento: 2.0, 2.5, 4.0, 5.0 y 7.5 cm',
-      'Abastecimiento directo para obras privadas, ingenieros y contratistas'
+      'Fiscalización permanente de estructuras metálicas, concreto armado y recubrimientos',
+      'Detección temprana de errores constructivos y control de valorizaciones',
+      'Informes técnicos periódicos para propietarios en Perú o en el extranjero'
     ],
     benefitsEn: [
-      'Compressive strength matching structural concrete with monolithic bond',
-      'Exact thicknesses for every structural member: 2.0, 2.5, 4.0, 5.0 & 7.5 cm',
-      'Direct supply for private projects, structural engineers, and contractors'
+      'Continuous inspection of steel structures, reinforced concrete, and rebar cover',
+      'Early detection of construction defects and contractor progress verification',
+      'Periodic technical reports for local or overseas property owners'
     ],
-    whatsappTopic: 'Cotización de Dados Separadores de Concreto (Vertical Concretos)'
+    whatsappTopic: 'Supervisión Técnica de Obra en Vivienda o Industria (Vertical Estudio)'
+  },
+  {
+    code: 'SRV-04 · BIM & GEMELOS DIGITALES',
+    badge: 'REVIT · ARCHICAD · UNREAL ENGINE',
+    badgeEn: 'REVIT · ARCHICAD · UNREAL ENGINE',
+    mediaType: 'video',
+    videoSrc: '/servicios/coordinacion-bim.mp4',
+    posterSrc: '/renders/building-bga/fachada.jpg',
+    fallbackImage: '/renders/proyecto-1025/EFINAL.jpg',
+    title: 'Coordinación BIM, Recorridos UE & Render 3D',
+    titleEn: 'BIM Coordination, Unreal Engine & 3D Visualization',
+    subtitle: 'Auditoría de Interferencias · Recorridos Interactivos · IA Aplicada',
+    subtitleEn: 'Clash Detection · Interactive Walkthroughs · Applied AI',
+    description:
+      'Modelado BIM de alta precisión y visualización cinematográfica en tiempo real para estudios, inmobiliarias e inversionistas en Perú, Brasil, España, México y EE.UU.',
+    descriptionEn:
+      'High-precision BIM modeling and real-time cinematic visualization for architecture firms, real estate developers, and investors across Peru, Brazil, Spain, Mexico, and the USA.',
+    benefits: [
+      'Compatibilización integral de arquitectura, estructuras e instalaciones MEP',
+      'Recorridos virtuales interactivos en Unreal Engine y renders fotorrealistas 3ds Max',
+      'Flujos acelerados con Inteligencia Artificial (Anthropic & Google) y nube BIMcloud'
+    ],
+    benefitsEn: [
+      'Full discipline coordination across architecture, structure, and MEP systems',
+      'Real-time Unreal Engine walkthroughs and photorealistic 3ds Max renders',
+      'Accelerated AI workflows (Anthropic & Google) and BIMcloud collaboration'
+    ],
+    whatsappTopic: 'Consultoría BIM, Modelado 3D o Recorridos Unreal Engine'
   }
 ];
 
@@ -1683,6 +1729,18 @@ export default function App() {
   const [panScrollLeft, setPanScrollLeft] = useState(0);
   const [panProgress, setPanProgress] = useState(0);
 
+  // Refs y estados para Órbita Horizontal de Servicios Especializados
+  const servicesTrackRef = useRef(null);
+  const servicesOrbitAccumRef = useRef(0);
+  const [isDraggingServicesPan, setIsDraggingServicesPan] = useState(false);
+  const [isHoveringServicesPan, setIsHoveringServicesPan] = useState(false);
+  const [servicesDragMoved, setServicesDragMoved] = useState(false);
+  const [servicesPanStartX, setServicesPanStartX] = useState(0);
+  const [servicesPanScrollLeft, setServicesPanScrollLeft] = useState(0);
+  const [servicesPanProgress, setServicesPanProgress] = useState(0);
+  const [failedServiceVideos, setFailedServiceVideos] = useState({});
+  const [selectedServicePreview, setSelectedServicePreview] = useState(null);
+
   // Ref y estado para animación de conteo de proyectos
   const metricsRef = useRef(null);
   const [metricsVisible, setMetricsVisible] = useState(false);
@@ -1817,6 +1875,54 @@ export default function App() {
     orbitAccumRef.current = nextScroll;
   };
 
+  const updateServicesPanProgress = () => {
+    const el = servicesTrackRef.current;
+    if (!el) return;
+    const halfScroll = el.scrollWidth / 2;
+    if (halfScroll <= 0) {
+      setServicesPanProgress(0);
+      return;
+    }
+    const normalized = el.scrollLeft % halfScroll;
+    setServicesPanProgress(Math.min(100, Math.max(0, (normalized / halfScroll) * 100)));
+  };
+
+  const handleServicesMouseDown = (e) => {
+    const el = servicesTrackRef.current;
+    if (!el) return;
+    setIsDraggingServicesPan(true);
+    setServicesDragMoved(false);
+    setServicesPanStartX(e.pageX - el.offsetLeft);
+    setServicesPanScrollLeft(el.scrollLeft);
+    servicesOrbitAccumRef.current = el.scrollLeft;
+  };
+
+  const handleServicesMouseMove = (e) => {
+    if (!isDraggingServicesPan) return;
+    const el = servicesTrackRef.current;
+    if (!el) return;
+    e.preventDefault();
+    const x = e.pageX - el.offsetLeft;
+    const walk = (x - servicesPanStartX) * 1.35;
+    if (Math.abs(walk) > 6) setServicesDragMoved(true);
+    el.scrollLeft = servicesPanScrollLeft - walk;
+    servicesOrbitAccumRef.current = el.scrollLeft;
+    updateServicesPanProgress();
+  };
+
+  const handleServicesMouseUpOrLeave = () => {
+    setIsDraggingServicesPan(false);
+    setTimeout(() => setServicesDragMoved(false), 60);
+  };
+
+  const panServicesByOffset = (offset) => {
+    const el = servicesTrackRef.current;
+    if (!el) return;
+    const nextScroll = el.scrollLeft + offset;
+    el.scrollTo({ left: nextScroll, behavior: 'smooth' });
+    servicesOrbitAccumRef.current = nextScroll;
+  };
+
   const [activeFilter, setActiveFilter] = useState('Todos');
   const [hoveredProjectIndex, setHoveredProjectIndex] = useState(0);
 
@@ -1887,11 +1993,57 @@ export default function App() {
     return () => cancelAnimationFrame(rafId);
   }, [viewMode, isDraggingPan, isHoveringPan, selectedProject, lightboxImage, filteredProjects.length]);
 
+  // Órbita continua automática para la galería audiovisual de Servicios Especializados
+  useEffect(() => {
+    if (selectedProject || lightboxImage || selectedServicePreview) return;
+    let rafId;
+    let lastTime = performance.now();
+
+    const orbitServicesStep = (now) => {
+      const dt = Math.min(now - lastTime, 60);
+      lastTime = now;
+
+      const el = servicesTrackRef.current;
+      if (el && !isDraggingServicesPan && !isHoveringServicesPan) {
+        const halfScroll = el.scrollWidth / 2;
+        if (halfScroll > 50) {
+          if (Math.abs(el.scrollLeft - servicesOrbitAccumRef.current) > 4) {
+            servicesOrbitAccumRef.current = el.scrollLeft;
+          }
+          servicesOrbitAccumRef.current += dt * 0.075;
+          if (servicesOrbitAccumRef.current >= halfScroll) {
+            servicesOrbitAccumRef.current -= halfScroll;
+          }
+          el.scrollLeft = servicesOrbitAccumRef.current;
+          const pct = Math.min(
+            100,
+            Math.max(0, (servicesOrbitAccumRef.current / halfScroll) * 100)
+          );
+          setServicesPanProgress(pct);
+        }
+      }
+      rafId = requestAnimationFrame(orbitServicesStep);
+    };
+
+    rafId = requestAnimationFrame(orbitServicesStep);
+    return () => cancelAnimationFrame(rafId);
+  }, [
+    isDraggingServicesPan,
+    isHoveringServicesPan,
+    selectedProject,
+    lightboxImage,
+    selectedServicePreview
+  ]);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         if (lightboxImage) {
           setLightboxImage(null);
+          return;
+        }
+        if (selectedServicePreview) {
+          setSelectedServicePreview(null);
           return;
         }
         if (selectedProject) {
@@ -2068,7 +2220,7 @@ export default function App() {
               { id: 'proyectos', label: isEn ? 'Projects' : 'Obras' },
               { id: 'clientes-metricas', label: isEn ? 'Clients' : 'Clientes' },
               { id: 'metodologia', label: isEn ? 'Methodology' : 'Metodología' },
-              { id: 'vertical-concretos', label: isEn ? 'Concrete & Structure' : 'Concretos' },
+              { id: 'vertical-concretos', label: isEn ? 'Services' : 'Servicios' },
               { id: 'quienes-somos', label: isEn ? 'Studio' : 'Estudio' }
             ].map((item) => (
               <button
@@ -2205,8 +2357,8 @@ export default function App() {
               {
                 id: 'vertical-concretos',
                 label: isEn
-                  ? '04 · Vertical Concretos & Structural Engineering'
-                  : '04 · Vertical Concretos & Estructura'
+                  ? '04 · Specialized Services'
+                  : '04 · Servicios Especializados'
               },
               { id: 'quienes-somos', label: isEn ? '05 · About the Studio' : '05 · Quiénes Somos' },
               { id: 'contacto', label: isEn ? '06 · Direct Contact' : '06 · Contacto Directo' }
@@ -2758,355 +2910,25 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          4. TRAYECTORIA & RESPALDO · CLIENTES CORPORATIVOS
-         ===================================================================== */}
-      <section
-        id="clientes-metricas"
-        ref={metricsRef}
-        className={`py-24 sm:py-32 px-6 sm:px-12 border-b ${
-          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#080A0F] border-white/[0.08]'
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto space-y-16">
-          <div
-            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b ${
-              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
-            }`}
-          >
-            <div>
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-                {isEn ? '02 · Track Record & Corporate Backing' : '02 · Trayectoria & Respaldo'}
-              </span>
-              <h2
-                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
-                  isLight ? 'text-[#090A0D]' : 'text-white'
-                }`}
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                {isEn ? (
-                  <>
-                    Clients & <span className="font-bold text-[#D4A359]">Track Record</span>
-                  </>
-                ) : (
-                  <>
-                    Clientes & <span className="font-bold text-[#D4A359]">Trayectoria</span>
-                  </>
-                )}
-              </h2>
-            </div>
-            <p
-              className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
-                isLight ? 'text-zinc-600' : 'text-slate-400'
-              }`}
-            >
-              {isEn
-                ? 'Corporate developers, industrial operators, and international architectural partners supported by BIM coordination and field engineering.'
-                : 'Inmobiliarias, empresas industriales y aliados internacionales respaldados con coordinación BIM e ingeniería en campo.'}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {STUDIO_METRICS.map((metric, idx) => (
-              <div
-                key={idx}
-                className={`p-7 border transition-all ${
-                  isLight
-                    ? 'bg-white border-zinc-200 shadow-[0_18px_45px_rgba(15,23,42,0.06)]'
-                    : 'bg-[#0B0E14] border-white/10'
-                }`}
-              >
-                <p
-                  className="text-4xl sm:text-5xl font-bold text-[#004B9B]"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  <AnimatedMetricCounter
-                    target={metric.target}
-                    prefix={metric.prefix}
-                    suffix={isEn && metric.suffixEn ? metric.suffixEn : metric.suffix}
-                    start={metricsVisible}
-                  />
-                </p>
-                <p
-                  className={`text-xs uppercase tracking-[0.2em] font-bold mt-3 ${
-                    isLight ? 'text-[#090A0D]' : 'text-white'
-                  }`}
-                >
-                  {isEn ? metric.labelEn : metric.label}
-                </p>
-                <p
-                  className={`text-xs font-light mt-1.5 leading-relaxed ${
-                    isLight ? 'text-zinc-600' : 'text-slate-400'
-                  }`}
-                >
-                  {isEn ? metric.detailEn : metric.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold">
-                {isEn
-                  ? 'Corporate Clients & Real Estate Developers (Select a card to inspect scope)'
-                  : 'Clientes Corporativos & Inmobiliarias (Seleccione un logo para ver alcance)'}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-              {CORPORATE_CLIENTS.map((client, idx) => {
-                const isSelected = activeCorporateClientIndex === idx;
-                return (
-                  <button
-                    key={client.id}
-                    type="button"
-                    onClick={() => setActiveCorporateClientIndex(idx)}
-                    className={`p-5 border text-left transition-all flex flex-col justify-between gap-4 cursor-pointer ${
-                      isSelected
-                        ? isLight
-                          ? 'bg-white border-[#004B9B] ring-1 ring-[#004B9B] shadow-[0_20px_50px_rgba(0,75,155,0.14)]'
-                          : 'bg-[#111726] border-[#D4A359]'
-                        : isLight
-                        ? 'bg-white border-zinc-200 hover:border-zinc-400 shadow-[0_10px_28px_rgba(15,23,42,0.04)]'
-                        : 'bg-[#0B0E14] border-white/10 hover:border-white/25'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-zinc-500">
-                        {client.code}
-                      </span>
-                      {client.customVectorLogo ? (
-                        <BellaVistaLogo className="w-9 h-9" />
-                      ) : client.logoImage && !missingClientLogos[client.id] ? (
-                        <img
-                          src={client.logoImage}
-                          alt={client.name}
-                          onError={() =>
-                            setMissingClientLogos((prev) => ({ ...prev, [client.id]: true }))
-                          }
-                          className="w-9 h-9 object-contain"
-                        />
-                      ) : (
-                        <span
-                          className="w-9 h-9 flex items-center justify-center text-xs font-bold border border-zinc-300 text-[#004B9B]"
-                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                        >
-                          {client.monogram}
-                        </span>
-                      )}
-                    </div>
-                    <div>
-                      <p
-                        className={`text-sm font-bold uppercase tracking-tight leading-snug ${
-                          isLight ? 'text-[#090A0D]' : 'text-white'
-                        }`}
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                      >
-                        {client.name}
-                      </p>
-                      <p className="text-[10px] text-zinc-500 mt-1 line-clamp-1">{client.sector}</p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {CORPORATE_CLIENTS[activeCorporateClientIndex] && (
-              <div
-                className={`p-6 sm:p-8 border flex flex-col lg:flex-row lg:items-center justify-between gap-6 ${
-                  isLight
-                    ? 'bg-white border-zinc-200 shadow-[0_20px_50px_rgba(15,23,42,0.06)]'
-                    : 'bg-[#0B0E14] border-white/15'
-                }`}
-              >
-                <div className="space-y-2 max-w-3xl">
-                  <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.22em]">
-                    <span className="text-[#004B9B] font-bold">
-                      {CORPORATE_CLIENTS[activeCorporateClientIndex].name}
-                    </span>
-                    <span className="text-zinc-400">·</span>
-                    <span className="text-[#D4A359] font-bold">
-                      {CORPORATE_CLIENTS[activeCorporateClientIndex].location}
-                    </span>
-                  </div>
-                  <p
-                    className={`text-lg sm:text-xl font-semibold uppercase tracking-tight ${
-                      isLight ? 'text-[#090A0D]' : 'text-white'
-                    }`}
-                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                  >
-                    {CORPORATE_CLIENTS[activeCorporateClientIndex].projectRef}
-                  </p>
-                  <p
-                    className={`text-xs sm:text-sm font-light leading-relaxed ${
-                      isLight ? 'text-zinc-600' : 'text-slate-400'
-                    }`}
-                  >
-                    {CORPORATE_CLIENTS[activeCorporateClientIndex].summary}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('contacto')}
-                  className="inline-flex items-center justify-center gap-2 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-6 py-3.5 shrink-0 transition-colors cursor-pointer"
-                >
-                  <span>{isEn ? 'Request Corporate Brief' : 'Solicitar Dosier Corporativo'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          5. DISCIPLINAS & METODOLOGÍA (4 PILARES)
-         ===================================================================== */}
-      <section
-        id="metodologia"
-        className={`py-24 sm:py-32 px-6 sm:px-12 border-b ${
-          isLight ? 'bg-white border-zinc-200/80' : 'border-white/[0.08]'
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto">
-          <div className="mb-16">
-            <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-              {isEn ? '03 · Disciplines & Methodology' : '03 · Disciplinas & Metodología'}
-            </span>
-            <h2
-              className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] max-w-4xl ${
-                isLight ? 'text-[#090A0D]' : 'text-white'
-              }`}
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-            >
-              {isEn ? (
-                <>
-                  Four pillars connecting{' '}
-                  <span className="font-bold text-[#D4A359]">avant-garde design</span> with real
-                  construction.
-                </>
-              ) : (
-                <>
-                  Cuatro pilares que conectan el{' '}
-                  <span className="font-bold text-[#D4A359]">diseño de vanguardia</span> con la obra
-                  real.
-                </>
-              )}
-            </h2>
-          </div>
-
-          <div
-            className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 ${
-              isLight ? 'gap-6' : 'border-t border-l border-white/10'
-            }`}
-          >
-            {(isEn ? METHODOLOGY_PILLARS_EN : METHODOLOGY_PILLARS).map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={pillar.number}
-                  className={`p-8 flex flex-col justify-between transition-all group ${
-                    isLight
-                      ? 'bg-white border border-zinc-200/80 shadow-[0_20px_50px_rgba(15,23,42,0.06)] hover:shadow-[0_28px_60px_rgba(0,75,155,0.12)] hover:-translate-y-1'
-                      : 'border-r border-b border-white/10 bg-[#080A0F] hover:bg-[#0D1119]'
-                  }`}
-                >
-                  <div>
-                    <div
-                      className={`flex items-center justify-between pb-6 mb-6 border-b ${
-                        isLight ? 'border-zinc-200' : 'border-white/10'
-                      }`}
-                    >
-                      <span
-                        className="text-3xl font-bold text-[#004B9B]"
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                      >
-                        {pillar.number}
-                      </span>
-                      <div
-                        className={`p-2.5 border transition-colors ${
-                          isLight
-                            ? 'border-zinc-200 bg-zinc-50 group-hover:bg-[#004B9B] group-hover:border-[#004B9B]'
-                            : 'border-white/10 group-hover:bg-[#E5A93C] group-hover:border-[#E5A93C]'
-                        }`}
-                      >
-                        <Icon
-                          className={`w-5 h-5 ${
-                            isLight
-                              ? 'text-[#004B9B] group-hover:text-white'
-                              : 'text-[#E5A93C] group-hover:text-[#050608]'
-                          }`}
-                        />
-                      </div>
-                    </div>
-
-                    <h3
-                      className={`text-xl sm:text-2xl font-semibold uppercase tracking-tight mb-2.5 leading-snug ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                    >
-                      {pillar.title}
-                    </h3>
-
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-[#D4A359] font-bold mb-4">
-                      {pillar.subtitle}
-                    </p>
-
-                    <p
-                      className={`text-xs sm:text-sm font-light leading-relaxed ${
-                        isLight ? 'text-zinc-600' : 'text-slate-400'
-                      }`}
-                    >
-                      {pillar.description}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`pt-8 mt-8 border-t ${
-                      isLight ? 'border-zinc-200' : 'border-white/10'
-                    }`}
-                  >
-                    <button
-                      onClick={() => scrollToSection('contacto')}
-                      className={`inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-bold transition-colors cursor-pointer ${
-                        isLight
-                          ? 'text-zinc-700 group-hover:text-[#004B9B]'
-                          : 'text-slate-300 group-hover:text-[#E5A93C]'
-                      }`}
-                    >
-                      {isEn ? 'Request Scope' : 'Solicitar Alcance'}{' '}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          5B. DIVISIÓN VERTICAL CONCRETOS · INGENIERÍA ESTRUCTURAL & RNE E.060
+          5B. SECCIÓN DE SERVICIOS ESPECIALIZADOS (ÓRBITA CONTINUA CON FOTOS & VIDEOS)
          ===================================================================== */}
       <section
         id="vertical-concretos"
-        className={`py-24 sm:py-32 px-6 sm:px-12 border-b ${
+        className={`py-24 sm:py-32 border-b ${
           isLight ? 'bg-zinc-50/70 border-zinc-200/80' : 'bg-[#07090E] border-white/[0.08]'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto space-y-14">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
           <div
-            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b ${
+            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-8 border-b ${
               isLight ? 'border-zinc-200' : 'border-white/[0.08]'
             }`}
           >
             <div className="space-y-3 max-w-3xl">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block">
                 {isEn
-                  ? '04 · Engineering & Field Construction Division'
-                  : '04 · División de Ingeniería & Obra Civil RNE E.060'}
+                  ? '04 · Core Practice Areas · Architecture & Field Engineering'
+                  : '04 · Líneas de Atención · Arquitectura & Ingeniería de Campo'}
               </span>
               <h2
                 className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.04] ${
@@ -3114,8 +2936,17 @@ export default function App() {
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                VERTICAL <span className="font-bold text-[#004B9B]">CONCRETOS</span>{' '}
-                <span className="font-bold text-[#D4A359]">& ESTRUCTURAS</span>
+                {isEn ? (
+                  <>
+                    SPECIALIZED <span className="font-bold text-[#004B9B]">SERVICES</span>{' '}
+                    <span className="font-bold text-[#D4A359]">& SUPERVISION</span>
+                  </>
+                ) : (
+                  <>
+                    NUESTROS <span className="font-bold text-[#004B9B]">SERVICIOS</span>{' '}
+                    <span className="font-bold text-[#D4A359]">ESPECIALIZADOS</span>
+                  </>
+                )}
               </h2>
             </div>
 
@@ -3125,1077 +2956,325 @@ export default function App() {
               }`}
             >
               {isEn
-                ? 'Our specialized structural arm: reinforced concrete shells, seismic retrofitting for vertical expansions, and code-compliant concrete rebar spacers.'
-                : 'Nuestro brazo especializado en ingeniería estructural: cascos de concreto armado, reforzamiento sísmico para ampliaciones y dados separadores normativos.'}
+                ? 'Comprehensive solutions uniting Vertical Estudio and Vertical Concretos: bespoke luxury homes, seismic structural retrofitting, and technical site supervision for residential and industrial builds.'
+                : 'Soluciones integrales que unen Vertical Estudio y Vertical Concretos: viviendas únicas de lujo, reforzamiento estructural sísmico y supervisión técnica de obras residenciales e industriales.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {VERTICAL_CONCRETOS_LINES.map((line) => (
-              <div
-                key={line.code}
-                className={`p-8 border flex flex-col justify-between transition-all ${
-                  isLight
-                    ? 'bg-white border-zinc-200 shadow-[0_20px_50px_rgba(15,23,42,0.06)] hover:border-[#004B9B]'
-                    : 'bg-[#0B0E14] border-white/10 hover:border-[#D4A359]/60'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 pb-5 mb-5 border-b border-zinc-200/70 dark:border-white/10">
-                    <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D4A359] font-bold">
-                      {line.code}
-                    </span>
-                    <HardHat className="w-5 h-5 text-[#004B9B]" />
-                  </div>
-
-                  <h3
-                    className={`text-2xl font-semibold uppercase tracking-tight leading-snug ${
-                      isLight ? 'text-[#090A0D]' : 'text-white'
-                    }`}
-                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                  >
-                    {isEn ? line.titleEn : line.title}
-                  </h3>
-
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#004B9B] font-bold mt-2 mb-4">
-                    {isEn ? line.subtitleEn : line.subtitle}
-                  </p>
-
-                  <p
-                    className={`text-xs sm:text-sm font-light leading-relaxed mb-6 ${
-                      isLight ? 'text-zinc-600' : 'text-slate-400'
-                    }`}
-                  >
-                    {isEn ? line.descriptionEn : line.description}
-                  </p>
-
-                  <ul className="space-y-2.5 mb-8">
-                    {(isEn ? line.benefitsEn : line.benefits).map((benefit, bIdx) => (
-                      <li
-                        key={bIdx}
-                        className={`flex items-start gap-2.5 text-xs leading-snug ${
-                          isLight ? 'text-zinc-700' : 'text-slate-300'
-                        }`}
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
-                        <span>{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <a
-                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20CONCRETOS,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre:%20${encodeURIComponent(
-                    line.whatsappTopic
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-5 py-3.5 transition-colors"
-                >
-                  <span>{isEn ? 'Request Technical Quote' : 'Cotizar Especialidad'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          6. QUIÉNES SOMOS & DIRECCIÓN TÉCNICA
-         ===================================================================== */}
-      <section
-        id="quienes-somos"
-        className={`py-24 sm:py-32 px-6 sm:px-12 border-b ${
-          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#080A0F] border-white/[0.08]'
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto space-y-16">
-          <div
-            className={`grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b items-end ${
-              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
-            }`}
-          >
-            <div className="lg:col-span-7 space-y-4">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block">
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <div
+              className={`flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] ${
+                isLight ? 'text-zinc-500' : 'text-zinc-400'
+              }`}
+            >
+              <MoveHorizontal className="w-4 h-4 text-[#D4A359]" />
+              <span>
                 {isEn
-                  ? '05 · About Us · Multidisciplinary Boutique Practice'
-                  : '05 · Quiénes Somos · Firma Boutique Multidisciplinaria'}
+                  ? 'Live motion showcase · Hover to pause or drag horizontally'
+                  : 'Presentación en órbita continua · Pasa el cursor para pausar o arrastra'}
               </span>
-              <h2
-                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.05] ${
-                  isLight ? 'text-[#090A0D]' : 'text-white'
-                }`}
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                {isEn ? (
-                  <>
-                    Architecture, <span className="font-bold text-[#D4A359]">BIM Engineering</span> &
-                    Retrofitting under one standard.
-                  </>
-                ) : (
-                  <>
-                    Arquitectura, <span className="font-bold text-[#D4A359]">Ingeniería BIM</span> y
-                    Reforzamiento bajo un mismo estándar.
-                  </>
-                )}
-              </h2>
             </div>
 
-            <div className="lg:col-span-5 space-y-4">
-              <p
-                className={`text-sm sm:text-base font-light leading-relaxed ${
-                  isLight ? 'text-zinc-600' : 'text-slate-300'
-                }`}
-              >
-                {isEn ? (
-                  <>
-                    <strong
-                      className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}
-                    >
-                      VERTICAL ESTUDIO
-                    </strong>{' '}
-                    alongside{' '}
-                    <span className="text-[#D4A359] font-semibold">VERTICAL CONCRETOS</span> operates
-                    under an exclusive boutique model—taking on a maximum of{' '}
-                    <strong
-                      className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}
-                    >
-                      2 comprehensive commissions simultaneously
-                    </strong>
-                    —to ensure direct principal oversight on bespoke luxury residences and
-                    structural retrofitting.
-                  </>
-                ) : (
-                  <>
-                    <strong
-                      className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}
-                    >
-                      VERTICAL ESTUDIO
-                    </strong>{' '}
-                    junto a{' '}
-                    <span className="text-[#D4A359] font-semibold">VERTICAL CONCRETOS</span> operan
-                    bajo un modelo boutique exclusivo —atendiendo un máximo de{' '}
-                    <strong
-                      className={isLight ? 'text-[#090A0D] font-semibold' : 'text-white font-semibold'}
-                    >
-                      2 encargos integrales en simultáneo
-                    </strong>
-                    — para garantizar dirección técnica directa en viviendas únicas de lujo y
-                    reforzamiento estructural.
-                  </>
-                )}
-              </p>
-              <div className="grid grid-cols-3 gap-3 pt-2">
-                <div
-                  className={`border p-3.5 ${
-                    isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_10px_25px_rgba(0,0,0,0.05)]'
-                      : 'bg-[#0B0E14] border-white/10'
-                  }`}
-                >
-                  <Building2 className="w-4 h-4 text-[#D4A359] mb-1.5" />
-                  <p
-                    className={`text-[10px] uppercase tracking-wider font-bold ${
-                      isLight ? 'text-[#090A0D]' : 'text-white'
-                    }`}
-                  >
-                    Vertical Estudio
-                  </p>
-                  <p className="text-[10px] text-zinc-500 mt-0.5">Arquitectura & BIM</p>
-                </div>
-                <div
-                  className={`border p-3.5 ${
-                    isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_10px_25px_rgba(0,0,0,0.05)]'
-                      : 'bg-[#0B0E14] border-white/10'
-                  }`}
-                >
-                  <HardHat className="w-4 h-4 text-[#004B9B] mb-1.5" />
-                  <p
-                    className={`text-[10px] uppercase tracking-wider font-bold ${
-                      isLight ? 'text-[#090A0D]' : 'text-white'
-                    }`}
-                  >
-                    Vertical Concretos
-                  </p>
-                  <p className="text-[10px] text-zinc-500 mt-0.5">Obras & Reforzamiento</p>
-                </div>
-                <div
-                  className={`border p-3.5 ${
-                    isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_10px_25px_rgba(0,0,0,0.05)]'
-                      : 'bg-[#0B0E14] border-white/10'
-                  }`}
-                >
-                  <Layers className="w-4 h-4 text-[#D4A359] mb-1.5" />
-                  <p
-                    className={`text-[10px] uppercase tracking-wider font-bold ${
-                      isLight ? 'text-[#090A0D]' : 'text-white'
-                    }`}
-                  >
-                    3D · UE · IA
-                  </p>
-                  <p className="text-[10px] text-zinc-500 mt-0.5">Anthropic & Google</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-3">
-              <div
-                className={`border p-3 ${
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => panServicesByOffset(-460)}
+                aria-label={isEn ? 'Pan services left' : 'Desplazar servicios a la izquierda'}
+                className={`p-3 border transition-colors cursor-pointer ${
                   isLight
-                    ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.1)]'
-                    : 'bg-[#0B0E14] border-white/15'
+                    ? 'bg-white hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white shadow-sm'
+                    : 'bg-[#111318] hover:bg-[#162C4E] border-white/15 text-white'
                 }`}
               >
-                <div className="aspect-[4/5] overflow-hidden bg-zinc-100">
-                  <img
-                    src={STUDIO_CONFIG.director.photo}
-                    onError={(e) => {
-                      if (e.currentTarget.src !== STUDIO_CONFIG.director.fallbackPhoto) {
-                        e.currentTarget.src = STUDIO_CONFIG.director.fallbackPhoto;
-                      }
-                    }}
-                    alt="Arq. Alberto Aguilar Chanini - Fundador y Director Técnico"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <div className="bg-[#00479B] text-white p-3.5 flex items-center justify-between mt-3">
-                  <div>
-                    <p className="text-[9px] uppercase tracking-[0.24em] text-[#D4A359] font-bold">
-                      Dirección Técnica
-                    </p>
-                    <p className="text-xs font-bold mt-0.5">{STUDIO_CONFIG.director.cap}</p>
-                  </div>
-                  <Award className="w-5 h-5 text-[#D4A359]" />
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-9 space-y-5">
-              <div>
-                <span className="text-[10px] uppercase tracking-[0.26em] text-[#D4A359] font-bold">
-                  {isEn
-                    ? 'Founder & Autodesk Certified BIM Coordinator'
-                    : 'Fundador & Coordinador BIM Certificado Autodesk'}
-                </span>
-                <h3
-                  className={`text-3xl sm:text-4xl font-semibold uppercase tracking-tight mt-1 ${
-                    isLight ? 'text-[#090A0D]' : 'text-white'
-                  }`}
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  {STUDIO_CONFIG.director.name}
-                </h3>
-              </div>
-
-              <blockquote
-                className={`text-lg sm:text-xl font-light border-l-2 border-[#D4A359] pl-5 py-1 leading-relaxed ${
-                  isLight ? 'text-zinc-800' : 'text-slate-200'
-                }`}
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                {isEn
-                  ? '“Great architecture unites spatial beauty with real constructability on site: every line in the BIM model must answer how it will be built in the field.”'
-                  : '“Un buen proyecto arquitectónico une la belleza espacial con la constructibilidad real en obra: cada línea en el modelo BIM debe responder a cómo se va a ejecutar en campo.”'}
-              </blockquote>
-
-              <p
-                className={`text-sm font-light leading-relaxed ${
-                  isLight ? 'text-zinc-600' : 'text-slate-400'
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => panServicesByOffset(460)}
+                aria-label={isEn ? 'Pan services right' : 'Desplazar servicios a la derecha'}
+                className={`p-3 border transition-colors cursor-pointer ${
+                  isLight
+                    ? 'bg-white hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white shadow-sm'
+                    : 'bg-[#111318] hover:bg-[#162C4E] border-white/15 text-white'
                 }`}
               >
-                {isEn
-                  ? 'Licensed architect with international experience across Brazil, the USA, Spain, and Mexico, and extensive leadership in architectural design, high-complexity BIM coordination, structural strengthening, and direct construction execution in Tacna, Southern Peru, and Lima.'
-                  : STUDIO_CONFIG.director.bio}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                {STUDIO_CONFIG.director.highlights.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className={`flex items-start gap-3 p-3.5 border ${
-                      isLight
-                        ? 'bg-white border-zinc-200 shadow-[0_8px_24px_rgba(0,0,0,0.04)]'
-                        : 'bg-[#0B0E14] border-white/10'
-                    }`}
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-[#004B9B] shrink-0 mt-0.5" />
-                    <span
-                      className={`text-xs font-medium leading-snug ${
-                        isLight ? 'text-zinc-800' : 'text-slate-200'
-                      }`}
-                    >
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* =====================================================================
-          7. COTIZADOR INTERACTIVO, REDES OFICIALES & FOOTER
-         ===================================================================== */}
-      <footer
-        id="contacto"
-        className={`py-24 sm:py-32 px-6 sm:px-12 ${isLight ? 'bg-white' : 'bg-[#050608]'}`}
-      >
-        <div className="max-w-[1440px] mx-auto">
-          <div
-            className={`grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-20 border-b ${
-              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
-            }`}
-          >
-            <div className="lg:col-span-5 space-y-6">
-              <div>
-                <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-                  {isEn ? '06 · Direct Contact' : '06 · Contacto Directo'}
-                </span>
-                <h2
-                  className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
-                    isLight ? 'text-[#090A0D]' : 'text-white'
-                  }`}
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  {isEn ? (
-                    <>
-                      Start Your <span className="font-bold text-[#D4A359]">Project</span>
-                    </>
-                  ) : (
-                    <>
-                      Iniciemos su <span className="font-bold text-[#D4A359]">Proyecto</span>
-                    </>
-                  )}
-                </h2>
-                <p
-                  className={`text-sm font-light mt-4 leading-relaxed ${
-                    isLight ? 'text-zinc-600' : 'text-slate-400'
-                  }`}
-                >
-                  {isEn
-                    ? 'We execute construction and structural retrofitting across Tacna, Lima, and Southern Peru, and provide international BIM coordination & luxury architectural design worldwide.'
-                    : 'Atendemos ejecución de obras y reforzamiento estructural en Tacna, Lima y el sur del Perú, y diseño BIM / arquitectura de lujo a nivel internacional.'}
-                </p>
-              </div>
+        <div
+          ref={servicesTrackRef}
+          onMouseEnter={() => setIsHoveringServicesPan(true)}
+          onMouseDown={handleServicesMouseDown}
+          onMouseMove={handleServicesMouseMove}
+          onMouseUp={handleServicesMouseUpOrLeave}
+          onMouseLeave={() => {
+            setIsHoveringServicesPan(false);
+            handleServicesMouseUpOrLeave();
+          }}
+          onTouchStart={() => setIsHoveringServicesPan(true)}
+          onTouchEnd={() => setIsHoveringServicesPan(false)}
+          onScroll={updateServicesPanProgress}
+          className={`flex gap-7 overflow-x-auto px-6 sm:px-12 py-4 select-none ${
+            isDraggingServicesPan ? 'cursor-grabbing' : 'cursor-grab'
+          }`}
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {[...VERTICAL_CONCRETOS_LINES, ...VERTICAL_CONCRETOS_LINES].map((line, loopIdx) => {
+            const serviceIdx = loopIdx % VERTICAL_CONCRETOS_LINES.length;
+            const useVideo = line.mediaType === 'video' && !failedServiceVideos[line.code];
 
-              <div
-                className={`space-y-5 pt-6 border-t ${
-                  isLight ? 'border-zinc-200' : 'border-white/[0.08]'
-                }`}
-              >
-                <div className="flex items-start gap-4">
-                  <MapPin className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                      Estudio Principal
-                    </p>
-                    <p
-                      className={`text-sm font-medium mt-0.5 ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                    >
-                      {STUDIO_CONFIG.contact.address}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Phone className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                      WhatsApp Directo
-                    </p>
-                    <a
-                      href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20Vertical%20Estudio,%20quisiera%20conversar%20sobre%20un%20proyecto.`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-bold text-[#D4A359] hover:underline mt-0.5 block"
-                    >
-                      {STUDIO_CONFIG.contact.phoneDisplay}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Mail className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                      Correo Electrónico
-                    </p>
-                    <a
-                      href={`mailto:${STUDIO_CONFIG.contact.email}`}
-                      className={`text-sm font-medium hover:text-[#004B9B] mt-0.5 block ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                    >
-                      {STUDIO_CONFIG.contact.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Globe className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                      Cobertura Regional e Internacional
-                    </p>
-                    <p
-                      className={`text-xs font-semibold mt-0.5 ${
-                        isLight ? 'text-zinc-700' : 'text-slate-300'
-                      }`}
-                    >
-                      Tacna · Moquegua · Ilo · Arequipa · Lima · PE · BR · ES · MX · EE.UU.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div
-              className={`lg:col-span-7 border p-8 sm:p-10 ${
-                isLight
-                  ? 'bg-white border-zinc-200 shadow-[0_24px_65px_rgba(15,23,42,0.08)]'
-                  : 'bg-[#0B0E14] border-white/15'
-              }`}
-            >
-              <div
-                className={`mb-6 pb-4 border-b flex items-center justify-between gap-4 ${
-                  isLight ? 'border-zinc-200' : 'border-white/10'
+            return (
+              <article
+                key={`${line.code}-${loopIdx}`}
+                onClick={() => {
+                  if (!servicesDragMoved) setSelectedServicePreview(line);
+                }}
+                className={`group shrink-0 w-[86vw] sm:w-[440px] lg:w-[480px] border flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 ${
+                  isLight
+                    ? 'bg-white border-zinc-200/90 shadow-[0_20px_50px_rgba(15,23,42,0.08)] hover:shadow-[0_28px_60px_rgba(0,75,155,0.16)] hover:border-[#004B9B]'
+                    : 'bg-[#0B0E14] border-white/10 hover:border-[#D4A359]/70'
                 }`}
               >
                 <div>
-                  <h3
-                    className={`text-2xl sm:text-3xl font-semibold uppercase tracking-tight ${
-                      isLight ? 'text-[#090A0D]' : 'text-white'
-                    }`}
-                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                  >
-                    {isEn
-                      ? 'Technical Fee & Scope Configurator'
-                      : 'Configurador Técnico de Cotización'}
-                  </h3>
-                  <p className="text-xs text-zinc-500 mt-1">
-                    {isEn
-                      ? 'Select discipline, delivery mode, and surface area to send your brief directly via WhatsApp.'
-                      : 'Seleccione especialidad, modalidad y área para enviar su ficha directa a WhatsApp.'}
-                  </p>
-                </div>
-                <Calculator className="w-6 h-6 text-[#D4A359] shrink-0 hidden sm:block" />
-              </div>
+                  {/* Contenedor Visual Animado (Video MP4 continuo con respaldo fotográfico HD + zoom suave) */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050608] border-b border-zinc-200/70 dark:border-white/10">
+                    {useVideo ? (
+                      <video
+                        src={line.videoSrc}
+                        poster={line.posterSrc}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        onError={() =>
+                          setFailedServiceVideos((prev) => ({ ...prev, [line.code]: true }))
+                        }
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out pointer-events-none"
+                      />
+                    ) : (
+                      <img
+                        src={line.posterSrc}
+                        alt={isEn ? line.titleEn : line.title}
+                        draggable={false}
+                        onError={(e) => {
+                          if (line.fallbackImage && e.currentTarget.src !== line.fallbackImage) {
+                            e.currentTarget.src = line.fallbackImage;
+                          }
+                        }}
+                        className="w-full h-full object-cover scale-[1.02] group-hover:scale-110 transition-transform duration-1000 ease-out pointer-events-none"
+                      />
+                    )}
 
-              <form onSubmit={handleWhatsAppSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
-                      {isEn ? 'Full Name or Company *' : 'Nombre o Empresa *'}
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder={isEn ? 'e.g. Mr. Carlos Mendoza' : 'Ej. Sr. Carlos Mendoza'}
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className={`w-full border px-4 py-3 text-sm outline-none ${
-                        isLight
-                          ? 'bg-zinc-50/70 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                          : 'bg-[#050608] border-white/15 focus:border-[#4F9CF9] text-white'
-                      }`}
-                    />
-                  </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/85 via-black/15 to-transparent pointer-events-none" />
 
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
-                      {isEn ? 'Specialty / Project Type *' : 'Especialidad / Obra *'}
-                    </label>
-                    <select
-                      value={formData.projectType}
-                      onChange={(e) =>
-                        setFormData({ ...formData, projectType: e.target.value })
-                      }
-                      className={`w-full border px-4 py-3 text-sm outline-none ${
+                    <div
+                      className={`absolute top-0 left-0 px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.22em] font-bold ${
                         isLight
-                          ? 'bg-zinc-50/70 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                          : 'bg-[#050608] border-white/15 focus:border-[#4F9CF9] text-white'
+                          ? 'bg-white/95 text-[#004B9B] border-r border-b border-zinc-200'
+                          : 'bg-[#090A0D]/85 backdrop-blur-md text-[#D4A359] border-r border-b border-white/15'
                       }`}
                     >
-                      <option value="Obra Nueva / Vivienda Unifamiliar">
-                        {isEn
-                          ? 'New Build / Single-Family Residence'
-                          : 'Obra Nueva / Vivienda Unifamiliar'}
-                      </option>
-                      <option value="Reforzamiento Estructural / Ampliación">
-                        {isEn
-                          ? 'Structural Retrofitting / Expansion'
-                          : 'Reforzamiento Estructural / Ampliación'}
-                      </option>
-                      <option value="Vivienda de Lujo (Nacional / Extranjero)">
-                        {isEn
-                          ? 'Bespoke Luxury Home (Peru / International)'
-                          : 'Vivienda de Lujo (Nacional / Extranjero)'}
-                      </option>
-                      <option value="Nave Industrial / Almacén">
-                        {isEn ? 'Industrial Warehouse / Logistics' : 'Nave Industrial / Almacén'}
-                      </option>
-                      <option value="Edificio Multifamiliar">
-                        {isEn ? 'Multifamily Residential Building' : 'Edificio Multifamiliar'}
-                      </option>
-                      <option value="Consultoría BIM / Modelado Archicad">
-                        {isEn
-                          ? 'BIM Consulting / Revit & Archicad Modeling'
-                          : 'Consultoría BIM / Modelado Archicad'}
-                      </option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
-                    {isEn ? 'Service Delivery Mode' : 'Modalidad de Servicio'}
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {[
-                      {
-                        val: 'Diseño + BIM + Render',
-                        label: isEn ? 'Design + BIM + 3D Render' : 'Diseño + BIM + Render'
-                      },
-                      {
-                        val: 'Ejecución de Obra / Reforzamiento',
-                        label: isEn
-                          ? 'Construction / Retrofitting'
-                          : 'Ejecución de Obra / Reforzamiento'
-                      },
-                      {
-                        val: 'Diseño + BIM + Construcción',
-                        label: isEn
-                          ? 'Design + BIM + Turnkey Build'
-                          : 'Diseño + BIM + Construcción'
-                      }
-                    ].map((scopeOption) => (
-                      <button
-                        type="button"
-                        key={scopeOption.val}
-                        onClick={() => setFormData({ ...formData, scope: scopeOption.val })}
-                        className={`px-3 py-3 text-xs font-semibold border text-center transition-all cursor-pointer ${
-                          formData.scope === scopeOption.val
-                            ? 'bg-[#00479B] text-white border-[#00479B] shadow-sm'
-                            : isLight
-                            ? 'bg-white text-zinc-600 border-zinc-300 hover:border-zinc-500 hover:text-[#090A0D]'
-                            : 'bg-[#050608] text-slate-400 border-white/10 hover:border-white/30 hover:text-white'
-                        }`}
-                      >
-                        {scopeOption.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div
-                  className={`border p-4 ${
-                    isLight ? 'bg-zinc-50/70 border-zinc-200' : 'bg-[#050608] border-white/10'
-                  }`}
-                >
-                  <div className="flex items-center justify-between text-xs mb-2">
-                    <span className="uppercase tracking-[0.18em] font-semibold text-zinc-500">
-                      {isEn ? 'Estimated Floor Area' : 'Superficie Estimada'}
-                    </span>
-                    <span className="font-mono font-bold text-sm text-[#D4A359]">
-                      {formData.areaM2} m²
-                    </span>
-                  </div>
-                  <input
-                    type="range"
-                    min="25"
-                    max="2500"
-                    step="5"
-                    value={formData.areaM2}
-                    onChange={(e) =>
-                      setFormData({ ...formData, areaM2: Number(e.target.value) })
-                    }
-                    className="w-full accent-[#004B9B] cursor-pointer"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
-                      {isEn ? 'Project Location *' : 'Ubicación del Proyecto *'}
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder={
-                        isEn
-                          ? 'Tacna / Lima / USA / International'
-                          : 'Tacna / Lima / Moquegua / Extranjero'
-                      }
-                      value={formData.location}
-                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                      className={`w-full border px-4 py-3 text-sm outline-none ${
-                        isLight
-                          ? 'bg-zinc-50/70 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                          : 'bg-[#050608] border-white/15 focus:border-[#4F9CF9] text-white'
-                      }`}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-2">
-                      {isEn ? 'Technical Notes' : 'Detalle Técnico'}
-                    </label>
-                    <input
-                      type="text"
-                      placeholder={
-                        isEn
-                          ? 'Floors, structural audit, permits or BIM...'
-                          : 'Niveles, reforzamiento, licencia o BIM...'
-                      }
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className={`w-full border px-4 py-3 text-sm outline-none ${
-                        isLight
-                          ? 'bg-zinc-50/70 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                          : 'bg-[#050608] border-white/15 focus:border-[#4F9CF9] text-white'
-                      }`}
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <button
-                    type="submit"
-                    className="inline-flex items-center justify-center gap-3 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#050608] text-xs uppercase tracking-[0.22em] font-bold px-8 py-4 shadow-md transition-all cursor-pointer"
-                  >
-                    <span>
-                      {isEn
-                        ? 'Send Brief via WhatsApp (+51 937 388 308)'
-                        : 'Enviar Ficha a WhatsApp (+51 937 388 308)'}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-
-                  {formSent && (
-                    <span className="text-xs text-[#D4A359] flex items-center gap-1.5 font-semibold">
-                      <CheckCircle2 className="w-4 h-4" />
-                      {isEn ? 'Opening WhatsApp...' : 'Abriendo WhatsApp...'}
-                    </span>
-                  )}
-                </div>
-              </form>
-            </div>
-          </div>
-
-          <div className="pt-14 pb-12">
-            <span className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] font-bold">
-              Ecosistema Digital Oficial
-            </span>
-            <div
-              className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 mt-5 ${
-                isLight ? 'gap-4' : 'border-t border-l border-white/10'
-              }`}
-            >
-              {STUDIO_CONFIG.socials.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group p-5 flex flex-col justify-between transition-all ${
-                    isLight
-                      ? 'bg-white border border-zinc-200 hover:bg-[#00479B] shadow-[0_12px_30px_rgba(15,23,42,0.05)] hover:-translate-y-0.5'
-                      : 'border-r border-b border-white/10 bg-[#080A0F] hover:bg-[#00479B]'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span
-                        className={`text-[10px] uppercase tracking-[0.2em] font-bold ${
-                          isLight
-                            ? 'text-[#004B9B] group-hover:text-[#D4A359]'
-                            : 'text-[#4F9CF9] group-hover:text-[#E5A93C]'
-                        }`}
-                      >
-                        {social.tag}
-                      </span>
-                      <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-[#D4A359]" />
+                      {line.code}
                     </div>
-                    <h4
-                      className={`text-xl font-semibold uppercase ${
+
+                    <div className="absolute top-3 right-3 bg-[#090A0D]/85 backdrop-blur-md border border-white/20 px-2.5 py-1 flex items-center gap-1.5 text-[9px] uppercase tracking-[0.2em] text-white font-bold">
+                      <Play className="w-3 h-3 text-[#D4A359] fill-[#D4A359]" />
+                      <span>{isEn ? line.badgeEn : line.badge}</span>
+                    </div>
+
+                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-mono text-[#D4A359] font-bold">
+                        0{serviceIdx + 1} / 0{VERTICAL_CONCRETOS_LINES.length}
+                      </span>
+                      <span className="bg-white/95 group-hover:bg-[#D4A359] text-[#090A0D] p-2 shadow-md transition-colors">
+                        <Maximize2 className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Ficha Técnica del Servicio */}
+                  <div className="p-6 sm:p-8">
+                    <h3
+                      className={`text-xl sm:text-2xl font-semibold uppercase tracking-tight leading-snug ${
                         isLight
-                          ? 'text-[#090A0D] group-hover:text-white'
-                          : 'text-white'
-                      }`}
+                          ? 'text-[#090A0D] group-hover:text-[#004B9B]'
+                          : 'text-white group-hover:text-[#D4A359]'
+                      } transition-colors`}
                       style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                     >
-                      {social.name}
-                    </h4>
-                    <p className="text-xs text-[#D4A359] font-mono mt-0.5">{social.handle}</p>
+                      {isEn ? line.titleEn : line.title}
+                    </h3>
+
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-[#004B9B] font-bold mt-2 mb-4">
+                      {isEn ? line.subtitleEn : line.subtitle}
+                    </p>
+
                     <p
-                      className={`text-xs mt-2.5 font-light leading-relaxed ${
-                        isLight
-                          ? 'text-zinc-600 group-hover:text-white/90'
-                          : 'text-slate-400 group-hover:text-white/90'
+                      className={`text-xs sm:text-sm font-light leading-relaxed mb-5 line-clamp-3 ${
+                        isLight ? 'text-zinc-600' : 'text-slate-400'
                       }`}
                     >
-                      {social.description}
+                      {isEn ? line.descriptionEn : line.description}
                     </p>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
 
-          <div
-            className={`pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.22em] ${
-              isLight ? 'border-zinc-200 text-zinc-500' : 'border-white/10 text-slate-500'
-            }`}
-          >
-            <div className="flex items-center gap-3.5">
-              <VerticalBrandMark className="w-10 h-10 shrink-0" />
-              <span>
-                © {new Date().getFullYear()} VERTICAL ESTUDIO · VERTICAL CONCRETOS
-              </span>
-            </div>
-            <p>Arq. Alberto Aguilar Chanini · CAP N° 25735 · PE · BR · ES · MX</p>
-          </div>
-        </div>
-      </footer>
-
-      {/* =====================================================================
-          8. MODAL DE FICHA TÉCNICA DE PROYECTO (ESTILO ZHA DARK)
-         ===================================================================== */}
-      {selectedProject && (
-        <div
-          className="fixed inset-0 z-50 bg-black/94 backdrop-blur-md flex items-center justify-center p-2 sm:p-5"
-          onClick={closeProjectModal}
-        >
-          <div
-            className="bg-[#090C12] text-white max-w-6xl w-full max-h-[94vh] overflow-y-auto lg:overflow-hidden border border-white/20 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 lg:h-[90vh]">
-              <div className="lg:col-span-7 bg-[#040507] text-white flex flex-col justify-between lg:h-full overflow-hidden">
-                {(() => {
-                  const slides =
-                    selectedProject.gallery && selectedProject.gallery.length > 0
-                      ? selectedProject.gallery
-                      : [{ src: selectedProject.image, caption: selectedProject.title }];
-                  const currentSlide = slides[activeSlideIndex] || slides[0];
-
-                  return (
-                    <>
-                      <div className="relative flex-1 min-h-[54vh] lg:min-h-0 w-full overflow-hidden flex items-center justify-center bg-[#040507]">
-                        {selectedProject.isPendingDesign || currentSlide.isPendingDesign ? (
-                          <div className="w-full h-full bg-[#040507] flex flex-col items-center justify-center p-10 text-center select-none relative">
-                            <div className="absolute inset-8 border border-white/[0.08] pointer-events-none" />
-                            <div className="w-16 h-[1px] bg-[#D4A359] mb-6" />
-                            <span className="text-xs uppercase tracking-[0.36em] text-[#D4A359] font-bold mb-3">
-                              EN PROCESO DE DISEÑO
-                            </span>
-                            <h4
-                              className="text-3xl sm:text-5xl font-light uppercase tracking-[0.24em] text-white"
-                              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                            >
-                              {selectedProject.title}
-                            </h4>
-                            <p className="text-xs uppercase tracking-[0.24em] text-zinc-400 mt-4 max-w-md leading-relaxed">
-                              Luxury Home · Tendencia Japonesa · Predio 140 m² (2 Personas)
-                            </p>
-                            <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500 mt-1.5">
-                              Condominio María Luisa Morris · Tacna, Perú
-                            </p>
-                            <div className="mt-8 inline-flex items-center gap-2.5 px-4 py-2 border border-white/15 bg-white/[0.02] text-[10px] uppercase tracking-[0.28em] text-zinc-300">
-                              <span className="w-2 h-2 rounded-full bg-[#D4A359] animate-pulse" />
-                              <span>Visualización Arquitectónica Próximamente</span>
-                            </div>
-                          </div>
-                        ) : (
-                          <>
-                            <img
-                              src={currentSlide.src}
-                              alt=""
-                              aria-hidden="true"
-                              className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-30 pointer-events-none"
-                            />
-
-                            <img
-                              src={currentSlide.src}
-                              alt={currentSlide.caption || selectedProject.title}
-                              onClick={() => setLightboxImage(currentSlide)}
-                              onError={(e) => {
-                                if (
-                                  currentSlide.fallback &&
-                                  e.currentTarget.src !== currentSlide.fallback
-                                ) {
-                                  e.currentTarget.src = currentSlide.fallback;
-                                }
-                              }}
-                              className="relative z-10 w-full h-full object-contain cursor-zoom-in transition-transform duration-500"
-                            />
-                          </>
-                        )}
-
-                        <div className="absolute z-20 top-0 left-0 bg-[#00479B] px-4 py-2 text-[10px] uppercase tracking-[0.24em] font-bold text-white">
-                          {selectedProject.code}
-                        </div>
-
-                        {!selectedProject.isPendingDesign && !currentSlide.isPendingDesign && (
-                          <button
-                            onClick={() => setLightboxImage(currentSlide)}
-                            title="Ver render en pantalla completa"
-                            className="absolute z-20 top-0 right-0 bg-[#050608]/90 hover:bg-[#E5A93C] text-white hover:text-[#050608] px-4 py-2 text-[10px] uppercase tracking-[0.2em] font-bold border-l border-b border-white/15 flex items-center gap-1.5 transition-colors cursor-pointer"
-                          >
-                            <Maximize2 className="w-3.5 h-3.5" />
-                            <span className="hidden sm:inline">Ampliar</span>
-                          </button>
-                        )}
-
-                        {slides.length > 1 && !selectedProject.isPendingDesign && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={handlePrevSlide}
-                              aria-label="Vista anterior"
-                              className="absolute z-20 left-3 top-1/2 -translate-y-1/2 bg-[#050608]/85 hover:bg-[#D4A359] text-white hover:text-[#050608] p-2.5 border border-white/20 transition-colors cursor-pointer"
-                            >
-                              <ChevronLeft className="w-5 h-5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={handleNextSlide}
-                              aria-label="Vista siguiente"
-                              className="absolute z-20 right-3 top-1/2 -translate-y-1/2 bg-[#050608]/85 hover:bg-[#D4A359] text-white hover:text-[#050608] p-2.5 border border-white/20 transition-colors cursor-pointer"
-                            >
-                              <ChevronRight className="w-5 h-5" />
-                            </button>
-                          </>
-                        )}
-
-                        <div className="absolute z-20 bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-5 py-3.5 flex items-center justify-between gap-3 text-xs">
-                          <span className="text-slate-100 truncate">{currentSlide.caption}</span>
-                          <span className="shrink-0 text-[#E5A93C] font-mono text-xs font-bold">
-                            {activeSlideIndex + 1} / {slides.length}
-                          </span>
-                        </div>
-                      </div>
-
-                      {slides.length > 1 && (
-                        <div className="p-2.5 bg-[#050608] border-t border-white/10 flex items-center gap-2 overflow-x-auto shrink-0">
-                          {slides.map((slide, idx) => (
-                            <button
-                              key={idx}
-                              onClick={() => setActiveSlideIndex(idx)}
-                              className={`relative w-14 h-16 sm:w-16 sm:h-20 shrink-0 overflow-hidden border transition-all cursor-pointer ${
-                                activeSlideIndex === idx
-                                  ? 'border-[#E5A93C] opacity-100'
-                                  : 'border-transparent opacity-45 hover:opacity-90'
-                              }`}
-                            >
-                              <img
-                                src={slide.src}
-                                alt={slide.caption}
-                                onError={(e) => {
-                                  if (slide.fallback && e.currentTarget.src !== slide.fallback) {
-                                    e.currentTarget.src = slide.fallback;
-                                  }
-                                }}
-                                className="w-full h-full object-cover"
-                              />
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  );
-                })()}
-              </div>
-
-              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6 lg:h-full lg:overflow-y-auto">
-                <div className="space-y-6">
-                  <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
-                    <div>
-                      <span className="text-[10px] uppercase tracking-[0.26em] text-[#4F9CF9] font-bold">
-                        {selectedProject.category} · {selectedProject.status}
-                      </span>
-                      <h3
-                        className="text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white mt-1.5"
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                      >
-                        {selectedProject.title}
-                      </h3>
-                      <p className="text-xs text-slate-400 mt-1">
-                        {selectedProject.location} · {selectedProject.year}
-                      </p>
-                      {selectedProject.client && (
-                        <p className="text-xs text-[#E5A93C] font-semibold mt-1.5">
-                          Cliente: {selectedProject.client}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={handleCopyProjectLink}
-                        title="Copiar enlace directo a este proyecto"
-                        className="bg-[#0E131D] hover:bg-[#162C4E] text-slate-200 hover:text-white px-3 py-2.5 border border-white/15 text-[10px] uppercase tracking-[0.18em] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        {copiedProjectLink ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            <span className="text-emerald-400">Copiado</span>
-                          </>
-                        ) : (
-                          <>
-                            <Share2 className="w-3.5 h-3.5 text-[#D4A359]" />
-                            <span className="hidden sm:inline">Enlace</span>
-                          </>
-                        )}
-                      </button>
-
-                      <button
-                        onClick={closeProjectModal}
-                        className="bg-[#00479B] hover:bg-[#E5A93C] text-white hover:text-[#050608] p-2.5 transition-colors cursor-pointer"
-                        aria-label="Cerrar ficha técnica"
-                      >
-                        <X className="w-5 h-5" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 text-xs bg-[#0E131D] p-4 border border-white/10">
-                    <div>
-                      <span className="uppercase tracking-[0.16em] text-slate-400 block text-[10px]">
-                        Superficie / Alcance
-                      </span>
-                      <span className="font-semibold text-white mt-0.5 block">
-                        {selectedProject.area}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="uppercase tracking-[0.16em] text-slate-400 block text-[10px]">
-                        Sistema Constructivo
-                      </span>
-                      <span className="font-semibold text-white mt-0.5 block">
-                        {selectedProject.system || 'Concreto Armado & BIM'}
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-sm text-slate-300 font-light leading-relaxed">
-                    {selectedProject.summary}
-                  </p>
-
-                  <div className="bg-[#0E131D] border border-white/10 p-5 space-y-2.5">
-                    <p className="text-[10px] uppercase tracking-[0.24em] text-[#E5A93C] font-bold">
-                      Especificaciones & Criterios Técnicos
-                    </p>
-                    <ul className="space-y-2">
-                      {selectedProject.specs.map((spec, idx) => (
+                    <ul className="space-y-2 mb-6">
+                      {(isEn ? line.benefitsEn : line.benefits).map((benefit, bIdx) => (
                         <li
-                          key={idx}
-                          className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 font-light"
+                          key={bIdx}
+                          className={`flex items-start gap-2.5 text-xs leading-snug ${
+                            isLight ? 'text-zinc-700' : 'text-slate-300'
+                          }`}
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#4F9CF9] shrink-0 mt-0.5" />
-                          <span>{spec}</span>
+                          <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
+                          <span>{benefit}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-slate-400 mb-2">
-                      Tecnología & Sistema Aplicado
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedProject.software.map((tool) => (
-                        <span
-                          key={tool}
-                          className="text-xs bg-[#050608] border border-[#4F9CF9]/30 px-3 py-1 font-medium text-slate-200"
-                        >
-                          {tool}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {selectedProject.tags && (
-                    <div className="flex flex-wrap gap-2">
-                      {selectedProject.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[11px] font-mono text-[#4F9CF9] font-semibold"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
 
-                <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-0">
                   <a
-                    href={selectedProject.externalLink}
+                    href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre:%20${encodeURIComponent(
+                      line.whatsappTopic
+                    )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#00479B] hover:bg-[#0058C2] text-white text-xs uppercase tracking-[0.18em] font-bold px-5 py-3 transition-colors"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center justify-between w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-5 py-3.5 transition-colors"
                   >
-                    <span>{selectedProject.externalLabel}</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#E5A93C]" />
-                  </a>
-
-                  <a
-                    href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20Vertical%20Estudio,%20quisiera%20solicitar%20información%20sobre%20un%20proyecto%20similar%20a%20${encodeURIComponent(
-                      selectedProject.title
-                    )}.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs uppercase tracking-[0.18em] font-bold text-[#E5A93C] hover:underline"
-                  >
-                    Cotizar proyecto similar →
+                    <span>{isEn ? 'Request Technical Quote' : 'Solicitar Servicio'}</span>
+                    <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>
-              </div>
-            </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mt-4">
+          <div
+            className={`h-[2px] w-full overflow-hidden ${
+              isLight ? 'bg-zinc-200' : 'bg-white/10'
+            }`}
+          >
+            <div
+              className="h-full bg-gradient-to-r from-[#004B9B] via-[#7AA2F7] to-[#D4A359] transition-all duration-150"
+              style={{ width: `${Math.max(18, servicesPanProgress)}%` }}
+            />
           </div>
         </div>
-      )}
+      </section>
 
       {/* =====================================================================
-          9. VISOR DE PANTALLA COMPLETA (LIGHTBOX 100%)
+          9B. MODAL DE PRESENTACIÓN AUDIOVISUAL DE SERVICIO
          ===================================================================== */}
-      {lightboxImage && (
+      {selectedServicePreview && (
         <div
-          className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex items-center justify-center p-4"
-          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+          onClick={() => setSelectedServicePreview(null)}
         >
-          <button
-            onClick={() => setLightboxImage(null)}
-            className="absolute top-5 right-5 bg-[#00479B] hover:bg-[#E5A93C] text-white hover:text-[#050608] p-3 border border-white/20 transition-colors cursor-pointer z-10"
-            aria-label="Cerrar pantalla completa"
-          >
-            <X className="w-6 h-6" />
-          </button>
-
           <div
-            className="max-w-6xl max-h-[92vh] flex flex-col items-center justify-center gap-3"
+            className="bg-[#090C12] text-white max-w-4xl w-full border border-white/20 shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={lightboxImage.src}
-              alt={lightboxImage.caption}
-              className="max-h-[84vh] max-w-full object-contain shadow-2xl"
-            />
-            {lightboxImage.caption && (
-              <p className="text-xs sm:text-sm text-white/95 text-center bg-[#0B0E14]/95 px-4 py-2 border border-[#E5A93C]/40">
-                {lightboxImage.caption}
-              </p>
-            )}
+            <div className="relative aspect-[16/9] bg-[#040507] overflow-hidden">
+              {selectedServicePreview.mediaType === 'video' &&
+              !failedServiceVideos[selectedServicePreview.code] ? (
+                <video
+                  src={selectedServicePreview.videoSrc}
+                  poster={selectedServicePreview.posterSrc}
+                  autoPlay
+                  loop
+                  muted
+                  controls
+                  playsInline
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <img
+                  src={selectedServicePreview.posterSrc}
+                  alt={isEn ? selectedServicePreview.titleEn : selectedServicePreview.title}
+                  onError={(e) => {
+                    if (
+                      selectedServicePreview.fallbackImage &&
+                      e.currentTarget.src !== selectedServicePreview.fallbackImage
+                    ) {
+                      e.currentTarget.src = selectedServicePreview.fallbackImage;
+                    }
+                  }}
+                  className="w-full h-full object-cover"
+                />
+              )}
+
+              <div className="absolute top-0 left-0 bg-[#00479B] px-4 py-2 text-[10px] font-mono uppercase tracking-[0.24em] font-bold text-white">
+                {selectedServicePreview.code}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedServicePreview(null)}
+                aria-label={isEn ? 'Close service preview' : 'Cerrar presentación'}
+                className="absolute top-0 right-0 bg-[#050608]/90 hover:bg-[#D4A359] text-white hover:text-[#050608] p-3 border-l border-b border-white/15 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8 space-y-5">
+              <div>
+                <span className="text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold">
+                  {isEn ? selectedServicePreview.subtitleEn : selectedServicePreview.subtitle}
+                </span>
+                <h3
+                  className="text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white mt-1"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {isEn ? selectedServicePreview.titleEn : selectedServicePreview.title}
+                </h3>
+                <p className="text-sm text-slate-300 font-light leading-relaxed mt-3">
+                  {isEn ? selectedServicePreview.descriptionEn : selectedServicePreview.description}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                {(isEn ? selectedServicePreview.benefitsEn : selectedServicePreview.benefits).map(
+                  (b, i) => (
+                    <div
+                      key={i}
+                      className="bg-[#0E131D] border border-white/10 p-3.5 flex items-start gap-2.5 text-xs text-slate-200"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
+                      <span>{b}</span>
+                    </div>
+                  )
+                )}
+              </div>
+
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <span className="text-[11px] font-mono text-zinc-400">
+                  {isEn
+                    ? 'Tip: Drop your MP4 clips in public/servicios/ to play custom reels'
+                    : 'Tip: Coloca tus clips .mp4 en public/servicios/ para reproducir tus videos propios'}
+                </span>
+
+                <a
+                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre:%20${encodeURIComponent(
+                    selectedServicePreview.whatsappTopic
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.2em] font-bold px-6 py-3.5 transition-colors"
+                >
+                  <span>{isEn ? 'Quote This Service' : 'Cotizar Este Servicio'}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       )}
