@@ -27,7 +27,6 @@ import {
   List,
   Menu,
   Building2,
-  Users,
   MoveHorizontal,
   MessageCircle,
   Share2,
@@ -1901,57 +1900,6 @@ const CORPORATE_CLIENTS = [
   }
 ];
 
-const RESIDENTIAL_FAMILIES = [
-  {
-    family: 'Familia Ventura',
-    project: 'Proyecto 1042 — Casa con Sistema SIP (3 Niveles + Azotea)',
-    city: 'Tacna',
-    country: 'Perú'
-  },
-  {
-    family: 'Familia Castillo',
-    project: 'Proyecto 1016 — Casa Castillo (2 Niveles + Doble Altura & Patio Comedor)',
-    city: 'Tacna',
-    country: 'Perú'
-  },
-  {
-    family: 'Residencia Privada 1029',
-    project: 'Casa Roca 60 — Vivienda Unifamiliar Ejecutada (Calle Intiorko)',
-    city: 'Tacna',
-    country: 'Perú'
-  },
-  {
-    family: 'Familia CHL',
-    project: 'Proyecto 1025 — Quinta Multifamiliar (Lote 10×25m)',
-    city: 'Tacna',
-    country: 'Perú'
-  },
-  {
-    family: 'Residencia Privada 0957',
-    project: 'Casa 410 — Vivienda Contemporánea en Lote Compacto 4×10m',
-    city: 'Tacna',
-    country: 'Perú'
-  },
-  {
-    family: 'Residencia Privada 1015',
-    project: 'Casa Line — Vivienda Unifamiliar Contemporánea',
-    city: 'Tacna',
-    country: 'Perú'
-  },
-  {
-    family: 'Familia Ccallohuanca',
-    project: 'Proyecto 1005 — JL House (2 Niveles + Azotea Terraza, Viñani)',
-    city: 'Tacna',
-    country: 'Perú'
-  },
-  {
-    family: 'Residencia Privada de Autor 1017',
-    project: 'Casa de Lujo Angular con Piscina y Doble Altura',
-    city: 'Tacna / Internacional',
-    country: 'Perú · EE.UU.'
-  }
-];
-
 const STUDIO_METRICS = [
   {
     target: 1045,
@@ -3203,24 +3151,24 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          4. CLIENTES, RESPALDO & CONTEO ANIMADO DE PROYECTOS
+          4. TRAYECTORIA & RESPALDO · CLIENTES CORPORATIVOS
          ===================================================================== */}
       <section
         id="clientes-metricas"
         ref={metricsRef}
         className={`py-24 sm:py-32 px-6 sm:px-12 border-b ${
-          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#0C0E12] border-white/[0.08]'
+          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#080A0F] border-white/[0.08]'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto">
+        <div className="max-w-[1440px] mx-auto space-y-16">
           <div
-            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b ${
+            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b ${
               isLight ? 'border-zinc-200' : 'border-white/[0.08]'
             }`}
           >
             <div>
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block mb-3">
-                {isEn ? '02 · Track Record & Credentials' : '02 · Trayectoria & Respaldo'}
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
+                {isEn ? '02 · Track Record & Corporate Backing' : '02 · Trayectoria & Respaldo'}
               </span>
               <h2
                 className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
@@ -3230,50 +3178,38 @@ export default function App() {
               >
                 {isEn ? (
                   <>
-                    Clients & <span className="font-bold text-[#004B9B]">Track Record</span>
+                    Clients & <span className="font-bold text-[#D4A359]">Track Record</span>
                   </>
                 ) : (
                   <>
-                    Clientes & <span className="font-bold text-[#004B9B]">Trayectoria</span>
+                    Clientes & <span className="font-bold text-[#D4A359]">Trayectoria</span>
                   </>
                 )}
               </h2>
             </div>
-
             <p
-              className={`text-sm font-light max-w-md leading-relaxed ${
-                isLight ? 'text-zinc-600' : 'text-zinc-400'
+              className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
+                isLight ? 'text-zinc-600' : 'text-slate-400'
               }`}
             >
               {isEn
-                ? 'Over a thousand projects delivered spanning architectural design, precision BIM modeling, bespoke luxury residences, and on-site structural engineering.'
-                : 'Más de mil proyectos desarrollados entre diseño arquitectónico, modelado BIM de precisión, viviendas únicas de lujo y reforzamiento estructural en campo.'}
+                ? 'Corporate developers, industrial operators, and international architectural partners supported by BIM coordination and field engineering.'
+                : 'Inmobiliarias, empresas industriales y aliados internacionales respaldados con coordinación BIM e ingeniería en campo.'}
             </p>
           </div>
 
-          <div
-            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 ${
-              isLight ? '' : 'border-t border-l border-white/10 gap-0'
-            }`}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {STUDIO_METRICS.map((metric, idx) => (
               <div
                 key={idx}
-                className={`p-8 sm:p-10 flex flex-col justify-between group transition-all ${
+                className={`p-7 border transition-all ${
                   isLight
-                    ? 'bg-white border border-zinc-200/80 shadow-[0_18px_45px_rgba(15,23,42,0.06)] hover:shadow-[0_24px_55px_rgba(0,75,155,0.12)] hover:-translate-y-1'
-                    : 'border-r border-b border-white/10 bg-[#111318] hover:bg-[#161922]'
+                    ? 'bg-white border-zinc-200 shadow-[0_18px_45px_rgba(15,23,42,0.06)]'
+                    : 'bg-[#0B0E14] border-white/10'
                 }`}
               >
-                <span className="text-[10px] uppercase tracking-[0.25em] text-[#004B9B] font-bold">
-                  0{idx + 1} · {isEn ? 'Metric' : 'Indicador'}
-                </span>
-                <div
-                  className={`text-4xl sm:text-5xl lg:text-[3.4rem] font-bold my-4 tracking-tight transition-colors ${
-                    isLight
-                      ? 'text-[#090A0D] group-hover:text-[#004B9B]'
-                      : 'text-white group-hover:text-[#D4A359]'
-                  }`}
+                <p
+                  className="text-4xl sm:text-5xl font-bold text-[#004B9B]"
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   <AnimatedMetricCounter
@@ -3282,18 +3218,17 @@ export default function App() {
                     suffix={isEn && metric.suffixEn ? metric.suffixEn : metric.suffix}
                     start={metricsVisible}
                   />
-                </div>
-                <h3
-                  className={`text-base sm:text-lg font-semibold uppercase tracking-wide ${
+                </p>
+                <p
+                  className={`text-xs uppercase tracking-[0.2em] font-bold mt-3 ${
                     isLight ? 'text-[#090A0D]' : 'text-white'
                   }`}
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   {isEn ? metric.labelEn : metric.label}
-                </h3>
+                </p>
                 <p
                   className={`text-xs font-light mt-1.5 leading-relaxed ${
-                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                    isLight ? 'text-zinc-600' : 'text-slate-400'
                   }`}
                 >
                   {isEn ? metric.detailEn : metric.detail}
@@ -3302,207 +3237,118 @@ export default function App() {
             ))}
           </div>
 
-          <div className="space-y-12">
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <span
-                  className={`text-[11px] uppercase tracking-[0.26em] font-bold flex items-center gap-2 ${
-                    isLight ? 'text-zinc-800' : 'text-zinc-300'
-                  }`}
-                >
-                  <Building2 className="w-4 h-4 text-[#D4A359]" />
-                  {isEn
-                    ? 'Corporate Clients & Real Estate Developers (Select a logo to inspect scope)'
-                    : 'Clientes Corporativos & Inmobiliarias (Seleccione un logo para ver alcance)'}
-                </span>
-                <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                  PE · BR · ES · MX · EE.UU.
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-                {CORPORATE_CLIENTS.map((corp, idx) => {
-                  const isSelected = activeCorporateClientIndex === idx;
-                  return (
-                    <button
-                      key={corp.id}
-                      type="button"
-                      onClick={() => setActiveCorporateClientIndex(idx)}
-                      onMouseEnter={() => setActiveCorporateClientIndex(idx)}
-                      className={`p-5 border text-left flex flex-col items-center justify-center gap-3 transition-all cursor-pointer ${
-                        isSelected
-                          ? isLight
-                            ? 'bg-white border-[#004B9B] shadow-[0_18px_40px_rgba(0,75,155,0.14)] -translate-y-0.5'
-                            : 'bg-[#161B26] border-[#D4A359] shadow-lg'
-                          : isLight
-                          ? 'bg-white border-zinc-200 hover:border-zinc-400 shadow-[0_8px_24px_rgba(0,0,0,0.04)] opacity-85 hover:opacity-100'
-                          : 'bg-[#111318] border-white/10 hover:border-white/30 opacity-80 hover:opacity-100'
-                      }`}
-                    >
-                      <div className="h-16 flex items-center justify-center">
-                        {corp.logoImage && !missingClientLogos[corp.id] ? (
-                          <img
-                            src={corp.logoImage}
-                            alt={`Logo ${corp.name}`}
-                            onError={() =>
-                              setMissingClientLogos((prev) => ({ ...prev, [corp.id]: true }))
-                            }
-                            className="max-h-14 w-auto object-contain"
-                          />
-                        ) : corp.customVectorLogo ? (
-                          <BellaVistaLogo className="w-14 h-14" />
-                        ) : (
-                          <div
-                            className={`w-14 h-14 border flex items-center justify-center font-bold text-lg tracking-wider ${
-                              isLight
-                                ? 'border-zinc-200 bg-zinc-50'
-                                : 'border-white/15 bg-[#090A0D]'
-                            }`}
-                            style={{
-                              fontFamily: "'Space Grotesk', sans-serif",
-                              color: corp.accent
-                            }}
-                          >
-                            {corp.monogram}
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="text-center">
-                        <p
-                          className={`text-xs sm:text-sm font-bold uppercase tracking-wide ${
-                            isLight ? 'text-[#090A0D]' : 'text-white'
-                          }`}
-                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                        >
-                          {corp.name}
-                        </p>
-                        <p className="text-[10px] text-zinc-500 mt-0.5">{corp.location}</p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {CORPORATE_CLIENTS[activeCorporateClientIndex] && (
-                <div
-                  className={`mt-5 border p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 ${
-                    isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_20px_50px_rgba(15,23,42,0.07)]'
-                      : 'bg-[#111318] border-white/15'
-                  }`}
-                >
-                  <div className="space-y-2 max-w-3xl">
-                    <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.22em]">
-                      <span className="text-[#D4A359] font-mono font-bold">
-                        {CORPORATE_CLIENTS[activeCorporateClientIndex].code}
-                      </span>
-                      <span className="text-zinc-400">·</span>
-                      <span className="text-[#004B9B] font-bold">
-                        {CORPORATE_CLIENTS[activeCorporateClientIndex].sector}
-                      </span>
-                      <span className="text-zinc-400">·</span>
-                      <span className="text-zinc-500">
-                        {CORPORATE_CLIENTS[activeCorporateClientIndex].location}
-                      </span>
-                    </div>
-
-                    <h4
-                      className={`text-2xl sm:text-3xl font-semibold uppercase ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                    >
-                      {CORPORATE_CLIENTS[activeCorporateClientIndex].name}
-                    </h4>
-
-                    <p
-                      className={`text-xs sm:text-sm font-light leading-relaxed ${
-                        isLight ? 'text-zinc-600' : 'text-zinc-300'
-                      }`}
-                    >
-                      {CORPORATE_CLIENTS[activeCorporateClientIndex].summary}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`shrink-0 border p-4 lg:max-w-xs ${
-                      isLight ? 'bg-zinc-50 border-zinc-200' : 'bg-[#090A0D] border-white/10'
-                    }`}
-                  >
-                    <span className="text-[9.5px] uppercase tracking-[0.22em] text-[#D4A359] font-bold block">
-                      {isEn ? 'Reference Project' : 'Proyecto de Referencia'}
-                    </span>
-                    <p
-                      className={`text-xs font-medium mt-1 ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                    >
-                      {CORPORATE_CLIENTS[activeCorporateClientIndex].projectRef}
-                    </p>
-                  </div>
-                </div>
-              )}
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold">
+                {isEn
+                  ? 'Corporate Clients & Real Estate Developers (Select a card to inspect scope)'
+                  : 'Clientes Corporativos & Inmobiliarias (Seleccione un logo para ver alcance)'}
+              </span>
             </div>
 
-            <div>
-              <div className="flex items-center justify-between mb-5">
-                <span
-                  className={`text-[11px] uppercase tracking-[0.26em] font-bold flex items-center gap-2 ${
-                    isLight ? 'text-zinc-800' : 'text-zinc-300'
-                  }`}
-                >
-                  <Users className="w-4 h-4 text-[#004B9B]" />
-                  {isEn
-                    ? 'Private Clients & Bespoke Residential Families'
-                    : 'Clientes Particulares & Familias en Viviendas'}
-                </span>
-                <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                  {isEn ? 'Residential Registry' : 'Registro Residencial'}
-                </span>
-              </div>
-
-              <div
-                className={`border divide-y ${
-                  isLight
-                    ? 'border-zinc-200 divide-zinc-200 bg-white shadow-[0_16px_45px_rgba(15,23,42,0.05)]'
-                    : 'border-white/10 divide-white/10 bg-[#111318]'
-                }`}
-              >
-                {RESIDENTIAL_FAMILIES.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className={`px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors ${
-                      isLight ? 'hover:bg-zinc-50' : 'hover:bg-[#161922]'
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              {CORPORATE_CLIENTS.map((client, idx) => {
+                const isSelected = activeCorporateClientIndex === idx;
+                return (
+                  <button
+                    key={client.id}
+                    type="button"
+                    onClick={() => setActiveCorporateClientIndex(idx)}
+                    className={`p-5 border text-left transition-all flex flex-col justify-between gap-4 cursor-pointer ${
+                      isSelected
+                        ? isLight
+                          ? 'bg-white border-[#004B9B] ring-1 ring-[#004B9B] shadow-[0_20px_50px_rgba(0,75,155,0.14)]'
+                          : 'bg-[#111726] border-[#D4A359]'
+                        : isLight
+                        ? 'bg-white border-zinc-200 hover:border-zinc-400 shadow-[0_10px_28px_rgba(15,23,42,0.04)]'
+                        : 'bg-[#0B0E14] border-white/10 hover:border-white/25'
                     }`}
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
-                      <span
-                        className={`text-sm sm:text-base font-semibold uppercase min-w-[210px] ${
+                    <div className="flex items-center justify-between">
+                      <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-zinc-500">
+                        {client.code}
+                      </span>
+                      {client.customVectorLogo ? (
+                        <BellaVistaLogo className="w-9 h-9" />
+                      ) : client.logoImage && !missingClientLogos[client.id] ? (
+                        <img
+                          src={client.logoImage}
+                          alt={client.name}
+                          onError={() =>
+                            setMissingClientLogos((prev) => ({ ...prev, [client.id]: true }))
+                          }
+                          className="w-9 h-9 object-contain"
+                        />
+                      ) : (
+                        <span
+                          className="w-9 h-9 flex items-center justify-center text-xs font-bold border border-zinc-300 text-[#004B9B]"
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          {client.monogram}
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <p
+                        className={`text-sm font-bold uppercase tracking-tight leading-snug ${
                           isLight ? 'text-[#090A0D]' : 'text-white'
                         }`}
                         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                       >
-                        {item.family}
-                      </span>
-                      <span
-                        className={`text-xs sm:text-sm font-light ${
-                          isLight ? 'text-zinc-600' : 'text-zinc-400'
-                        }`}
-                      >
-                        {item.project}
-                      </span>
+                        {client.name}
+                      </p>
+                      <p className="text-[10px] text-zinc-500 mt-1 line-clamp-1">{client.sector}</p>
                     </div>
-
-                    <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] shrink-0">
-                      <span className="text-zinc-500">{item.city}</span>
-                      <span className="text-zinc-400">·</span>
-                      <span className="text-[#D4A359] font-bold">{item.country}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  </button>
+                );
+              })}
             </div>
+
+            {CORPORATE_CLIENTS[activeCorporateClientIndex] && (
+              <div
+                className={`p-6 sm:p-8 border flex flex-col lg:flex-row lg:items-center justify-between gap-6 ${
+                  isLight
+                    ? 'bg-white border-zinc-200 shadow-[0_20px_50px_rgba(15,23,42,0.06)]'
+                    : 'bg-[#0B0E14] border-white/15'
+                }`}
+              >
+                <div className="space-y-2 max-w-3xl">
+                  <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.22em]">
+                    <span className="text-[#004B9B] font-bold">
+                      {CORPORATE_CLIENTS[activeCorporateClientIndex].name}
+                    </span>
+                    <span className="text-zinc-400">·</span>
+                    <span className="text-[#D4A359] font-bold">
+                      {CORPORATE_CLIENTS[activeCorporateClientIndex].location}
+                    </span>
+                  </div>
+                  <p
+                    className={`text-lg sm:text-xl font-semibold uppercase tracking-tight ${
+                      isLight ? 'text-[#090A0D]' : 'text-white'
+                    }`}
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {CORPORATE_CLIENTS[activeCorporateClientIndex].projectRef}
+                  </p>
+                  <p
+                    className={`text-xs sm:text-sm font-light leading-relaxed ${
+                      isLight ? 'text-zinc-600' : 'text-slate-400'
+                    }`}
+                  >
+                    {CORPORATE_CLIENTS[activeCorporateClientIndex].summary}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('contacto')}
+                  className="inline-flex items-center justify-center gap-2 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-6 py-3.5 shrink-0 transition-colors cursor-pointer"
+                >
+                  <span>{isEn ? 'Request Corporate Brief' : 'Solicitar Dosier Corporativo'}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
