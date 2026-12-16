@@ -246,10 +246,12 @@ function BellavistaScrollytellingHero({
       }
     };
 
+    // Cargar primero el fotograma 0 y keyframes cada 5 frames para respuesta inmediata
     loadFrame(0);
     for (let i = 1; i < BELLAVISTA_FRAME_COUNT; i += 4) {
       loadFrame(i);
     }
+    // Completar los frames intermedios justo después sin bloquear el hilo principal
     const fillTimer = setTimeout(() => {
       if (!isMounted) return;
       for (let i = 1; i < BELLAVISTA_FRAME_COUNT; i++) {
@@ -377,7 +379,7 @@ function BellavistaScrollytellingHero({
           />
         )}
 
-        {/* Indicador superior discreto de progreso de secuencia */}
+        {/* Indicador superior discreto de progreso de secuencia (adaptado a móvil y escritorio) */}
         <div
           className="pointer-events-none absolute top-[88px] sm:top-24 right-4 sm:right-12 z-20 flex items-center gap-2.5 bg-white/92 backdrop-blur-md border border-zinc-200 px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-sm transition-opacity duration-300"
           style={{ opacity: showStageCaption ? 1 : 0 }}
@@ -393,7 +395,7 @@ function BellavistaScrollytellingHero({
           </div>
         </div>
 
-        {/* Etiqueta minimalista sincronizada con cada escena (0% -> 85%) */}
+        {/* Etiqueta minimalista sincronizada con cada escena (0% -> 85%) optimizada para pantallas móviles */}
         <div
           className="pointer-events-none absolute bottom-16 sm:bottom-10 left-4 right-4 sm:right-auto sm:left-12 z-20 sm:max-w-md transition-opacity duration-300"
           style={{ opacity: showStageCaption ? 1 : 0 }}
@@ -843,65 +845,81 @@ const PROJECTS_DATA = [
     externalLabel: 'Ver Avance de Obra en Facebook'
   },
   {
-    id: 'proyecto-989-casa-lejarra',
-    code: '989 · EJECUTADO · ESPAÑA',
-    title: 'CASA LEJARRA',
+    id: 'proyecto-1039-villa-monterrey',
+    code: '1039 · LUJO & CONJUNTO',
+    title: 'VILLA MONTERREY · CASAS CON PISCINA',
     category: 'Residencial',
-    status: 'Proyecto Ejecutado',
-    location: 'Sevilla · España',
-    year: '2025',
-    area: 'Vivienda Unifamiliar · 2 Niveles, Pérgola & Piscina',
-    system: 'Arquitectura Contemporánea Mediterránea · Concreto Blanco, Madera & Piscina',
-    coverVideo: '/renders/proyecto-989/VIDEO989.mp4',
-    image: '/renders/proyecto-989/01.jpg',
+    secondaryCategory: 'Multifamiliar',
+    status: 'Diseño Ejecutivo & Visualización 3D',
+    location: 'Villa Monterrey · Tacna, Perú',
+    year: '2026',
+    area: 'Conjunto Residencial · Viviendas de 2 Niveles con Piscina',
+    system: 'Concreto Armado · Piedra Natural & Madera · Doble Altura con Piscina Privada',
+    image: '/renders/proyecto-1039/EXT-01.jpg',
     fallbackImage:
       'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
     gallery: [
       {
-        type: 'video',
-        src: '/renders/proyecto-989/VIDEO989.mp4',
-        poster: '/renders/proyecto-989/01.jpg',
+        src: '/renders/proyecto-1039/EXT-01.jpg',
         fallback:
           'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Recorrido Audiovisual de Portada — Casa Lejarra (Sevilla, España · Obra Ejecutada)'
+        caption: 'Perspectiva Exterior Esquinera — Volúmenes blancos, basamento de piedra natural y portones en madera'
       },
       {
-        src: '/renders/proyecto-989/01.jpg',
+        src: '/renders/proyecto-1039/EXT-02.jpg',
         fallback:
           'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Patio Interior & Piscina (Vista Diurna) — Pérgola estructural blanca, celosía vertical de madera y pavimento pétreo'
+        caption: 'Elevación Frontal del Conjunto — Ritmo de fachadas contemporáneas, balcones en vidrio templado y cocheras dobles'
       },
       {
-        src: '/renders/proyecto-989/02.jpg',
+        src: '/renders/proyecto-1039/EXT-03.jpg',
         fallback:
           'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Perspectiva General del Jardín — Integración interior-exterior mediante carpintería de madera y terrazas en vidrio'
+        caption: 'Perspectiva Urbana — Integración arquitectónica, celosías metálicas oscuras y jardines frontales'
       },
       {
-        src: '/renders/proyecto-989/03.jpg',
+        src: '/renders/proyecto-1039/INT-01.jpg',
         fallback:
-          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Patio & Piscina al Atardecer — Iluminación arquitectónica cálida empotrada bajo pérgola y piscina iluminada'
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Sala Principal a Doble Altura — Puerta pivotante de madera, luminaria escultórica suspendida y vista a piscina'
       },
       {
-        src: '/renders/proyecto-989/04.jpg',
+        src: '/renders/proyecto-1039/INT-02.jpg',
         fallback:
-          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
-        caption: 'Fachada Principal al Atardecer — Volumetría blanca pura, portón de madera horizontal y terrazas superiores'
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Área Social Integrada & Piscina — Carpintería corrediza de piso a techo con caída de agua laminar'
+      },
+      {
+        src: '/renders/proyecto-1039/INT-03.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Comedor y Escalera Escultórica — Peldaños flotantes revestidos en madera natural y muro de piedra'
+      },
+      {
+        src: '/renders/proyecto-1039/INT-04.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Cocina Gourmet con Isla — Encimeras en mármol claro, mobiliario minimalista e iluminación indirecta LED'
+      },
+      {
+        src: '/renders/proyecto-1039/INT-05.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Cocina & Barra Desayunador — Vista panorámica hacia sala principal de doble altura y jardín exterior'
       }
     ],
     summary:
-      'Vivienda unifamiliar contemporánea ya ejecutada en Sevilla (España), en la cual Vertical Estudio colaboró en el desarrollo del diseño arquitectónico. Resuelta mediante volúmenes puros en blanco mediterráneo con carpintería de madera cálida, terrazas con barandas de vidrio templado y un patio privado articulado alrededor de una pérgola estructural de concreto y piscina.',
+      'Conjunto residencial de viviendas exclusivas de dos niveles con piscina privada en Villa Monterrey (Tacna). Su arquitectura combina volúmenes puros en blanco con planos revestidos en piedra natural, portones en madera cálida y balcones en vidrio templado. En el interior, la sala a doble altura con puerta pivotante y luminaria escultórica se integra directamente con el comedor, la cocina gourmet con isla de mármol y el patio posterior con piscina y cascada laminar.',
     specs: [
-      'Proyecto residencial ejecutado en Sevilla, España — Colaboración internacional en diseño arquitectónico',
-      'Volumetría minimalista blanca de 2 niveles con portón vehicular revestido en listones de madera cálida',
-      'Patio interior privado con pérgola estructural reticulada de concreto, terraza superior en vidrio y piscina',
-      'Iluminación arquitectónica cálida integrada que realza la pureza geométrica al atardecer'
+      'Conjunto residencial de casas unifamiliares de 2 niveles con acceso vehicular doble y fachada contemporánea',
+      'Sala principal a doble altura con puerta pivotante de gran formato, muro de piedra y escalera flotante en madera',
+      'Integración total interior-exterior mediante mamparas de piso a techo hacia terraza y piscina con cascada laminar',
+      'Cocina gourmet de diseño minimalista con isla central en mármol claro, barra desayunador e iluminación LED'
     ],
-    tags: ['#casalejarra', '#proyecto989', '#sevilla', '#españa', '#proyectoejecutado', '#arquitecturacontemporanea'],
-    software: ['Archicad 29', 'BIM Colaborativo', '3ds Max', 'Corona Renderer', 'Omni Flow'],
+    tags: ['#villamonterrey', '#proyecto1039', '#casasconpiscina', '#doblealtura', '#arquitecturadelujo', '#tacna'],
+    software: ['Archicad 29', 'BIMcloud', '3ds Max', 'Corona Renderer'],
     externalLink: 'https://www.instagram.com/vertical_estudio_pe',
-    externalLabel: 'Ver Proyecto 989 en Instagram'
+    externalLabel: 'Ver Proyecto 1039 en Instagram'
   },
   {
     id: 'proyecto-1029-casaroca60',
@@ -1466,7 +1484,7 @@ const VERTICAL_CONCRETOS_LINES = [
     mediaType: 'video',
     videoSrc: '/servicios/viviendas-lujo.mp4',
     posterSrc: '/renders/proyecto-1017/A0.jpg',
-    fallbackImage: '/renders/proyecto-989/01.jpg',
+    fallbackImage: '/renders/proyecto-1039/EXT-01.jpg',
     title: 'Diseño y Construcción de Viviendas de Lujo',
     titleEn: 'Luxury Home Design & Turnkey Construction',
     subtitle: 'Arquitectura de Autor · Modelado BIM · Ejecución Llave en Mano',
@@ -1628,12 +1646,12 @@ const CORPORATE_CLIENTS = [
     code: 'CORP-05',
     name: 'Estudios & Desarrolladores BIM',
     sector: 'Consultoría BIM, Lujo & Visualización 3D',
-    projectRef: 'Casa Lejarra 989 (Sevilla) · Coordinación Revit / Archicad · Unreal Engine',
+    projectRef: 'Coordinación Revit / Archicad · Unreal Engine · IA',
     location: 'PE · BR · ES · MX · EE.UU.',
     monogram: 'BIM',
     accent: '#7AA2F7',
     summary:
-      'Soporte internacional en diseño arquitectónico, modelado BIM de alta complejidad, auditoría de interferencias y visualización fotorrealista.'
+      'Soporte internacional en modelado BIM de alta complejidad, auditoría de interferencias y visualización fotorrealista.'
   }
 ];
 
@@ -1748,7 +1766,7 @@ function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
 export default function App() {
   const [showPreloader, setShowPreloader] = useState(true);
   const [lang, setLang] = useState('es'); // 'es' | 'en'
-  const [themeMode, setThemeMode] = useState('light'); // 'light' | 'dark'
+  const [themeMode, setThemeMode] = useState('light'); // 'light' (blanco puro + sombras) | 'dark'
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
@@ -1792,7 +1810,6 @@ export default function App() {
   const [lightboxImage, setLightboxImage] = useState(null);
   const [copiedProjectLink, setCopiedProjectLink] = useState(false);
   const [missingImages, setMissingImages] = useState({});
-  const [failedCoverVideos, setFailedCoverVideos] = useState({});
 
   // Estado del formulario de cotización interactivo
   const [formData, setFormData] = useState({
@@ -1805,6 +1822,7 @@ export default function App() {
   });
   const [formSent, setFormSent] = useState(false);
 
+  // Cargar tipografía geométrica vanguardista estilo ZHA
   useEffect(() => {
     const link = document.createElement('link');
     link.href =
@@ -1824,6 +1842,7 @@ export default function App() {
     }
   }, []);
 
+  // Detectar scroll para barra minimalista transparente -> sólida
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
@@ -1852,6 +1871,7 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Observer para activar el conteo animado
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -1999,6 +2019,7 @@ export default function App() {
     return matchesCategory && searchableText.includes(q);
   });
 
+  // Órbita continua automática hacia la derecha (con acumulador sub-píxel fiable)
   useEffect(() => {
     if (viewMode !== 'grid' || selectedProject || lightboxImage) return;
     let rafId;
@@ -2031,6 +2052,7 @@ export default function App() {
     return () => cancelAnimationFrame(rafId);
   }, [viewMode, isDraggingPan, isHoveringPan, selectedProject, lightboxImage, filteredProjects.length]);
 
+  // Órbita continua automática para la galería audiovisual de Servicios Especializados
   useEffect(() => {
     if (selectedProject || lightboxImage || selectedServicePreview) return;
     let rafId;
@@ -2472,7 +2494,7 @@ export default function App() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={isEn ? 'Search code, SIP, Spain...' : 'Buscar código, SIP, España...'}
+                  placeholder={isEn ? 'Search code, SIP, luxury...' : 'Buscar código, SIP, lujo...'}
                   className={`w-full sm:w-56 border pl-10 pr-8 py-2.5 text-xs outline-none transition-colors ${
                     isLight
                       ? 'bg-white border-zinc-300 focus:border-[#004B9B] text-[#090A0D] placeholder:text-zinc-400 shadow-sm'
@@ -2637,9 +2659,6 @@ export default function App() {
             >
               {[...filteredProjects, ...filteredProjects].map((project, loopIdx) => {
                 const index = loopIdx % filteredProjects.length;
-                const hasCoverVideo =
-                  Boolean(project.coverVideo) && !failedCoverVideos[project.id];
-
                 return (
                   <article
                     key={`${project.id}-${loopIdx}`}
@@ -2697,23 +2716,6 @@ export default function App() {
                               <span>Próximamente</span>
                             </div>
                           </div>
-                        ) : hasCoverVideo ? (
-                          <video
-                            src={project.coverVideo}
-                            poster={project.image}
-                            autoPlay
-                            loop
-                            muted
-                            playsInline
-                            preload="metadata"
-                            onError={() =>
-                              setFailedCoverVideos((prev) => ({
-                                ...prev,
-                                [project.id]: true
-                              }))
-                            }
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out pointer-events-none"
-                          />
                         ) : (
                           <>
                             <img
@@ -2754,18 +2756,13 @@ export default function App() {
 
                         {!project.isPendingDesign && project.gallery && project.gallery.length > 1 && (
                           <div
-                            className={`absolute top-0 right-0 px-3 py-2 text-[10px] uppercase tracking-[0.2em] font-bold flex items-center gap-1.5 ${
+                            className={`absolute top-0 right-0 px-3 py-2 text-[10px] uppercase tracking-[0.2em] font-bold ${
                               isLight
                                 ? 'bg-[#004B9B] text-white'
                                 : 'bg-[#090A0D]/80 backdrop-blur-md border-l border-b border-white/15 text-[#7AA2F7]'
                             }`}
                           >
-                            {hasCoverVideo && (
-                              <Play className="w-3 h-3 text-[#D4A359] fill-[#D4A359]" />
-                            )}
-                            <span>
-                              {project.gallery.length} {isEn ? 'VIEWS' : 'VISTAS'}
-                            </span>
+                            {project.gallery.length} {isEn ? 'VIEWS' : 'VISTAS'}
                           </div>
                         )}
 
@@ -2934,16 +2931,6 @@ export default function App() {
                           Luxury Home · Condominio María Luisa Morris
                         </p>
                       </div>
-                    ) : previewProject.coverVideo && !failedCoverVideos[previewProject.id] ? (
-                      <video
-                        src={previewProject.coverVideo}
-                        poster={previewProject.image}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
                     ) : (
                       <img
                         src={previewProject.image}
@@ -3111,6 +3098,7 @@ export default function App() {
                 }`}
               >
                 <div>
+                  {/* Contenedor Visual Animado (Video MP4 continuo con respaldo fotográfico HD + zoom suave) */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050608] border-b border-zinc-200/70 dark:border-white/10">
                     {useVideo ? (
                       <video
@@ -3167,6 +3155,7 @@ export default function App() {
                     </div>
                   </div>
 
+                  {/* Ficha Técnica del Servicio */}
                   <div className="p-6 sm:p-8">
                     <h3
                       className={`text-xl sm:text-2xl font-semibold uppercase tracking-tight leading-snug ${
@@ -3290,6 +3279,7 @@ export default function App() {
             </p>
           </div>
 
+          {/* Contadores Animados */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {STUDIO_METRICS.map((metric, idx) => (
               <div
@@ -3337,6 +3327,7 @@ export default function App() {
             ))}
           </div>
 
+          {/* Selector Interactivo de Clientes Corporativos */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-5 flex flex-col gap-2.5">
               {CORPORATE_CLIENTS.map((client, idx) => {
@@ -3907,7 +3898,7 @@ export default function App() {
                       type="text"
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                      placeholder={isEn ? 'Tacna, Lima, Spain, USA...' : 'Tacna, Moquegua, Lima, España...'}
+                      placeholder={isEn ? 'Tacna, Lima, USA...' : 'Tacna, Moquegua, Lima...'}
                       className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
                         isLight
                           ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
@@ -4077,7 +4068,7 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Columna Izquierda: Visor Principal (Video o Imagen) + Miniaturas */}
+              {/* Columna Izquierda: Visor Principal + Miniaturas */}
               <div className="lg:col-span-7 bg-[#040507] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
                 <div className="relative aspect-[4/3] bg-[#040507] overflow-hidden group">
                   {selectedProject.isPendingDesign ? (
@@ -4103,43 +4094,28 @@ export default function App() {
                           fallback: selectedProject.fallbackImage,
                           caption: selectedProject.title
                         };
-                      const isVideoSlide = currentSlide.type === 'video';
-
                       return (
                         <>
-                          {isVideoSlide ? (
-                            <video
-                              src={currentSlide.src}
-                              poster={currentSlide.poster || selectedProject.image}
-                              controls
-                              autoPlay
-                              loop
-                              muted
-                              playsInline
-                              className="w-full h-full object-cover bg-black"
-                            />
-                          ) : (
-                            <img
-                              src={currentSlide.src}
-                              alt={currentSlide.caption || selectedProject.title}
-                              onClick={() =>
-                                setLightboxImage({
-                                  src: currentSlide.src,
-                                  fallback: currentSlide.fallback,
-                                  caption: currentSlide.caption
-                                })
+                          <img
+                            src={currentSlide.src}
+                            alt={currentSlide.caption || selectedProject.title}
+                            onClick={() =>
+                              setLightboxImage({
+                                src: currentSlide.src,
+                                fallback: currentSlide.fallback,
+                                caption: currentSlide.caption
+                              })
+                            }
+                            onError={(e) => {
+                              if (
+                                currentSlide.fallback &&
+                                e.currentTarget.src !== currentSlide.fallback
+                              ) {
+                                e.currentTarget.src = currentSlide.fallback;
                               }
-                              onError={(e) => {
-                                if (
-                                  currentSlide.fallback &&
-                                  e.currentTarget.src !== currentSlide.fallback
-                                ) {
-                                  e.currentTarget.src = currentSlide.fallback;
-                                }
-                              }}
-                              className="w-full h-full object-cover cursor-zoom-in"
-                            />
-                          )}
+                            }}
+                            className="w-full h-full object-cover cursor-zoom-in"
+                          />
 
                           {selectedProject.gallery && selectedProject.gallery.length > 1 && (
                             <>
@@ -4147,7 +4123,7 @@ export default function App() {
                                 type="button"
                                 onClick={handlePrevSlide}
                                 aria-label="Anterior"
-                                className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-2.5 border border-white/15 transition-colors cursor-pointer z-10"
+                                className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-2.5 border border-white/15 transition-colors cursor-pointer"
                               >
                                 <ChevronLeft className="w-5 h-5" />
                               </button>
@@ -4155,35 +4131,31 @@ export default function App() {
                                 type="button"
                                 onClick={handleNextSlide}
                                 aria-label="Siguiente"
-                                className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-2.5 border border-white/15 transition-colors cursor-pointer z-10"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-2.5 border border-white/15 transition-colors cursor-pointer"
                               >
                                 <ChevronRight className="w-5 h-5" />
                               </button>
                             </>
                           )}
 
-                          {!isVideoSlide && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setLightboxImage({
-                                  src: currentSlide.src,
-                                  fallback: currentSlide.fallback,
-                                  caption: currentSlide.caption
-                                })
-                              }
-                              className="absolute top-3 right-3 bg-black/75 hover:bg-[#00479B] text-white px-3 py-1.5 border border-white/15 text-[10px] uppercase tracking-widest flex items-center gap-1.5 cursor-pointer"
-                            >
-                              <Maximize2 className="w-3.5 h-3.5 text-[#D4A359]" />
-                              <span>HD</span>
-                            </button>
-                          )}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setLightboxImage({
+                                src: currentSlide.src,
+                                fallback: currentSlide.fallback,
+                                caption: currentSlide.caption
+                              })
+                            }
+                            className="absolute top-3 right-3 bg-black/75 hover:bg-[#00479B] text-white px-3 py-1.5 border border-white/15 text-[10px] uppercase tracking-widest flex items-center gap-1.5 cursor-pointer"
+                          >
+                            <Maximize2 className="w-3.5 h-3.5 text-[#D4A359]" />
+                            <span>HD</span>
+                          </button>
 
-                          {!isVideoSlide && (
-                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4 pointer-events-none">
-                              <p className="text-xs text-zinc-200">{currentSlide.caption}</p>
-                            </div>
-                          )}
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4">
+                            <p className="text-xs text-zinc-200">{currentSlide.caption}</p>
+                          </div>
                         </>
                       );
                     })()
@@ -4195,40 +4167,29 @@ export default function App() {
                   selectedProject.gallery &&
                   selectedProject.gallery.length > 1 && (
                     <div className="p-3 bg-[#06080D] flex gap-2 overflow-x-auto border-t border-white/10">
-                      {selectedProject.gallery.map((item, idx) => {
-                        const thumbSrc =
-                          item.type === 'video'
-                            ? item.poster || selectedProject.image
-                            : item.src;
-                        return (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => setActiveSlideIndex(idx)}
-                            className={`relative shrink-0 w-20 h-14 overflow-hidden border-2 transition-all cursor-pointer ${
-                              activeSlideIndex === idx
-                                ? 'border-[#D4A359] opacity-100'
-                                : 'border-transparent opacity-50 hover:opacity-90'
-                            }`}
-                          >
-                            <img
-                              src={thumbSrc}
-                              alt={item.caption}
-                              onError={(e) => {
-                                if (item.fallback && e.currentTarget.src !== item.fallback) {
-                                  e.currentTarget.src = item.fallback;
-                                }
-                              }}
-                              className="w-full h-full object-cover"
-                            />
-                            {item.type === 'video' && (
-                              <span className="absolute inset-0 bg-black/45 flex items-center justify-center">
-                                <Play className="w-4 h-4 text-[#D4A359] fill-[#D4A359]" />
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
+                      {selectedProject.gallery.map((item, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setActiveSlideIndex(idx)}
+                          className={`shrink-0 w-20 h-14 overflow-hidden border-2 transition-all cursor-pointer ${
+                            activeSlideIndex === idx
+                              ? 'border-[#D4A359] opacity-100'
+                              : 'border-transparent opacity-50 hover:opacity-90'
+                          }`}
+                        >
+                          <img
+                            src={item.src}
+                            alt={item.caption}
+                            onError={(e) => {
+                              if (item.fallback && e.currentTarget.src !== item.fallback) {
+                                e.currentTarget.src = item.fallback;
+                              }
+                            }}
+                            className="w-full h-full object-cover"
+                          />
+                        </button>
+                      ))}
                     </div>
                   )}
               </div>
