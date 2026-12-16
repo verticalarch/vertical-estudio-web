@@ -1099,6 +1099,88 @@ const PROJECTS_DATA = [
     externalLabel: 'Ver Proyecto 957 en Instagram'
   },
   {
+    id: 'proyecto-924-mt3-house',
+    code: '0924 · EJECUTADO · BRASIL',
+    title: 'MT3 HOUSE',
+    category: 'Residencial',
+    status: 'Proyecto Ejecutado',
+    location: 'Brasil',
+    year: '2024',
+    area: 'Vivienda Unifamiliar · 1 Nivel con Doble Altura & Patio Posterior',
+    system: 'Concreto Armado · Volúmenes Grafito & Blanco · Madera Natural · Garaje Doble',
+    image: '/renders/proyecto-924/924 G.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      {
+        src: '/renders/proyecto-924/924 G.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Elevación Frontal Renderizada — Volumen en doble altura con pórtico grafito, madera cálida y garaje doble'
+      },
+      {
+        src: '/renders/proyecto-924/r4.jpeg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Obra Terminada (Foto Real Exterior) — Fidelidad constructiva entre el proyecto BIM y la ejecución en Brasil'
+      },
+      {
+        src: '/renders/proyecto-924/r2.jpeg',
+        fallback:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Obra Terminada (Vista Ventanal Doble Altura) — Carpintería negra de piso a techo, textura cementicia y madera'
+      },
+      {
+        src: '/renders/proyecto-924/r3.jpeg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Obra Terminada (Interior Doble Altura) — Sala-comedor con cielo raso suspendido con luz LED indirecta y salida a patio'
+      },
+      {
+        src: '/renders/proyecto-924/924 E.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior Derecha — Escalones ajardinados de acceso, iluminación lineal y garaje cubierto'
+      },
+      {
+        src: '/renders/proyecto-924/924 F.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Perspectiva Exterior Izquierda — Integración paisajística y contraste entre marco gris y revestimiento de madera'
+      },
+      {
+        src: '/renders/proyecto-924/924 D.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Detalle de Garaje e Ingreso Principal — Iluminación lineal empotrada en losa y acceso peatonal en madera'
+      },
+      {
+        src: '/renders/proyecto-924/924 A (2).jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Planta Arquitectónica (Esc. 1/75) — Distribución funcional de 11 ambientes: área social integrada, 2 dormitorios, garaje y patio'
+      },
+      {
+        src: '/renders/proyecto-924/924 B (2).jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+        caption: 'Elevación Frontal Técnica (Esc. 1/50) — Proporción geométrica entre el cuerpo social a doble altura y el ala horizontal'
+      }
+    ],
+    summary:
+      'Vivienda unifamiliar contemporánea ya ejecutada en Brasil (MT3 House · Proyecto 924), donde Vertical Estudio desarrolló el diseño arquitectónico, documentación técnica y visualización fotorrealista. Articulada en un solo nivel mediante dos volúmenes ortogonales entrelazados: un cuerpo izquierdo a doble altura que jerarquiza la sala-comedor con un ventanal vertical de piso a techo, y un volumen horizontal que cobija el acceso principal en madera y el garaje doble, abriéndose hacia un amplio patio posterior privado.',
+    specs: [
+      'Proyecto residencial ejecutado en Brasil — Correspondencia fiel entre visualización BIM y obra terminada',
+      'Zonificación funcional en planta única (11 ambientes): garaje doble frontal, sala a doble altura, cocina con isla y patio posterior',
+      'Área íntima resguardada con 2 dormitorios, 2 baños completos, lavandería y circulación lateral independiente',
+      'Materialidad contemporánea en marcos gris grafito, textura cementicia clara, revestimientos de madera e iluminación LED indirecta'
+    ],
+    tags: ['#mt3house', '#proyecto924', '#brasil', '#proyectoejecutado', '#doblealtura', '#arquitecturacontemporanea'],
+    software: ['Archicad 29', 'BIM Colaborativo', '3ds Max', 'Corona Renderer'],
+    externalLink: 'https://www.instagram.com/vertical_estudio_pe',
+    externalLabel: 'Ver Proyecto 924 en Instagram'
+  },
+  {
     id: 'proyecto-1015-casaline',
     code: '1015 · RESIDENCIAL',
     title: 'CASA LINE',
@@ -1604,7 +1686,7 @@ const CORPORATE_CLIENTS = [
     code: 'CORP-05',
     name: 'Estudios & Desarrolladores BIM',
     sector: 'Consultoría BIM, Lujo & Visualización 3D',
-    projectRef: 'Casa Lejarra 989 (Sevilla) · Coordinación Revit / Archicad · Unreal Engine',
+    projectRef: 'Casa Lejarra 989 (Sevilla) · MT3 House 924 (Brasil) · Coordinación Revit / Archicad',
     location: 'PE · BR · ES · MX · EE.UU.',
     monogram: 'BIM',
     accent: '#7AA2F7',
@@ -2452,7 +2534,7 @@ export default function App() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={isEn ? 'Search code, SIP, Spain...' : 'Buscar código, SIP, España...'}
+                  placeholder={isEn ? 'Search code, SIP, Brazil...' : 'Buscar código, SIP, Brasil...'}
                   className={`w-full sm:w-56 border pl-10 pr-8 py-2.5 text-xs outline-none transition-colors ${
                     isLight
                       ? 'bg-white border-zinc-300 focus:border-[#004B9B] text-[#090A0D] placeholder:text-zinc-400 shadow-sm'
@@ -2760,7 +2842,8 @@ export default function App() {
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-5 flex items-end justify-between">
                           <div>
                             <span className="text-[10px] font-mono text-[#D4A359] block mb-0.5">
-                              0{index + 1} / 0{filteredProjects.length}
+                              {String(index + 1).padStart(2, '0')} /{' '}
+                              {String(filteredProjects.length).padStart(2, '0')}
                             </span>
                             <span className="text-[11px] uppercase tracking-[0.2em] text-zinc-100 font-medium">
                               {project.area}
