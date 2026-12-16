@@ -1382,383 +1382,6 @@ const PROJECTS_DATA = [
   return numB - numA;
 });
 
-// ============================================================================
-// DATOS PARA EXPLORADOR INTERACTIVO DE NIVELES Y PLANTAS BIM (ESTILO DUBAI)
-// ============================================================================
-const INTERACTIVE_EXPLORER_PROJECTS = [
-  {
-    id: 'bellavista-1044',
-    projectId: 'proyecto-1044-bellavista',
-    code: '1044 · MULTIFAMILIAR & COMERCIO',
-    title: 'MULTIFAMILIAR BELLAVISTA',
-    subtitle: 'Condominio Litoral III · Av. Litoral, Tacna',
-    renderImage: '/renders/proyecto-1044/2.jpg',
-    fallbackImage: '/renders/proyecto-1044/1.jpg',
-    levels: [
-      {
-        code: 'LEVEL 05',
-        label: 'Azotea Social & Lounge',
-        elevation: 'NPT +12.35 m',
-        area: '142.00 m²',
-        bannerTop: '11%',
-        bannerHeight: '14%',
-        summary:
-          'Terraza social panorámica con pérgola de acero y madera natural, fogatero central, zona de parrilla BBQ, lavanderías y depósitos independientes.',
-        zones: [
-          {
-            id: 'z-bbq',
-            name: 'Terraza Lounge & Fogatero',
-            area: '78.50 m²',
-            color: '#D4A359',
-            x: '18%',
-            y: '12%',
-            w: '36%',
-            h: '12%'
-          },
-          {
-            id: 'z-serv',
-            name: 'Lavanderías & Depósitos',
-            area: '63.50 m²',
-            color: '#4F9CF9',
-            x: '56%',
-            y: '12%',
-            w: '26%',
-            h: '12%'
-          }
-        ]
-      },
-      {
-        code: 'LEVEL 02–04',
-        label: 'Pisos Tipo · 6 Departamentos',
-        elevation: 'NPT +3.95 / +6.75 / +9.55 m',
-        area: '168.50 m² / piso',
-        bannerTop: '26%',
-        bannerHeight: '36%',
-        summary:
-          'Tres niveles residenciales con 2 departamentos por piso (6 unidades en total) resueltos en Tipologías I y II de 2 dormitorios, sala-comedor iluminada y balcones en vidrio templado.',
-        zones: [
-          {
-            id: 'z-tipo1',
-            name: 'Departamento Tipología I (2 Dorm + Balcón)',
-            area: '84.20 m²',
-            color: '#4F9CF9',
-            x: '16%',
-            y: '27%',
-            w: '32%',
-            h: '34%'
-          },
-          {
-            id: 'z-tipo2',
-            name: 'Departamento Tipología II (2 Dorm + Balcón)',
-            area: '84.30 m²',
-            color: '#34D399',
-            x: '52%',
-            y: '27%',
-            w: '32%',
-            h: '34%'
-          }
-        ]
-      },
-      {
-        code: 'LEVEL 01',
-        label: 'Basamento Comercial & Estacionamiento',
-        elevation: 'NPT +0.15 m',
-        area: '175.00 m²',
-        bannerTop: '63%',
-        bannerHeight: '22%',
-        summary:
-          'Primer nivel articulado en esquina con 2 locales comerciales independientes de alta exposición hacia Av. Litoral, hall de ingreso residencial y estacionamiento doble cubierto.',
-        zones: [
-          {
-            id: 'z-loc1',
-            name: 'Locales Comerciales 01 & 02',
-            area: '56.17 m²',
-            color: '#D4A359',
-            x: '16%',
-            y: '64%',
-            w: '35%',
-            h: '20%'
-          },
-          {
-            id: 'z-park',
-            name: 'Estacionamiento Doble & Hall',
-            area: '68.40 m²',
-            color: '#4F9CF9',
-            x: '53%',
-            y: '64%',
-            w: '31%',
-            h: '20%'
-          }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'castillo-1016',
-    projectId: 'proyecto-1016-casa-castillo',
-    code: '1016 · RESIDENCIAL DE AUTOR',
-    title: 'CASA CASTILLO',
-    subtitle: 'Vivienda Unifamiliar 2 Niveles + Doble Altura · Tacna',
-    renderImage: '/renders/proyecto-1016/B1.jpg',
-    fallbackImage: '/renders/proyecto-1016/B2.jpg',
-    levels: [
-      {
-        code: 'LEVEL 02',
-        label: 'Segundo Nivel · Zona Íntima & Balcones',
-        elevation: 'NPT +3.20 m',
-        area: '142.00 m²',
-        bannerTop: '34%',
-        bannerHeight: '22%',
-        summary:
-          'Dormitorio principal con walk-in closet y baño privado, dormitorio secundario de gran formato, estudio independiente, hall puente sobre doble altura y balcones con baranda de vidrio templado.',
-        zones: [
-          {
-            id: 'c-master',
-            name: 'Suite Principal + Walk-in Closet + Balcón 01',
-            area: '44.50 m²',
-            color: '#D4A359',
-            x: '22%',
-            y: '35%',
-            w: '28%',
-            h: '20%'
-          },
-          {
-            id: 'c-hab',
-            name: 'Dormitorio 04 + Estudio + Hall Puente',
-            area: '52.80 m²',
-            color: '#4F9CF9',
-            x: '52%',
-            y: '35%',
-            w: '34%',
-            h: '20%'
-          }
-        ]
-      },
-      {
-        code: 'LEVEL 01',
-        label: 'Primer Nivel · Doble Altura & Patio Comedor',
-        elevation: 'NPT +0.15 m',
-        area: '168.00 m²',
-        bannerTop: '57%',
-        bannerHeight: '21%',
-        summary:
-          'Basamento en acabado verde mate con columna de concreto caravista en el ingreso, sala en doble altura con cobertura translúcida, cocina con isla, patio-comedor interior y 2 dormitorios en planta baja.',
-        zones: [
-          {
-            id: 'c-social',
-            name: 'Sala Doble Altura + Cocina Isla + Patio Comedor',
-            area: '65.40 m²',
-            color: '#34D399',
-            x: '22%',
-            y: '58%',
-            w: '34%',
-            h: '19%'
-          },
-          {
-            id: 'c-priv1',
-            name: '2 Dormitorios Primer Piso + Estacionamiento',
-            area: '58.20 m²',
-            color: '#D4A359',
-            x: '58%',
-            y: '58%',
-            w: '28%',
-            h: '19%'
-          }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'jlhouse-1005',
-    projectId: 'proyecto-1005-jl-house',
-    code: '1005 · RESIDENCIAL CONTEMPORÁNEA',
-    title: 'JL HOUSE',
-    subtitle: 'Asoc. Viv. Sol Naciente · Viñani, Tacna',
-    renderImage: '/renders/proyecto-1005/A1.jpg',
-    fallbackImage: '/renders/proyecto-1005/A2.jpg',
-    levels: [
-      {
-        code: 'LEVEL 03',
-        label: 'Azotea · Terraza Social & Servicios',
-        elevation: 'NPT +6.05 m',
-        area: '52.02 m²',
-        bannerTop: '22%',
-        bannerHeight: '11%',
-        summary:
-          'Terraza social abierta de 27.40 m² con parapetos minimalistas, área de tendal ventilado y lavandería techada.',
-        zones: [
-          {
-            id: 'jl-ter',
-            name: 'Terraza Social Abierta',
-            area: '27.40 m²',
-            color: '#D4A359',
-            x: '22%',
-            y: '23%',
-            w: '34%',
-            h: '9%'
-          },
-          {
-            id: 'jl-lav',
-            name: 'Tendal & Lavandería Techada',
-            area: '24.62 m²',
-            color: '#4F9CF9',
-            x: '58%',
-            y: '23%',
-            w: '26%',
-            h: '9%'
-          }
-        ]
-      },
-      {
-        code: 'LEVEL 02',
-        label: 'Segundo Nivel · Dormitorios & Estar TV',
-        elevation: 'NPT +3.15 m',
-        area: '98.50 m²',
-        bannerTop: '34%',
-        bannerHeight: '18%',
-        summary:
-          'Volumen en microcemento terracota y concreto expuesto con dormitorio principal P.3 + balcón 03, dormitorio 2 + balcón 02, estar TV y vacío sobre sala de doble altura.',
-        zones: [
-          {
-            id: 'jl-d3',
-            name: 'Dormitorio Principal P.3 + Balcón 03',
-            area: '24.80 m²',
-            color: '#D4A359',
-            x: '44%',
-            y: '35%',
-            w: '38%',
-            h: '16%'
-          },
-          {
-            id: 'jl-d2',
-            name: 'Dormitorio 02 + Estar TV + Vacío Sala',
-            area: '36.40 m²',
-            color: '#4F9CF9',
-            x: '18%',
-            y: '35%',
-            w: '24%',
-            h: '16%'
-          }
-        ]
-      },
-      {
-        code: 'LEVEL 01',
-        label: 'Primer Nivel · Doble Altura & 4 Cocheras',
-        elevation: 'NPT +0.15 m',
-        area: '148.00 m²',
-        bannerTop: '53%',
-        bannerHeight: '20%',
-        summary:
-          'Sala en doble altura, comedor-cocina integrada hacia patio posterior ajardinado, dormitorio en primer nivel y amplio estacionamiento frontal para 4 vehículos (61.46 m²).',
-        zones: [
-          {
-            id: 'jl-sala',
-            name: 'Sala Doble Altura + Comedor + Cocina + Patio',
-            area: '68.90 m²',
-            color: '#34D399',
-            x: '48%',
-            y: '54%',
-            w: '36%',
-            h: '18%'
-          },
-          {
-            id: 'jl-park',
-            name: 'Acceso Peatonal + Estacionamiento (4 Autos)',
-            area: '80.84 m²',
-            color: '#D4A359',
-            x: '16%',
-            y: '54%',
-            w: '30%',
-            h: '18%'
-          }
-        ]
-      }
-    ]
-  }
-];
-
-// ============================================================================
-// DATOS DEL COMPARADOR INTERACTIVO ANTES / DESPUÉS (ESTILO VIGA)
-// ============================================================================
-const BEFORE_AFTER_COMPARISONS = [
-  {
-    id: 'casa-roca-bim-obra',
-    code: 'CASO 01 · MODELO ESTRUCTURAL & BIM vs. OBRA TERMINADA',
-    title: 'CASA ROCA 60 · Arquitectura & Estructura',
-    subtitle: 'De la sección estructural y jardín escalonado BIM a la fachada entregada en Calle Intiorko',
-    beforeImage: '/renders/proyecto-1029/INT 02.jpg',
-    beforeFallback: '/renders/proyecto-1029/A5.jpg',
-    beforeTag: 'ANTES · SECCIÓN ESTRUCTURAL & BIM',
-    afterImage: '/renders/proyecto-1029/A5.jpg',
-    afterFallback: '/renders/proyecto-1029/INT 02.jpg',
-    afterTag: 'DESPUÉS · OBRA ENTREGADA'
-  },
-  {
-    id: 'casa-410-concreto',
-    code: 'CASO 02 · CONCRETO EXPUESTO & MEDIOS NIVELES',
-    title: 'CASA 410 · Interior Estructural vs. Fachada Curva',
-    subtitle: 'Losas de concreto armado visto en medios niveles y envolvente arquitectónica en madera',
-    beforeImage: '/renders/proyecto-957/IN 10.jpg',
-    beforeFallback: '/renders/proyecto-957/03.jpg_2K_20260917125138.jpeg',
-    beforeTag: 'ESTRUCTURA · LOSAS DE CONCRETO VISTO',
-    afterImage: '/renders/proyecto-957/03.jpg_2K_20260917125138.jpeg',
-    afterFallback: '/renders/proyecto-957/IN 10.jpg',
-    afterTag: 'ACABADO · FACHADA ESCULTÓRICA'
-  },
-  {
-    id: 'nave-moon-light-comp',
-    code: 'CASO 03 · NAVE INDUSTRIAL DE LUZ LIBRE (15×45M)',
-    title: 'MOON LIGHT · Estructura Metálica Interior vs. Exterior',
-    subtitle: 'Cobertura parabólica de luz libre, losa industrial y cerramiento térmico Termomuro 50 mm',
-    beforeImage: '/renders/proyecto-1043/interior-mezzanine.jpg',
-    beforeFallback: '/renders/proyecto-1043/fachada-perspectiva.jpg',
-    beforeTag: 'INTERIOR · COBERTURA & LOSA INDUSTRIAL',
-    afterImage: '/renders/proyecto-1043/fachada-perspectiva.jpg',
-    afterFallback: '/renders/proyecto-1043/interior-mezzanine.jpg',
-    afterTag: 'EXTERIOR · NAVE EN EJECUCIÓN'
-  }
-];
-
-const YOUTUBE_SHOWCASE = [
-  {
-    id: 'recorrido-3d',
-    tag: 'VISUALIZACIÓN & OMNI FLOW',
-    duration: '4K · RECORRIDO VIRTUAL',
-    title: 'Recorrido Arquitectónico 3D — Residencial',
-    description:
-      'Exploración espacial fotorrealista desarrollada con 3ds Max, Corona Renderer y animaciones cinematográficas Omni Flow para validar iluminación, materiales y proporciones antes de construir.',
-    thumbnail: '/youtube/recorrido-3d.jpg',
-    fallbackThumbnail: '/renders/proyecto-1017/A0.jpg',
-    highlights: ['Iluminación Física Corona', 'Recorrido Fluido Omni Flow', 'Materialidad Real'],
-    youtubeUrl: 'https://www.youtube.com/@verticalestudio'
-  },
-  {
-    id: 'supervision-obra',
-    tag: 'INGENIERÍA & CAMPO',
-    duration: 'TACNA · SUPERVISIÓN TÉCNICA',
-    title: 'Supervisión y Criterio Estructural en Obra — Tacna',
-    description:
-      'Control directo en campo: verificación de acero de refuerzo, estribado sismorresistente, recubrimientos normativos y calidad de vaciado de concreto junto a Vertical Concretos.',
-    thumbnail: '/youtube/supervision-obra.jpg',
-    fallbackThumbnail:
-      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=85',
-    highlights: ['Seguridad Sismorresistente', 'Protección del Acero', 'Ejecución Directa'],
-    youtubeUrl: 'https://www.youtube.com/@verticalestudio'
-  },
-  {
-    id: 'flujo-bim',
-    tag: 'METODOLOGÍA AUTODESK & GRAPHISOFT',
-    duration: 'BIMCLOUD · ARCHICAD 29',
-    title: 'Flujo BIM Archicad + Visualización Fotorrealista',
-    description:
-      'Cómo conectamos el modelo paramétrico en Archicad 29 con la extracción automática de metrados, planos ejecutivos y renders de presentación sin duplicar trabajo.',
-    thumbnail: '/youtube/flujo-bim.jpg',
-    fallbackThumbnail: '/renders/proyecto-1043/fachada-perspectiva.jpg',
-    highlights: ['Modelo Único Coordinado', 'Cero Interferencias en Obra', 'BIMx Interactivo'],
-    youtubeUrl: 'https://www.youtube.com/@verticalestudio'
-  }
-];
-
 const METHODOLOGY_PILLARS = [
   {
     number: '01',
@@ -1798,39 +1421,66 @@ const VERTICAL_CONCRETOS_LINES = [
   {
     code: 'VC-01 · OBRA CIVIL',
     title: 'Construcción y Casco Estructural',
-    subtitle: 'Cimentaciones · Columnas · Vigas · Losas de Concreto Armado',
+    titleEn: 'Civil Works & Structural Shell',
+    subtitle: 'Cimentaciones · Columnas · Vigas · Losas de Concreto Armado (RNE E.060)',
+    subtitleEn: 'Foundations · Columns · Beams · Reinforced Concrete Slabs (RNE E.060)',
     description:
       'Ejecución directa de cimentaciones, zapatas, placas, columnas, vigas y losas aligeradas o macizas para viviendas, edificios multifamiliares y naves industriales con control de dosificación, vibrado y curado.',
+    descriptionEn:
+      'Direct field execution of foundations, footings, shear walls, columns, beams, and reinforced concrete slabs for residences, multifamily buildings, and warehouses with strict mix, vibration, and curing control.',
     benefits: [
-      'Control de resistencia y calidad del concreto certificado en obra',
+      'Control de resistencia f’c y calidad del concreto certificado en obra',
       'Supervisión técnica permanente en campo (Tacna, Lima y sur del Perú)',
       'Acabados arquitectónicos en concreto caravista y losas industriales'
+    ],
+    benefitsEn: [
+      'Certified concrete compressive strength f’c and quality control on site',
+      'Continuous field engineering supervision (Tacna, Lima & Southern Peru)',
+      'Architectural fair-faced concrete finishes and heavy industrial slabs'
     ],
     whatsappTopic: 'Construcción y Casco Estructural (Vertical Concretos)'
   },
   {
     code: 'VC-02 · SEGURIDAD SÍSMICA',
     title: 'Reforzamiento Estructural y Ampliaciones',
+    titleEn: 'Structural Retrofitting & Expansions',
     subtitle: 'Evaluación Sísmica · Encamisado · Nuevos Pisos',
+    subtitleEn: 'Seismic Assessment · Column Jacketing · Additional Stories',
     description:
       'Diagnóstico técnico y reforzamiento sismorresistente para rescatar obras mal ejecutadas, ampliar niveles con total seguridad, realizar anclajes estructurales o rehabilitar elementos afectados.',
+    descriptionEn:
+      'Technical diagnosis and seismic retrofitting to rescue compromised structures, safely add upper stories, install structural anchors, or rehabilitate damaged concrete elements.',
     benefits: [
       'Evaluación estructural en campo para ampliaciones y edificios existentes',
       'Encamisado de columnas robustas, vigas y refuerzo de cimentaciones',
-      'Seguridad sísmica garantizada frente a nuevas cargas'
+      'Seguridad sísmica garantizada bajo normativa peruana RNE E.030 / E.060'
+    ],
+    benefitsEn: [
+      'On-site structural evaluation for vertical expansions and existing buildings',
+      'Reinforced concrete column jacketing, beam strengthening, and footing upgrades',
+      'Guaranteed seismic performance compliant with RNE E.030 / E.060 codes'
     ],
     whatsappTopic: 'Reforzamiento Estructural / Ampliación (Vertical Concretos)'
   },
   {
-    code: 'VC-03 · INSUMOS & CALIDAD',
+    code: 'VC-03 · INSUMOS & CALIDAD E.060',
     title: 'Separadores de Concreto y Control en Obra',
-    subtitle: 'Recubrimientos Normativos · Protección del Acero',
+    titleEn: 'Concrete Spacers & On-Site QA/QC',
+    subtitle: 'Recubrimientos Normativos · Protección del Acero (2.0 a 7.5 cm)',
+    subtitleEn: 'Code-Compliant Cover · Rebar Corrosion Protection (2.0 to 7.5 cm)',
     description:
       'Fabricación y suministro de dados separadores de concreto de alta resistencia (2.0, 2.5, 4.0, 5.0 y 7.5 cm) que aseguran el recubrimiento exacto del acero en zapatas, columnas, vigas y losas.',
+    descriptionEn:
+      'Manufacturing and supply of high-strength concrete rebar spacers (2.0, 2.5, 4.0, 5.0, and 7.5 cm) ensuring exact code-mandated concrete cover in footings, columns, beams, and slabs.',
     benefits: [
-      'Resistencia equivalente al concreto estructural y máxima adherencia',
+      'Resistencia equivalente al concreto estructural y máxima adherencia monolítica',
       'Medidas exactas para cada elemento: 2.0, 2.5, 4.0, 5.0 y 7.5 cm',
-      'Abastecimiento directo para obras privadas y contratistas'
+      'Abastecimiento directo para obras privadas, ingenieros y contratistas'
+    ],
+    benefitsEn: [
+      'Compressive strength matching structural concrete with monolithic bond',
+      'Exact thicknesses for every structural member: 2.0, 2.5, 4.0, 5.0 & 7.5 cm',
+      'Direct supply for private projects, structural engineers, and contractors'
     ],
     whatsappTopic: 'Cotización de Dados Separadores de Concreto (Vertical Concretos)'
   }
@@ -2023,17 +1673,6 @@ export default function App() {
   const [activeCorporateClientIndex, setActiveCorporateClientIndex] = useState(0);
   const [missingClientLogos, setMissingClientLogos] = useState({});
 
-  // Estados del Explorador Interactivo de Niveles y Plantas BIM
-  const [explorerProjIdx, setExplorerProjIdx] = useState(0);
-  const [explorerLevelIdx, setExplorerLevelIdx] = useState(0);
-  const [hoveredZoneId, setHoveredZoneId] = useState(null);
-
-  // Estados del Comparador Interactivo Antes / Después (Estilo VIGA)
-  const [activeComparisonIdx, setActiveComparisonIdx] = useState(0);
-  const [sliderPosition, setSliderPosition] = useState(50);
-  const [isSlidingBeforeAfter, setIsSlidingBeforeAfter] = useState(false);
-  const comparisonBoxRef = useRef(null);
-
   // Refs y estados para Paneo Horizontal Interactivo
   const horizontalTrackRef = useRef(null);
   const orbitAccumRef = useRef(0);
@@ -2053,7 +1692,6 @@ export default function App() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [lightboxImage, setLightboxImage] = useState(null);
   const [copiedProjectLink, setCopiedProjectLink] = useState(false);
-  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [missingImages, setMissingImages] = useState({});
 
   // Estado del formulario de cotización interactivo
@@ -2097,6 +1735,7 @@ export default function App() {
         'proyectos',
         'clientes-metricas',
         'metodologia',
+        'vertical-concretos',
         'quienes-somos',
         'contacto'
       ];
@@ -2130,36 +1769,6 @@ export default function App() {
     }
     return () => observer.disconnect();
   }, []);
-
-  // Manejadores para Comparador Interactivo Antes / Después
-  const updateComparisonSliderFromClientX = (clientX) => {
-    const box = comparisonBoxRef.current;
-    if (!box) return;
-    const rect = box.getBoundingClientRect();
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    const pct = Math.round((x / rect.width) * 1000) / 10;
-    setSliderPosition(pct);
-  };
-
-  useEffect(() => {
-    if (!isSlidingBeforeAfter) return;
-    const onMove = (e) => {
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      updateComparisonSliderFromClientX(clientX);
-    };
-    const onUp = () => setIsSlidingBeforeAfter(false);
-
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
-    window.addEventListener('touchmove', onMove, { passive: true });
-    window.addEventListener('touchend', onUp);
-    return () => {
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseup', onUp);
-      window.removeEventListener('touchmove', onMove);
-      window.removeEventListener('touchend', onUp);
-    };
-  }, [isSlidingBeforeAfter]);
 
   const updatePanProgress = () => {
     const el = horizontalTrackRef.current;
@@ -2313,16 +1922,7 @@ export default function App() {
     }
   };
 
-  const currentVideo = YOUTUBE_SHOWCASE[activeVideoIndex];
   const previewProject = filteredProjects[hoveredProjectIndex] || filteredProjects[0];
-
-  const currentExplorerProj =
-    INTERACTIVE_EXPLORER_PROJECTS[explorerProjIdx] || INTERACTIVE_EXPLORER_PROJECTS[0];
-  const currentExplorerLevel =
-    currentExplorerProj.levels[explorerLevelIdx] || currentExplorerProj.levels[0];
-
-  const currentComparison =
-    BEFORE_AFTER_COMPARISONS[activeComparisonIdx] || BEFORE_AFTER_COMPARISONS[0];
 
   const openProjectModal = (project) => {
     setSelectedProject(project);
@@ -2468,6 +2068,7 @@ export default function App() {
               { id: 'proyectos', label: isEn ? 'Projects' : 'Obras' },
               { id: 'clientes-metricas', label: isEn ? 'Clients' : 'Clientes' },
               { id: 'metodologia', label: isEn ? 'Methodology' : 'Metodología' },
+              { id: 'vertical-concretos', label: isEn ? 'Concrete & Structure' : 'Concretos' },
               { id: 'quienes-somos', label: isEn ? 'Studio' : 'Estudio' }
             ].map((item) => (
               <button
@@ -2601,8 +2202,14 @@ export default function App() {
                 id: 'metodologia',
                 label: isEn ? '03 · Disciplines & Methodology' : '03 · Disciplinas & Metodología'
               },
-              { id: 'quienes-somos', label: isEn ? '04 · About the Studio' : '04 · Quiénes Somos' },
-              { id: 'contacto', label: isEn ? '05 · Direct Contact' : '05 · Contacto Directo' }
+              {
+                id: 'vertical-concretos',
+                label: isEn
+                  ? '04 · Vertical Concretos & Structural Engineering'
+                  : '04 · Vertical Concretos & Estructura'
+              },
+              { id: 'quienes-somos', label: isEn ? '05 · About the Studio' : '05 · Quiénes Somos' },
+              { id: 'contacto', label: isEn ? '06 · Direct Contact' : '06 · Contacto Directo' }
             ].map((item) => (
               <button
                 key={item.id}
@@ -3481,6 +3088,120 @@ export default function App() {
       </section>
 
       {/* =====================================================================
+          5B. DIVISIÓN VERTICAL CONCRETOS · INGENIERÍA ESTRUCTURAL & RNE E.060
+         ===================================================================== */}
+      <section
+        id="vertical-concretos"
+        className={`py-24 sm:py-32 px-6 sm:px-12 border-b ${
+          isLight ? 'bg-zinc-50/70 border-zinc-200/80' : 'bg-[#07090E] border-white/[0.08]'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto space-y-14">
+          <div
+            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b ${
+              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+            }`}
+          >
+            <div className="space-y-3 max-w-3xl">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block">
+                {isEn
+                  ? '04 · Engineering & Field Construction Division'
+                  : '04 · División de Ingeniería & Obra Civil RNE E.060'}
+              </span>
+              <h2
+                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.04] ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                VERTICAL <span className="font-bold text-[#004B9B]">CONCRETOS</span>{' '}
+                <span className="font-bold text-[#D4A359]">& ESTRUCTURAS</span>
+              </h2>
+            </div>
+
+            <p
+              className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
+                isLight ? 'text-zinc-600' : 'text-slate-400'
+              }`}
+            >
+              {isEn
+                ? 'Our specialized structural arm: reinforced concrete shells, seismic retrofitting for vertical expansions, and code-compliant concrete rebar spacers.'
+                : 'Nuestro brazo especializado en ingeniería estructural: cascos de concreto armado, reforzamiento sísmico para ampliaciones y dados separadores normativos.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {VERTICAL_CONCRETOS_LINES.map((line) => (
+              <div
+                key={line.code}
+                className={`p-8 border flex flex-col justify-between transition-all ${
+                  isLight
+                    ? 'bg-white border-zinc-200 shadow-[0_20px_50px_rgba(15,23,42,0.06)] hover:border-[#004B9B]'
+                    : 'bg-[#0B0E14] border-white/10 hover:border-[#D4A359]/60'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 pb-5 mb-5 border-b border-zinc-200/70 dark:border-white/10">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D4A359] font-bold">
+                      {line.code}
+                    </span>
+                    <HardHat className="w-5 h-5 text-[#004B9B]" />
+                  </div>
+
+                  <h3
+                    className={`text-2xl font-semibold uppercase tracking-tight leading-snug ${
+                      isLight ? 'text-[#090A0D]' : 'text-white'
+                    }`}
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {isEn ? line.titleEn : line.title}
+                  </h3>
+
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#004B9B] font-bold mt-2 mb-4">
+                    {isEn ? line.subtitleEn : line.subtitle}
+                  </p>
+
+                  <p
+                    className={`text-xs sm:text-sm font-light leading-relaxed mb-6 ${
+                      isLight ? 'text-zinc-600' : 'text-slate-400'
+                    }`}
+                  >
+                    {isEn ? line.descriptionEn : line.description}
+                  </p>
+
+                  <ul className="space-y-2.5 mb-8">
+                    {(isEn ? line.benefitsEn : line.benefits).map((benefit, bIdx) => (
+                      <li
+                        key={bIdx}
+                        className={`flex items-start gap-2.5 text-xs leading-snug ${
+                          isLight ? 'text-zinc-700' : 'text-slate-300'
+                        }`}
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <a
+                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20CONCRETOS,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre:%20${encodeURIComponent(
+                    line.whatsappTopic
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-5 py-3.5 transition-colors"
+                >
+                  <span>{isEn ? 'Request Technical Quote' : 'Cotizar Especialidad'}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
           6. QUIÉNES SOMOS & DIRECCIÓN TÉCNICA
          ===================================================================== */}
       <section
@@ -3498,8 +3219,8 @@ export default function App() {
             <div className="lg:col-span-7 space-y-4">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block">
                 {isEn
-                  ? '04 · About Us · Multidisciplinary Boutique Practice'
-                  : '04 · Quiénes Somos · Firma Boutique Multidisciplinaria'}
+                  ? '05 · About Us · Multidisciplinary Boutique Practice'
+                  : '05 · Quiénes Somos · Firma Boutique Multidisciplinaria'}
               </span>
               <h2
                 className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.05] ${
@@ -3734,7 +3455,7 @@ export default function App() {
             <div className="lg:col-span-5 space-y-6">
               <div>
                 <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-                  {isEn ? '05 · Direct Contact' : '05 · Contacto Directo'}
+                  {isEn ? '06 · Direct Contact' : '06 · Contacto Directo'}
                 </span>
                 <h2
                   className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
