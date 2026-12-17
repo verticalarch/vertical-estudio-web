@@ -180,7 +180,7 @@ function BellavistaScrollytellingHero({
 
       let img = imagesRef.current[frameIndex];
       if (!img || !img.complete || img.naturalWidth === 0) {
-        for (let offset = 1; offset < 25; offset++) {
+        for (let offset = 1; offset < 12; offset++) {
           const prev = imagesRef.current[frameIndex - offset];
           if (prev && prev.complete && prev.naturalWidth > 0) {
             img = prev;
@@ -249,7 +249,7 @@ function BellavistaScrollytellingHero({
     };
 
     loadFrame(0, () => drawFrame(0));
-    for (let i = 15; i < BELLAVISTA_FRAME_COUNT; i += 15) {
+    for (let i = 5; i < BELLAVISTA_FRAME_COUNT; i += 5) {
       loadFrame(i);
     }
 
@@ -269,7 +269,7 @@ function BellavistaScrollytellingHero({
         Math.max(0, Math.round(progress * (BELLAVISTA_FRAME_COUNT - 1)))
       );
 
-      for (let delta = -4; delta <= 6; delta++) {
+      for (let delta = -6; delta <= 8; delta++) {
         loadFrame(frameIndex + delta, () => {
           if (frameIndex + delta === frameIndex) drawFrame(frameIndex);
         });
@@ -363,7 +363,7 @@ function BellavistaScrollytellingHero({
     <section
       id="inicio"
       ref={containerRef}
-      className="relative h-[300vh] sm:h-[360vh] w-full bg-white"
+      className="relative h-[520vh] sm:h-[720vh] w-full bg-white"
     >
       <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-white">
         {fallbackActive ? (
@@ -1808,7 +1808,7 @@ export default function App() {
 
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
-  const [lightboxImage, setLightboxImage] = useState(null);
+  const [lightboxSlideIndex, setLightboxSlideIndex] = useState(null);
   const [copiedProjectLink, setCopiedProjectLink] = useState(false);
   const [missingImages, setMissingImages] = useState({});
   const [failedCoverVideos, setFailedCoverVideos] = useState({});
@@ -1824,25 +1824,14 @@ export default function App() {
   const [formSent, setFormSent] = useState(false);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const sharedProjectId = params.get('proyecto');
-    if (sharedProjectId) {
-      const found = PROJECTS_DATA.find((p) => p.id === sharedProjectId);
-      if (found) {
-        setSelectedProject(found);
-        setActiveSlideIndex(0);
-        setShowPreloader(false);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    const hasModalOpen = Boolean(selectedProject || lightboxImage || selectedServicePreview);
+    const hasModalOpen = Boolean(
+      selectedProject || lightboxSlideIndex !== null || selectedServicePreview
+    );
     document.body.style.overflow = hasModalOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProject, lightboxImage, selectedServicePreview]);
+  }, [selectedProject, lightboxSlideIndex, selectedServicePreview]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -1988,6 +1977,10 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState('Todos');
   const [hoveredProjectIndex, setHoveredProjectIndex] = useState(0);
 
+  useEffect(() => {
+    setHoveredProjectIndex(0);
+  }, [activeFilter, searchQuery]);
+
   const filterCategories = [
     { id: 'Todos', label: isEn ? 'All' : 'Todos' },
     { id: 'Residencial', label: isEn ? 'Residential' : 'Residencial' },
@@ -2023,7 +2016,13 @@ export default function App() {
   });
 
   useEffect(() => {
-    if (viewMode !== 'grid' || selectedProject || lightboxImage || selectedServicePreview) return;
+    if (
+      viewMode !== 'grid' ||
+      selectedProject ||
+      lightboxSlideIndex !== null ||
+      selectedServicePreview
+    )
+      return;
     let rafId;
     let lastTime = performance.now();
 
@@ -2054,13 +2053,13 @@ export default function App() {
     isDraggingPan,
     isHoveringPan,
     selectedProject,
-    lightboxImage,
+    lightboxSlideIndex,
     selectedServicePreview,
     filteredProjects.length
   ]);
 
   useEffect(() => {
-    if (selectedProject || lightboxImage || selectedServicePreview) return;
+    if (selectedProject || lightboxSlideIndex !== null || selectedServicePreview) return;
     let rafId;
     let lastTime = performance.now();
 
@@ -2093,15 +2092,15 @@ export default function App() {
     isDraggingServicesPan,
     isHoveringServicesPan,
     selectedProject,
-    lightboxImage,
+    lightboxSlideIndex,
     selectedServicePreview
   ]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        if (lightboxImage) {
-          setLightboxImage(null);
+        if (lightboxSlideIndex !== null) {
+          setLightboxSlideIndex(null);
           return;
         }
         if (selectedServicePreview) {
@@ -2112,20 +2111,32 @@ export default function App() {
           closeProjectModal();
         }
       }
-      if (!selectedProject?.gallery?.length || lightboxImage) return;
+      if (!selectedProject?.gallery?.length) return;
       if (e.key === 'ArrowRight') {
-        setActiveSlideIndex((prev) =>
-          prev === selectedProject.gallery.length - 1 ? 0 : prev + 1
-        );
+        if (lightboxSlideIndex !== null) {
+          setLightboxSlideIndex((prev) =>
+            prev === selectedProject.gallery.length - 1 ? 0 : prev + 1
+          );
+        } else {
+          setActiveSlideIndex((prev) =>
+            prev === selectedProject.gallery.length - 1 ? 0 : prev + 1
+          );
+        }
       } else if (e.key === 'ArrowLeft') {
-        setActiveSlideIndex((prev) =>
-          prev === 0 ? selectedProject.gallery.length - 1 : prev - 1
-        );
+        if (lightboxSlideIndex !== null) {
+          setLightboxSlideIndex((prev) =>
+            prev === 0 ? selectedProject.gallery.length - 1 : prev - 1
+          );
+        } else {
+          setActiveSlideIndex((prev) =>
+            prev === 0 ? selectedProject.gallery.length - 1 : prev - 1
+          );
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject, lightboxImage, selectedServicePreview]);
+  }, [selectedProject, lightboxSlideIndex, selectedServicePreview]);
 
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
@@ -2140,6 +2151,7 @@ export default function App() {
   const openProjectModal = (project) => {
     setSelectedProject(project);
     setActiveSlideIndex(0);
+    setLightboxSlideIndex(null);
     setCopiedProjectLink(false);
     try {
       const url = new URL(window.location.href);
@@ -2152,6 +2164,7 @@ export default function App() {
 
   const closeProjectModal = () => {
     setSelectedProject(null);
+    setLightboxSlideIndex(null);
     setCopiedProjectLink(false);
     try {
       const url = new URL(window.location.href);
@@ -2160,6 +2173,32 @@ export default function App() {
     } catch {
       // Ignorar en entornos embebidos
     }
+  };
+
+  const handleSelectServiceForQuote = (service) => {
+    const mapServiceToTypology = {
+      'SRV-01 · ARQUITECTURA & OBRA': isEn
+        ? 'Luxury Home / Signature Residence'
+        : 'Vivienda de Lujo / Residencia de Autor',
+      'SRV-02 · SEGURIDAD SÍSMICA': isEn
+        ? 'Structural Retrofitting / Expansion'
+        : 'Reforzamiento Estructural / Ampliación',
+      'SRV-03 · CONTROL & AUDITORÍA EN CAMPO': isEn
+        ? 'Technical Construction Supervision'
+        : 'Supervisión Técnica de Obra',
+      'SRV-04 · BIM & GEMELOS DIGITALES': isEn
+        ? 'BIM Consulting / 3D Render / Unreal Engine'
+        : 'Consultoría BIM / Render 3D / Unreal Engine'
+    };
+    const matchedTypology = mapServiceToTypology[service.code];
+    if (matchedTypology) {
+      setFormData((prev) => ({
+        ...prev,
+        projectType: matchedTypology
+      }));
+    }
+    setSelectedServicePreview(null);
+    scrollToSection('contacto');
   };
 
   const handleCopyProjectLink = () => {
@@ -4210,13 +4249,10 @@ export default function App() {
               <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
-                  onClick={() => {
-                    setSelectedServicePreview(null);
-                    scrollToSection('contacto');
-                  }}
+                  onClick={() => handleSelectServiceForQuote(selectedServicePreview)}
                   className="bg-white/10 hover:bg-white/20 text-white text-[11px] uppercase tracking-[0.18em] font-bold px-5 py-3.5 transition-colors cursor-pointer"
                 >
-                  {isEn ? 'Go to Quote Form' : 'Ir al Cotizador'}
+                  {isEn ? 'Configure in Quote Form' : 'Configurar en el Cotizador'}
                 </button>
 
                 <a
@@ -4293,13 +4329,7 @@ export default function App() {
                             <img
                               src={currentSlide.src}
                               alt={currentSlide.caption || selectedProject.title}
-                              onClick={() =>
-                                setLightboxImage({
-                                  src: currentSlide.src,
-                                  fallback: currentSlide.fallback,
-                                  caption: currentSlide.caption
-                                })
-                              }
+                              onClick={() => setLightboxSlideIndex(activeSlideIndex)}
                               onError={(e) => {
                                 if (
                                   currentSlide.fallback &&
@@ -4336,13 +4366,7 @@ export default function App() {
                           {!isVideoSlide && (
                             <button
                               type="button"
-                              onClick={() =>
-                                setLightboxImage({
-                                  src: currentSlide.src,
-                                  fallback: currentSlide.fallback,
-                                  caption: currentSlide.caption
-                                })
-                              }
+                              onClick={() => setLightboxSlideIndex(activeSlideIndex)}
                               className="absolute top-3 right-3 bg-black/75 hover:bg-[#00479B] text-white px-3 py-1.5 border border-white/15 text-[10px] uppercase tracking-widest flex items-center gap-1.5 cursor-pointer"
                             >
                               <Maximize2 className="w-3.5 h-3.5 text-[#D4A359]" />
@@ -4529,9 +4553,19 @@ export default function App() {
                         rel="noopener noreferrer"
                         className="border border-white/15 hover:border-[#7AA2F7] text-zinc-200 text-[10px] uppercase tracking-[0.18em] font-bold py-3 px-3 flex items-center justify-center gap-1.5 transition-colors"
                       >
-                        <Youtube className="w-3.5 h-3.5 text-[#7AA2F7]" />
+                        {selectedProject.mapUrl ? (
+                          <MapPin className="w-3.5 h-3.5 text-[#7AA2F7] shrink-0" />
+                        ) : (
+                          <Youtube className="w-3.5 h-3.5 text-[#7AA2F7] shrink-0" />
+                        )}
                         <span className="truncate">
-                          {isEn ? 'External Link' : 'Ver en Redes'}
+                          {selectedProject.mapUrl
+                            ? isEn
+                              ? 'Google Maps'
+                              : 'Ver Ubicación'
+                            : isEn
+                            ? 'External Link'
+                            : 'Ver en Redes'}
                         </span>
                       </a>
                     )}
@@ -4544,42 +4578,96 @@ export default function App() {
       )}
 
       {/* =====================================================================
-          12. LIGHTBOX PANTALLA COMPLETA
+          12. LIGHTBOX PANTALLA COMPLETA CON NAVEGACIÓN DE LÁMINAS
          ===================================================================== */}
-      {lightboxImage && (
-        <div
-          className="fixed inset-0 z-[60] bg-black/96 flex flex-col items-center justify-center p-4"
-          onClick={() => setLightboxImage(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxImage(null)}
-            aria-label={isEn ? 'Close fullscreen view' : 'Cerrar vista ampliada'}
-            className="absolute top-5 right-5 bg-white/10 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-3 border border-white/20 cursor-pointer"
+      {lightboxSlideIndex !== null && selectedProject?.gallery?.[lightboxSlideIndex] && (() => {
+        const activeLightboxItem = selectedProject.gallery[lightboxSlideIndex];
+        const totalSlides = selectedProject.gallery.length;
+        return (
+          <div
+            className="fixed inset-0 z-[60] bg-black/96 flex flex-col items-center justify-center p-4"
+            onClick={() => setLightboxSlideIndex(null)}
           >
-            <X className="w-6 h-6" />
-          </button>
-          <img
-            src={lightboxImage.src}
-            alt={lightboxImage.caption}
-            onClick={(e) => e.stopPropagation()}
-            onError={(e) => {
-              if (
-                lightboxImage.fallback &&
-                e.currentTarget.src !== lightboxImage.fallback
-              ) {
-                e.currentTarget.src = lightboxImage.fallback;
-              }
-            }}
-            className="max-h-[84vh] max-w-[94vw] object-contain border border-white/15"
-          />
-          {lightboxImage.caption && (
-            <p className="text-xs sm:text-sm text-zinc-300 mt-4 text-center max-w-3xl">
-              {lightboxImage.caption}
-            </p>
-          )}
-        </div>
-      )}
+            <div className="absolute top-5 left-5 bg-black/75 border border-white/15 px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.22em] text-[#D4A359] font-bold">
+              {String(lightboxSlideIndex + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')} · {selectedProject.title}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setLightboxSlideIndex(null)}
+              aria-label={isEn ? 'Close fullscreen view' : 'Cerrar vista ampliada'}
+              className="absolute top-5 right-5 bg-white/10 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-3 border border-white/20 cursor-pointer z-20"
+            >
+              <X className="w-6 h-6" />
+            </button>
+
+            {totalSlides > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxSlideIndex((prev) =>
+                      prev === 0 ? totalSlides - 1 : prev - 1
+                    );
+                  }}
+                  aria-label={isEn ? 'Previous slide' : 'Lámina anterior'}
+                  className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-3 border border-white/20 cursor-pointer z-20"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxSlideIndex((prev) =>
+                      prev === totalSlides - 1 ? 0 : prev + 1
+                    );
+                  }}
+                  aria-label={isEn ? 'Next slide' : 'Siguiente lámina'}
+                  className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-3 border border-white/20 cursor-pointer z-20"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </>
+            )}
+
+            {activeLightboxItem.type === 'video' ? (
+              <video
+                src={activeLightboxItem.src}
+                poster={activeLightboxItem.poster || selectedProject.image}
+                controls
+                autoPlay
+                loop
+                playsInline
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-[82vh] max-w-[92vw] object-contain border border-white/15 bg-black"
+              />
+            ) : (
+              <img
+                src={activeLightboxItem.src}
+                alt={activeLightboxItem.caption || selectedProject.title}
+                onClick={(e) => e.stopPropagation()}
+                onError={(e) => {
+                  if (
+                    activeLightboxItem.fallback &&
+                    e.currentTarget.src !== activeLightboxItem.fallback
+                  ) {
+                    e.currentTarget.src = activeLightboxItem.fallback;
+                  }
+                }}
+                className="max-h-[82vh] max-w-[92vw] object-contain border border-white/15"
+              />
+            )}
+
+            {activeLightboxItem.caption && (
+              <p className="text-xs sm:text-sm text-zinc-300 mt-4 text-center max-w-3xl px-4">
+                {activeLightboxItem.caption}
+              </p>
+            )}
+          </div>
+        );
+      })()}
 
       {/* =====================================================================
           13. BOTÓN FLOTANTE DE WHATSAPP PERSISTENTE (CONVERSIÓN INMEDIATA)
