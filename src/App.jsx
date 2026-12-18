@@ -34,6 +34,165 @@ import {
 } from 'lucide-react';
 
 // ============================================================================
+// MOTOR DE ANIMACIÓN ARQUITECTÓNICA (COMBINACIÓN ELASTIC + BACK + EXPO)
+// ============================================================================
+const ELASTIC_CSS_STYLES = `
+  /* 1. ELASTIC: Resorte amortiguado para Ventanas Modales, Lightbox y Acciones Clave */
+  @keyframes verticalElasticModalIn {
+    0% {
+      opacity: 0;
+      transform: translateY(28px) scale(0.92);
+    }
+    52% {
+      opacity: 1;
+      transform: translateY(-5px) scale(1.016);
+    }
+    76% {
+      transform: translateY(2px) scale(0.994);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes verticalElasticLightboxIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.88);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+    78% {
+      transform: scale(0.993);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* 2. BACK: Impulso con ligero overshoot y asentamiento firme para Tarjetas y Proyectos */
+  @keyframes verticalBackCardIn {
+    0% {
+      opacity: 0;
+      transform: translateY(34px) scale(0.95);
+    }
+    65% {
+      opacity: 1;
+      transform: translateY(-5px) scale(1.01);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* 3. EXPO: Desaceleración cinematográfica de precisión para Títulos y Textos */
+  @keyframes verticalExpoTextIn {
+    0% {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-elastic-modal {
+    animation: verticalElasticModalIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-elastic-lightbox {
+    animation: verticalElasticLightboxIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Hover combinado: elevación Back + respuesta táctil Elastic al presionar */
+  .elastic-spring-hover {
+    transition:
+      transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.3s ease;
+  }
+
+  .elastic-spring-hover:hover {
+    transform: translateY(-8px) scale(1.012);
+  }
+
+  .elastic-spring-hover:active {
+    transform: translateY(-2px) scale(0.985);
+    transition-duration: 0.2s;
+  }
+
+  .elastic-btn-spring {
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.28s ease,
+      color 0.28s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .elastic-btn-spring:hover {
+    transform: translateY(-2px) scale(1.025);
+  }
+
+  .elastic-btn-spring:active {
+    transform: translateY(0) scale(0.97);
+  }
+`;
+
+function ElasticReveal({
+  children,
+  delay = 0,
+  variant = 'block',
+  className = ''
+}) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const isText = variant === 'text';
+  const animationRule = isText
+    ? `verticalExpoTextIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms both`
+    : `verticalBackCardIn 0.72s cubic-bezier(0.34, 1.45, 0.64, 1) ${delay}ms both`;
+
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={
+        visible
+          ? { animation: animationRule }
+          : {
+              opacity: 0,
+              transform: isText ? 'translateY(24px)' : 'translateY(34px) scale(0.95)'
+            }
+      }
+    >
+      {children}
+    </div>
+  );
+}
+
+// ============================================================================
 // LOGOS VECTORIALES DE MARCA Y CLIENTES CORPORATIVOS
 // ============================================================================
 function VerticalBrandMark({ className = 'w-10 h-10', usePngFirst = true }) {
@@ -2311,6 +2470,8 @@ export default function App() {
       }`}
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
+      <style>{ELASTIC_CSS_STYLES}</style>
+
       {showPreloader && (
         <ArchitecturalPreloader onComplete={() => setShowPreloader(false)} />
       )}
@@ -2431,7 +2592,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => scrollToSection('contacto')}
-              className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] font-bold px-5 py-2.5 shadow-sm transition-colors cursor-pointer"
+              className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] font-bold px-5 py-2.5 shadow-sm elastic-btn-spring cursor-pointer"
             >
               {isEn ? 'Quote' : 'Cotizar'}
             </button>
@@ -2544,7 +2705,7 @@ export default function App() {
               isLight ? 'border-zinc-200' : 'border-white/[0.08]'
             }`}
           >
-            <div>
+            <ElasticReveal variant="text">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                 {isEn ? '01 · Selected Portfolio' : '01 · Portafolio Seleccionado'}
               </span>
@@ -2564,9 +2725,9 @@ export default function App() {
                   </>
                 )}
               </h2>
-            </div>
+            </ElasticReveal>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <ElasticReveal variant="block" delay={110} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <div className="relative">
                 <Search className="w-4 h-4 text-[#D4A359] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -2649,7 +2810,7 @@ export default function App() {
                   <List className="w-4 h-4" />
                 </button>
               </div>
-            </div>
+            </ElasticReveal>
           </div>
         </div>
 
@@ -2755,7 +2916,7 @@ export default function App() {
                     onClick={() => {
                       if (!dragMoved) openProjectModal(project);
                     }}
-                    className={`group shrink-0 w-[84vw] sm:w-[400px] lg:w-[430px] flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 ${
+                    className={`group shrink-0 w-[84vw] sm:w-[400px] lg:w-[430px] flex flex-col justify-between elastic-spring-hover ${
                       isLight
                         ? 'bg-white p-4 border border-zinc-200/80 shadow-[0_20px_50px_rgba(15,23,42,0.08)] hover:shadow-[0_28px_60px_rgba(0,75,155,0.16)]'
                         : ''
@@ -3105,7 +3266,7 @@ export default function App() {
               isLight ? 'border-zinc-200' : 'border-white/[0.08]'
             }`}
           >
-            <div className="space-y-3 max-w-3xl">
+            <ElasticReveal variant="text" className="space-y-3 max-w-3xl">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A359] font-bold block">
                 {isEn
                   ? '04 · Core Practice Areas · Architecture & Field Engineering'
@@ -3129,17 +3290,19 @@ export default function App() {
                   </>
                 )}
               </h2>
-            </div>
+            </ElasticReveal>
 
-            <p
-              className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
-                isLight ? 'text-zinc-600' : 'text-slate-400'
-              }`}
-            >
-              {isEn
-                ? 'Comprehensive solutions uniting Vertical Estudio and Vertical Concretos: bespoke luxury homes, seismic structural retrofitting, and technical site supervision for residential and industrial builds.'
-                : 'Soluciones integrales que unen Vertical Estudio y Vertical Concretos: viviendas únicas de lujo, reforzamiento estructural sísmico y supervisión técnica de obras residenciales e industriales.'}
-            </p>
+            <ElasticReveal variant="text" delay={120}>
+              <p
+                className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
+                  isLight ? 'text-zinc-600' : 'text-slate-400'
+                }`}
+              >
+                {isEn
+                  ? 'Comprehensive solutions uniting Vertical Estudio and Vertical Concretos: bespoke luxury homes, seismic structural retrofitting, and technical site supervision for residential and industrial builds.'
+                  : 'Soluciones integrales que unen Vertical Estudio y Vertical Concretos: viviendas únicas de lujo, reforzamiento estructural sísmico y supervisión técnica de obras residenciales e industriales.'}
+              </p>
+            </ElasticReveal>
           </div>
 
           <div className="mb-6 flex items-center justify-between gap-4">
@@ -3213,7 +3376,7 @@ export default function App() {
                 onClick={() => {
                   if (!servicesDragMoved) setSelectedServicePreview(line);
                 }}
-                className={`group shrink-0 w-[86vw] sm:w-[440px] lg:w-[480px] border flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 ${
+                className={`group shrink-0 w-[86vw] sm:w-[440px] lg:w-[480px] border flex flex-col justify-between elastic-spring-hover ${
                   isLight
                     ? 'bg-white border-zinc-200/90 shadow-[0_20px_50px_rgba(15,23,42,0.08)] hover:shadow-[0_28px_60px_rgba(0,75,155,0.16)] hover:border-[#004B9B]'
                     : 'bg-[#0B0E14] border-white/10 hover:border-[#D4A359]/70'
@@ -3365,7 +3528,7 @@ export default function App() {
               isLight ? 'border-zinc-200' : 'border-white/[0.08]'
             }`}
           >
-            <div>
+            <ElasticReveal variant="text">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                 {isEn
                   ? '02 · Corporate Backing & Track Record'
@@ -3387,23 +3550,26 @@ export default function App() {
                   </>
                 )}
               </h2>
-            </div>
-            <p
-              className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
-                isLight ? 'text-zinc-600' : 'text-slate-400'
-              }`}
-            >
-              {isEn
-                ? 'Proven track record supporting real estate developers, industrial companies, and private families across Tacna, Southern Peru, Lima, and international BIM markets.'
-                : 'Trayectoria comprobada respaldando a inmobiliarias, empresas industriales y familias en Tacna, sur del Perú, Lima y el mercado internacional BIM.'}
-            </p>
+            </ElasticReveal>
+            <ElasticReveal variant="text" delay={120}>
+              <p
+                className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
+                  isLight ? 'text-zinc-600' : 'text-slate-400'
+                }`}
+              >
+                {isEn
+                  ? 'Proven track record supporting real estate developers, industrial companies, and private families across Tacna, Southern Peru, Lima, and international BIM markets.'
+                  : 'Trayectoria comprobada respaldando a inmobiliarias, empresas industriales y familias en Tacna, sur del Perú, Lima y el mercado internacional BIM.'}
+              </p>
+            </ElasticReveal>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {STUDIO_METRICS.map((metric, idx) => (
-              <div
+              <ElasticReveal
                 key={idx}
-                className={`p-7 border transition-all ${
+                delay={idx * 90}
+                className={`p-7 border elastic-spring-hover ${
                   isLight
                     ? 'bg-zinc-50/80 border-zinc-200 shadow-[0_12px_35px_rgba(15,23,42,0.05)]'
                     : 'bg-[#0D1017] border-white/10'
@@ -3442,7 +3608,7 @@ export default function App() {
                 >
                   {isEn ? metric.detailEn : metric.detail}
                 </p>
-              </div>
+              </ElasticReveal>
             ))}
           </div>
 
@@ -3616,7 +3782,7 @@ export default function App() {
               isLight ? 'border-zinc-200' : 'border-white/[0.08]'
             }`}
           >
-            <div>
+            <ElasticReveal variant="text">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                 {isEn
                   ? '03 · Integrated Workflow · Design to Site'
@@ -3638,26 +3804,29 @@ export default function App() {
                   </>
                 )}
               </h2>
-            </div>
+            </ElasticReveal>
 
-            <p
-              className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
-                isLight ? 'text-zinc-600' : 'text-slate-400'
-              }`}
-            >
-              {isEn
-                ? 'Every project is digitally built and clash-checked in BIM before breaking ground, ensuring budget certainty, structural safety, and visual precision.'
-                : 'Cada proyecto se construye digitalmente y se compatibiliza en BIM antes de iniciar obra, garantizando control presupuestal, seguridad sísmica y precisión visual.'}
-            </p>
+            <ElasticReveal variant="text" delay={120}>
+              <p
+                className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
+                  isLight ? 'text-zinc-600' : 'text-slate-400'
+                }`}
+              >
+                {isEn
+                  ? 'Every project is digitally built and clash-checked in BIM before breaking ground, ensuring budget certainty, structural safety, and visual precision.'
+                  : 'Cada proyecto se construye digitalmente y se compatibiliza en BIM antes de iniciar obra, garantizando control presupuestal, seguridad sísmica y precisión visual.'}
+              </p>
+            </ElasticReveal>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {(isEn ? METHODOLOGY_PILLARS_EN : METHODOLOGY_PILLARS).map((pillar) => {
+            {(isEn ? METHODOLOGY_PILLARS_EN : METHODOLOGY_PILLARS).map((pillar, idx) => {
               const IconComponent = pillar.icon;
               return (
-                <div
+                <ElasticReveal
                   key={pillar.number}
-                  className={`p-7 border flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 ${
+                  delay={idx * 95}
+                  className={`p-7 border flex flex-col justify-between elastic-spring-hover ${
                     isLight
                       ? 'bg-white border-zinc-200 shadow-[0_18px_45px_rgba(15,23,42,0.06)] hover:border-[#004B9B]'
                       : 'bg-[#0B0E14] border-white/10 hover:border-[#D4A359]/60'
@@ -3708,7 +3877,7 @@ export default function App() {
                     <span>VERTICAL BIM</span>
                     <span className="text-[#D4A359]">ISO 19650</span>
                   </div>
-                </div>
+                </ElasticReveal>
               );
             })}
           </div>
@@ -3727,7 +3896,8 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
-              <div
+              <ElasticReveal
+                variant="block"
                 className={`relative border overflow-hidden ${
                   isLight
                     ? 'bg-zinc-100 border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.12)]'
@@ -3761,11 +3931,11 @@ export default function App() {
                   </h3>
                   <p className="text-xs text-zinc-300 mt-1">{STUDIO_CONFIG.director.role}</p>
                 </div>
-              </div>
+              </ElasticReveal>
             </div>
 
             <div className="lg:col-span-7 space-y-8">
-              <div>
+              <ElasticReveal variant="text">
                 <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                   {isEn ? '05 · About the Studio & Leadership' : '05 · Quiénes Somos & Dirección'}
                 </span>
@@ -3787,17 +3957,19 @@ export default function App() {
                     </>
                   )}
                 </h2>
-              </div>
+              </ElasticReveal>
 
-              <p
-                className={`text-sm sm:text-base font-light leading-relaxed ${
-                  isLight ? 'text-zinc-600' : 'text-slate-300'
-                }`}
-              >
-                {STUDIO_CONFIG.director.bio}
-              </p>
+              <ElasticReveal variant="text" delay={110}>
+                <p
+                  className={`text-sm sm:text-base font-light leading-relaxed ${
+                    isLight ? 'text-zinc-600' : 'text-slate-300'
+                  }`}
+                >
+                  {STUDIO_CONFIG.director.bio}
+                </p>
+              </ElasticReveal>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {STUDIO_CONFIG.director.highlights.map((item, idx) => (
                   <div
                     key={idx}
@@ -3858,7 +4030,7 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5 space-y-8">
-              <div>
+              <ElasticReveal variant="text">
                 <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                   {isEn ? '06 · Direct Contact & Consultation' : '06 · Contacto Directo & Evaluación'}
                 </span>
@@ -3887,7 +4059,7 @@ export default function App() {
                     ? 'Configure your project scope and estimated area to receive a direct technical assessment via WhatsApp from Arq. Alberto Aguilar.'
                     : 'Configura el alcance y metraje estimado de tu proyecto para recibir una evaluación técnica directa por WhatsApp con el Arq. Alberto Aguilar.'}
                 </p>
-              </div>
+              </ElasticReveal>
 
               <div className="space-y-4">
                 <a
@@ -3948,42 +4120,152 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-7">
-              <form
-                onSubmit={handleWhatsAppSubmit}
-                className={`p-6 sm:p-10 border space-y-6 ${
-                  isLight
-                    ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]'
-                    : 'bg-[#0B0E14] border-white/15'
-                }`}
-              >
-                <div className="flex items-center justify-between pb-4 border-b border-zinc-200/80 dark:border-white/10">
-                  <div className="flex items-center gap-2.5">
-                    <Calculator className="w-5 h-5 text-[#004B9B]" />
-                    <span
-                      className={`text-sm font-bold uppercase tracking-[0.18em] ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                    >
-                      {isEn ? 'Interactive Project Configurator' : 'Cotizador Técnico Interactivo'}
+              <ElasticReveal variant="block" delay={100}>
+                <form
+                  onSubmit={handleWhatsAppSubmit}
+                  className={`p-6 sm:p-10 border space-y-6 ${
+                    isLight
+                      ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]'
+                      : 'bg-[#0B0E14] border-white/15'
+                  }`}
+                >
+                  <div className="flex items-center justify-between border-b border-zinc-200/80 dark:border-white/10 pb-4">
+                    <div className="flex items-center gap-2">
+                      <Calculator className="w-4 h-4 text-[#004B9B]" />
+                      <span className="text-[11px] uppercase tracking-[0.22em] font-bold">
+                        {isEn ? 'Interactive Project Configurator' : 'Cotizador Técnico Interactivo'}
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4A359] font-bold">
+                      PE · BR · ES · MX · USA
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4A359] font-bold">
-                    PE · BR · ES · MX · USA
-                  </span>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
+                        {isEn ? 'Full Name / Company *' : 'Nombre Completo / Empresa *'}
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder={
+                          isEn ? 'e.g. Bella Vista Real Estate' : 'Ej. Familia Ventura / Inmobiliaria'
+                        }
+                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
+                          isLight
+                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
+                        }`}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
+                        {isEn ? 'City / Country' : 'Ciudad / Ubicación del Predio'}
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.location}
+                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                        placeholder={isEn ? 'Tacna, Lima, Spain, USA...' : 'Tacna, Moquegua, Lima, Brasil...'}
+                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
+                          isLight
+                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
+                        }`}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
+                        {isEn ? 'Project Typology' : 'Tipología de Proyecto'}
+                      </label>
+                      <select
+                        value={formData.projectType}
+                        onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
+                          isLight
+                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
+                        }`}
+                      >
+                        {typologyOptions.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
+                        {isEn ? 'Required Scope' : 'Alcance Requerido'}
+                      </label>
+                      <select
+                        value={formData.scope}
+                        onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
+                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
+                          isLight
+                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
+                        }`}
+                      >
+                        {scopeOptions.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">
+                        {isEn ? 'Estimated Built Area' : 'Área Estimada a Intervenir'}
+                      </label>
+                      <span className="text-sm font-mono font-bold text-[#004B9B]">
+                        {formData.areaM2} m²
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="25"
+                      max="2500"
+                      step="5"
+                      value={formData.areaM2}
+                      onChange={(e) =>
+                        setFormData({ ...formData, areaM2: Number(e.target.value) })
+                      }
+                      className="w-full accent-[#004B9B] cursor-pointer"
+                    />
+                    <div className="flex justify-between text-[10px] font-mono text-zinc-400 mt-1">
+                      <span>25 m²</span>
+                      <span>500 m²</span>
+                      <span>1,500 m²</span>
+                      <span>2,500 m²</span>
+                    </div>
+                  </div>
+
                   <div>
                     <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                      {isEn ? 'Your Name or Company *' : 'Tu Nombre o Empresa *'}
+                      {isEn
+                        ? 'Project Brief / Technical Requirements'
+                        : 'Detalle o Requerimientos del Proyecto'}
                     </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    <textarea
+                      rows={3}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder={
-                        isEn ? 'e.g. Bella Vista Real Estate' : 'Ej. Familia Ventura / Inmobiliaria'
+                        isEn
+                          ? 'Tell us about your lot dimensions, number of levels, or structural requirements...'
+                          : 'Cuéntanos medidas del terreno, número de pisos o requerimientos estructurales...'
                       }
                       className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
                         isLight
@@ -3993,136 +4275,24 @@ export default function App() {
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                      {isEn ? 'City / Country' : 'Ciudad / Ubicación del Predio'}
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.location}
-                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                      placeholder={isEn ? 'Tacna, Lima, Spain, USA...' : 'Tacna, Moquegua, Lima, Brasil...'}
-                      className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                        isLight
-                          ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                          : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                      }`}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                      {isEn ? 'Project Typology' : 'Tipología de Proyecto'}
-                    </label>
-                    <select
-                      value={formData.projectType}
-                      onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                      className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                        isLight
-                          ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                          : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                      }`}
-                    >
-                      {typologyOptions.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                      {isEn ? 'Required Scope' : 'Alcance Requerido'}
-                    </label>
-                    <select
-                      value={formData.scope}
-                      onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
-                      className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                        isLight
-                          ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                          : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                      }`}
-                    >
-                      {scopeOptions.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <label className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">
-                      {isEn ? 'Estimated Built Area' : 'Área Estimada a Intervenir'}
-                    </label>
-                    <span className="text-sm font-mono font-bold text-[#004B9B]">
-                      {formData.areaM2} m²
+                  <button
+                    type="submit"
+                    className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.22em] font-bold py-4 px-6 flex items-center justify-center gap-3 shadow-lg elastic-btn-spring cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>
+                      {formSent
+                        ? isEn
+                          ? 'Opening WhatsApp Consultation...'
+                          : 'Abriendo Cotización en WhatsApp...'
+                        : isEn
+                        ? 'Send Quote Request via WhatsApp'
+                        : 'Enviar Solicitud de Cotización por WhatsApp'}
                     </span>
-                  </div>
-                  <input
-                    type="range"
-                    min="25"
-                    max="2500"
-                    step="5"
-                    value={formData.areaM2}
-                    onChange={(e) =>
-                      setFormData({ ...formData, areaM2: Number(e.target.value) })
-                    }
-                    className="w-full accent-[#004B9B] cursor-pointer"
-                  />
-                  <div className="flex justify-between text-[10px] font-mono text-zinc-400 mt-1">
-                    <span>25 m²</span>
-                    <span>500 m²</span>
-                    <span>1,500 m²</span>
-                    <span>2,500 m²</span>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                    {isEn
-                      ? 'Project Brief / Technical Requirements'
-                      : 'Detalle o Requerimientos del Proyecto'}
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder={
-                      isEn
-                        ? 'Tell us about your lot dimensions, number of levels, or structural requirements...'
-                        : 'Cuéntanos medidas del terreno, número de pisos o requerimientos estructurales...'
-                    }
-                    className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                      isLight
-                        ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                        : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                    }`}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.22em] font-bold py-4 px-6 flex items-center justify-center gap-3 shadow-lg transition-colors cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>
-                    {formSent
-                      ? isEn
-                        ? 'Opening WhatsApp Consultation...'
-                        : 'Abriendo Cotización en WhatsApp...'
-                      : isEn
-                      ? 'Send Quote Request via WhatsApp'
-                      : 'Enviar Solicitud de Cotización por WhatsApp'}
-                  </span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-              </form>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                </form>
+              </ElasticReveal>
             </div>
           </div>
         </div>
@@ -4167,7 +4337,7 @@ export default function App() {
           onClick={() => setSelectedServicePreview(null)}
         >
           <div
-            className="bg-[#090C12] text-white max-w-4xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto"
+            className="bg-[#090C12] text-white max-w-4xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative aspect-[16/9] bg-black border-b border-white/10">
@@ -4281,7 +4451,7 @@ export default function App() {
           onClick={closeProjectModal}
         >
           <div
-            className="bg-[#090C12] text-white max-w-6xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto"
+            className="bg-[#090C12] text-white max-w-6xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -4641,7 +4811,7 @@ export default function App() {
                 loop
                 playsInline
                 onClick={(e) => e.stopPropagation()}
-                className="max-h-[82vh] max-w-[92vw] object-contain border border-white/15 bg-black"
+                className="max-h-[82vh] max-w-[92vw] object-contain border border-white/15 bg-black animate-elastic-lightbox"
               />
             ) : (
               <img
@@ -4656,7 +4826,7 @@ export default function App() {
                     e.currentTarget.src = activeLightboxItem.fallback;
                   }
                 }}
-                className="max-h-[82vh] max-w-[92vw] object-contain border border-white/15"
+                className="max-h-[82vh] max-w-[92vw] object-contain border border-white/15 animate-elastic-lightbox"
               />
             )}
 
