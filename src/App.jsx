@@ -1864,49 +1864,6 @@ const VERTICAL_CONCRETOS_LINES = [
   }
 ];
 
-const BUSINESS_CARD_SERVICES = [
-  {
-    code: '01',
-    title: 'Diseño de Proyectos en General',
-    titleEn: 'Comprehensive Architectural & Engineering Design',
-    detail: 'Vivienda, Comercio e Industria · Anteproyectos, expedientes técnicos y licencias.',
-    detailEn: 'Residential, Commercial & Industrial · Concept design, construction documents & permitting.',
-    tag: 'VIVIENDA · COMERCIO · INDUSTRIA'
-  },
-  {
-    code: '02',
-    title: 'Modelado y Coordinación BIM',
-    titleEn: 'BIM Modeling & Clash-Free Coordination',
-    detail: 'Gemelos digitales en Revit y Archicad con auditoría de interferencias y metrados exactos.',
-    detailEn: 'Digital twins in Revit & Archicad with clash detection and accurate quantity takeoffs.',
-    tag: 'AUTODESK REVIT · ARCHICAD'
-  },
-  {
-    code: '03',
-    title: 'Visualización Arquitectónica 3D',
-    titleEn: '3D Architectural Visualization & Unreal Engine',
-    detail: 'Renders fotorrealistas, recorridos virtuales en tiempo real y presentaciones ejecutivas.',
-    detailEn: 'Photorealistic renders, real-time virtual walkthroughs, and executive presentations.',
-    tag: '3DS MAX · CORONA · UE'
-  },
-  {
-    code: '04',
-    title: 'Supervisión y Ejecución de Obras',
-    titleEn: 'Construction Supervision & Turnkey Execution',
-    detail: 'Control estructural en campo, reforzamiento sísmico RNE E.030/E.060 y dirección técnica.',
-    detailEn: 'On-site structural quality control, seismic retrofitting, and field direction.',
-    tag: 'CONTROL EN CAMPO'
-  },
-  {
-    code: '05',
-    title: 'Venta de Insumos de Construcción',
-    titleEn: 'Construction Materials & Concrete Supplies',
-    detail: 'Abastecimiento técnico de concreto, aditivos y materiales certificados para obra a través de Vertical Concretos.',
-    detailEn: 'Technical supply of concrete, admixtures, and certified building materials via Vertical Concretos.',
-    tag: 'VERTICAL CONCRETOS'
-  }
-];
-
 const CORPORATE_CLIENTS = [
   {
     id: 'bella-vista',
@@ -2070,6 +2027,8 @@ export default function App() {
 
   const [failedServiceVideos, setFailedServiceVideos] = useState({});
   const [selectedServicePreview, setSelectedServicePreview] = useState(null);
+  const [activeServiceIndex, setActiveServiceIndex] = useState(0);
+  const [isServicePaused, setIsServicePaused] = useState(false);
 
   const metricsRef = useRef(null);
   const [metricsVisible, setMetricsVisible] = useState(false);
@@ -2319,6 +2278,14 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedProject, lightboxSlideIndex, selectedServicePreview]);
 
+  useEffect(() => {
+    if (isServicePaused || selectedServicePreview) return;
+    const interval = setInterval(() => {
+      setActiveServiceIndex((prev) => (prev + 1) % VERTICAL_CONCRETOS_LINES.length);
+    }, 6500);
+    return () => clearInterval(interval);
+  }, [isServicePaused, selectedServicePreview]);
+
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
@@ -2499,82 +2466,85 @@ export default function App() {
       )}
 
       {/* =====================================================================
-          1. BARRA DE NAVEGACIÓN MINIMALISTA (BLANCA / OSCURA + SELECTOR ES|EN)
+          1. BARRA DE NAVEGACIÓN ARQUITECTÓNICA
          ===================================================================== */}
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b ${
-          isLight
-            ? scrolled
-              ? 'bg-white/95 backdrop-blur-md border-zinc-200 shadow-sm'
-              : 'bg-white/90 backdrop-blur-md border-zinc-200/80'
-            : scrolled
-            ? 'bg-[#090A0D]/95 backdrop-blur-md border-white/10 shadow-lg'
-            : 'bg-[#090A0D]/80 backdrop-blur-md border-white/10'
+          scrolled
+            ? isLight
+              ? 'bg-white/95 backdrop-blur-md border-zinc-200/90 py-3.5 shadow-sm'
+              : 'bg-[#090A0D]/95 backdrop-blur-md border-white/10 py-3.5 shadow-lg'
+            : isLight
+            ? 'bg-white/85 backdrop-blur-sm border-zinc-200/60 py-5'
+            : 'bg-[#090A0D]/80 backdrop-blur-sm border-white/10 py-5'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-12 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-12 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => scrollToSection('inicio')}
-            className="flex items-center gap-2.5 sm:gap-3.5 text-left group cursor-pointer min-w-0"
+            className="flex items-center gap-3 text-left cursor-pointer group shrink-0"
           >
-            <VerticalBrandMark className="w-9 h-9 sm:w-10 sm:h-10 shrink-0" />
-            <div className="min-w-0">
-              <span
-                className={`text-sm sm:text-lg font-bold tracking-[0.18em] sm:tracking-[0.22em] uppercase block leading-none truncate ${
+            <VerticalBrandMark className="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" />
+            <div>
+              <p
+                className={`text-sm sm:text-base font-bold uppercase tracking-[0.22em] leading-none ${
                   isLight ? 'text-[#090A0D]' : 'text-white'
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 <span className="text-[#004B9B]">VER</span>TICAL{' '}
-                <span className="font-light">ESTUDIO</span>
-              </span>
-              <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.18em] sm:tracking-[0.24em] text-zinc-500 mt-1 block truncate">
-                Architects | Engineers · PE · BR · ES · MX
+                <span className="font-light text-zinc-500">ESTUDIO</span>
+              </p>
+              <span className="text-[8.5px] sm:text-[9px] uppercase tracking-[0.22em] text-zinc-500 block mt-1">
+                ARCHITECTS | ENGINEERS · PE · BR · ES · MX
               </span>
             </div>
           </button>
 
-          <nav className="hidden lg:flex items-center gap-5 text-[11px] uppercase tracking-[0.2em]">
+          <nav className="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.2em] font-semibold">
             {[
-              { id: 'proyectos', label: isEn ? 'Projects' : 'Obras' },
+              { id: 'proyectos', label: isEn ? 'Works' : 'Obras' },
               { id: 'vertical-concretos', label: isEn ? 'Services' : 'Servicios' },
               { id: 'clientes-metricas', label: isEn ? 'Clients' : 'Clientes' },
               { id: 'metodologia', label: isEn ? 'Methodology' : 'Metodología' },
               { id: 'quienes-somos', label: isEn ? 'Studio' : 'Estudio' }
-            ].map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToSection(item.id)}
-                className={`transition-colors cursor-pointer ${
-                  activeSection === item.id
-                    ? 'text-[#004B9B] font-bold'
-                    : isLight
-                    ? 'text-zinc-600 hover:text-[#090A0D]'
-                    : 'text-zinc-200 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+            ].map((navItem) => {
+              const isCurrent = activeSection === navItem.id;
+              return (
+                <button
+                  key={navItem.id}
+                  type="button"
+                  onClick={() => scrollToSection(navItem.id)}
+                  className={`transition-colors cursor-pointer ${
+                    isCurrent
+                      ? 'text-[#004B9B] font-bold'
+                      : isLight
+                      ? 'text-zinc-600 hover:text-[#004B9B]'
+                      : 'text-zinc-300 hover:text-[#D4A359]'
+                  }`}
+                >
+                  {navItem.label}
+                </button>
+              );
+            })}
+          </nav>
 
+          <div className="hidden sm:flex items-center gap-2.5">
             <div
-              className={`flex items-center border text-[10px] font-bold tracking-[0.16em] ${
-                isLight ? 'border-zinc-300 bg-zinc-100' : 'border-white/15 bg-white/5'
+              className={`flex items-center border text-[10px] font-bold tracking-widest ${
+                isLight ? 'border-zinc-300 bg-zinc-50' : 'border-white/15 bg-white/5'
               }`}
-              role="group"
-              aria-label="Language selector"
             >
               <button
                 type="button"
                 onClick={() => setLang('es')}
-                className={`px-2.5 py-2 transition-colors cursor-pointer ${
+                className={`px-2.5 py-1.5 cursor-pointer transition-colors ${
                   lang === 'es'
                     ? 'bg-[#004B9B] text-white'
                     : isLight
                     ? 'text-zinc-600 hover:text-[#090A0D]'
-                    : 'text-zinc-300 hover:text-white'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 ES
@@ -2582,12 +2552,12 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                className={`px-2.5 py-2 transition-colors cursor-pointer ${
+                className={`px-2.5 py-1.5 cursor-pointer transition-colors ${
                   lang === 'en'
                     ? 'bg-[#004B9B] text-white'
                     : isLight
                     ? 'text-zinc-600 hover:text-[#090A0D]'
-                    : 'text-zinc-300 hover:text-white'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 EN
@@ -2596,129 +2566,133 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setThemeMode(isLight ? 'dark' : 'light')}
-              title={
-                isEn
-                  ? 'Switch between Pure White and Dark Mode'
-                  : 'Cambiar entre Fondo Blanco Puro y Modo Oscuro'
-              }
-              className={`px-3 py-2 border text-[10px] font-bold tracking-[0.18em] transition-all cursor-pointer ${
+              onClick={() => setThemeMode((prev) => (prev === 'light' ? 'dark' : 'light'))}
+              className={`px-3 py-1.5 border text-[10px] uppercase tracking-[0.18em] font-bold transition-colors cursor-pointer ${
                 isLight
-                  ? 'bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border-zinc-300'
-                  : 'bg-white/5 hover:bg-white/15 text-zinc-200 border-white/15'
+                  ? 'border-zinc-300 bg-white hover:bg-zinc-100 text-[#090A0D]'
+                  : 'border-white/15 bg-white/5 hover:bg-white/15 text-white'
               }`}
             >
-              {isLight ? (isEn ? '◐ DARK' : '◐ OSCURO') : isEn ? '☀ LIGHT' : '☀ BLANCO'}
+              {isLight ? (isEn ? 'Dark' : 'Oscuro') : isEn ? 'Light' : 'Claro'}
             </button>
 
             <button
               type="button"
               onClick={() => scrollToSection('contacto')}
-              className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] font-bold px-5 py-2.5 shadow-sm elastic-btn-spring cursor-pointer"
+              className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[10px] uppercase tracking-[0.2em] font-bold px-4 py-2 transition-colors cursor-pointer"
             >
               {isEn ? 'Quote' : 'Cotizar'}
             </button>
-          </nav>
-
-          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
-            <button
-              type="button"
-              onClick={() => setLang(isEn ? 'es' : 'en')}
-              className={`px-2.5 py-2 border text-[10px] font-bold uppercase tracking-wider cursor-pointer ${
-                isLight
-                  ? 'bg-zinc-100 text-[#004B9B] border-zinc-300'
-                  : 'bg-black/50 text-[#D4A359] border-white/15'
-              }`}
-            >
-              {isEn ? 'ES' : 'EN'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setThemeMode(isLight ? 'dark' : 'light')}
-              className={`px-2.5 py-2 border text-[10px] font-bold uppercase tracking-wider cursor-pointer ${
-                isLight
-                  ? 'bg-zinc-100 text-zinc-800 border-zinc-300'
-                  : 'bg-black/50 text-white border-white/15'
-              }`}
-            >
-              {isLight ? (isEn ? 'Dark' : 'Oscuro') : isEn ? 'Light' : 'Blanco'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={isEn ? 'Open menu' : 'Abrir menú'}
-              className={`p-2.5 border cursor-pointer ${
-                isLight
-                  ? 'bg-white border-zinc-300 text-[#090A0D]'
-                  : 'bg-black/50 border-white/15 text-white'
-              }`}
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Menú"
+            className={`lg:hidden p-2 border cursor-pointer ${
+              isLight
+                ? 'border-zinc-300 text-[#090A0D]'
+                : 'border-white/15 text-white'
+            }`}
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
 
         {mobileMenuOpen && (
           <div
-            className={`lg:hidden border-b px-6 py-6 space-y-4 ${
+            className={`lg:hidden border-t px-6 py-5 space-y-4 ${
               isLight
-                ? 'bg-white/98 border-zinc-200 text-[#090A0D]'
-                : 'bg-[#090A0D]/98 border-white/15 text-zinc-200'
+                ? 'bg-white border-zinc-200 text-[#090A0D]'
+                : 'bg-[#090A0D] border-white/10 text-white'
             }`}
           >
-            {[
-              { id: 'proyectos', label: isEn ? '01 · Selected Works & Projects' : '01 · Obras & Proyectos' },
-              {
-                id: 'vertical-concretos',
-                label: isEn ? '02 · Specialized Services' : '02 · Servicios Especializados'
-              },
-              {
-                id: 'clientes-metricas',
-                label: isEn ? '03 · Clients & Track Record' : '03 · Clientes & Trayectoria'
-              },
-              {
-                id: 'metodologia',
-                label: isEn ? '04 · Disciplines & Methodology' : '04 · Disciplinas & Metodología'
-              },
-              { id: 'quienes-somos', label: isEn ? '05 · About the Studio' : '05 · Quiénes Somos' },
-              { id: 'contacto', label: isEn ? '06 · Direct Contact' : '06 · Contacto Directo' }
-            ].map((item) => (
+            <div className="flex flex-col gap-3 text-xs uppercase tracking-[0.2em] font-bold">
               <button
-                key={item.id}
                 type="button"
-                onClick={() => scrollToSection(item.id)}
-                className={`block w-full text-left text-xs uppercase tracking-[0.22em] py-2 border-b cursor-pointer ${
-                  isLight
-                    ? 'text-zinc-700 hover:text-[#004B9B] border-zinc-200'
-                    : 'text-zinc-200 hover:text-[#D4A359] border-white/5'
-                }`}
+                onClick={() => scrollToSection('proyectos')}
+                className="text-left py-1.5"
               >
-                {item.label}
+                {isEn ? '01 · Works & Portfolio' : '01 · Obras & Portafolio'}
               </button>
-            ))}
+              <button
+                type="button"
+                onClick={() => scrollToSection('vertical-concretos')}
+                className="text-left py-1.5"
+              >
+                {isEn ? '02 · Specialized Services' : '02 · Servicios Especializados'}
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('clientes-metricas')}
+                className="text-left py-1.5"
+              >
+                {isEn ? '03 · Clients & Metrics' : '03 · Clientes & Métricas'}
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('metodologia')}
+                className="text-left py-1.5"
+              >
+                {isEn ? '04 · BIM Methodology' : '04 · Metodología BIM'}
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('quienes-somos')}
+                className="text-left py-1.5"
+              >
+                {isEn ? '05 · Studio & Director' : '05 · Estudio & Dirección'}
+              </button>
+            </div>
+
+            <div className="pt-3 border-t border-zinc-200/50 flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+                className="px-3 py-2 border border-zinc-300 text-[10px] font-bold uppercase tracking-widest"
+              >
+                {lang === 'es' ? 'English (EN)' : 'Español (ES)'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setThemeMode(isLight ? 'dark' : 'light')}
+                className="px-3 py-2 border border-zinc-300 text-[10px] font-bold uppercase tracking-widest"
+              >
+                {isLight ? 'Modo Oscuro' : 'Modo Claro'}
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('contacto')}
+                className="bg-[#00479B] text-white text-[10px] uppercase tracking-widest font-bold px-4 py-2"
+              >
+                {isEn ? 'Start Quote' : 'Cotizar Proyecto'}
+              </button>
+            </div>
           </div>
         )}
       </header>
 
       {/* =====================================================================
-          2. HERO SCROLLYTELLING 3D INTERACTIVO (300 FOTOGRAMAS BELLAVISTA 1044)
+          2. HERO SCROLLYTELLING INTERACTIVO (PROYECTO 1044 · BELLAVISTA)
          ===================================================================== */}
       <BellavistaScrollytellingHero
         lang={lang}
         onExploreProjects={() => scrollToSection('proyectos')}
         onOpenBellavistaProject={() => {
-          const bellavista = PROJECTS_DATA.find((p) => p.id === 'proyecto-1044-bellavista');
+          const bellavista = PROJECTS_DATA.find(
+            (p) => p.id === 'proyecto-1044-bellavista'
+          );
           if (bellavista) openProjectModal(bellavista);
         }}
       />
 
       {/* =====================================================================
-          3. ARCHIVO DE PROYECTOS CON ÓRBITA CONTINUA + ÍNDICE ZHA
+          3. CATÁLOGO DE OBRAS Y EXPEDIENTES BIM (CARRUSEL & VISTA ÍNDICE)
          ===================================================================== */}
       <section
         id="proyectos"
         className={`py-24 sm:py-32 border-b ${
-          isLight ? 'bg-white border-zinc-200/80' : 'border-white/[0.08]'
+          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#090A0D] border-white/[0.08]'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
@@ -2727,96 +2701,65 @@ export default function App() {
               isLight ? 'border-zinc-200' : 'border-white/[0.08]'
             }`}
           >
-            <ElasticReveal variant="text">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-                {isEn ? '01 · Selected Portfolio' : '01 · Portafolio Seleccionado'}
+            <ElasticReveal variant="text" className="space-y-3 max-w-3xl">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block">
+                {isEn
+                  ? '01 · Selected Works & BIM Dossiers'
+                  : '01 · Obras Seleccionadas & Expedientes BIM'}
               </span>
               <h2
-                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
+                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.04] ${
                   isLight ? 'text-[#090A0D]' : 'text-white'
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 {isEn ? (
                   <>
-                    Selected <span className="font-bold text-[#D4A359]">Works</span>
+                    PROJECTS &{' '}
+                    <span className="font-bold text-[#D4A359]">WORKS</span>
                   </>
                 ) : (
                   <>
-                    Obras & <span className="font-bold text-[#D4A359]">Proyectos</span>
+                    PROYECTOS Y{' '}
+                    <span className="font-bold text-[#D4A359]">OBRAS</span>
                   </>
                 )}
               </h2>
             </ElasticReveal>
 
-            <ElasticReveal
-              variant="block"
-              delay={110}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
-            >
+            <div className="flex flex-wrap items-center gap-3">
               <div className="relative">
-                <Search className="w-4 h-4 text-[#D4A359] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={isEn ? 'Search code, SIP, Spain...' : 'Buscar código, SIP, Brasil...'}
-                  className={`w-full sm:w-56 border pl-10 pr-8 py-2.5 text-xs outline-none transition-colors ${
+                  placeholder={
+                    isEn ? 'Search code, city, BIM...' : 'Buscar código, ciudad, SIP...'
+                  }
+                  className={`pl-10 pr-4 py-2.5 border text-xs outline-none w-56 sm:w-64 transition-colors ${
                     isLight
-                      ? 'bg-white border-zinc-300 focus:border-[#004B9B] text-[#090A0D] placeholder:text-zinc-400 shadow-sm'
-                      : 'bg-[#111318] border-white/15 focus:border-[#7AA2F7] text-white placeholder:text-zinc-500'
+                      ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
+                      : 'bg-[#0D1017] border-white/15 focus:border-[#D4A359] text-white'
                   }`}
                 />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    aria-label={isEn ? 'Clear search' : 'Limpiar búsqueda'}
-                    className={`absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer ${
-                      isLight ? 'text-zinc-500 hover:text-black' : 'text-zinc-400 hover:text-white'
-                    }`}
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5">
-                {filterCategories.map((category) => (
-                  <button
-                    key={category.id}
-                    type="button"
-                    onClick={() => setActiveFilter(category.id)}
-                    className={`text-[11px] uppercase tracking-[0.18em] px-4 py-2.5 border transition-all cursor-pointer ${
-                      activeFilter === category.id
-                        ? isLight
-                          ? 'bg-[#004B9B] text-white border-[#004B9B] font-bold shadow-sm'
-                          : 'bg-[#162C4E] text-white border-[#7AA2F7]/50 font-bold'
-                        : isLight
-                        ? 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400 hover:text-[#090A0D]'
-                        : 'bg-transparent text-zinc-400 border-white/10 hover:border-white/30 hover:text-white'
-                    }`}
-                  >
-                    {category.label}
-                  </button>
-                ))}
               </div>
 
               <div
-                className={`flex items-center border self-start sm:self-auto ${
-                  isLight ? 'border-zinc-200 bg-white shadow-sm' : 'border-white/15 bg-[#111318]'
+                className={`flex items-center border ${
+                  isLight ? 'border-zinc-300 bg-zinc-50' : 'border-white/15 bg-[#0D1017]'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  title={isEn ? 'Horizontal Orbit View' : 'Vista Órbita Horizontal'}
-                  className={`p-2.5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
+                  title={isEn ? 'Gallery View' : 'Vista Galería'}
+                  className={`p-2.5 cursor-pointer transition-colors ${
                     viewMode === 'grid'
-                      ? 'bg-[#D4A359] text-[#090A0D] font-bold'
+                      ? 'bg-[#004B9B] text-white'
                       : isLight
-                      ? 'text-zinc-500 hover:text-black'
-                      : 'text-zinc-400 hover:text-white'
+                      ? 'text-zinc-600'
+                      : 'text-zinc-400'
                   }`}
                 >
                   <LayoutGrid className="w-4 h-4" />
@@ -2824,174 +2767,135 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setViewMode('index')}
-                  title={isEn ? 'Archive Index View' : 'Vista Índice de Archivo'}
-                  className={`p-2.5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
+                  title={isEn ? 'Technical Index View' : 'Vista Índice Técnico'}
+                  className={`p-2.5 cursor-pointer transition-colors ${
                     viewMode === 'index'
-                      ? 'bg-[#D4A359] text-[#090A0D] font-bold'
+                      ? 'bg-[#004B9B] text-white'
                       : isLight
-                      ? 'text-zinc-500 hover:text-black'
-                      : 'text-zinc-400 hover:text-white'
+                      ? 'text-zinc-600'
+                      : 'text-zinc-400'
                   }`}
                 >
                   <List className="w-4 h-4" />
                 </button>
               </div>
-            </ElasticReveal>
-          </div>
-        </div>
-
-        {filteredProjects.length === 0 ? (
-          <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-            <div
-              className={`border p-14 text-center space-y-4 ${
-                isLight
-                  ? 'border-zinc-200 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.06)]'
-                  : 'border-white/10 bg-[#111318]'
-              }`}
-            >
-              <p
-                className={`text-2xl uppercase tracking-wide ${
-                  isLight ? 'text-[#090A0D]' : 'text-white'
-                }`}
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                {isEn ? `No results for “${searchQuery}”` : `Sin resultados para “${searchQuery}”`}
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setActiveFilter('Todos');
-                }}
-                className="bg-[#004B9B] text-white text-xs uppercase tracking-[0.2em] px-6 py-3 cursor-pointer"
-              >
-                {isEn ? 'Reset filters' : 'Restablecer filtros'}
-              </button>
             </div>
           </div>
-        ) : viewMode === 'grid' ? (
-          <div className="relative">
-            <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mb-6 flex items-center justify-between gap-4">
-              <div
-                className={`flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] ${
-                  isLight ? 'text-zinc-500' : 'text-zinc-400'
-                }`}
-              >
-                <MoveHorizontal className="w-4 h-4 text-[#D4A359]" />
-                <span>
-                  {isEn
-                    ? 'Auto-orbit active · Hover to pause or drag horizontally'
-                    : 'Órbita automática activa · Pasa el cursor para pausar o arrastra'}
-                </span>
-              </div>
 
+          {/* FILTROS POR TIPOLOGÍA */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+            <div className="flex flex-wrap items-center gap-2">
+              {filterCategories.map((cat) => {
+                const isCatActive = activeFilter === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveFilter(cat.id)}
+                    className={`px-4 py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold border transition-colors cursor-pointer ${
+                      isCatActive
+                        ? 'bg-[#004B9B] text-white border-[#004B9B]'
+                        : isLight
+                        ? 'bg-white hover:bg-zinc-50 text-zinc-700 border-zinc-200'
+                        : 'bg-[#0D1017] hover:bg-white/5 text-zinc-300 border-white/10'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {viewMode === 'grid' && filteredProjects.length > 0 && (
               <div className="flex items-center gap-2">
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-zinc-500 mr-2">
+                  <MoveHorizontal className="w-3.5 h-3.5 text-[#D4A359]" />
+                  {isEn ? 'Drag or click to inspect' : 'Arrastra o haz clic para explorar'}
+                </span>
                 <button
                   type="button"
-                  onClick={() => panByOffset(-460)}
-                  aria-label={isEn ? 'Pan projects left' : 'Desplazar proyectos a la izquierda'}
-                  className={`p-3 border transition-colors cursor-pointer ${
+                  onClick={() => panByOffset(-420)}
+                  aria-label="Desplazar izquierda"
+                  className={`p-2.5 border cursor-pointer transition-colors ${
                     isLight
-                      ? 'bg-white hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white shadow-sm'
-                      : 'bg-[#111318] hover:bg-[#162C4E] border-white/15 text-white'
+                      ? 'border-zinc-300 hover:bg-[#004B9B] text-[#090A0D] hover:text-white'
+                      : 'border-white/15 hover:bg-[#D4A359] text-white hover:text-[#090A0D]'
                   }`}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => panByOffset(460)}
-                  aria-label={isEn ? 'Pan projects right' : 'Desplazar proyectos a la derecha'}
-                  className={`p-3 border transition-colors cursor-pointer ${
+                  onClick={() => panByOffset(420)}
+                  aria-label="Desplazar derecha"
+                  className={`p-2.5 border cursor-pointer transition-colors ${
                     isLight
-                      ? 'bg-white hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white shadow-sm'
-                      : 'bg-[#111318] hover:bg-[#162C4E] border-white/15 text-white'
+                      ? 'border-zinc-300 hover:bg-[#004B9B] text-[#090A0D] hover:text-white'
+                      : 'border-white/15 hover:bg-[#D4A359] text-white hover:text-[#090A0D]'
                   }`}
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
+            )}
+          </div>
+
+          {filteredProjects.length === 0 ? (
+            <div className="py-16 text-center border border-dashed border-zinc-300">
+              <p className="text-sm text-zinc-500">
+                {isEn
+                  ? 'No projects matched your search criteria.'
+                  : 'No se encontraron proyectos con ese criterio de búsqueda.'}
+              </p>
             </div>
+          ) : viewMode === 'grid' ? (
+            <div>
+              <div
+                ref={horizontalTrackRef}
+                onMouseDown={handlePanMouseDown}
+                onMouseMove={handlePanMouseMove}
+                onMouseUp={handlePanMouseUpOrLeave}
+                onMouseLeave={() => {
+                  handlePanMouseUpOrLeave();
+                  setIsHoveringPan(false);
+                }}
+                onMouseEnter={() => setIsHoveringPan(true)}
+                onScroll={updatePanProgress}
+                className="flex gap-6 overflow-x-auto pb-6 select-none cursor-grab active:cursor-grabbing"
+                style={{ scrollbarWidth: 'none' }}
+              >
+                {[...filteredProjects, ...filteredProjects].map((project, loopIdx) => {
+                  const hasCoverVideo =
+                    Boolean(project.coverVideo) && !failedCoverVideos[project.id];
+                  const showFallbackImg = Boolean(missingImages[project.id]);
 
-            <div
-              ref={horizontalTrackRef}
-              onMouseEnter={() => setIsHoveringPan(true)}
-              onMouseDown={handlePanMouseDown}
-              onMouseMove={handlePanMouseMove}
-              onMouseUp={handlePanMouseUpOrLeave}
-              onMouseLeave={() => {
-                setIsHoveringPan(false);
-                handlePanMouseUpOrLeave();
-              }}
-              onTouchStart={() => setIsHoveringPan(true)}
-              onTouchEnd={() => setIsHoveringPan(false)}
-              onScroll={updatePanProgress}
-              className={`flex gap-7 overflow-x-auto px-6 sm:px-12 py-4 select-none ${
-                isDraggingPan ? 'cursor-grabbing' : 'cursor-grab'
-              }`}
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              {[...filteredProjects, ...filteredProjects].map((project, loopIdx) => {
-                const index = loopIdx % filteredProjects.length;
-                const hasCoverVideo =
-                  Boolean(project.coverVideo) && !failedCoverVideos[project.id];
-
-                return (
-                  <article
-                    key={`${project.id}-${loopIdx}`}
-                    onClick={() => {
-                      if (!dragMoved) openProjectModal(project);
-                    }}
-                    className={`group shrink-0 w-[84vw] sm:w-[400px] lg:w-[430px] flex flex-col justify-between elastic-spring-hover ${
-                      isLight
-                        ? 'bg-white p-4 border border-zinc-200/80 shadow-[0_20px_50px_rgba(15,23,42,0.08)] hover:shadow-[0_28px_60px_rgba(0,75,155,0.16)]'
-                        : ''
-                    }`}
-                  >
-                    <div>
-                      <div
-                        className={`relative aspect-[3/4] overflow-hidden border transition-colors ${
-                          isLight
-                            ? 'bg-zinc-100 border-zinc-200 group-hover:border-[#004B9B]'
-                            : 'bg-[#050608] border-white/10 group-hover:border-[#D4A359]/70'
-                        }`}
-                      >
+                  return (
+                    <article
+                      key={`${project.id}-${loopIdx}`}
+                      onClick={() => {
+                        if (!dragMoved) openProjectModal(project);
+                      }}
+                      className={`shrink-0 w-[300px] sm:w-[390px] border overflow-hidden group transition-all ${
+                        isLight
+                          ? 'bg-white border-zinc-200 hover:border-[#004B9B] shadow-[0_18px_45px_rgba(15,23,42,0.07)]'
+                          : 'bg-[#0B0E14] border-white/10 hover:border-[#D4A359]'
+                      }`}
+                    >
+                      <div className="relative aspect-[4/3] bg-[#050608] overflow-hidden">
                         {project.isPendingDesign ? (
-                          <div
-                            className={`w-full h-full flex flex-col items-center justify-center p-8 text-center select-none relative overflow-hidden ${
-                              isLight ? 'bg-zinc-50' : 'bg-[#050608]'
-                            }`}
-                          >
-                            <div
-                              className={`absolute inset-5 border pointer-events-none ${
-                                isLight ? 'border-zinc-200' : 'border-white/[0.07]'
-                              }`}
-                            />
-                            <div className="w-12 h-[1px] bg-[#D4A359] mb-5" />
-                            <span className="text-[10px] uppercase tracking-[0.34em] text-[#D4A359] font-bold mb-2">
-                              EN PROCESO DE DISEÑO
+                          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#090A0D] to-[#131926]">
+                            <span className="text-[9.5px] uppercase tracking-[0.28em] text-[#D4A359] font-bold mb-2">
+                              {project.pendingMessage}
                             </span>
                             <p
-                              className={`text-2xl sm:text-3xl font-light uppercase tracking-[0.22em] ${
-                                isLight ? 'text-[#090A0D]' : 'text-white'
-                              }`}
+                              className="text-xl font-light uppercase tracking-[0.18em] text-white"
                               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                             >
                               {project.title}
                             </p>
-                            <p className="text-[10px] uppercase tracking-[0.24em] text-zinc-500 mt-3 max-w-[240px] leading-relaxed">
-                              Luxury Home · Estética Japandi · 140 m²
+                            <p className="text-[10px] text-zinc-400 mt-2">
+                              {project.pendingSubtitle}
                             </p>
-                            <div
-                              className={`mt-6 inline-flex items-center gap-2 px-3 py-1 border text-[9px] uppercase tracking-[0.26em] ${
-                                isLight
-                                  ? 'border-zinc-300 bg-white text-zinc-600 shadow-sm'
-                                  : 'border-white/10 bg-white/[0.02] text-zinc-400'
-                              }`}
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#D4A359] animate-pulse" />
-                              <span>Próximamente</span>
-                            </div>
                           </div>
                         ) : hasCoverVideo ? (
                           <video
@@ -3008,277 +2912,166 @@ export default function App() {
                                 [project.id]: true
                               }))
                             }
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out pointer-events-none"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                           />
                         ) : (
-                          <>
-                            <img
-                              src={project.image}
-                              alt={project.title}
-                              draggable={false}
-                              onError={(e) => {
-                                setMissingImages((prev) => ({
-                                  ...prev,
-                                  [project.id]: project.image
-                                }));
-                                if (
-                                  project.fallbackImage &&
-                                  e.currentTarget.src !== project.fallbackImage
-                                ) {
-                                  e.currentTarget.src = project.fallbackImage;
-                                }
-                              }}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out pointer-events-none"
-                            />
-                            {missingImages[project.id] && (
-                              <div className="absolute inset-x-3 bottom-12 bg-black/90 border border-[#D4A359] px-2.5 py-1.5 text-[10px] font-mono text-white">
-                                Ruta esperada en public: {missingImages[project.id]}
-                              </div>
-                            )}
-                          </>
+                          <img
+                            src={showFallbackImg ? project.fallbackImage : project.image}
+                            alt={project.title}
+                            draggable={false}
+                            onError={() =>
+                              setMissingImages((prev) => ({
+                                ...prev,
+                                [project.id]: true
+                              }))
+                            }
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          />
                         )}
 
-                        <div
-                          className={`absolute top-0 left-0 px-3.5 py-2 text-[10px] uppercase tracking-[0.24em] font-bold ${
-                            isLight
-                              ? 'bg-white/95 text-[#004B9B] border-r border-b border-zinc-200 shadow-sm'
-                              : 'bg-[#090A0D]/80 backdrop-blur-md border-r border-b border-white/15 text-[#D4A359]'
-                          }`}
-                        >
+                        <div className="absolute top-3 left-3 bg-[#090A0D]/85 backdrop-blur-md border border-white/15 px-3 py-1 text-[9.5px] font-mono uppercase tracking-[0.2em] text-[#D4A359] font-bold">
                           {project.code}
                         </div>
 
-                        {!project.isPendingDesign && project.gallery && project.gallery.length > 1 && (
-                          <div
-                            className={`absolute top-0 right-0 px-3 py-2 text-[10px] uppercase tracking-[0.2em] font-bold flex items-center gap-1.5 ${
-                              isLight
-                                ? 'bg-[#004B9B] text-white'
-                                : 'bg-[#090A0D]/80 backdrop-blur-md border-l border-b border-white/15 text-[#7AA2F7]'
-                            }`}
-                          >
-                            {hasCoverVideo && (
-                              <Play className="w-3 h-3 text-[#D4A359] fill-[#D4A359]" />
-                            )}
-                            <span>
-                              {project.gallery.length} {isEn ? 'VIEWS' : 'VISTAS'}
-                            </span>
+                        {project.coverVideo && (
+                          <div className="absolute top-3 right-3 bg-[#090A0D]/85 backdrop-blur-md border border-white/15 p-1.5 text-[#D4A359]">
+                            <Play className="w-3.5 h-3.5 fill-[#D4A359]" />
                           </div>
                         )}
-
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-5 flex items-end justify-between">
-                          <div>
-                            <span className="text-[10px] font-mono text-[#D4A359] block mb-0.5">
-                              {String(index + 1).padStart(2, '0')} / {String(filteredProjects.length).padStart(2, '0')}
-                            </span>
-                            <span className="text-[11px] uppercase tracking-[0.2em] text-zinc-100 font-medium">
-                              {project.area}
-                            </span>
-                          </div>
-                          <span className="bg-white/95 group-hover:bg-[#D4A359] text-[#090A0D] p-2.5 shadow-md transition-all duration-300">
-                            <ArrowUpRight className="w-4 h-4" />
-                          </span>
-                        </div>
                       </div>
 
-                      <div className="pt-5">
-                        <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#004B9B] font-bold mb-1.5">
+                      <div className="p-6 space-y-3">
+                        <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#004B9B] font-bold">
                           <span>{project.category}</span>
-                          <span className="text-zinc-500">{project.location}</span>
+                          <span className="text-zinc-500 font-mono">{project.year}</span>
                         </div>
 
                         <h3
-                          className={`text-2xl sm:text-[1.65rem] font-semibold uppercase tracking-[-0.01em] transition-colors ${
-                            isLight
-                              ? 'text-[#090A0D] group-hover:text-[#004B9B]'
-                              : 'text-white group-hover:text-[#D4A359]'
+                          className={`text-xl font-bold uppercase tracking-tight line-clamp-1 ${
+                            isLight ? 'text-[#090A0D]' : 'text-white'
                           }`}
                           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                         >
                           {project.title}
                         </h3>
 
-                        {project.client && (
-                          <p
-                            className={`text-[11px] uppercase tracking-[0.18em] mt-1 flex items-center gap-1.5 ${
-                              isLight ? 'text-zinc-600' : 'text-zinc-400'
-                            }`}
-                          >
-                            <UserCheck className="w-3.5 h-3.5 text-[#D4A359]" />
-                            {isEn ? 'Client:' : 'Cliente:'} {project.client}
-                          </p>
-                        )}
+                        <p className="text-xs text-zinc-500 flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#D4A359] shrink-0" />
+                          <span className="truncate">{project.location}</span>
+                        </p>
 
-                        <p
-                          className={`text-xs sm:text-sm font-light mt-2.5 leading-relaxed line-clamp-2 ${
-                            isLight ? 'text-zinc-600' : 'text-zinc-400'
+                        <div
+                          className={`pt-4 mt-2 border-t flex items-center justify-between text-[10px] uppercase tracking-[0.2em] font-bold ${
+                            isLight
+                              ? 'border-zinc-200/80 text-[#004B9B]'
+                              : 'border-white/10 text-[#D4A359]'
                           }`}
                         >
-                          {project.summary}
-                        </p>
+                          <span>{isEn ? 'Open Technical Sheet' : 'Abrir Ficha Técnica'}</span>
+                          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+                    </article>
+                  );
+                })}
+              </div>
 
-            <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mt-4">
-              <div
-                className={`h-[2px] w-full overflow-hidden ${
-                  isLight ? 'bg-zinc-200' : 'bg-white/10'
-                }`}
-              >
+              <div className="w-full h-1 bg-zinc-200/70 overflow-hidden mt-2">
                 <div
-                  className="h-full bg-gradient-to-r from-[#004B9B] via-[#7AA2F7] to-[#D4A359] transition-all duration-150"
-                  style={{ width: `${Math.max(18, panProgress)}%` }}
+                  className="h-full bg-[#004B9B] transition-all duration-150"
+                  style={{ width: `${Math.max(8, panProgress)}%` }}
                 />
               </div>
             </div>
-          </div>
-        ) : (
-          <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div
-                className={`lg:col-span-7 divide-y border-t border-b ${
-                  isLight ? 'divide-zinc-200 border-zinc-200' : 'divide-white/10 border-white/10'
-                }`}
-              >
-                {filteredProjects.map((project, idx) => {
-                  const isHighlighted = hoveredProjectIndex === idx;
-                  return (
-                    <div
-                      key={project.id}
-                      onMouseEnter={() => setHoveredProjectIndex(idx)}
-                      onClick={() => openProjectModal(project)}
-                      className={`py-5 px-4 flex items-center justify-between gap-4 cursor-pointer transition-all ${
-                        isHighlighted
-                          ? isLight
-                            ? 'bg-zinc-50 pl-6 shadow-sm'
-                            : 'bg-[#00479B]/22 pl-6'
-                          : isLight
-                          ? 'hover:bg-zinc-50/70'
-                          : 'hover:bg-white/[0.02]'
-                      }`}
-                    >
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em]">
-                          <span className="text-[#D4A359] font-bold">{project.code}</span>
-                          <span className="text-zinc-400">·</span>
-                          <span className="text-[#004B9B] font-semibold">{project.category}</span>
-                        </div>
-                        <h3
-                          className={`text-xl sm:text-3xl uppercase tracking-tight transition-colors ${
-                            isHighlighted
-                              ? isLight
-                                ? 'text-[#090A0D] font-bold'
-                                : 'text-white font-bold'
-                              : isLight
-                              ? 'text-zinc-600 font-light'
-                              : 'text-slate-300 font-light'
-                          }`}
-                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                        >
-                          {project.title}
-                        </h3>
-                      </div>
-
-                      <div className="flex items-center gap-4 shrink-0">
-                        <span className="hidden sm:inline text-xs text-zinc-500 font-mono">
-                          {project.year}
-                        </span>
-                        <ArrowUpRight
-                          className={`w-5 h-5 transition-transform ${
-                            isHighlighted
-                              ? 'text-[#004B9B] translate-x-0.5 -translate-y-0.5'
-                              : 'text-zinc-400'
-                          }`}
-                        />
-                      </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-7 divide-y divide-zinc-200/70 border border-zinc-200/80">
+                {filteredProjects.map((project, idx) => (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onMouseEnter={() => setHoveredProjectIndex(idx)}
+                    onClick={() => openProjectModal(project)}
+                    className={`w-full text-left p-5 transition-colors flex items-center justify-between gap-4 cursor-pointer ${
+                      hoveredProjectIndex === idx
+                        ? isLight
+                          ? 'bg-zinc-50'
+                          : 'bg-white/[0.04]'
+                        : isLight
+                        ? 'bg-white'
+                        : 'bg-[#0B0E14]'
+                    }`}
+                  >
+                    <div>
+                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D4A359] font-bold block">
+                        {project.code} · {project.location}
+                      </span>
+                      <p
+                        className={`text-lg font-bold uppercase tracking-tight mt-0.5 ${
+                          isLight ? 'text-[#090A0D]' : 'text-white'
+                        }`}
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {project.title}
+                      </p>
                     </div>
-                  );
-                })}
+                    <ArrowUpRight className="w-5 h-5 text-[#004B9B] shrink-0" />
+                  </button>
+                ))}
               </div>
 
               {previewProject && (
                 <div
                   onClick={() => openProjectModal(previewProject)}
-                  className={`lg:col-span-5 sticky top-28 border cursor-pointer group overflow-hidden ${
+                  className={`lg:col-span-5 border overflow-hidden cursor-pointer sticky top-28 ${
                     isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(0,0,0,0.1)]'
+                      ? 'bg-white border-zinc-200 shadow-lg'
                       : 'bg-[#0B0E14] border-white/15'
                   }`}
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-zinc-100">
+                  <div className="aspect-[4/3] bg-black overflow-hidden">
                     {previewProject.isPendingDesign ? (
-                      <div
-                        className={`w-full h-full flex flex-col items-center justify-center p-8 text-center ${
-                          isLight ? 'bg-zinc-50' : 'bg-[#050608]'
-                        }`}
-                      >
-                        <span className="text-[10px] uppercase tracking-[0.32em] text-[#D4A359] font-bold mb-2">
-                          EN PROCESO DE DISEÑO
+                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white">
+                        <span className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] font-bold">
+                          {previewProject.pendingMessage}
                         </span>
-                        <p
-                          className={`text-3xl font-light uppercase tracking-[0.2em] ${
-                            isLight ? 'text-[#090A0D]' : 'text-white'
-                          }`}
-                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                        >
+                        <p className="text-2xl font-light uppercase mt-2">
                           {previewProject.title}
                         </p>
-                        <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 mt-2">
-                          Luxury Home · Condominio María Luisa Morris
-                        </p>
                       </div>
-                    ) : previewProject.coverVideo && !failedCoverVideos[previewProject.id] ? (
-                      <video
-                        src={previewProject.coverVideo}
-                        poster={previewProject.image}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
                     ) : (
                       <img
-                        src={previewProject.image}
+                        src={
+                          missingImages[previewProject.id]
+                            ? previewProject.fallbackImage
+                            : previewProject.image
+                        }
                         alt={previewProject.title}
-                        onError={(e) => {
-                          if (
-                            previewProject.fallbackImage &&
-                            e.currentTarget.src !== previewProject.fallbackImage
-                          ) {
-                            e.currentTarget.src = previewProject.fallbackImage;
-                          }
-                        }}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        className="w-full h-full object-cover"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                      <div>
-                        <span className="text-[10px] uppercase tracking-[0.24em] text-[#D4A359] font-bold">
-                          {previewProject.area}
-                        </span>
-                        <p className="text-xs text-zinc-200 mt-1 line-clamp-2">
-                          {previewProject.system}
-                        </p>
-                      </div>
-                      <span className="bg-[#00479B] text-white text-[10px] uppercase tracking-[0.2em] font-bold px-3.5 py-2 shrink-0">
-                        {isEn ? 'Open Sheet' : 'Abrir Ficha'}
-                      </span>
-                    </div>
+                  </div>
+                  <div className="p-6 space-y-3">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#004B9B] font-bold">
+                      {previewProject.system}
+                    </span>
+                    <p
+                      className={`text-xs font-light leading-relaxed line-clamp-3 ${
+                        isLight ? 'text-zinc-600' : 'text-slate-300'
+                      }`}
+                    >
+                      {previewProject.summary}
+                    </p>
                   </div>
                 </div>
               )}
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </section>
 
       {/* =====================================================================
-          4. SECCIÓN DE SERVICIOS ESPECIALIZADOS (SHOWCASE EDITORIAL EN ZIG-ZAG)
+          4. SECCIÓN DE SERVICIOS ESPECIALIZADOS (VENTANA ÚNICA AUTOMÁTICA)
          ===================================================================== */}
       <section
         id="vertical-concretos"
@@ -3288,7 +3081,7 @@ export default function App() {
       >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
           <div
-            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-16 sm:mb-24 border-b ${
+            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-12 border-b ${
               isLight ? 'border-zinc-200' : 'border-white/[0.08]'
             }`}
           >
@@ -3335,159 +3128,199 @@ export default function App() {
                 }`}
               >
                 {isEn
-                  ? 'Comprehensive solutions uniting Vertical Estudio and Vertical Concretos: bespoke luxury homes, seismic structural retrofitting, and technical site supervision for residential and industrial builds.'
-                  : 'Soluciones integrales que unen Vertical Estudio y Vertical Concretos: viviendas únicas de lujo, reforzamiento estructural sísmico y supervisión técnica de obras residenciales e industriales.'}
+                  ? 'Comprehensive solutions uniting Vertical Estudio and Vertical Concretos: bespoke luxury homes, seismic structural retrofitting, and technical site supervision.'
+                  : 'Soluciones integrales que unen Vertical Estudio y Vertical Concretos: viviendas de lujo, reforzamiento estructural sísmico y supervisión técnica de obras.'}
               </p>
             </ElasticReveal>
           </div>
 
-          <div className="space-y-20 sm:space-y-28 lg:space-y-32">
-            {VERTICAL_CONCRETOS_LINES.map((line, serviceIdx) => {
-              const useVideo = line.mediaType === 'video' && !failedServiceVideos[line.code];
-              const isReversed = serviceIdx % 2 === 1;
-              const windowMediaVariant = isReversed ? 'window-right' : 'window-left';
+          {(() => {
+            const line = VERTICAL_CONCRETOS_LINES[activeServiceIndex];
+            const useVideo = line.mediaType === 'video' && !failedServiceVideos[line.code];
 
-              return (
-                <article
-                  key={line.code}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center"
+            return (
+              <div
+                onMouseEnter={() => setIsServicePaused(true)}
+                onMouseLeave={() => setIsServicePaused(false)}
+                className={`border overflow-hidden transition-colors ${
+                  isLight
+                    ? 'bg-white border-zinc-200/90 shadow-[0_24px_65px_rgba(15,23,42,0.08)]'
+                    : 'bg-[#0B0E14] border-white/15 shadow-[0_24px_65px_rgba(0,0,0,0.65)]'
+                }`}
+              >
+                {/* PESTAÑAS DE NAVEGACIÓN DE LOS 4 SERVICIOS */}
+                <div
+                  className={`grid grid-cols-2 lg:grid-cols-4 border-b ${
+                    isLight ? 'border-zinc-200 bg-zinc-50/80' : 'border-white/10 bg-[#07090E]'
+                  }`}
                 >
-                  {/* VISOR MULTIMEDIA CON APERTURA DE VENTANA LATERAL (IZQUIERDA / DERECHA) */}
-                  <ElasticReveal
-                    variant={windowMediaVariant}
-                    delay={80}
-                    className={`lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}
-                  >
-                    <div
-                      onClick={() => setSelectedServicePreview(line)}
-                      className={`group relative aspect-[16/9] w-full overflow-hidden border cursor-pointer elastic-spring-hover ${
-                        isLight
-                          ? 'bg-[#050608] border-zinc-200/90 shadow-[0_24px_65px_rgba(15,23,42,0.12)] hover:shadow-[0_32px_75px_rgba(0,75,155,0.2)] hover:border-[#004B9B]'
-                          : 'bg-[#050608] border-white/15 shadow-[0_24px_65px_rgba(0,0,0,0.65)] hover:border-[#D4A359]/80'
-                      }`}
-                    >
-                      {useVideo ? (
-                        <video
-                          src={line.videoSrc}
-                          poster={line.posterSrc}
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          preload="metadata"
-                          onError={() =>
-                            setFailedServiceVideos((prev) => ({ ...prev, [line.code]: true }))
-                          }
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                        />
-                      ) : (
-                        <img
-                          src={line.posterSrc}
-                          alt={isEn ? line.titleEn : line.title}
-                          onError={(e) => {
-                            const stage = Number(e.currentTarget.dataset.fallbackStage || '0');
-                            if (stage === 0 && line.fallbackImage) {
-                              e.currentTarget.dataset.fallbackStage = '1';
-                              e.currentTarget.src = line.fallbackImage;
-                            } else if (stage <= 1 && line.secondaryFallback) {
-                              e.currentTarget.dataset.fallbackStage = '2';
-                              e.currentTarget.src = line.secondaryFallback;
-                            } else if (stage <= 2 && line.externalFallback) {
-                              e.currentTarget.dataset.fallbackStage = '3';
-                              e.currentTarget.src = line.externalFallback;
-                            }
-                          }}
-                          className="w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-1000 ease-out"
-                        />
-                      )}
-
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/80 via-transparent to-black/15 pointer-events-none" />
-
-                      <div
-                        className={`absolute top-0 left-0 px-4 py-2.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.22em] font-bold ${
-                          isLight
-                            ? 'bg-white/95 text-[#004B9B] border-r border-b border-zinc-200'
-                            : 'bg-[#090A0D]/85 backdrop-blur-md text-[#D4A359] border-r border-b border-white/15'
+                  {VERTICAL_CONCRETOS_LINES.map((srv, idx) => {
+                    const isActive = idx === activeServiceIndex;
+                    return (
+                      <button
+                        key={srv.code}
+                        type="button"
+                        onClick={() => setActiveServiceIndex(idx)}
+                        className={`text-left p-4 sm:p-5 border-b-2 transition-all cursor-pointer ${
+                          isActive
+                            ? isLight
+                              ? 'bg-white border-[#004B9B]'
+                              : 'bg-[#121722] border-[#D4A359]'
+                            : isLight
+                            ? 'border-transparent hover:bg-white/70 text-zinc-500'
+                            : 'border-transparent hover:bg-white/[0.03] text-zinc-400'
                         }`}
                       >
-                        {line.code}
-                      </div>
-
-                      <div className="absolute top-3.5 right-3.5 bg-[#090A0D]/85 backdrop-blur-md border border-white/20 px-3 py-1.5 flex items-center gap-1.5 text-[9.5px] uppercase tracking-[0.2em] text-white font-bold">
-                        {line.mediaType === 'video' ? (
-                          <Play className="w-3 h-3 text-[#D4A359] fill-[#D4A359]" />
-                        ) : (
-                          <Layers className="w-3 h-3 text-[#D4A359]" />
-                        )}
-                        <span>{isEn ? line.badgeEn : line.badge}</span>
-                      </div>
-
-                      <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-3">
-                        <span className="text-[11px] font-mono text-[#D4A359] font-bold tracking-widest">
-                          0{serviceIdx + 1} / 0{VERTICAL_CONCRETOS_LINES.length}
-                        </span>
-                        <span className="inline-flex items-center gap-2 bg-white/95 group-hover:bg-[#D4A359] text-[#090A0D] px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] font-bold shadow-lg transition-colors">
-                          <Maximize2 className="w-3.5 h-3.5" />
-                          <span>{isEn ? 'Expand' : 'Ampliar'}</span>
-                        </span>
-                      </div>
-                    </div>
-                  </ElasticReveal>
-
-                  {/* DESCRIPCIÓN Y ALCANCE TÉCNICO CON APERTURA DE VENTANA DESDE ABAJO */}
-                  <div
-                    className={`lg:col-span-5 space-y-5 ${
-                      isReversed ? 'lg:order-1' : 'lg:order-2'
-                    }`}
-                  >
-                    <ElasticReveal variant="window-bottom" delay={180}>
-                      <div className="flex items-center gap-3 mb-2">
-                        <span
-                          className="text-3xl sm:text-4xl font-bold text-[#D4A359] leading-none"
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span
+                            className={`text-[10px] font-mono uppercase tracking-[0.2em] font-bold ${
+                              isActive
+                                ? isLight
+                                  ? 'text-[#004B9B]'
+                                  : 'text-[#D4A359]'
+                                : 'text-zinc-400'
+                            }`}
+                          >
+                            0{idx + 1} / 0{VERTICAL_CONCRETOS_LINES.length}
+                          </span>
+                          {isActive && (
+                            <span className="w-2 h-2 rounded-full bg-[#D4A359] animate-pulse" />
+                          )}
+                        </div>
+                        <p
+                          className={`text-xs sm:text-sm font-bold uppercase tracking-tight line-clamp-1 ${
+                            isActive
+                              ? isLight
+                                ? 'text-[#090A0D]'
+                                : 'text-white'
+                              : ''
+                          }`}
                           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                         >
-                          0{serviceIdx + 1}
-                        </span>
-                        <span className="h-[1px] w-10 bg-[#D4A359]/60" />
-                        <span
-                          className={`text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-bold ${
-                            isLight ? 'text-[#004B9B]' : 'text-[#7AA2F7]'
-                          }`}
-                        >
-                          {isEn ? line.subtitleEn : line.subtitle}
-                        </span>
-                      </div>
+                          {isEn ? srv.titleEn : srv.title}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* VENTANA ÚNICA DE PRESENTACIÓN CON TRANSICIÓN SUAVE */}
+                <div
+                  key={line.code}
+                  className="grid grid-cols-1 lg:grid-cols-12 items-stretch animate-[verticalExpoTextIn_0.65s_cubic-bezier(0.16,1,0.3,1)_both]"
+                >
+                  {/* VISOR MULTIMEDIA */}
+                  <div
+                    onClick={() => setSelectedServicePreview(line)}
+                    className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[470px] bg-[#050608] overflow-hidden group cursor-pointer"
+                  >
+                    {useVideo ? (
+                      <video
+                        key={line.videoSrc}
+                        src={line.videoSrc}
+                        poster={line.posterSrc}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        onError={() =>
+                          setFailedServiceVideos((prev) => ({ ...prev, [line.code]: true }))
+                        }
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      />
+                    ) : (
+                      <img
+                        src={line.posterSrc}
+                        alt={isEn ? line.titleEn : line.title}
+                        onError={(e) => {
+                          const stage = Number(e.currentTarget.dataset.fallbackStage || '0');
+                          if (stage === 0 && line.fallbackImage) {
+                            e.currentTarget.dataset.fallbackStage = '1';
+                            e.currentTarget.src = line.fallbackImage;
+                          } else if (stage <= 1 && line.secondaryFallback) {
+                            e.currentTarget.dataset.fallbackStage = '2';
+                            e.currentTarget.src = line.secondaryFallback;
+                          } else if (stage <= 2 && line.externalFallback) {
+                            e.currentTarget.dataset.fallbackStage = '3';
+                            e.currentTarget.src = line.externalFallback;
+                          }
+                        }}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      />
+                    )}
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/75 via-transparent to-black/20 pointer-events-none" />
+
+                    <div
+                      className={`absolute top-0 left-0 px-4 py-2 text-[10px] font-mono uppercase tracking-[0.22em] font-bold ${
+                        isLight
+                          ? 'bg-white/95 text-[#004B9B] border-r border-b border-zinc-200'
+                          : 'bg-[#090A0D]/85 backdrop-blur-md text-[#D4A359] border-r border-b border-white/15'
+                      }`}
+                    >
+                      {line.code}
+                    </div>
+
+                    <div className="absolute top-3.5 right-3.5 bg-[#090A0D]/85 backdrop-blur-md border border-white/20 px-3 py-1.5 flex items-center gap-1.5 text-[9.5px] uppercase tracking-[0.2em] text-white font-bold">
+                      {line.mediaType === 'video' ? (
+                        <Play className="w-3 h-3 text-[#D4A359] fill-[#D4A359]" />
+                      ) : (
+                        <Layers className="w-3 h-3 text-[#D4A359]" />
+                      )}
+                      <span>{isEn ? line.badgeEn : line.badge}</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedServicePreview(line);
+                      }}
+                      className="absolute bottom-4 right-4 inline-flex items-center gap-2 bg-white/95 hover:bg-[#D4A359] text-[#090A0D] px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] font-bold shadow-lg transition-colors cursor-pointer"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5" />
+                      <span>{isEn ? 'Expand' : 'Ampliar'}</span>
+                    </button>
+                  </div>
+
+                  {/* CONTENIDO DEL SERVICIO */}
+                  <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between gap-6">
+                    <div className="space-y-4">
+                      <span
+                        className={`text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-bold block ${
+                          isLight ? 'text-[#004B9B]' : 'text-[#7AA2F7]'
+                        }`}
+                      >
+                        {isEn ? line.subtitleEn : line.subtitle}
+                      </span>
 
                       <h3
-                        className={`text-2xl sm:text-4xl font-semibold uppercase tracking-tight leading-[1.1] ${
+                        className={`text-2xl sm:text-3xl font-bold uppercase tracking-tight leading-[1.12] ${
                           isLight ? 'text-[#090A0D]' : 'text-white'
                         }`}
                         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                       >
                         {isEn ? line.titleEn : line.title}
                       </h3>
-                    </ElasticReveal>
 
-                    <ElasticReveal variant="window-bottom" delay={280}>
                       <p
-                        className={`text-sm sm:text-base font-light leading-relaxed ${
+                        className={`text-xs sm:text-sm font-light leading-relaxed ${
                           isLight ? 'text-zinc-600' : 'text-slate-300'
                         }`}
                       >
                         {isEn ? line.descriptionEn : line.description}
                       </p>
-                    </ElasticReveal>
 
-                    <ElasticReveal variant="window-bottom" delay={380}>
                       <ul
-                        className={`space-y-2.5 pt-2 border-t ${
+                        className={`space-y-2.5 pt-3 border-t ${
                           isLight ? 'border-zinc-200/80' : 'border-white/10'
                         }`}
                       >
                         {(isEn ? line.benefitsEn : line.benefits).map((benefit, bIdx) => (
                           <li
                             key={bIdx}
-                            className={`flex items-start gap-2.5 text-xs sm:text-sm leading-snug ${
+                            className={`flex items-start gap-2.5 text-xs leading-snug ${
                               isLight ? 'text-zinc-700' : 'text-slate-300'
                             }`}
                           >
@@ -3496,39 +3329,65 @@ export default function App() {
                           </li>
                         ))}
                       </ul>
-                    </ElasticReveal>
+                    </div>
 
-                    <ElasticReveal variant="window-bottom" delay={480} className="pt-2 flex flex-wrap gap-3">
+                    <div
+                      className={`pt-5 border-t flex items-center justify-between gap-3 ${
+                        isLight ? 'border-zinc-200/80' : 'border-white/10'
+                      }`}
+                    >
                       <a
                         href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre:%20${encodeURIComponent(
                           line.whatsappTopic
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2.5 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-6 py-4 shadow-md elastic-btn-spring"
+                        className="inline-flex items-center justify-center gap-2 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-5 py-3.5 shadow-sm transition-colors"
                       >
-                        <span>{isEn ? 'Request Technical Quote' : 'Solicitar Servicio'}</span>
+                        <span>{isEn ? 'Request Service' : 'Solicitar Servicio'}</span>
                         <ArrowUpRight className="w-4 h-4" />
                       </a>
 
-                      <button
-                        type="button"
-                        onClick={() => setSelectedServicePreview(line)}
-                        className={`inline-flex items-center justify-center gap-2 border text-[11px] uppercase tracking-[0.18em] font-bold px-5 py-4 transition-colors cursor-pointer ${
-                          isLight
-                            ? 'bg-white hover:bg-zinc-100 border-zinc-300 text-[#090A0D]'
-                            : 'bg-white/5 hover:bg-white/10 border-white/15 text-white'
-                        }`}
-                      >
-                        <Maximize2 className="w-3.5 h-3.5 text-[#D4A359]" />
-                        <span>{isEn ? 'Fullscreen Viewer' : 'Ver en Pantalla Completa'}</span>
-                      </button>
-                    </ElasticReveal>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveServiceIndex((prev) =>
+                              prev === 0 ? VERTICAL_CONCRETOS_LINES.length - 1 : prev - 1
+                            )
+                          }
+                          aria-label={isEn ? 'Previous service' : 'Servicio anterior'}
+                          className={`p-3 border transition-colors cursor-pointer ${
+                            isLight
+                              ? 'bg-zinc-50 hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white'
+                              : 'bg-white/5 hover:bg-[#D4A359] border-white/15 text-white hover:text-[#090A0D]'
+                          }`}
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveServiceIndex(
+                              (prev) => (prev + 1) % VERTICAL_CONCRETOS_LINES.length
+                            )
+                          }
+                          aria-label={isEn ? 'Next service' : 'Siguiente servicio'}
+                          className={`p-3 border transition-colors cursor-pointer ${
+                            isLight
+                              ? 'bg-zinc-50 hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white'
+                              : 'bg-white/5 hover:bg-[#D4A359] border-white/15 text-white hover:text-[#090A0D]'
+                          }`}
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </article>
-              );
-            })}
-          </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 
@@ -4176,60 +4035,6 @@ export default function App() {
                     </p>
                   </div>
                 </a>
-
-                {/* TARJETA CORPORATIVA OFICIAL (IDENTIDAD VERTICAL ESTUDIO) */}
-                <div
-                  className={`p-6 border relative overflow-hidden ${
-                    isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_18px_45px_rgba(15,23,42,0.07)]'
-                      : 'bg-[#0B0E14] border-white/15'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-zinc-200/80 dark:border-white/10">
-                    <div className="flex items-center gap-3">
-                      <VerticalBrandMark className="w-10 h-10 shrink-0" />
-                      <div>
-                        <p
-                          className={`text-sm font-bold uppercase tracking-[0.18em] ${
-                            isLight ? 'text-[#090A0D]' : 'text-white'
-                          }`}
-                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                        >
-                          <span className="text-[#004B9B]">VER</span>TICAL{' '}
-                          <span className="font-light">ESTUDIO</span>
-                        </p>
-                        <span className="text-[9px] uppercase tracking-[0.2em] text-zinc-500 block">
-                          Architects | Engineers · PE · BR · ES · MX
-                        </span>
-                      </div>
-                    </div>
-                    <span className="text-[9px] font-mono uppercase tracking-widest px-2.5 py-1 bg-[#FFB000]/15 text-[#004B9B] font-bold">
-                      {isEn ? 'OFFICIAL CARD' : 'TARJETA OFICIAL'}
-                    </span>
-                  </div>
-
-                  <ul className="space-y-2.5">
-                    {BUSINESS_CARD_SERVICES.map((srv) => (
-                      <li key={srv.code} className="flex items-start gap-2.5 text-xs">
-                        <span className="font-mono text-[10px] font-bold text-[#004B9B] mt-0.5">
-                          {srv.code}.
-                        </span>
-                        <div>
-                          <span
-                            className={`font-semibold block ${
-                              isLight ? 'text-[#090A0D]' : 'text-white'
-                            }`}
-                          >
-                            {isEn ? srv.titleEn : srv.title}
-                          </span>
-                          <span className="text-[11px] text-zinc-500 block leading-snug">
-                            {isEn ? srv.detailEn : srv.detail}
-                          </span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </div>
             </div>
 
