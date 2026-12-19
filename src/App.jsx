@@ -1864,6 +1864,49 @@ const VERTICAL_CONCRETOS_LINES = [
   }
 ];
 
+const BUSINESS_CARD_SERVICES = [
+  {
+    code: '01',
+    title: 'Diseño de Proyectos en General',
+    titleEn: 'Comprehensive Architectural & Engineering Design',
+    detail: 'Vivienda, Comercio e Industria · Anteproyectos, expedientes técnicos y licencias.',
+    detailEn: 'Residential, Commercial & Industrial · Concept design, construction documents & permitting.',
+    tag: 'VIVIENDA · COMERCIO · INDUSTRIA'
+  },
+  {
+    code: '02',
+    title: 'Modelado y Coordinación BIM',
+    titleEn: 'BIM Modeling & Clash-Free Coordination',
+    detail: 'Gemelos digitales en Revit y Archicad con auditoría de interferencias y metrados exactos.',
+    detailEn: 'Digital twins in Revit & Archicad with clash detection and accurate quantity takeoffs.',
+    tag: 'AUTODESK REVIT · ARCHICAD'
+  },
+  {
+    code: '03',
+    title: 'Visualización Arquitectónica 3D',
+    titleEn: '3D Architectural Visualization & Unreal Engine',
+    detail: 'Renders fotorrealistas, recorridos virtuales en tiempo real y presentaciones ejecutivas.',
+    detailEn: 'Photorealistic renders, real-time virtual walkthroughs, and executive presentations.',
+    tag: '3DS MAX · CORONA · UE'
+  },
+  {
+    code: '04',
+    title: 'Supervisión y Ejecución de Obras',
+    titleEn: 'Construction Supervision & Turnkey Execution',
+    detail: 'Control estructural en campo, reforzamiento sísmico RNE E.030/E.060 y dirección técnica.',
+    detailEn: 'On-site structural quality control, seismic retrofitting, and field direction.',
+    tag: 'CONTROL EN CAMPO'
+  },
+  {
+    code: '05',
+    title: 'Venta de Insumos de Construcción',
+    titleEn: 'Construction Materials & Concrete Supplies',
+    detail: 'Abastecimiento técnico de concreto, aditivos y materiales certificados para obra a través de Vertical Concretos.',
+    detailEn: 'Technical supply of concrete, admixtures, and certified building materials via Vertical Concretos.',
+    tag: 'VERTICAL CONCRETOS'
+  }
+];
+
 const CORPORATE_CLIENTS = [
   {
     id: 'bella-vista',
@@ -4084,6 +4127,34 @@ export default function App() {
                 </a>
 
                 <a
+                  href={`tel:+${STUDIO_CONFIG.contact.phoneRaw}`}
+                  className={`p-5 border flex items-start justify-between gap-4 transition-colors group ${
+                    isLight
+                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 shadow-sm'
+                      : 'bg-[#0B0E14] hover:border-[#D4A359] border-white/10'
+                  }`}
+                >
+                  <div className="flex items-start gap-4">
+                    <MessageCircle className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
+                        {isEn ? 'Direct Phone & WhatsApp' : 'Teléfono Directo & WhatsApp'}
+                      </span>
+                      <p
+                        className={`text-sm font-bold mt-0.5 group-hover:text-[#004B9B] transition-colors ${
+                          isLight ? 'text-[#090A0D]' : 'text-white'
+                        }`}
+                      >
+                        {STUDIO_CONFIG.contact.phoneDisplay}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4A359] font-bold">
+                    PE · BR · ES · MX
+                  </span>
+                </a>
+
+                <a
                   href={`mailto:${STUDIO_CONFIG.contact.email}`}
                   className={`p-5 border flex items-start gap-4 transition-colors ${
                     isLight
@@ -4105,6 +4176,60 @@ export default function App() {
                     </p>
                   </div>
                 </a>
+
+                {/* TARJETA CORPORATIVA OFICIAL (IDENTIDAD VERTICAL ESTUDIO) */}
+                <div
+                  className={`p-6 border relative overflow-hidden ${
+                    isLight
+                      ? 'bg-white border-zinc-200 shadow-[0_18px_45px_rgba(15,23,42,0.07)]'
+                      : 'bg-[#0B0E14] border-white/15'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-zinc-200/80 dark:border-white/10">
+                    <div className="flex items-center gap-3">
+                      <VerticalBrandMark className="w-10 h-10 shrink-0" />
+                      <div>
+                        <p
+                          className={`text-sm font-bold uppercase tracking-[0.18em] ${
+                            isLight ? 'text-[#090A0D]' : 'text-white'
+                          }`}
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          <span className="text-[#004B9B]">VER</span>TICAL{' '}
+                          <span className="font-light">ESTUDIO</span>
+                        </p>
+                        <span className="text-[9px] uppercase tracking-[0.2em] text-zinc-500 block">
+                          Architects | Engineers · PE · BR · ES · MX
+                        </span>
+                      </div>
+                    </div>
+                    <span className="text-[9px] font-mono uppercase tracking-widest px-2.5 py-1 bg-[#FFB000]/15 text-[#004B9B] font-bold">
+                      {isEn ? 'OFFICIAL CARD' : 'TARJETA OFICIAL'}
+                    </span>
+                  </div>
+
+                  <ul className="space-y-2.5">
+                    {BUSINESS_CARD_SERVICES.map((srv) => (
+                      <li key={srv.code} className="flex items-start gap-2.5 text-xs">
+                        <span className="font-mono text-[10px] font-bold text-[#004B9B] mt-0.5">
+                          {srv.code}.
+                        </span>
+                        <div>
+                          <span
+                            className={`font-semibold block ${
+                              isLight ? 'text-[#090A0D]' : 'text-white'
+                            }`}
+                          >
+                            {isEn ? srv.titleEn : srv.title}
+                          </span>
+                          <span className="text-[11px] text-zinc-500 block leading-snug">
+                            {isEn ? srv.detailEn : srv.detail}
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
 
