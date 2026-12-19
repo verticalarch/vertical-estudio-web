@@ -101,6 +101,46 @@ const ELASTIC_CSS_STYLES = `
     }
   }
 
+  /* 4. TRANSICIONES DE VENTANA ARQUITECTÓNICA (CLIP-PATH WIPE + DESPLAZAMIENTO) */
+  @keyframes verticalWindowFromLeft {
+    0% {
+      opacity: 0.25;
+      clip-path: inset(0 100% 0 0);
+      transform: translateX(-36px) scale(1.03);
+    }
+    100% {
+      opacity: 1;
+      clip-path: inset(0 0% 0 0);
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes verticalWindowFromRight {
+    0% {
+      opacity: 0.25;
+      clip-path: inset(0 0 0 100%);
+      transform: translateX(36px) scale(1.03);
+    }
+    100% {
+      opacity: 1;
+      clip-path: inset(0 0 0 0%);
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes verticalWindowFromBottom {
+    0% {
+      opacity: 0;
+      clip-path: inset(100% 0 0 0);
+      transform: translateY(34px);
+    }
+    100% {
+      opacity: 1;
+      clip-path: inset(0% 0 0 0);
+      transform: translateY(0);
+    }
+  }
+
   .animate-elastic-modal {
     animation: verticalElasticModalIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -169,22 +209,41 @@ function ElasticReveal({
   }, []);
 
   const isText = variant === 'text';
-  const animationRule = isText
-    ? `verticalExpoTextIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms both`
-    : `verticalBackCardIn 0.72s cubic-bezier(0.34, 1.45, 0.64, 1) ${delay}ms both`;
+
+  let animationRule = `verticalBackCardIn 0.72s cubic-bezier(0.34, 1.45, 0.64, 1) ${delay}ms both`;
+  let initialStyle = { opacity: 0, transform: 'translateY(34px) scale(0.95)' };
+
+  if (isText) {
+    animationRule = `verticalExpoTextIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms both`;
+    initialStyle = { opacity: 0, transform: 'translateY(24px)' };
+  } else if (variant === 'window-left') {
+    animationRule = `verticalWindowFromLeft 1.05s cubic-bezier(0.19, 1, 0.22, 1) ${delay}ms both`;
+    initialStyle = {
+      opacity: 0,
+      clipPath: 'inset(0 100% 0 0)',
+      transform: 'translateX(-36px) scale(1.03)'
+    };
+  } else if (variant === 'window-right') {
+    animationRule = `verticalWindowFromRight 1.05s cubic-bezier(0.19, 1, 0.22, 1) ${delay}ms both`;
+    initialStyle = {
+      opacity: 0,
+      clipPath: 'inset(0 0 0 100%)',
+      transform: 'translateX(36px) scale(1.03)'
+    };
+  } else if (variant === 'window-bottom') {
+    animationRule = `verticalWindowFromBottom 0.88s cubic-bezier(0.19, 1, 0.22, 1) ${delay}ms both`;
+    initialStyle = {
+      opacity: 0,
+      clipPath: 'inset(100% 0 0 0)',
+      transform: 'translateY(34px)'
+    };
+  }
 
   return (
     <div
       ref={ref}
       className={className}
-      style={
-        visible
-          ? { animation: animationRule }
-          : {
-              opacity: 0,
-              transform: isText ? 'translateY(24px)' : 'translateY(34px) scale(0.95)'
-            }
-      }
+      style={visible ? { animation: animationRule } : initialStyle}
     >
       {children}
     </div>
@@ -3243,16 +3302,17 @@ export default function App() {
             {VERTICAL_CONCRETOS_LINES.map((line, serviceIdx) => {
               const useVideo = line.mediaType === 'video' && !failedServiceVideos[line.code];
               const isReversed = serviceIdx % 2 === 1;
+              const windowMediaVariant = isReversed ? 'window-right' : 'window-left';
 
               return (
                 <article
                   key={line.code}
                   className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center"
                 >
-                  {/* VISOR MULTIMEDIA DE GRAN FORMATO (7/12 COLUMNAS) */}
+                  {/* VISOR MULTIMEDIA CON APERTURA DE VENTANA LATERAL (IZQUIERDA / DERECHA) */}
                   <ElasticReveal
-                    variant="block"
-                    delay={60}
+                    variant={windowMediaVariant}
+                    delay={80}
                     className={`lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}
                   >
                     <div
@@ -3331,13 +3391,13 @@ export default function App() {
                     </div>
                   </ElasticReveal>
 
-                  {/* DESCRIPCIÓN Y ALCANCE TÉCNICO CON ENTRADA ESCALONADA (5/12 COLUMNAS) */}
+                  {/* DESCRIPCIÓN Y ALCANCE TÉCNICO CON APERTURA DE VENTANA DESDE ABAJO */}
                   <div
                     className={`lg:col-span-5 space-y-5 ${
                       isReversed ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
-                    <ElasticReveal variant="text" delay={140}>
+                    <ElasticReveal variant="window-bottom" delay={180}>
                       <div className="flex items-center gap-3 mb-2">
                         <span
                           className="text-3xl sm:text-4xl font-bold text-[#D4A359] leading-none"
@@ -3365,7 +3425,7 @@ export default function App() {
                       </h3>
                     </ElasticReveal>
 
-                    <ElasticReveal variant="text" delay={230}>
+                    <ElasticReveal variant="window-bottom" delay={280}>
                       <p
                         className={`text-sm sm:text-base font-light leading-relaxed ${
                           isLight ? 'text-zinc-600' : 'text-slate-300'
@@ -3375,7 +3435,7 @@ export default function App() {
                       </p>
                     </ElasticReveal>
 
-                    <ElasticReveal variant="text" delay={320}>
+                    <ElasticReveal variant="window-bottom" delay={380}>
                       <ul
                         className={`space-y-2.5 pt-2 border-t ${
                           isLight ? 'border-zinc-200/80' : 'border-white/10'
@@ -3395,7 +3455,7 @@ export default function App() {
                       </ul>
                     </ElasticReveal>
 
-                    <ElasticReveal variant="block" delay={410} className="pt-2 flex flex-wrap gap-3">
+                    <ElasticReveal variant="window-bottom" delay={480} className="pt-2 flex flex-wrap gap-3">
                       <a
                         href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre:%20${encodeURIComponent(
                           line.whatsappTopic
