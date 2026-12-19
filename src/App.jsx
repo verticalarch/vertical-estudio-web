@@ -2933,14 +2933,14 @@ export default function App() {
                     onClick={() => {
                       if (!dragMoved) openProjectModal(project);
                     }}
-                    className={`shrink-0 w-[295px] sm:w-[335px] lg:w-[355px] border p-3.5 sm:p-4 flex flex-col justify-between group transition-all ${
+                    className={`shrink-0 w-[340px] sm:w-[435px] lg:w-[465px] border p-4 sm:p-5 flex flex-col justify-between group transition-all ${
                       isLight
                         ? 'bg-white border-zinc-200/90 hover:border-[#004B9B] shadow-[0_14px_38px_rgba(15,23,42,0.06)]'
                         : 'bg-[#0B0E14] border-white/15 hover:border-[#D4A359] shadow-[0_20px_50px_rgba(0,0,0,0.45)]'
                     }`}
                   >
-                    {/* CONTENEDOR VERTICAL 100% NÍTIDO DE IMAGEN / VIDEO */}
-                    <div className="relative w-full aspect-[3/4] bg-[#07090E] overflow-hidden">
+                    {/* CONTENEDOR VERTICAL 100% NÍTIDO DE IMAGEN / VIDEO (1.3x MÁS GRANDE) */}
+                    <div className="relative w-full aspect-[3/4] min-h-[430px] sm:min-h-[560px] bg-[#07090E] overflow-hidden">
                       {project.isPendingDesign ? (
                         <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#090A0D] via-[#0F1522] to-[#162C4E]/60">
                           <span className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] font-bold mb-2">
@@ -4484,16 +4484,16 @@ export default function App() {
          ===================================================================== */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-5 overflow-y-auto"
           onClick={closeProjectModal}
         >
           <div
-            className="bg-[#090C12] text-white max-w-6xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
+            className="bg-[#090C12] text-white max-w-[1440px] w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-7 bg-[#040507] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
-                <div className="relative aspect-[4/3] bg-[#040507] overflow-hidden group">
+              <div className="lg:col-span-8 bg-[#040507] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+                <div className="relative aspect-[4/3] min-h-[360px] sm:min-h-[560px] bg-[#040507] overflow-hidden group">
                   {selectedProject.isPendingDesign ? (
                     <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center">
                       <span className="text-[10px] uppercase tracking-[0.32em] text-[#D4A359] font-bold mb-2">
@@ -4634,7 +4634,7 @@ export default function App() {
                   )}
               </div>
 
-              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between max-h-[85vh] overflow-y-auto">
+              <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between max-h-[88vh] overflow-y-auto">
                 <div className="space-y-5">
                   <div className="flex items-start justify-between gap-4">
                     <div>
