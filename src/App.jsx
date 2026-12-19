@@ -2282,7 +2282,7 @@ export default function App() {
     if (isServicePaused || selectedServicePreview) return;
     const interval = setInterval(() => {
       setActiveServiceIndex((prev) => (prev + 1) % VERTICAL_CONCRETOS_LINES.length);
-    }, 6500);
+    }, 4000);
     return () => clearInterval(interval);
   }, [isServicePaused, selectedServicePreview]);
 
@@ -2852,7 +2852,7 @@ export default function App() {
             </div>
           </div>
         ) : viewMode === 'grid' ? (
-          /* PISTA HORIZONTAL FULL-BLEED DE TARJETAS VERTICALES DE GRAN FORMATO */
+          /* PISTA HORIZONTAL FULL-BLEED DE TARJETAS VERTICALES EDITORIALES */
           <div className="w-full">
             <div
               ref={horizontalTrackRef}
@@ -2865,13 +2865,15 @@ export default function App() {
               }}
               onMouseEnter={() => setIsHoveringPan(true)}
               onScroll={updatePanProgress}
-              className="flex gap-5 sm:gap-7 px-6 sm:px-12 overflow-x-auto pb-8 select-none cursor-grab active:cursor-grabbing"
+              className="flex gap-5 sm:gap-6 px-6 sm:px-12 overflow-x-auto pb-8 select-none cursor-grab active:cursor-grabbing"
               style={{ scrollbarWidth: 'none' }}
             >
               {[...filteredProjects, ...filteredProjects].map((project, loopIdx) => {
                 const hasCoverVideo =
                   Boolean(project.coverVideo) && !failedCoverVideos[project.id];
                 const showFallbackImg = Boolean(missingImages[project.id]);
+                const totalViews = project.gallery?.length || 1;
+                const projectOrder = (loopIdx % filteredProjects.length) + 1;
 
                 return (
                   <article
@@ -2879,98 +2881,138 @@ export default function App() {
                     onClick={() => {
                       if (!dragMoved) openProjectModal(project);
                     }}
-                    className="relative shrink-0 w-[290px] sm:w-[360px] lg:w-[400px] aspect-[3/4] bg-[#07090E] border border-white/15 hover:border-[#D4A359] overflow-hidden group transition-all shadow-[0_24px_60px_rgba(9,10,13,0.22)]"
+                    className={`shrink-0 w-[295px] sm:w-[335px] lg:w-[355px] border p-3.5 sm:p-4 flex flex-col justify-between group transition-all ${
+                      isLight
+                        ? 'bg-white border-zinc-200/90 hover:border-[#004B9B] shadow-[0_14px_38px_rgba(15,23,42,0.06)]'
+                        : 'bg-[#0B0E14] border-white/15 hover:border-[#D4A359] shadow-[0_20px_50px_rgba(0,0,0,0.45)]'
+                    }`}
                   >
-                    {project.isPendingDesign ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#090A0D] via-[#0F1522] to-[#162C4E]/60">
-                        <span className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] font-bold mb-3">
-                          {project.pendingMessage}
+                    {/* CONTENEDOR VERTICAL 100% NÍTIDO DE IMAGEN / VIDEO */}
+                    <div className="relative w-full aspect-[3/4] bg-[#07090E] overflow-hidden">
+                      {project.isPendingDesign ? (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#090A0D] via-[#0F1522] to-[#162C4E]/60">
+                          <span className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] font-bold mb-2">
+                            {project.pendingMessage}
+                          </span>
+                          <p
+                            className="text-2xl font-light uppercase tracking-[0.18em] text-white"
+                            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                          >
+                            {project.title}
+                          </p>
+                          <p className="text-[11px] text-zinc-300 mt-2.5 max-w-xs leading-relaxed">
+                            {project.pendingSubtitle}
+                          </p>
+                        </div>
+                      ) : hasCoverVideo ? (
+                        <video
+                          src={project.coverVideo}
+                          poster={project.image}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          preload="metadata"
+                          onError={() =>
+                            setFailedCoverVideos((prev) => ({
+                              ...prev,
+                              [project.id]: true
+                            }))
+                          }
+                          className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                        />
+                      ) : (
+                        <img
+                          src={showFallbackImg ? project.fallbackImage : project.image}
+                          alt={project.title}
+                          draggable={false}
+                          onError={() =>
+                            setMissingImages((prev) => ({
+                              ...prev,
+                              [project.id]: true
+                            }))
+                          }
+                          className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                        />
+                      )}
+
+                      {/* BADGE SUPERIOR IZQUIERDO: CÓDIGO DEL PROYECTO */}
+                      <div className="absolute top-0 left-0 z-10 bg-white/95 text-[#004B9B] px-3 py-1.5 text-[9.5px] font-mono uppercase tracking-[0.18em] font-bold shadow-sm">
+                        {project.code}
+                      </div>
+
+                      {/* BADGE SUPERIOR DERECHO: CANTIDAD DE VISTAS / VIDEO */}
+                      <div className="absolute top-0 right-0 z-10 bg-[#00479B] text-white px-3 py-1.5 text-[9.5px] font-mono uppercase tracking-[0.18em] font-bold flex items-center gap-1.5 shadow-sm">
+                        {project.coverVideo && (
+                          <Play className="w-2.5 h-2.5 text-[#D4A359] fill-[#D4A359]" />
+                        )}
+                        <span>
+                          {totalViews}{' '}
+                          {isEn
+                            ? totalViews === 1
+                              ? 'VIEW'
+                              : 'VIEWS'
+                            : totalViews === 1
+                            ? 'VISTA'
+                            : 'VISTAS'}
                         </span>
-                        <p
-                          className="text-2xl sm:text-3xl font-light uppercase tracking-[0.18em] text-white"
+                      </div>
+
+                      {/* PIE DE IMAGEN: ÍNDICE, ÁREA/ESCALA Y BOTÓN DIAGONAL */}
+                      <div className="absolute inset-x-0 bottom-0 pt-10 pb-3 px-3.5 bg-gradient-to-t from-black/80 via-black/35 to-transparent flex items-end justify-between gap-2 z-10">
+                        <div className="min-w-0 pr-2">
+                          <span className="text-[9.5px] font-mono uppercase tracking-[0.2em] text-[#D4A359] font-bold block">
+                            {String(projectOrder).padStart(2, '0')} /{' '}
+                            {String(filteredProjects.length).padStart(2, '0')}
+                          </span>
+                          <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-white font-semibold truncate mt-0.5">
+                            {project.area}
+                          </p>
+                        </div>
+
+                        <span className="w-9 h-9 bg-white group-hover:bg-[#D4A359] text-[#090A0D] flex items-center justify-center shrink-0 shadow-md transition-colors">
+                          <ArrowUpRight className="w-4 h-4" />
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* BLOQUE EDITORIAL INFERIOR CON DATOS TÉCNICOS */}
+                    <div className="pt-4 space-y-2 flex-1 flex flex-col justify-between">
+                      <div className="space-y-1.5">
+                        <div className="flex items-start justify-between gap-2 text-[9.5px] uppercase tracking-[0.18em] font-bold">
+                          <span className="text-[#004B9B] shrink-0">{project.category}</span>
+                          <span className="text-zinc-400 text-right leading-tight line-clamp-2">
+                            {project.location}
+                          </span>
+                        </div>
+
+                        <h3
+                          className={`text-lg sm:text-[1.2rem] font-bold uppercase tracking-tight leading-snug group-hover:text-[#004B9B] transition-colors ${
+                            isLight ? 'text-[#090A0D]' : 'text-white'
+                          }`}
                           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                         >
                           {project.title}
-                        </p>
-                        <p className="text-[11px] text-zinc-300 mt-3 max-w-xs leading-relaxed">
-                          {project.pendingSubtitle}
-                        </p>
+                        </h3>
+
+                        {project.client && (
+                          <p className="text-[9.5px] uppercase tracking-[0.16em] text-[#B88435] font-bold flex items-start gap-1.5 pt-0.5">
+                            <UserCheck className="w-3.5 h-3.5 text-[#D4A359] shrink-0 mt-0.5" />
+                            <span className="line-clamp-2">
+                              {isEn ? 'CLIENT: ' : 'CLIENTE: '}
+                              {project.client}
+                            </span>
+                          </p>
+                        )}
                       </div>
-                    ) : hasCoverVideo ? (
-                      <video
-                        src={project.coverVideo}
-                        poster={project.image}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="metadata"
-                        onError={() =>
-                          setFailedCoverVideos((prev) => ({
-                            ...prev,
-                            [project.id]: true
-                          }))
-                        }
-                        className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                      />
-                    ) : (
-                      <img
-                        src={showFallbackImg ? project.fallbackImage : project.image}
-                        alt={project.title}
-                        draggable={false}
-                        onError={() =>
-                          setMissingImages((prev) => ({
-                            ...prev,
-                            [project.id]: true
-                          }))
-                        }
-                        className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                      />
-                    )}
 
-                    {/* DEGRADADO CINEMATOGRÁFICO PARA LECTURA NÍTIDA */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050608]/95 via-[#050608]/35 to-black/25 pointer-events-none" />
-
-                    {/* ENCABEZADO SUPERIOR FLOTANTE */}
-                    <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2 z-10">
-                      <span className="bg-[#090A0D]/85 backdrop-blur-md border border-white/15 px-3 py-1.5 text-[9.5px] font-mono uppercase tracking-[0.2em] text-[#D4A359] font-bold">
-                        {project.code}
-                      </span>
-
-                      {project.coverVideo ? (
-                        <span className="bg-[#090A0D]/85 backdrop-blur-md border border-white/20 px-2.5 py-1.5 flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-widest text-white">
-                          <Play className="w-3 h-3 text-[#D4A359] fill-[#D4A359]" />
-                          <span>VIDEO</span>
-                        </span>
-                      ) : (
-                        <span className="bg-[#090A0D]/75 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[9.5px] font-mono text-zinc-200">
-                          {project.year}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* CONTENIDO INFERIOR INTEGRADO SOBRE LA VISTA VERTICAL */}
-                    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 flex flex-col justify-end z-10 space-y-2.5">
-                      <span className="text-[10px] uppercase tracking-[0.24em] text-[#7AA2F7] font-bold">
-                        {project.category} · {project.status}
-                      </span>
-
-                      <h3
-                        className="text-2xl sm:text-[1.65rem] font-bold uppercase tracking-tight text-white leading-[1.1] group-hover:text-[#D4A359] transition-colors"
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      <p
+                        className={`text-[11.5px] font-light leading-relaxed line-clamp-2 pt-1 ${
+                          isLight ? 'text-zinc-600' : 'text-slate-400'
+                        }`}
                       >
-                        {project.title}
-                      </h3>
-
-                      <p className="text-xs text-zinc-300 flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#D4A359] shrink-0" />
-                        <span className="truncate">{project.location}</span>
+                        {project.summary}
                       </p>
-
-                      <div className="pt-3.5 mt-1 border-t border-white/15 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] font-bold text-[#D4A359]">
-                        <span>{isEn ? 'Open Technical Sheet' : 'Abrir Ficha Técnica'}</span>
-                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </div>
                     </div>
                   </article>
                 );
