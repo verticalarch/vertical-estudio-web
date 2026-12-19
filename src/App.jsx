@@ -1678,12 +1678,13 @@ const METHODOLOGY_PILLARS_EN = [
 const VERTICAL_CONCRETOS_LINES = [
   {
     code: 'SRV-01 · ARQUITECTURA & OBRA',
-    badge: 'VIDEO 3D · LLAVE EN MANO',
-    badgeEn: '3D VIDEO · TURNKEY',
-    mediaType: 'video',
+    badge: 'ARQ · BIM · LLAVE EN MANO',
+    badgeEn: 'ARCH · BIM · TURNKEY',
+    mediaType: 'image',
     videoSrc: '/servicios/viviendas-lujo.mp4',
-    posterSrc: '/renders/proyecto-1017/A0.jpg',
-    fallbackImage: '/renders/proyecto-989/01.jpg',
+    posterSrc: '/servicios/viviendas-lujo.jpg',
+    fallbackImage: '/servicios/viviendas-lujo.png',
+    secondaryFallback: '/renders/proyecto-1017/A0.jpg',
     title: 'Diseño y Construcción de Viviendas de Lujo',
     titleEn: 'Luxury Home Design & Turnkey Construction',
     subtitle: 'Arquitectura de Autor · Modelado BIM · Ejecución Llave en Mano',
@@ -1708,10 +1709,11 @@ const VERTICAL_CONCRETOS_LINES = [
     code: 'SRV-02 · SEGURIDAD SÍSMICA',
     badge: 'INGENIERÍA E.030 · E.060',
     badgeEn: 'SEISMIC RNE E.030 · E.060',
-    mediaType: 'video',
+    mediaType: 'image',
     videoSrc: '/servicios/reforzamiento-estructural.mp4',
-    posterSrc: '/renders/proyecto-1044/1.jpg',
-    fallbackImage: '/renders/proyecto-1029/A5.jpg',
+    posterSrc: '/servicios/reforzamiento-estructural.jpg',
+    fallbackImage: '/servicios/reforzamiento-estructural.png',
+    secondaryFallback: '/renders/proyecto-1044/1.jpg',
     title: 'Reforzamiento Estructural y Ampliaciones',
     titleEn: 'Structural Retrofitting & Expansions',
     subtitle: 'Evaluación Sísmica · Encamisado · Nuevos Pisos (RNE E.030 / E.060)',
@@ -1736,10 +1738,11 @@ const VERTICAL_CONCRETOS_LINES = [
     code: 'SRV-03 · CONTROL & AUDITORÍA EN CAMPO',
     badge: 'SUPERVISIÓN VIVIENDA E INDUSTRIA',
     badgeEn: 'RESIDENTIAL & INDUSTRIAL AUDIT',
-    mediaType: 'video',
+    mediaType: 'image',
     videoSrc: '/servicios/supervision-obras.mp4',
-    posterSrc: '/renders/proyecto-1043/fachada-perspectiva.jpg',
-    fallbackImage: '/renders/proyecto-1042/fachada-dia.jpg',
+    posterSrc: '/servicios/supervision-obras.jpg',
+    fallbackImage: '/servicios/supervision-obras.png',
+    secondaryFallback: '/renders/proyecto-1043/fachada-perspectiva.jpg',
     title: 'Supervisión Técnica de Obras (Vivienda e Industria)',
     titleEn: 'Technical Construction Supervision (Residential & Industrial)',
     subtitle: 'Control de Calidad E.060 · Auditoría BIM · Defensa de Inversión',
@@ -1764,10 +1767,11 @@ const VERTICAL_CONCRETOS_LINES = [
     code: 'SRV-04 · BIM & GEMELOS DIGITALES',
     badge: 'REVIT · ARCHICAD · UNREAL ENGINE',
     badgeEn: 'REVIT · ARCHICAD · UNREAL ENGINE',
-    mediaType: 'video',
+    mediaType: 'image',
     videoSrc: '/servicios/coordinacion-bim.mp4',
-    posterSrc: '/renders/building-bga/fachada.jpg',
-    fallbackImage: '/renders/proyecto-1025/EFINAL.jpg',
+    posterSrc: '/servicios/coordinacion-bim.jpg',
+    fallbackImage: '/servicios/coordinacion-bim.png',
+    secondaryFallback: '/renders/building-bga/fachada.jpg',
     title: 'Coordinación BIM, Recorridos UE & Render 3D',
     titleEn: 'BIM Coordination, Unreal Engine & 3D Visualization',
     subtitle: 'Auditoría de Interferencias · Recorridos Interactivos · IA Aplicada',
@@ -3404,8 +3408,14 @@ export default function App() {
                         alt={isEn ? line.titleEn : line.title}
                         draggable={false}
                         onError={(e) => {
-                          if (line.fallbackImage && e.currentTarget.src !== line.fallbackImage) {
+                          if (line.fallbackImage && !e.currentTarget.dataset.triedPng) {
+                            e.currentTarget.dataset.triedPng = '1';
                             e.currentTarget.src = line.fallbackImage;
+                          } else if (
+                            line.secondaryFallback &&
+                            e.currentTarget.src !== line.secondaryFallback
+                          ) {
+                            e.currentTarget.src = line.secondaryFallback;
                           }
                         }}
                         className="w-full h-full object-cover scale-[1.02] group-hover:scale-110 transition-transform duration-1000 ease-out pointer-events-none"
@@ -4360,9 +4370,15 @@ export default function App() {
                   onError={(e) => {
                     if (
                       selectedServicePreview.fallbackImage &&
-                      e.currentTarget.src !== selectedServicePreview.fallbackImage
+                      !e.currentTarget.dataset.triedPng
                     ) {
+                      e.currentTarget.dataset.triedPng = '1';
                       e.currentTarget.src = selectedServicePreview.fallbackImage;
+                    } else if (
+                      selectedServicePreview.secondaryFallback &&
+                      e.currentTarget.src !== selectedServicePreview.secondaryFallback
+                    ) {
+                      e.currentTarget.src = selectedServicePreview.secondaryFallback;
                     }
                   }}
                   className="w-full h-full object-cover"
