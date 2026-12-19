@@ -506,70 +506,88 @@ function BellavistaScrollytellingHero({
     };
   }, []);
 
-  const getStageCaption = () => {
-    if (lang === 'en') {
-      if (scrollProgress < 0.28) {
-        return {
+  const stages = lang === 'en'
+    ? [
+        {
+          id: 'stage-01',
+          min: 0,
+          max: 0.25,
           step: '01 · REINFORCED CONCRETE SHELL',
-          title: 'Structural Frame · 4 Stories + Rooftop',
-          subtitle: 'Direct on-site execution · Litoral III Condominium, Tacna'
-        };
-      }
-      if (scrollProgress < 0.56) {
-        return {
+          keywords: ['RNE E.060', '4 STORIES + ROOFTOP', 'ON-SITE EXECUTION'],
+          title: 'Structural Frame & Concrete Shell',
+          subtitle: 'Litoral III Condominium · Tacna, Peru'
+        },
+        {
+          id: 'stage-02',
+          min: 0.25,
+          max: 0.5,
           step: '02 · ENVELOPE, CLADDING & PERGOLA',
-          title: 'Exterior Finishes & Tempered Glass Glazing',
-          subtitle: 'Crisp white volumes, charcoal bands & frameless glass balustrades'
-        };
-      }
-      if (scrollProgress < 0.78) {
-        return {
+          keywords: ['TEMPERED GLASS', 'TIMBER PERGOLA', 'ARCHITECTURAL VOLUMES'],
+          title: 'Exterior Finishes & Glazing',
+          subtitle: 'Crisp white volumes, charcoal bands & frameless balustrades'
+        },
+        {
+          id: 'stage-03',
+          min: 0.5,
+          max: 0.74,
           step: '03 · ARCHITECTURAL LIGHTING & URBAN FRONT',
+          keywords: ['2 RETAIL UNITS', 'DOUBLE PARKING', '6 APARTMENTS'],
           title: 'Bellavista Multifamily · Litoral Ave.',
-          subtitle: '2 corner retail units, double parking & 6 contemporary apartments'
-        };
-      }
-      return {
-        step: '04 · ROOFTOP SOCIAL DECK & BIM DETAIL',
-        title: 'Project 1044 · Bella Vista Real Estate',
-        subtitle: 'Panoramic lounge terrace with steel & natural timber pergola'
-      };
-    }
+          subtitle: 'Corner commercial base & contemporary residential levels'
+        },
+        {
+          id: 'stage-04',
+          min: 0.74,
+          max: 0.88,
+          step: '04 · ROOFTOP SOCIAL DECK & BIM DETAIL',
+          keywords: ['BIM COORDINATION', 'LOUNGE & BBQ', 'BELLA VISTA'],
+          title: 'Project 1044 · Panoramic Rooftop',
+          subtitle: 'Social terrace with steel & natural timber pergola'
+        }
+      ]
+    : [
+        {
+          id: 'stage-01',
+          min: 0,
+          max: 0.25,
+          step: '01 · CASCO ESTRUCTURAL & OBRA GRIS',
+          keywords: ['CONCRETO RNE E.060', '4 PISOS + AZOTEA', 'EJECUCIÓN EN OBRA'],
+          title: 'Pórticos y Losas de Concreto Armado',
+          subtitle: 'Condominio Litoral III · Av. Litoral, Tacna'
+        },
+        {
+          id: 'stage-02',
+          min: 0.25,
+          max: 0.5,
+          step: '02 · ENVOLVENTE, REVESTIMIENTOS & PÉRGOLA',
+          keywords: ['VIDRIO TEMPLADO', 'PÉRGOLA DE MADERA', 'VOLUMETRÍA PURA'],
+          title: 'Acabados Exteriores & Carpintería',
+          subtitle: 'Volúmenes blancos, franjas grafito y barandas sin marcos'
+        },
+        {
+          id: 'stage-03',
+          min: 0.5,
+          max: 0.74,
+          step: '03 · ILUMINACIÓN & FRENTE URBANO',
+          keywords: ['2 LOCALES COMERCIALES', 'COCHERA DOBLE', '6 DEPARTAMENTOS'],
+          title: 'Multifamiliar Bellavista · Av. Litoral',
+          subtitle: 'Basamento comercial en esquina y niveles residenciales'
+        },
+        {
+          id: 'stage-04',
+          min: 0.74,
+          max: 0.88,
+          step: '04 · AZOTEA SOCIAL & DETALLE BIM',
+          keywords: ['MODELADO BIM', 'TERRAZA LOUNGE', 'BELLA VISTA INMOBILIARIA'],
+          title: 'Proyecto 1044 · Azotea Panorámica',
+          subtitle: 'Terraza social con pérgola de acero y madera natural'
+        }
+      ];
 
-    if (scrollProgress < 0.28) {
-      return {
-        step: '01 · CASCO ESTRUCTURAL & OBRA GRIS',
-        title: 'Pórticos y Losas de Concreto Armado · 4 Pisos + Azotea',
-        subtitle: 'Ejecución directa en obra · Condominio Litoral III, Tacna'
-      };
-    }
-    if (scrollProgress < 0.56) {
-      return {
-        step: '02 · ENVOLVENTE, REVESTIMIENTOS & PÉRGOLA',
-        title: 'Acabados Exteriores & Carpintería de Vidrio Templado',
-        subtitle: 'Volúmenes blancos, franjas grafito y barandas en vidrio templado'
-      };
-    }
-    if (scrollProgress < 0.78) {
-      return {
-        step: '03 · ILUMINACIÓN ARQUITECTÓNICA & FRENTE URBANO',
-        title: 'Multifamiliar Bellavista · Av. Litoral',
-        subtitle: '2 locales comerciales en esquina, estacionamiento doble y 6 departamentos'
-      };
-    }
-    return {
-      step: '04 · AZOTEA SOCIAL & DETALLE BIM',
-      title: 'Proyecto 1044 · Bella Vista Inmobiliaria',
-      subtitle: 'Terraza lounge panorámica con pérgola de acero y madera natural'
-    };
-  };
-
-  const stageCaption = getStageCaption();
-  const showStageCaption = scrollProgress < 0.85;
-  const revealFinalOverlay = scrollProgress >= 0.86;
-  const overlayOpacity = revealFinalOverlay
-    ? Math.min(1, (scrollProgress - 0.86) / 0.1)
-    : 0;
+  const activeStageIndex = stages.findIndex(
+    (st) => scrollProgress >= st.min && scrollProgress < st.max
+  );
+  const revealFinalOverlay = scrollProgress >= 0.88;
 
   const currentFrameNumber = Math.min(
     BELLAVISTA_FRAME_COUNT,
@@ -602,9 +620,13 @@ function BellavistaScrollytellingHero({
           <canvas ref={canvasRef} className="block w-full h-full bg-white" />
         )}
 
+        {/* INDICADOR DE FOTOGRAMA 100% NÍTIDO SIN CUBRIR LA ESCENA */}
         <div
-          className="pointer-events-none absolute top-[88px] sm:top-24 right-4 sm:right-12 z-20 flex items-center gap-2.5 bg-white/92 backdrop-blur-md border border-zinc-200 px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-sm transition-opacity duration-300"
-          style={{ opacity: showStageCaption ? 1 : 0 }}
+          className={`pointer-events-none absolute top-[88px] sm:top-24 right-4 sm:right-12 z-20 flex items-center gap-2.5 bg-white/95 border border-zinc-200 px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-sm transition-all duration-500 ${
+            !revealFinalOverlay
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-0 -translate-y-3'
+          }`}
         >
           <span className="text-[9px] sm:text-[9.5px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-800 font-bold">
             {String(currentFrameNumber).padStart(3, '0')}/{BELLAVISTA_FRAME_COUNT}
@@ -617,53 +639,83 @@ function BellavistaScrollytellingHero({
           </div>
         </div>
 
-        <div
-          className="pointer-events-none absolute bottom-16 sm:bottom-10 left-4 right-4 sm:right-auto sm:left-12 z-20 sm:max-w-md transition-opacity duration-300"
-          style={{ opacity: showStageCaption ? 1 : 0 }}
-        >
-          <div className="bg-[#090A0D]/90 backdrop-blur-md border-l-2 border-[#D4A359] px-3.5 py-2.5 sm:px-5 sm:py-3.5 shadow-2xl">
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#D4A359] font-bold block">
-              {stageCaption.step}
-            </span>
-            <p
-              className="text-sm sm:text-lg font-semibold uppercase tracking-tight text-white mt-0.5 leading-snug"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-            >
-              {stageCaption.title}
-            </p>
-            <p className="text-[11px] sm:text-xs text-zinc-200 font-light mt-0.5 leading-snug">
-              {stageCaption.subtitle}
-            </p>
-          </div>
-        </div>
+        {/* DESCRIPCIONES CON PALABRAS CLAVE Y ENTRADA/SALIDA ANIMADA POR FOTOGRAMA */}
+        {stages.map((st, idx) => {
+          const isCurrent = idx === activeStageIndex && !revealFinalOverlay;
+          const isPast =
+            (activeStageIndex !== -1 && idx < activeStageIndex) || revealFinalOverlay;
 
+          return (
+            <div
+              key={st.id}
+              className={`pointer-events-none absolute bottom-16 sm:bottom-10 left-4 right-4 sm:right-auto sm:left-12 z-20 sm:max-w-lg transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                isCurrent
+                  ? 'opacity-100 translate-y-0 scale-100'
+                  : isPast
+                  ? 'opacity-0 -translate-y-6 scale-95'
+                  : 'opacity-0 translate-y-6 scale-95'
+              }`}
+            >
+              <div className="bg-white/95 border-l-4 border-[#004B9B] border-y border-r border-zinc-200/90 px-4 py-3 sm:px-5 sm:py-4 shadow-[0_18px_45px_rgba(9,10,13,0.14)]">
+                <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.22em] text-[#004B9B] font-bold block">
+                  {st.step}
+                </span>
+                <p
+                  className="text-base sm:text-xl font-bold uppercase tracking-tight text-[#090A0D] mt-0.5 leading-snug"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {st.title}
+                </p>
+                <p className="text-[11px] sm:text-xs text-zinc-600 font-normal mt-0.5 leading-snug">
+                  {st.subtitle}
+                </p>
+                <div className="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-zinc-200/80">
+                  {st.keywords.map((kw) => (
+                    <span
+                      key={kw}
+                      className="text-[8.5px] sm:text-[9px] font-mono uppercase tracking-[0.16em] font-bold px-2 py-0.5 bg-[#090A0D] text-[#D4A359]"
+                    >
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+        {/* CIERRE FINAL SIN VELO OSCURO SOBRE EL FOTOMONTAJE */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/95 via-[#090A0D]/55 to-transparent flex flex-col justify-end p-4 pb-20 sm:p-12 lg:p-16 transition-opacity duration-300"
-          style={{
-            opacity: overlayOpacity,
-            pointerEvents: revealFinalOverlay ? 'auto' : 'none'
-          }}
+          className={`pointer-events-none absolute inset-x-0 bottom-0 p-4 pb-20 sm:p-12 lg:p-14 z-20 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            revealFinalOverlay
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-0 translate-y-8'
+          }`}
         >
-          <div className="max-w-[1440px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-8">
-            <div className="space-y-2 sm:space-y-3 max-w-3xl bg-[#090A0D]/90 backdrop-blur-md border-l-2 border-[#D4A359] p-4 sm:p-7 shadow-2xl">
-              <span className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#D4A359] font-bold block">
+          <div
+            className={`max-w-[1440px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-8 ${
+              revealFinalOverlay ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            <div className="space-y-2 max-w-2xl bg-white/95 border-l-4 border-[#D4A359] border-y border-r border-zinc-200 p-4 sm:p-6 shadow-[0_24px_60px_rgba(9,10,13,0.18)]">
+              <span className="text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.22em] text-[#004B9B] font-bold block">
                 {lang === 'en'
-                  ? 'VERTICAL ESTUDIO · PROJECT 1044 · BELLA VISTA REAL ESTATE'
-                  : 'VERTICAL ESTUDIO · PROYECTO 1044 · BELLA VISTA INMOBILIARIA'}
+                  ? 'PROJECT 1044 · BELLA VISTA REAL ESTATE · TACNA'
+                  : 'PROYECTO 1044 · BELLA VISTA INMOBILIARIA · TACNA'}
               </span>
               <h1
-                className="text-2xl sm:text-5xl lg:text-[3.35rem] font-light uppercase tracking-[-0.02em] text-white leading-[1.08] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+                className="text-xl sm:text-4xl font-light uppercase tracking-[-0.02em] text-[#090A0D] leading-[1.1]"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 {lang === 'en' ? (
                   <>
                     FROM STRUCTURAL SHELL{' '}
-                    <span className="font-bold text-[#D4A359]">TO FINISHED ARCHITECTURE.</span>
+                    <span className="font-bold text-[#004B9B]">TO FINISHED ARCHITECTURE.</span>
                   </>
                 ) : (
                   <>
                     DEL CASCO ESTRUCTURAL{' '}
-                    <span className="font-bold text-[#D4A359]">A LA ARQUITECTURA TERMINADA.</span>
+                    <span className="font-bold text-[#004B9B]">A LA ARQUITECTURA TERMINADA.</span>
                   </>
                 )}
               </h1>
@@ -682,10 +734,10 @@ function BellavistaScrollytellingHero({
               <button
                 type="button"
                 onClick={onExploreProjects}
-                className="inline-flex items-center justify-center gap-2.5 bg-[#090A0D]/95 hover:bg-white/10 text-white border border-white/25 text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-bold px-5 py-3.5 sm:px-6 sm:py-4 shadow-xl transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 bg-white/95 hover:bg-[#090A0D] text-[#090A0D] hover:text-white border border-zinc-300 text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-bold px-5 py-3.5 sm:px-6 sm:py-4 shadow-xl transition-colors cursor-pointer"
               >
                 <span>{lang === 'en' ? 'More Projects' : 'Más Proyectos'}</span>
-                <ArrowDown className="w-4 h-4 text-[#D4A359] shrink-0" />
+                <ArrowDown className="w-4 h-4 text-[#004B9B] shrink-0" />
               </button>
             </div>
           </div>
