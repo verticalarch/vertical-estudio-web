@@ -1723,34 +1723,42 @@ const METHODOLOGY_PILLARS = [
   {
     number: '01',
     icon: Compass,
-    title: 'Diseño Arquitectónico Integral',
-    subtitle: 'Cabida · Anteproyecto · Expediente Técnico · Licencias',
+    title: 'DIAGNÓSTICO, CÓDIGO Y AUTORÍA',
+    subtitle: 'EMS · TOPOGRAFÍA · CÓDIGO ÚNICO · AUTORÍA',
     description:
-      'Desarrollamos arquitectura contemporánea funcional, bioclimática y rentable. Abarcamos desde el estudio de cabida normativa y el anteproyecto hasta el expediente técnico completo, gestión de licencias de edificación y compatibilización.'
+      'Indexamos cada proyecto con código propio. Iniciamos con EMS y verificación topográfica; en reforzamiento sumamos diamantinas, pruebas y auscultación de zapatas. Diseño 100 % a cargo del arquitecto (sin practicantes ni firma vacía; cupo de 2 proyectos nuevos al mes).',
+    footerLeft: '01 · LEVANTAMIENTO Y NORMATIVA',
+    footerRight: 'CÓDIGO ÚNICO'
   },
   {
     number: '02',
     icon: Layers,
-    title: 'Gestión y Modelado BIM',
-    subtitle: 'Autodesk Revit · Archicad · BIMcloud · Detección de Interferencias',
+    title: 'ARQUITECTURA BIMX & ESPECIALIDADES',
+    subtitle: 'ARCHICAD · BIMX · MEP · MEMORIA TÉCNICA',
     description:
-      'Construimos digitalmente el gemelo BIM del proyecto antes de iniciar obra con Autodesk Revit y Archicad. Coordinamos arquitectura, estructuras e instalaciones (MEP) en entornos colaborativos para eliminar interferencias y optimizar metrados y presupuestos.'
+      'Modelo interactivo BIMx desde el inicio hasta aprobar anteproyecto (o definir demoliciones y remodelación tras laboratorio). Dos ingenieros estructurales dedicados (1 proyecto por ingeniero) + integración MEP (sanitarias, eléctricas, gas) y memoria o informe técnico.',
+    footerLeft: '02 · CDE / ISO 19650',
+    footerRight: 'BIMX + MEP'
   },
   {
     number: '03',
     icon: Eye,
-    title: 'Visualización 3D, UE & IA',
-    subtitle: '3ds Max · Corona Renderer · Unreal Engine · IA (Anthropic & Google)',
+    title: 'TEKLA, BIMVISION & VALIDACIÓN 3D',
+    subtitle: 'TEKLA STRUCTURES · BIMVISION · 3DS MAX · CORONA · UE · IA',
     description:
-      'Producimos visualización arquitectónica fotorrealista con 3ds Max y Corona Renderer, recorridos interactivos en tiempo real con Unreal Engine (UE) y flujos avanzados de Inteligencia Artificial aplicada mediante Anthropic y Google.'
+      'Integramos intervenciones finales en Tekla Structures (con despiece metálico cuando aplica), BIMx y BIMvision junto con su memoria de cálculo, respaldadas por visualización 3D, recorridos en tiempo real e IA aplicada.',
+    footerLeft: '03 · GEMELO Y DESPIECE',
+    footerRight: 'TEKLA + UE'
   },
   {
     number: '04',
     icon: HardHat,
-    title: 'Construcción y Reforzamiento',
-    subtitle: 'Vertical Estudio · Vertical Concretos · Seguridad Sismorresistente',
+    title: 'OBRA CONTROLADA & RECUBRIMIENTO',
+    subtitle: 'LICENCIAS · CUADRILLAS · IPAD + BIMX · DADOS PVC',
     description:
-      'Ejecutamos obras nuevas y reforzamiento estructural con residencia y supervisión técnica permanente en concreto armado (RNE E.060), recubrimiento normativo del acero, instalaciones y acabados de alta durabilidad.'
+      'Tras licencias, seguimiento con cuadrillas propias (fierro, albañilería, gasfitería, eléctricos) guiadas en sitio por el arquitecto o ingeniero responsable, planos físicos, iPad y BIMx. Cuidamos armaduras y recubrimientos con separadores de concreto con gancho PVC de Vertical Concretos.',
+    footerLeft: '04 · RECUBRIMIENTO / RNE E.060',
+    footerRight: 'DADOS PVC'
   }
 ];
 
@@ -1758,225 +1766,372 @@ const METHODOLOGY_PILLARS_EN = [
   {
     number: '01',
     icon: Compass,
-    title: 'Comprehensive Architectural Design',
-    subtitle: 'Concept · Construction Documents · Permitting',
+    title: 'DIAGNOSIS, CODE & AUTHORSHIP',
+    subtitle: 'SOIL STUDY · TOPOGRAPHY · UNIQUE CODE · AUTHORSHIP',
     description:
-      'We design contemporary, bioclimatic, and high-return architecture—covering spatial feasibility, schematic design, full construction documents, municipal permitting, and technical coordination.'
+      'We index every project with its own unique code. We begin with soil mechanics (EMS) and topographic verification; for retrofitting we add concrete cores, testing, and footing inspection. Design is 100% led by the principal architect (no interns or empty signatures; limited to 2 new projects per month).',
+    footerLeft: '01 · SURVEY & CODE COMPLIANCE',
+    footerRight: 'UNIQUE CODE'
   },
   {
     number: '02',
     icon: Layers,
-    title: 'BIM Management & Modeling',
-    subtitle: 'Autodesk Revit · Archicad · BIMcloud · Clash Audit',
+    title: 'BIMX ARCHITECTURE & SPECIALTIES',
+    subtitle: 'ARCHICAD · BIMX · MEP · TECHNICAL REPORT',
     description:
-      'We build the project digitally prior to construction using Autodesk Revit and Archicad—coordinating architecture, structures, and MEP in cloud environments to eliminate clashes and optimize budgets.'
+      'Interactive BIMx model from day one through schematic approval (or defining demolitions and remodeling after lab testing). Two dedicated structural engineers (1 project per engineer) + MEP integration (plumbing, electrical, gas) and technical report or calculation memory.',
+    footerLeft: '02 · CDE / ISO 19650',
+    footerRight: 'BIMX + MEP'
   },
   {
     number: '03',
     icon: Eye,
-    title: '3D Visualization, Unreal Engine & AI',
-    subtitle: '3ds Max · Corona Renderer · Unreal Engine · AI (Anthropic & Google)',
+    title: 'TEKLA, BIMVISION & 3D VALIDATION',
+    subtitle: 'TEKLA STRUCTURES · BIMVISION · 3DS MAX · CORONA · UE · AI',
     description:
-      'We craft photorealistic imagery with 3ds Max and Corona Renderer, real-time interactive walkthroughs in Unreal Engine (UE), and integrated AI workflows powered by Anthropic and Google.'
+      'We integrate final interventions in Tekla Structures (including steel fabrication detailing when applicable), BIMx, and BIMvision alongside the structural calculation report, backed by 3D visualization, real-time walkthroughs, and applied AI.',
+    footerLeft: '03 · DIGITAL TWIN & DETAILING',
+    footerRight: 'TEKLA + UE'
   },
   {
     number: '04',
     icon: HardHat,
-    title: 'Construction & Structural Retrofitting',
-    subtitle: 'Vertical Estudio · Vertical Concretos · Seismic Safety',
+    title: 'CONTROLLED SITE & CONCRETE COVER',
+    subtitle: 'PERMITS · CREWS · IPAD + BIMX · PVC SPACERS',
     description:
-      'We execute new builds and structural strengthening under continuous field engineering supervision—reinforced concrete, steel cover protection, MEP systems, and durable finishes.'
+      'After permitting, site execution with our own specialized crews (rebar, masonry, plumbing, electrical) guided on-site by the responsible architect or engineer using physical blueprints, iPad, and BIMx. We safeguard rebar cover using Vertical Concretos concrete spacers with PVC hooks.',
+    footerLeft: '04 · CONCRETE COVER / RNE E.060',
+    footerRight: 'PVC SPACERS'
   }
 ];
+
+const TECHNICAL_PROTOCOL_ROUTES = {
+  obraNueva: {
+    badge: 'RUTA A · OBRA NUEVA',
+    badgeEn: 'ROUTE A · NEW CONSTRUCTION',
+    title: 'Protocolo de Obra Nueva',
+    titleEn: 'New Construction Protocol',
+    subtitle: 'Cupo boutique limitado a 2 proyectos nuevos al mes · Autoría directa',
+    subtitleEn: 'Boutique capacity limited to 2 new projects per month · Principal authorship',
+    steps: [
+      {
+        step: '01',
+        title: 'Indexación por Código Único',
+        titleEn: 'Unique Code Indexing',
+        detail:
+          'Apertura de expediente técnico con código correlativo interno para trazabilidad total de planos, revisiones, laboratorio y obra.',
+        detailEn:
+          'Technical dossier initialization with an internal correlative code for complete traceability across drawings, revisions, lab tests, and site work.'
+      },
+      {
+        step: '02',
+        title: 'EMS + Verificación Topográfica',
+        titleEn: 'Soil Mechanics (EMS) + Topographic Verification',
+        detail:
+          'Estudio de Mecánica de Suelos (EMS) y levantamiento topográfico de precisión para validar capacidad portante, linderos y niveles reales.',
+        detailEn:
+          'Soil Mechanics Study (EMS) and precision topographic survey to validate bearing capacity, boundaries, and actual elevations.'
+      },
+      {
+        step: '03',
+        title: 'Anteproyecto Interactivo BIMx (Arquitecto Titular)',
+        titleEn: 'Interactive BIMx Schematic Design (Principal Architect)',
+        detail:
+          'Diseño 100 % desarrollado por el arquitecto titular mediante modelo navegable BIMx desde el primer trazo hasta la aprobación con el cliente.',
+        detailEn:
+          'Design 100% authored by the principal architect via navigable BIMx model from initial concept through client approval.'
+      },
+      {
+        step: '04',
+        title: '2 Estructurales (1 c/u) + Integración MEP',
+        titleEn: '2 Structural Engineers (1 per project) + MEP Integration',
+        detail:
+          'Asignación exclusiva de dos ingenieros estructurales (1 proyecto por ingeniero) junto con especialidades sanitarias, eléctricas y gas compatibilizadas.',
+        detailEn:
+          'Dedicated assignment of two structural engineers (1 project per engineer) alongside coordinated plumbing, electrical, and gas engineering.'
+      },
+      {
+        step: '05',
+        title: 'Tekla Structures / BIMx / BIMvision + Validación 3D',
+        titleEn: 'Tekla Structures / BIMx / BIMvision + 3D Validation',
+        detail:
+          'Consolidación del modelo final en Tekla Structures (con despiece metálico si aplica), BIMx y BIMvision, respaldado por memoria de cálculo, 3ds Max, Corona, UE e IA aplicada.',
+        detailEn:
+          'Final model consolidation in Tekla Structures (with steel detailing if applicable), BIMx, and BIMvision, backed by calculation memory, 3ds Max, Corona, UE, and applied AI.'
+      },
+      {
+        step: '06',
+        title: 'Licencias + Cuadrillas con iPad/BIMx + Dados de Recubrimiento',
+        titleEn: 'Permitting + Crews with iPad/BIMx + Concrete Cover Spacers',
+        detail:
+          'Gestión de licencias y ejecución con cuadrillas propias guiadas en sitio con planos físicos, iPad y BIMx, asegurando recubrimientos RNE E.060 con separadores de concreto con gancho PVC de Vertical Concretos.',
+        detailEn:
+          'Building permits and execution with in-house crews guided on-site via physical plans, iPad, and BIMx, ensuring RNE E.060 cover with Vertical Concretos PVC-hook concrete spacers.'
+      }
+    ]
+  },
+  reforzamiento: {
+    badge: 'RUTA B · REFORZAMIENTO / REMODELACIÓN',
+    badgeEn: 'ROUTE B · RETROFITTING / REMODELING',
+    title: 'Protocolo de Reforzamiento & Remodelación',
+    titleEn: 'Structural Retrofitting & Remodeling Protocol',
+    subtitle: 'Rescate estructural, ampliaciones de pisos y cirugía arquitectónica',
+    subtitleEn: 'Structural rescue, story additions, and architectural surgical intervention',
+    steps: [
+      {
+        step: '01',
+        title: 'Indexación por Código Único',
+        titleEn: 'Unique Code Indexing',
+        detail:
+          'Registro técnico del inmueble existente bajo código único para auditar patologías, historial constructivo y alcances de intervención.',
+        detailEn:
+          'Technical registration of the existing building under a unique code to audit pathologies, construction history, and intervention scope.'
+      },
+      {
+        step: '02',
+        title: 'Diamantinas, Pruebas & Auscultación de Zapatas',
+        titleEn: 'Core Drilling, Testing & Footing Inspection',
+        detail:
+          'Extracción de testigos diamantinos, ensayos no destructivos, escaneo de armaduras y calicatas/auscultación directa de cimentaciones y zapatas.',
+        detailEn:
+          'Diamond concrete core extraction, non-destructive testing, rebar scanning, and direct footing/foundation excavation inspection.'
+      },
+      {
+        step: '03',
+        title: 'Informe de Laboratorio Estructural',
+        titleEn: 'Structural Laboratory Report',
+        detail:
+          'Emisión de informe certificado de resistencia real del concreto (f’c), estado del acero y capacidad admisible del terreno existente.',
+        detailEn:
+          'Certified laboratory report determining actual concrete compressive strength (f’c), rebar condition, and existing soil bearing capacity.'
+      },
+      {
+        step: '04',
+        title: 'Análisis Estructural + Incisión Arquitectónica con Propietario',
+        titleEn: 'Structural Analysis + Architectural Intervention with Owner',
+        detail:
+          'Modelamiento sísmico de la estructura existente y definición precisa de demoliciones, refuerzos e incisión arquitectónica sobre modelo BIMx junto al propietario.',
+        detailEn:
+          'Seismic modeling of the existing structure and precise definition of demolitions, strengthening, and architectural remodeling in BIMx with the owner.'
+      },
+      {
+        step: '05',
+        title: 'Memoria de Cálculo + Informe Técnico',
+        titleEn: 'Calculation Memory + Technical Report',
+        detail:
+          'Sustento normativo completo (RNE E.030 / E.060) con memoria de cálculo estructural, especificaciones de anclajes químicos, encamisados y expediente técnico.',
+        detailEn:
+          'Complete code compliance documentation (RNE E.030 / E.060) with structural calculation memory, chemical anchor specs, jacketing, and technical dossier.'
+      },
+      {
+        step: '06',
+        title: 'Tekla (Despiece Metálico si aplica) + BIMx / BIMvision',
+        titleEn: 'Tekla (Steel Detailing if applicable) + BIMx / BIMvision',
+        detail:
+          'Detalle tridimensional de refuerzos de concreto y estructuras metálicas en Tekla Structures con despiece completo, navegable en BIMx y BIMvision.',
+        detailEn:
+          '3D detailing of concrete retrofits and structural steel in Tekla Structures with complete fabrication drawings, navigable in BIMx and BIMvision.'
+      },
+      {
+        step: '07',
+        title: 'Licencias + Obra Controlada + Dados de Recubrimiento',
+        titleEn: 'Permitting + Controlled Site Execution + Cover Spacers',
+        detail:
+          'Tramitación de licencias y ejecución controlada paso a paso con cuadrillas especializadas, iPad + BIMx en campo y dados de recubrimiento con gancho PVC de Vertical Concretos.',
+        detailEn:
+          'Permitting and step-by-step controlled execution with specialized crews, on-site iPad + BIMx, and Vertical Concretos PVC-hook concrete cover spacers.'
+      }
+    ]
+  }
+};
 
 const VERTICAL_CONCRETOS_LINES = [
   {
     code: 'SRV-01 · ARQUITECTURA & OBRA',
-    badge: 'ARQ · BIM · LLAVE EN MANO',
-    badgeEn: 'ARCH · BIM · TURNKEY',
+    badge: 'Viviendas de Autor',
+    badgeEn: 'Signature Homes',
+    title: 'Diseño & Construcción de Viviendas de Lujo',
+    titleEn: 'Design & Construction of Luxury Homes',
+    subtitle: 'Residencias unifamiliares exclusivas de alta gama',
+    subtitleEn: 'Exclusive high-end single-family residences',
     mediaType: 'video',
-    videoSrc: '/servicios/viviendas-lujo.mp4',
-    posterSrc: '/servicios/viviendas-lujo.jpg',
-    fallbackImage: '/servicios/viviendas-lujo.png',
-    secondaryFallback: '/renders/proyecto-1017/A0.jpg',
+    videoSrc: '/renders/proyecto-1017/1017_portada.mp4',
+    posterSrc: '/renders/proyecto-1017/A0.jpg',
+    fallbackImage: '/renders/proyecto-1025/EFINAL.jpg',
+    secondaryFallback: '/renders/proyecto-1015/fachada_2.jpg',
     externalFallback:
       'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
-    title: 'Diseño y Construcción de Viviendas de Lujo',
-    titleEn: 'Luxury Home Design & Turnkey Construction',
-    subtitle: 'Arquitectura de Autor · Modelado BIM · Ejecución Llave en Mano',
-    subtitleEn: 'Bespoke Architecture · BIM Modeling · Turnkey Execution',
     description:
-      'Concebimos y construimos residencias exclusivas a medida con atención boutique personalizada. Integramos diseño contemporáneo, visualización 3D/UE, coordinación BIM sin interferencias y ejecución directa con acabados de alto estándar.',
+      'Concepción arquitectónica integral, modelado BIM en Archicad 29 y ejecución directa llave en mano de residencias contemporáneas. Control total de voladizos, concreto expuesto caravista, piedra natural, piscinas e iluminación arquitectónica.',
     descriptionEn:
-      'We design and build bespoke luxury residences with personalized boutique oversight—integrating contemporary architecture, 3D/Unreal Engine visualization, clash-free BIM coordination, and high-end turnkey construction.',
+      'Comprehensive architectural conception, BIM modeling in Archicad 29, and direct turnkey execution of contemporary residences. Full control of cantilevers, exposed fair-faced concrete, natural stone, pools, and architectural lighting.',
     benefits: [
-      'Diseño arquitectónico exclusivo y compatibilización BIM previa a obra',
-      'Ejecución integral desde cimentación hasta interiores y paisajismo',
-      'Atención boutique limitada para garantizar control directo en cada detalle'
+      'Anteproyecto 3D, recorrido virtual BIMx y expediente técnico completo',
+      'Ejecución directa en obra en Tacna, sur del Perú y asesoría internacional',
+      'Acabados premium en concreto caravista, madera, vidrio templado y domótica'
     ],
     benefitsEn: [
-      'Signature architectural design and full BIM coordination prior to construction',
-      'End-to-end execution from foundations through bespoke interiors and landscaping',
-      'Limited boutique capacity ensuring direct principal oversight on every detail'
+      '3D schematic design, BIMx virtual walkthrough, and complete construction documents',
+      'Direct on-site construction in Tacna, Southern Peru, and international consulting',
+      'Premium finishes in fair-faced concrete, timber, tempered glass, and home automation'
     ],
-    whatsappTopic: 'Diseño y Construcción de Vivienda de Lujo (Vertical Estudio)'
+    whatsappTopic: 'Diseño y Construcción de Vivienda de Lujo'
   },
   {
     code: 'SRV-02 · SEGURIDAD SÍSMICA',
-    badge: 'INGENIERÍA E.030 · E.060',
-    badgeEn: 'SEISMIC RNE E.030 · E.060',
-    mediaType: 'video',
-    videoSrc: '/servicios/reforzamiento-estructural.mp4',
+    badge: 'Reforzamiento RNE E.030',
+    badgeEn: 'Seismic Retrofitting',
+    title: 'Reforzamiento Estructural de Edificaciones',
+    titleEn: 'Structural Retrofitting of Existing Buildings',
+    subtitle: 'Evaluación patológica, ampliación de pisos y rescate estructural',
+    subtitleEn: 'Pathological assessment, story additions & structural rescue',
+    mediaType: 'image',
     posterSrc: '/servicios/reforzamiento-estructural.jpg',
-    fallbackImage: '/servicios/reforzamiento-estructural.png',
-    secondaryFallback: '/renders/proyecto-1044/1.jpg',
+    fallbackImage: '/renders/proyecto-1029/INT 02.jpg',
+    secondaryFallback: '/renders/proyecto-1025/HFINAL.jpg',
     externalFallback:
       'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=85',
-    title: 'Reforzamiento Estructural y Ampliaciones',
-    titleEn: 'Structural Retrofitting & Expansions',
-    subtitle: 'Evaluación Sísmica · Encamisado · Nuevos Pisos (RNE E.030 / E.060)',
-    subtitleEn: 'Seismic Assessment · Column Jacketing · Additional Stories (RNE E.030 / E.060)',
     description:
-      'Diagnóstico técnico y reforzamiento sismorresistente para rescatar obras mal ejecutadas, ampliar niveles con total seguridad, realizar anclajes estructurales o rehabilitar elementos afectados en viviendas y edificios.',
+      'Intervención técnica para edificaciones existentes que requieren incrementar niveles, corregir vulnerabilidades sísmicas o subsanar deficiencias constructivas mediante encamisados de concreto armado, placas estructurales, fibras de carbono y estructuras metálicas.',
     descriptionEn:
-      'Technical diagnosis and seismic retrofitting to rescue compromised structures, safely add upper stories, install structural anchors, or rehabilitate damaged concrete elements in homes and buildings.',
+      'Technical intervention for existing buildings requiring additional floors, seismic vulnerability correction, or remediation of construction defects through reinforced concrete jacketing, shear walls, carbon fiber, and structural steel.',
     benefits: [
-      'Evaluación estructural en campo para ampliaciones y edificios existentes',
-      'Encamisado de columnas robustas, vigas y refuerzo de cimentaciones',
-      'Seguridad sísmica garantizada bajo normativa peruana RNE E.030 / E.060'
+      'Diagnóstico estructural en campo, ensayos de esclerometría y diamantinas',
+      'Diseño de reforzamiento conforme a Norma Sísmica RNE E.030 y E.060',
+      'Ejecución especializada de anclajes químicos, calzado de cimentaciones y placas'
     ],
     benefitsEn: [
-      'On-site structural evaluation for vertical expansions and existing buildings',
-      'Reinforced concrete column jacketing, beam strengthening, and footing upgrades',
-      'Guaranteed seismic performance compliant with RNE E.030 / E.060 codes'
+      'On-site structural diagnostics, rebound hammer tests, and concrete core extraction',
+      'Retrofitting engineering compliant with Seismic Code RNE E.030 & E.060',
+      'Specialized execution of chemical anchors, underpinning, and shear walls'
     ],
-    whatsappTopic: 'Reforzamiento Estructural / Ampliación (Vertical Concretos)'
+    whatsappTopic: 'Reforzamiento Estructural de Edificación'
   },
   {
     code: 'SRV-03 · CONTROL & AUDITORÍA EN CAMPO',
-    badge: 'SUPERVISIÓN VIVIENDA E INDUSTRIA',
-    badgeEn: 'RESIDENTIAL & INDUSTRIAL AUDIT',
-    mediaType: 'video',
-    videoSrc: '/servicios/supervision-obras.mp4',
+    badge: 'Supervisión Técnica',
+    badgeEn: 'Site Supervision',
+    title: 'Supervisión de Obras Residenciales e Industriales',
+    titleEn: 'Residential & Industrial Construction Supervision',
+    subtitle: 'Control de calidad, acero, concreto y cronograma en obra',
+    subtitleEn: 'Quality control, rebar, concrete & schedule management on site',
+    mediaType: 'image',
     posterSrc: '/servicios/supervision-obras.jpg',
-    fallbackImage: '/servicios/supervision-obras.png',
-    secondaryFallback: '/renders/proyecto-1043/fachada-perspectiva.jpg',
+    fallbackImage: '/renders/proyecto-1043/fachada-perspectiva.jpg',
+    secondaryFallback: '/renders/proyecto-1042/fachada-dia.jpg',
     externalFallback:
       'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85',
-    title: 'Supervisión Técnica de Obras (Vivienda e Industria)',
-    titleEn: 'Technical Construction Supervision (Residential & Industrial)',
-    subtitle: 'Control de Calidad E.060 · Auditoría BIM · Defensa de Inversión',
-    subtitleEn: 'E.060 Quality Control · BIM Field Audit · Investment Protection',
     description:
-      'Representamos técnicamente al propietario o inversionista durante la ejecución de viviendas, multifamiliares y naves industriales. Fiscalizamos trazos, armado de acero, recubrimientos normativos, dosificación de concreto y avance real.',
+      'Acompañamiento técnico permanente durante la ejecución de viviendas, multifamiliares y naves industriales. Verificamos habilitación de acero, recubrimientos normativos con dados de concreto Vertical Concretos, dosificación de mezclas y cumplimiento de planos.',
     descriptionEn:
-      'We act as the owner’s technical representative during residential, multifamily, and industrial warehouse construction—auditing layout, rebar detailing, concrete cover, mix quality, and schedule compliance.',
+      'Continuous technical oversight during the execution of homes, multifamily buildings, and industrial warehouses. We verify rebar detailing, code-compliant concrete cover with Vertical Concretos spacers, mix design, and blueprint fidelity.',
     benefits: [
-      'Fiscalización permanente de estructuras metálicas, concreto armado y recubrimientos',
-      'Detección temprana de errores constructivos y control de valorizaciones',
-      'Informes técnicos periódicos para propietarios en Perú o en el extranjero'
+      'Control riguroso de armaduras, recubrimientos RNE E.060 y probetas de concreto',
+      'Informes semanales de avance físico, control de metrados y valorizaciones',
+      'Prevención de vicios ocultos y compatibilización directa en obra con BIM'
     ],
     benefitsEn: [
-      'Continuous inspection of steel structures, reinforced concrete, and rebar cover',
-      'Early detection of construction defects and contractor progress verification',
-      'Periodic technical reports for local or overseas property owners'
+      'Strict inspection of rebar, RNE E.060 concrete cover, and concrete cylinder testing',
+      'Weekly physical progress reports, quantity take-offs, and valuations',
+      'Prevention of hidden defects and direct on-site BIM coordination'
     ],
-    whatsappTopic: 'Supervisión Técnica de Obra en Vivienda o Industria (Vertical Estudio)'
+    whatsappTopic: 'Supervisión Técnica de Obra'
   },
   {
     code: 'SRV-04 · BIM & GEMELOS DIGITALES',
-    badge: 'REVIT · ARCHICAD · UNREAL ENGINE',
-    badgeEn: 'REVIT · ARCHICAD · UNREAL ENGINE',
-    mediaType: 'image',
-    videoSrc: '/servicios/coordinacion-bim.mp4',
-    posterSrc: '/servicios/coordinacion-bim.jpg',
-    fallbackImage: '/servicios/coordinacion-bim.png',
-    secondaryFallback: '/renders/building-bga/fachada.jpg',
+    badge: 'Autodesk Certified',
+    badgeEn: 'Autodesk Certified',
+    title: 'Coordinación BIM, Render 3D & Tiempo Real',
+    titleEn: 'BIM Coordination, 3D Rendering & Real-Time',
+    subtitle: 'Servicios internacionales para estudios y constructoras (PE · BR · ES · MX)',
+    subtitleEn: 'International services for architecture firms & builders (PE · BR · ES · MX)',
+    mediaType: 'video',
+    videoSrc: '/renders/proyecto-989/VIDEO989.mp4',
+    posterSrc: '/renders/proyecto-989/01.jpg',
+    fallbackImage: '/renders/building-bga/fachada.jpg',
+    secondaryFallback: '/renders/proyecto-1044/1.jpg',
     externalFallback:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
-    title: 'Coordinación BIM, Recorridos UE & Render 3D',
-    titleEn: 'BIM Coordination, Unreal Engine & 3D Visualization',
-    subtitle: 'Auditoría de Interferencias · Recorridos Interactivos · IA Aplicada',
-    subtitleEn: 'Clash Detection · Interactive Walkthroughs · Applied AI',
+      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85',
     description:
-      'Modelado BIM de alta precisión y visualización cinematográfica en tiempo real para estudios, inmobiliarias e inversionistas en Perú, Brasil, España, México y EE.UU.',
+      'Externalización especializada de modelos BIM (Archicad / Revit), detección de interferencias MEP, planimetría ejecutiva y producción cinematográfica de renders con 3ds Max, Corona Renderer, Unreal Engine y flujos híbridos con IA.',
     descriptionEn:
-      'High-precision BIM modeling and real-time cinematic visualization for architecture firms, real estate developers, and investors across Peru, Brazil, Spain, Mexico, and the USA.',
+      'Specialized outsourcing of BIM models (Archicad / Revit), MEP clash detection, construction documentation, and cinematic 3D rendering using 3ds Max, Corona Renderer, Unreal Engine, and hybrid AI workflows.',
     benefits: [
-      'Compatibilización integral de arquitectura, estructuras e instalaciones MEP',
-      'Recorridos virtuales interactivos en Unreal Engine y renders fotorrealistas 3ds Max',
-      'Flujos acelerados con Inteligencia Artificial (Anthropic & Google) y nube BIMcloud'
+      'Modelado LOD 300–400, extracción automática de metrados y recorridos BIMx',
+      'Renders fotorrealistas y recorridos animados en tiempo real para preventa inmobiliaria',
+      'Flujo colaborativo remoto con estándares ISO 19650 para clientes internacionales'
     ],
     benefitsEn: [
-      'Full discipline coordination across architecture, structure, and MEP systems',
-      'Real-time Unreal Engine walkthroughs and photorealistic 3ds Max renders',
-      'Accelerated AI workflows (Anthropic & Google) and BIMcloud collaboration'
+      'LOD 300–400 modeling, automated quantity take-offs, and BIMx walkthroughs',
+      'Photorealistic renders and real-time animated tours for real estate presales',
+      'Remote collaborative workflow under ISO 19650 standards for international clients'
     ],
-    whatsappTopic: 'Consultoría BIM, Modelado 3D o Recorridos Unreal Engine'
+    whatsappTopic: 'Consultoría BIM y Visualización Arquitectónica 3D'
   }
 ];
 
 const CORPORATE_CLIENTS = [
   {
     id: 'bella-vista',
-    code: 'CORP-01',
+    code: 'CLI-01 · INMOBILIARIA',
     name: 'Bella Vista Inmobiliaria',
-    sector: 'Desarrollo Inmobiliario & Multifamiliares',
-    projectRef: 'Proyecto 1044 — Multifamiliar Bellavista (Condominio Litoral III, 4 Pisos + Azotea)',
+    sector: 'Desarrollo Multifamiliar & Comercial',
     location: 'Tacna, Perú',
-    logoImage: '/clientes/bella-vista-inmobiliaria.jpg',
-    customVectorLogo: true,
-    accent: '#38BDF8',
+    projectRef: 'Multifamiliar Bellavista · Condominio Litoral III (Proyecto 1044)',
     summary:
-      'Desarrollo arquitectónico integral, expediente técnico y visualización BIM para edificio multifamiliar y comercial de 4 niveles + azotea social en Av. Litoral, Tacna.'
+      'Desarrollo integral de arquitectura, expediente técnico, coordinación BIM y ejecución directa en obra de edificio multifamiliar de 4 pisos más azotea social y locales comerciales en esquina.',
+    customVectorLogo: true,
+    logoImage: '/clientes/bella-vista.png',
+    monogram: 'BV',
+    accent: '#0284C7'
   },
   {
     id: 'moon-light',
-    code: 'CORP-02',
+    code: 'CLI-02 · INDUSTRIA',
     name: 'Moon Light Industrias',
-    sector: 'Infraestructura Industrial & Logística',
-    projectRef: 'Proyecto 1043 — Nave Industrial 15×45m (675 m² de Luz Libre)',
+    sector: 'Infraestructura Logística & Almacenes',
     location: 'Tacna, Perú',
-    monogram: 'ML',
-    accent: '#D4A359',
+    projectRef: 'Nave Industrial Moon Light · 675 m² Luz Libre (Proyecto 1043)',
     summary:
-      'Diseño ejecutivo BIM, cobertura parabólica metálica de luz libre, cerramiento térmico Termomuro 50 mm y bloque administrativo en 2 niveles.'
+      'Ingeniería, arquitectura industrial y construcción de almacén de 15x45 metros con cobertura parabólica metálica, cerramiento térmico Termomuro 50 mm, losa industrial y oficinas administrativas.',
+    monogram: 'ML',
+    accent: '#004B9B'
   },
   {
-    id: 'chl-bga',
-    code: 'CORP-03',
-    name: 'Inversiones CHL & BGA',
-    sector: 'Promoción Residencial & Uso Mixto',
-    projectRef: 'Quinta CHL 1025 · Building BGA 980 (Loft, Flat & Dúplex)',
-    location: 'Tacna · Sur del Perú',
-    monogram: 'BGA',
-    accent: '#7AA2F7',
+    id: 'siplavarock',
+    code: 'CLI-03 · TECNOLOGÍA CONSTRUCTIVA',
+    name: 'SIPLAVAROCK · Sistemas SIP',
+    sector: 'Construcción Industrializada & Eficiencia Térmica',
+    location: 'Sur del Perú',
+    projectRef: 'Casa con Sistema SIP · Familia Ventura (Proyecto 1042)',
     summary:
-      'Proyectos inmobiliarios de alta rentabilidad con tipologías mixtas, basamentos en concreto caravista y azoteas sociales equipadas.'
+      'Implementación arquitectónica, estructural y montaje en obra de viviendas contemporáneas mediante paneles estructurales aislantes SIP y pórticos metálicos de alta eficiencia termoacústica.',
+    monogram: 'SIP',
+    accent: '#D4A359'
   },
   {
     id: 'vertical-concretos',
-    code: 'CORP-04',
-    name: 'Vertical Concretos & Obras',
-    sector: 'Ingeniería Estructural & Seguridad Sísmica',
-    projectRef: 'Supervisión en Campo, Reforzamiento Estructural y Control de Calidad',
-    location: 'Tacna · Lima · Moquegua · Ilo',
-    monogram: 'VC',
-    accent: '#D4A359',
+    code: 'CLI-04 · DIVISIÓN INGENIERÍA',
+    name: 'Vertical Concretos',
+    sector: 'Reforzamiento Estructural & Prefabricados Normativos',
+    location: 'Tacna · Sur del Perú · Lima',
+    projectRef: 'Separadores con Gancho PVC (RNE E.060) & Seguridad Sísmica',
     summary:
-      'División especializada en ejecución de concreto armado, reforzamiento de viviendas y edificios y suministro de insumos que garantizan la durabilidad y seguridad de cada estructura.'
+      'División especializada en ejecución de reforzamientos sísmicos, supervisión de estructuras de concreto armado y fabricación de dados separadores de concreto con gancho PVC para recubrimiento normativo.',
+    monogram: 'VC',
+    accent: '#004B9B'
   },
   {
-    id: 'global-bim',
-    code: 'CORP-05',
-    name: 'Estudios & Desarrolladores BIM',
-    sector: 'Consultoría BIM, Lujo & Visualización 3D',
-    projectRef: 'Casa Lejarra 989 (Sevilla) · MT3 House 924 (Brasil) · Coordinación Revit / Archicad',
-    location: 'PE · BR · ES · MX · EE.UU.',
-    monogram: 'BIM',
-    accent: '#7AA2F7',
+    id: 'estudios-internacionales',
+    code: 'CLI-05 · ALIANZAS BIM',
+    name: 'Estudios Asociados PE · BR · ES · MX',
+    sector: 'Colaboración Internacional BIM & Visualización 3D',
+    location: 'Brasil · España · México · EE.UU.',
+    projectRef: 'Casa Lejarra (Sevilla, España) · MT3 House (Brasil)',
     summary:
-      'Soporte internacional en diseño arquitectónico, modelado BIM de alta complejidad, auditoría de interferencias y visualización fotorrealista.'
+      'Colaboración técnica remota en diseño arquitectónico, coordinación BIM bajo estándares internacionales, documentación ejecutiva y visualización fotorrealista para estudios y desarrolladores en el extranjero.',
+    monogram: 'INT',
+    accent: '#0F172A'
   }
 ];
 
@@ -1985,53 +2140,54 @@ const STUDIO_METRICS = [
     target: 1045,
     prefix: '+',
     suffix: '',
-    label: 'Proyectos Desarrollados',
-    labelEn: 'Completed & Active Projects',
-    detail: 'Arquitectura, ingeniería, modelado BIM y obras ejecutadas',
-    detailEn: 'Architecture, structural engineering, BIM modeling & built works'
+    label: 'Proyectos Indexados',
+    labelEn: 'Indexed Projects',
+    detail: 'Expedientes arquitectónicos, modelos BIM, visuales 3D y obras ejecutadas.',
+    detailEn: 'Architectural dossiers, BIM models, 3D visuals, and completed works.'
+  },
+  {
+    target: 4,
+    prefix: '',
+    suffix: ' Países',
+    suffixEn: ' Countries',
+    label: 'Presencia Internacional',
+    labelEn: 'International Footprint',
+    detail: 'Proyectos desarrollados en Perú, Brasil, España, México y EE.UU.',
+    detailEn: 'Projects developed across Peru, Brazil, Spain, Mexico, and the USA.'
   },
   {
     target: 100,
     prefix: '',
-    suffix: '%',
-    label: 'Compatibilización BIM',
-    labelEn: 'BIM Clash-Free Coordination',
-    detail: 'Cero interferencias antes de iniciar obra en campo',
-    detailEn: 'Zero discipline clashes before breaking ground on site'
+    suffix: '% BIM',
+    suffixEn: '% BIM',
+    label: 'Coordinación Digital',
+    labelEn: 'Digital Coordination',
+    detail: 'Flujo integrado Archicad, Tekla Structures, BIMx y BIMvision.',
+    detailEn: 'Integrated workflow with Archicad, Tekla Structures, BIMx, and BIMvision.'
   },
   {
-    target: 5,
+    target: 100,
     prefix: '',
-    suffix: ' Países',
-    suffixEn: ' Countries',
-    label: 'Alcance Internacional',
-    labelEn: 'International Reach',
-    detail: 'Perú · Brasil · España · México · EE.UU.',
-    detailEn: 'Peru · Brazil · Spain · Mexico · USA'
-  },
-  {
-    target: 15,
-    prefix: '+',
-    suffix: ' Años',
-    suffixEn: ' Years',
-    label: 'Experiencia Técnica',
-    labelEn: 'Technical Experience',
-    detail: 'Diseño de autor, seguridad estructural y dirección de obra',
-    detailEn: 'Signature architecture, seismic safety & site direction'
+    suffix: '% RNE',
+    suffixEn: '% Code',
+    label: 'Rigor Normativo',
+    labelEn: 'Code Compliance',
+    detail: 'Cumplimiento estricto de normas sísmicas E.030 y concreto armado E.060.',
+    detailEn: 'Strict compliance with seismic code E.030 and reinforced concrete E.060.'
   }
 ];
 
-function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
+function AnimatedMetricCounter({ target, prefix = '', suffix = '', start = false }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     if (!start) return;
     let animationFrameId;
-    const duration = 1600;
+    const duration = 1400;
     const startTime = performance.now();
 
-    const step = (currentTime) => {
-      const elapsed = currentTime - startTime;
+    const step = (now) => {
+      const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(Math.round(eased * target));
@@ -2068,6 +2224,7 @@ export default function App() {
   const [activeCorporateClientIndex, setActiveCorporateClientIndex] = useState(0);
   const [missingClientLogos, setMissingClientLogos] = useState({});
 
+  const metricsRef = useRef(null);
   const horizontalTrackRef = useRef(null);
   const orbitAccumRef = useRef(0);
   const [isDraggingPan, setIsDraggingPan] = useState(false);
@@ -2081,8 +2238,8 @@ export default function App() {
   const [selectedServicePreview, setSelectedServicePreview] = useState(null);
   const [activeServiceIndex, setActiveServiceIndex] = useState(0);
   const [isServicePaused, setIsServicePaused] = useState(false);
-
-  const metricsRef = useRef(null);
+  const [protocolModalOpen, setProtocolModalOpen] = useState(false);
+  const [activeProtocolRoute, setActiveProtocolRoute] = useState('obraNueva');
   const [metricsVisible, setMetricsVisible] = useState(false);
 
   const [selectedProject, setSelectedProject] = useState(null);
@@ -2104,13 +2261,16 @@ export default function App() {
 
   useEffect(() => {
     const hasModalOpen = Boolean(
-      selectedProject || lightboxSlideIndex !== null || selectedServicePreview
+      selectedProject ||
+        lightboxSlideIndex !== null ||
+        selectedServicePreview ||
+        protocolModalOpen
     );
     document.body.style.overflow = hasModalOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProject, lightboxSlideIndex, selectedServicePreview]);
+  }, [selectedProject, lightboxSlideIndex, selectedServicePreview, protocolModalOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -2295,6 +2455,10 @@ export default function App() {
           setLightboxSlideIndex(null);
           return;
         }
+        if (protocolModalOpen) {
+          setProtocolModalOpen(false);
+          return;
+        }
         if (selectedServicePreview) {
           setSelectedServicePreview(null);
           return;
@@ -2328,7 +2492,7 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject, lightboxSlideIndex, selectedServicePreview]);
+  }, [selectedProject, lightboxSlideIndex, selectedServicePreview, protocolModalOpen]);
 
   useEffect(() => {
     if (isServicePaused || selectedServicePreview) return;
@@ -3764,25 +3928,25 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          6. METODOLOGÍA DE TRABAJO (4 PILARES BIM, UE, IA & CONSTRUCCIÓN)
+          6. METODOLOGÍA DE TRABAJO (4 PILARES BIM, TEKLA, IA & CONSTRUCCIÓN)
          ===================================================================== */}
       <section
         id="metodologia"
         className={`py-24 sm:py-32 border-b ${
-          isLight ? 'bg-zinc-50/60 border-zinc-200/80' : 'bg-[#07090E] border-white/[0.08]'
+          isLight ? 'bg-zinc-100/90 border-zinc-200' : 'bg-[#07090E] border-white/[0.08]'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
           <div
             className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b ${
-              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+              isLight ? 'border-zinc-300/80' : 'border-white/[0.08]'
             }`}
           >
             <ElasticReveal variant="text">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                 {isEn
-                  ? '04 · Integrated Workflow · Design to Site'
-                  : '04 · Flujo Integral · Del Diseño a la Obra'}
+                  ? '04 · INTEGRATED WORKFLOW · DESIGN TO SITE'
+                  : '04 · FLUJO INTEGRAL · DEL DISEÑO A LA OBRA'}
               </span>
               <h2
                 className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
@@ -3792,30 +3956,52 @@ export default function App() {
               >
                 {isEn ? (
                   <>
-                    Disciplines & <span className="font-bold text-[#D4A359]">Methodology</span>
+                    DISCIPLINES & <span className="font-bold text-[#D4A359]">METHODOLOGY</span>
                   </>
                 ) : (
                   <>
-                    Disciplinas & <span className="font-bold text-[#D4A359]">Metodología</span>
+                    DISCIPLINAS & <span className="font-bold text-[#D4A359]">METODOLOGÍA</span>
                   </>
                 )}
               </h2>
             </ElasticReveal>
 
-            <ElasticReveal variant="text" delay={120}>
+            <ElasticReveal variant="text" delay={120} className="space-y-4 max-w-xl">
               <p
-                className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
-                  isLight ? 'text-zinc-600' : 'text-slate-400'
+                className={`text-xs sm:text-sm font-normal leading-relaxed ${
+                  isLight ? 'text-zinc-700' : 'text-slate-300'
                 }`}
               >
                 {isEn
-                  ? 'Every project is digitally built and clash-checked in BIM before breaking ground, ensuring budget certainty, structural safety, and visual precision.'
-                  : 'Cada proyecto se construye digitalmente y se compatibiliza en BIM antes de iniciar obra, garantizando control presupuestal, seguridad sísmica y precisión visual.'}
+                  ? 'Code-indexed workflow: field and laboratory diagnosis, principal-authored BIMx design, Tekla/BIMvision engineering, and code-compliant concrete cover control.'
+                  : 'Flujo indexado por código: diagnóstico de campo y laboratorio, diseño de autoría en BIMx, ingeniería en Tekla/BIMvision y control de recubrimiento normativo.'}
               </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveProtocolRoute('obraNueva');
+                    setProtocolModalOpen(true);
+                  }}
+                  className="inline-flex items-center gap-2.5 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[10.5px] uppercase tracking-[0.2em] font-bold px-5 py-3 shadow-sm transition-colors cursor-pointer"
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'View technical protocol' : 'Ver protocolo técnico'}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+                <span
+                  className={`text-[10px] font-mono uppercase tracking-[0.18em] font-semibold ${
+                    isLight ? 'text-zinc-600' : 'text-zinc-400'
+                  }`}
+                >
+                  {isEn ? 'New Build vs. Retrofitting' : 'Obra Nueva vs. Reforzamiento'}
+                </span>
+              </div>
             </ElasticReveal>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
             {(isEn ? METHODOLOGY_PILLARS_EN : METHODOLOGY_PILLARS).map((pillar, idx) => {
               const IconComponent = pillar.icon;
               return (
@@ -3824,12 +4010,12 @@ export default function App() {
                   delay={idx * 95}
                   className={`p-7 border flex flex-col justify-between elastic-spring-hover ${
                     isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_18px_45px_rgba(15,23,42,0.06)] hover:border-[#004B9B]'
-                      : 'bg-[#0B0E14] border-white/10 hover:border-[#D4A359]/60'
+                      ? 'bg-white border-zinc-300/90 shadow-[0_20px_50px_rgba(15,23,42,0.08)] hover:border-[#004B9B]'
+                      : 'bg-[#0B0E14] border-white/15 hover:border-[#D4A359]/60'
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center justify-between mb-5">
                       <span
                         className="text-3xl font-bold text-[#D4A359]"
                         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
@@ -3847,22 +4033,29 @@ export default function App() {
                       </div>
                     </div>
 
-                    <h3
-                      className={`text-xl font-semibold uppercase tracking-tight mb-2 ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                    >
-                      {pillar.title}
-                    </h3>
+                    {/* BLOQUE DE ENCABEZADO CON ALTURA UNIFICADA PARA ALINEAR TODOS LOS PÁRRAFOS */}
+                    <div className="min-h-[116px] flex flex-col justify-start mb-3">
+                      <h3
+                        className={`text-lg sm:text-[1.15rem] font-bold uppercase tracking-tight leading-snug mb-2 ${
+                          isLight ? 'text-[#090A0D]' : 'text-white'
+                        }`}
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {pillar.title}
+                      </h3>
 
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-[#004B9B] font-bold mb-4">
-                      {pillar.subtitle}
-                    </p>
+                      <p
+                        className={`text-[10px] uppercase tracking-[0.16em] font-bold leading-snug ${
+                          isLight ? 'text-[#004B9B]' : 'text-[#7AA2F7]'
+                        }`}
+                      >
+                        {pillar.subtitle}
+                      </p>
+                    </div>
 
                     <p
-                      className={`text-xs sm:text-sm font-light leading-relaxed ${
-                        isLight ? 'text-zinc-600' : 'text-slate-400'
+                      className={`text-xs sm:text-[13px] font-normal leading-relaxed ${
+                        isLight ? 'text-zinc-700' : 'text-slate-300'
                       }`}
                     >
                       {pillar.description}
@@ -3870,12 +4063,14 @@ export default function App() {
                   </div>
 
                   <div
-                    className={`pt-6 mt-6 border-t flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-zinc-500 ${
-                      isLight ? 'border-zinc-200/70' : 'border-white/10'
+                    className={`pt-5 mt-6 border-t flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.14em] font-bold ${
+                      isLight
+                        ? 'border-zinc-200 text-[#090A0D]'
+                        : 'border-white/15 text-zinc-200'
                     }`}
                   >
-                    <span>VERTICAL BIM</span>
-                    <span className="text-[#D4A359]">ISO 19650</span>
+                    <span>{pillar.footerLeft}</span>
+                    <span className="text-[#B88435] shrink-0">{pillar.footerRight}</span>
                   </div>
                 </ElasticReveal>
               );
@@ -3885,599 +4080,147 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          7. QUIÉNES SOMOS & DIRECCIÓN TÉCNICA (ARQ. ALBERTO AGUILAR CHANINI)
+          10B. MODAL DE PROTOCOLO TÉCNICO (OBRA NUEVA VS. REFORZAMIENTO)
          ===================================================================== */}
-      <section
-        id="quienes-somos"
-        className={`py-24 sm:py-32 border-b ${
-          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#090A0D] border-white/[0.08]'
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5">
-              <ElasticReveal
-                variant="block"
-                className={`relative border overflow-hidden ${
-                  isLight
-                    ? 'bg-zinc-100 border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.12)]'
-                    : 'bg-[#0D1017] border-white/15'
-                }`}
-              >
-                <div className="aspect-[4/5] overflow-hidden">
-                  <img
-                    src={STUDIO_CONFIG.director.photo}
-                    alt={STUDIO_CONFIG.director.name}
-                    onError={(e) => {
-                      if (
-                        STUDIO_CONFIG.director.fallbackPhoto &&
-                        e.currentTarget.src !== STUDIO_CONFIG.director.fallbackPhoto
-                      ) {
-                        e.currentTarget.src = STUDIO_CONFIG.director.fallbackPhoto;
-                      }
-                    }}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="bg-[#090A0D] text-white p-6 border-t border-white/15">
-                  <span className="text-[10px] uppercase tracking-[0.26em] text-[#D4A359] font-bold block">
-                    {STUDIO_CONFIG.director.cap} · AUTODESK BIM CERTIFIED
+      {protocolModalOpen && (() => {
+        const currentRoute = TECHNICAL_PROTOCOL_ROUTES[activeProtocolRoute];
+        return (
+          <div
+            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto"
+            onClick={() => setProtocolModalOpen(false)}
+          >
+            <div
+              className="bg-[#090C12] text-white max-w-4xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="p-6 sm:p-8 border-b border-white/10 flex items-start justify-between gap-4 bg-[#06080D]">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#D4A359] font-bold block">
+                    {isEn
+                      ? 'VERTICAL ESTUDIO · TECHNICAL WORKFLOW PROTOCOL'
+                      : 'VERTICAL ESTUDIO · PROTOCOLO TÉCNICO INDEXADO'}
                   </span>
                   <h3
-                    className="text-xl sm:text-2xl font-bold uppercase tracking-tight mt-1"
+                    className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mt-1"
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   >
-                    {STUDIO_CONFIG.director.name}
+                    {isEn ? currentRoute.titleEn : currentRoute.title}
                   </h3>
-                  <p className="text-xs text-zinc-300 mt-1">{STUDIO_CONFIG.director.role}</p>
+                  <p className="text-xs text-zinc-300 mt-1">
+                    {isEn ? currentRoute.subtitleEn : currentRoute.subtitle}
+                  </p>
                 </div>
-              </ElasticReveal>
-            </div>
 
-            <div className="lg:col-span-7 space-y-8">
-              <ElasticReveal variant="text">
-                <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-                  {isEn ? '05 · About the Studio & Leadership' : '05 · Quiénes Somos & Dirección'}
-                </span>
-                <h2
-                  className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.06] ${
-                    isLight ? 'text-[#090A0D]' : 'text-white'
-                  }`}
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                <button
+                  type="button"
+                  onClick={() => setProtocolModalOpen(false)}
+                  aria-label={isEn ? 'Close protocol modal' : 'Cerrar protocolo técnico'}
+                  className="p-2.5 bg-white/5 hover:bg-[#D4A359] text-white hover:text-[#090A0D] border border-white/15 transition-colors cursor-pointer shrink-0"
                 >
-                  {isEn ? (
-                    <>
-                      INTERNATIONAL VISION,{' '}
-                      <span className="font-bold text-[#D4A359]">ON-SITE PRECISION.</span>
-                    </>
-                  ) : (
-                    <>
-                      VISIÓN INTERNACIONAL,{' '}
-                      <span className="font-bold text-[#D4A359]">PRECISIÓN EN OBRA.</span>
-                    </>
-                  )}
-                </h2>
-              </ElasticReveal>
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
 
-              <ElasticReveal variant="text" delay={110}>
-                <p
-                  className={`text-sm sm:text-base font-light leading-relaxed ${
-                    isLight ? 'text-zinc-600' : 'text-slate-300'
+              {/* SELECTOR DE RUTA: OBRA NUEVA VS. REFORZAMIENTO / REMODELACIÓN */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 border-b border-white/10 bg-[#0B0E14]">
+                <button
+                  type="button"
+                  onClick={() => setActiveProtocolRoute('obraNueva')}
+                  className={`p-4 sm:p-5 text-left border-b-2 transition-all cursor-pointer ${
+                    activeProtocolRoute === 'obraNueva'
+                      ? 'bg-[#121826] border-[#D4A359] text-white'
+                      : 'border-transparent text-zinc-400 hover:text-white hover:bg-white/[0.03]'
                   }`}
                 >
-                  {STUDIO_CONFIG.director.bio}
-                </p>
-              </ElasticReveal>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {STUDIO_CONFIG.director.highlights.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className={`p-4 border flex items-start gap-3 ${
-                      isLight
-                        ? 'bg-zinc-50 border-zinc-200 text-zinc-800'
-                        : 'bg-[#0D1017] border-white/10 text-slate-200'
-                    }`}
+                  <span className="text-[9.5px] font-mono uppercase tracking-[0.22em] text-[#D4A359] font-bold block">
+                    {isEn ? 'ROUTE 01 · NEW BUILD' : 'RUTA 01 · OBRA NUEVA'}
+                  </span>
+                  <span
+                    className="text-sm sm:text-base font-bold uppercase tracking-tight block mt-0.5"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   >
-                    <Award className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
-                    <span className="text-xs leading-relaxed">{item}</span>
+                    {isEn
+                      ? 'Code → EMS + Topo → BIMx → Tekla → Controlled Site'
+                      : 'Código → EMS + Topo → BIMx → Tekla → Obra Controlada'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveProtocolRoute('reforzamiento')}
+                  className={`p-4 sm:p-5 text-left border-b-2 transition-all cursor-pointer ${
+                    activeProtocolRoute === 'reforzamiento'
+                      ? 'bg-[#121826] border-[#D4A359] text-white'
+                      : 'border-transparent text-zinc-400 hover:text-white hover:bg-white/[0.03]'
+                  }`}
+                >
+                  <span className="text-[9.5px] font-mono uppercase tracking-[0.22em] text-[#7AA2F7] font-bold block">
+                    {isEn
+                      ? 'ROUTE 02 · RETROFITTING / REMODELING'
+                      : 'RUTA 02 · REFORZAMIENTO / REMODELACIÓN'}
+                  </span>
+                  <span
+                    className="text-sm sm:text-base font-bold uppercase tracking-tight block mt-0.5"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {isEn
+                      ? 'Code → Cores + Footings → Lab → Tekla → Controlled Site'
+                      : 'Código → Diamantinas + Zapatas → Lab → Tekla → Obra'}
+                  </span>
+                </button>
+              </div>
+
+              {/* SECUENCIA PASO A PASO DE LA RUTA SELECCIONADA */}
+              <div className="p-6 sm:p-8 max-h-[60vh] overflow-y-auto space-y-3.5">
+                {currentRoute.steps.map((item) => (
+                  <div
+                    key={item.step}
+                    className="p-4 sm:p-5 bg-white/[0.03] border border-white/10 hover:border-[#D4A359]/50 transition-colors flex items-start gap-4"
+                  >
+                    <span
+                      className="text-xl sm:text-2xl font-bold text-[#D4A359] shrink-0 leading-none pt-0.5"
+                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                    >
+                      {item.step}
+                    </span>
+                    <div className="space-y-1">
+                      <h4
+                        className="text-sm sm:text-base font-bold uppercase tracking-tight text-white"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {isEn ? item.titleEn : item.title}
+                      </h4>
+                      <p className="text-xs sm:text-[13px] text-slate-300 font-light leading-relaxed">
+                        {isEn ? item.detailEn : item.detail}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-4">
-                <span className="text-[10px] uppercase tracking-[0.24em] text-zinc-500 font-bold block mb-3">
-                  {isEn ? 'Official Channels & Technical Reels' : 'Canales Oficiales & Cápsulas Técnicas'}
+              <div className="p-5 sm:px-8 border-t border-white/10 bg-[#06080D] flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400">
+                  VERTICAL ESTUDIO · VERTICAL CONCRETOS · RNE E.030 / E.060
                 </span>
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                  {STUDIO_CONFIG.socials.map((soc) => (
-                    <a
-                      key={soc.name}
-                      href={soc.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`p-3 border transition-all group ${
-                        isLight
-                          ? 'bg-white hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white shadow-sm'
-                          : 'bg-[#0D1017] hover:bg-[#162C4E] border-white/10 text-white'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-bold uppercase tracking-wider">
-                          {soc.name}
-                        </span>
-                        <ExternalLink className="w-3 h-3 text-[#D4A359] group-hover:text-white" />
-                      </div>
-                      <span className="text-[10px] text-zinc-500 group-hover:text-zinc-200 block truncate">
-                        {soc.handle}
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* =====================================================================
-          8. CONTACTO DIRECTO & COTIZADOR INTERACTIVO WHATSAPP
-         ===================================================================== */}
-      <section
-        id="contacto"
-        className={`py-24 sm:py-32 ${isLight ? 'bg-zinc-50/80' : 'bg-[#06080C]'}`}
-      >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-5 space-y-8">
-              <ElasticReveal variant="text">
-                <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-                  {isEn ? '06 · Direct Contact & Consultation' : '06 · Contacto Directo & Evaluación'}
-                </span>
-                <h2
-                  className={`text-4xl sm:text-5xl font-light uppercase tracking-[-0.02em] leading-[1.08] ${
-                    isLight ? 'text-[#090A0D]' : 'text-white'
-                  }`}
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  {isEn ? (
-                    <>
-                      START YOUR <span className="font-bold text-[#D4A359]">PROJECT</span>
-                    </>
-                  ) : (
-                    <>
-                      INICIA TU <span className="font-bold text-[#D4A359]">PROYECTO</span>
-                    </>
-                  )}
-                </h2>
-                <p
-                  className={`text-xs sm:text-sm font-light mt-4 leading-relaxed ${
-                    isLight ? 'text-zinc-600' : 'text-slate-400'
-                  }`}
-                >
-                  {isEn
-                    ? 'Configure your project scope and estimated area to receive a direct technical assessment via WhatsApp from Arq. Alberto Aguilar.'
-                    : 'Configura el alcance y metraje estimado de tu proyecto para recibir una evaluación técnica directa por WhatsApp con el Arq. Alberto Aguilar.'}
-                </p>
-              </ElasticReveal>
-
-              <div className="space-y-4">
                 <a
-                  href={STUDIO_CONFIG.contact.mapsUrl}
+                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20revis%C3%A9%20el%20protocolo%20t%C3%A9cnico%20de%20*${encodeURIComponent(
+                    currentRoute.title
+                  )}*%20y%20me%20gustar%C3%ADa%20iniciar%20una%20evaluaci%C3%B3n.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={isEn ? 'Open location in Google Maps' : 'Abrir ubicación en Google Maps'}
-                  className={`p-5 border flex items-start justify-between gap-4 transition-colors group ${
-                    isLight
-                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 shadow-sm'
-                      : 'bg-[#0B0E14] hover:border-[#D4A359] border-white/10'
-                  }`}
+                  className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[10.5px] uppercase tracking-[0.2em] font-bold px-5 py-3 inline-flex items-center gap-2 transition-colors"
                 >
-                  <div className="flex items-start gap-4">
-                    <MapPin className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
-                        {isEn ? 'Headquarters Studio' : 'Oficina Principal'}
-                      </span>
-                      <p
-                        className={`text-sm font-medium mt-0.5 group-hover:text-[#004B9B] transition-colors ${
-                          isLight ? 'text-[#090A0D]' : 'text-white'
-                        }`}
-                      >
-                        {STUDIO_CONFIG.contact.address}
-                      </p>
-                      <span className="text-[10px] uppercase tracking-[0.18em] text-[#004B9B] font-bold mt-1.5 inline-flex items-center gap-1">
-                        {isEn ? 'Open in Google Maps' : 'Ver ubicación en Google Maps'}
-                      </span>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-[#004B9B] shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-
-                <a
-                  href={`tel:+${STUDIO_CONFIG.contact.phoneRaw}`}
-                  className={`p-5 border flex items-start justify-between gap-4 transition-colors group ${
-                    isLight
-                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 shadow-sm'
-                      : 'bg-[#0B0E14] hover:border-[#D4A359] border-white/10'
-                  }`}
-                >
-                  <div className="flex items-start gap-4">
-                    <MessageCircle className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
-                        {isEn ? 'Direct Phone & WhatsApp' : 'Teléfono Directo & WhatsApp'}
-                      </span>
-                      <p
-                        className={`text-sm font-bold mt-0.5 group-hover:text-[#004B9B] transition-colors ${
-                          isLight ? 'text-[#090A0D]' : 'text-white'
-                        }`}
-                      >
-                        {STUDIO_CONFIG.contact.phoneDisplay}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4A359] font-bold">
-                    PE · BR · ES · MX
+                  <span>
+                    {isEn ? 'Start Evaluation with This Protocol' : 'Iniciar Evaluación con este Protocolo'}
                   </span>
-                </a>
-
-                <a
-                  href={`mailto:${STUDIO_CONFIG.contact.email}`}
-                  className={`p-5 border flex items-start gap-4 transition-colors ${
-                    isLight
-                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 shadow-sm'
-                      : 'bg-[#0B0E14] hover:border-[#D4A359] border-white/10'
-                  }`}
-                >
-                  <Mail className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
-                      {isEn ? 'Corporate Email' : 'Correo Corporativo'}
-                    </span>
-                    <p
-                      className={`text-sm font-medium mt-0.5 ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                    >
-                      {STUDIO_CONFIG.contact.email}
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ElasticReveal variant="block" delay={100}>
-                <form
-                  onSubmit={handleWhatsAppSubmit}
-                  className={`p-6 sm:p-10 border space-y-6 ${
-                    isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]'
-                      : 'bg-[#0B0E14] border-white/15'
-                  }`}
-                >
-                  <div
-                    className={`flex items-center justify-between border-b pb-4 ${
-                      isLight ? 'border-zinc-200/80' : 'border-white/10'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Calculator className="w-4 h-4 text-[#004B9B]" />
-                      <span className="text-[11px] uppercase tracking-[0.22em] font-bold">
-                        {isEn ? 'Interactive Project Configurator' : 'Cotizador Técnico Interactivo'}
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4A359] font-bold">
-                      PE · BR · ES · MX · USA
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                        {isEn ? 'Full Name / Company *' : 'Nombre Completo / Empresa *'}
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder={
-                          isEn ? 'e.g. Bella Vista Real Estate' : 'Ej. Familia Ventura / Inmobiliaria'
-                        }
-                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                          isLight
-                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                        }`}
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                        {isEn ? 'City / Country' : 'Ciudad / Ubicación del Predio'}
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.location}
-                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                        placeholder={isEn ? 'Tacna, Lima, Spain, USA...' : 'Tacna, Moquegua, Lima, Brasil...'}
-                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                          isLight
-                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                        }`}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                        {isEn ? 'Project Typology' : 'Tipología de Proyecto'}
-                      </label>
-                      <select
-                        value={formData.projectType}
-                        onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                          isLight
-                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                        }`}
-                      >
-                        {typologyOptions.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                        {isEn ? 'Required Scope' : 'Alcance Requerido'}
-                      </label>
-                      <select
-                        value={formData.scope}
-                        onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
-                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                          isLight
-                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                        }`}
-                      >
-                        {scopeOptions.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <label className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">
-                        {isEn ? 'Estimated Built Area' : 'Área Estimada a Intervenir'}
-                      </label>
-                      <span className="text-sm font-mono font-bold text-[#004B9B]">
-                        {formData.areaM2} m²
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="25"
-                      max="2500"
-                      step="5"
-                      value={formData.areaM2}
-                      onChange={(e) =>
-                        setFormData({ ...formData, areaM2: Number(e.target.value) })
-                      }
-                      className="w-full accent-[#004B9B] cursor-pointer"
-                    />
-                    <div className="flex justify-between text-[10px] font-mono text-zinc-400 mt-1">
-                      <span>25 m²</span>
-                      <span>500 m²</span>
-                      <span>1,500 m²</span>
-                      <span>2,500 m²</span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                      {isEn
-                        ? 'Project Brief / Technical Requirements'
-                        : 'Detalle o Requerimientos del Proyecto'}
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder={
-                        isEn
-                          ? 'Tell us about your lot dimensions, number of levels, or structural requirements...'
-                          : 'Cuéntanos medidas del terreno, número de pisos o requerimientos estructurales...'
-                      }
-                      className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                        isLight
-                          ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                          : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                      }`}
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.22em] font-bold py-4 px-6 flex items-center justify-center gap-3 shadow-lg elastic-btn-spring cursor-pointer"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>
-                      {formSent
-                        ? isEn
-                          ? 'Opening WhatsApp Consultation...'
-                          : 'Abriendo Cotización en WhatsApp...'
-                        : isEn
-                        ? 'Send Quote Request via WhatsApp'
-                        : 'Enviar Solicitud de Cotización por WhatsApp'}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                </form>
-              </ElasticReveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          9. FOOTER INSTITUCIONAL
-         ===================================================================== */}
-      <footer className="bg-[#090A0D] text-white border-t border-white/10 py-14">
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <div className="flex items-center gap-4">
-            <VerticalBrandMark className="w-10 h-10 shrink-0" />
-            <div>
-              <p
-                className="text-base font-bold uppercase tracking-[0.22em]"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                VERTICAL <span className="font-light text-zinc-400">ESTUDIO</span>
-              </p>
-              <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 mt-1">
-                Vertical Estudio · Vertical Concretos · CAP N° 25735
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-6 text-[11px] uppercase tracking-[0.2em] text-zinc-400">
-            <span className="flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5 text-[#D4A359]" />
-              PE · BR · ES · MX · USA
-            </span>
-            <span>© {new Date().getFullYear()} Vertical Estudio</span>
-          </div>
-        </div>
-      </footer>
-
-      {/* =====================================================================
-          10. MODAL DE DETALLE DE SERVICIO ESPECIALIZADO
-         ===================================================================== */}
-      {selectedServicePreview && (
-        <div
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto"
-          onClick={() => setSelectedServicePreview(null)}
-        >
-          <div
-            className="bg-[#090C12] text-white max-w-4xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative aspect-[16/9] bg-black border-b border-white/10">
-              {selectedServicePreview.mediaType === 'video' &&
-              !failedServiceVideos[selectedServicePreview.code] ? (
-                <video
-                  src={selectedServicePreview.videoSrc}
-                  poster={selectedServicePreview.posterSrc}
-                  controls
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <img
-                  src={selectedServicePreview.posterSrc}
-                  alt={isEn ? selectedServicePreview.titleEn : selectedServicePreview.title}
-                  onError={(e) => {
-                    const stage = Number(e.currentTarget.dataset.fallbackStage || '0');
-                    if (stage === 0 && selectedServicePreview.fallbackImage) {
-                      e.currentTarget.dataset.fallbackStage = '1';
-                      e.currentTarget.src = selectedServicePreview.fallbackImage;
-                    } else if (stage <= 1 && selectedServicePreview.secondaryFallback) {
-                      e.currentTarget.dataset.fallbackStage = '2';
-                      e.currentTarget.src = selectedServicePreview.secondaryFallback;
-                    } else if (stage <= 2 && selectedServicePreview.externalFallback) {
-                      e.currentTarget.dataset.fallbackStage = '3';
-                      e.currentTarget.src = selectedServicePreview.externalFallback;
-                    }
-                  }}
-                  className="w-full h-full object-cover"
-                />
-              )}
-
-              <button
-                type="button"
-                onClick={() => setSelectedServicePreview(null)}
-                aria-label={isEn ? 'Close service modal' : 'Cerrar detalle de servicio'}
-                className="absolute top-4 right-4 p-2.5 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] border border-white/15 transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-6 sm:p-8 space-y-6">
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D4A359] font-bold block">
-                  {selectedServicePreview.code} ·{' '}
-                  {isEn ? selectedServicePreview.badgeEn : selectedServicePreview.badge}
-                </span>
-                <h3
-                  className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mt-1"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  {isEn ? selectedServicePreview.titleEn : selectedServicePreview.title}
-                </h3>
-                <p className="text-xs uppercase tracking-[0.18em] text-[#7AA2F7] font-semibold mt-1">
-                  {isEn ? selectedServicePreview.subtitleEn : selectedServicePreview.subtitle}
-                </p>
-              </div>
-
-              <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-                {isEn
-                  ? selectedServicePreview.descriptionEn
-                  : selectedServicePreview.description}
-              </p>
-
-              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {(isEn ? selectedServicePreview.benefitsEn : selectedServicePreview.benefits).map(
-                  (benefit, idx) => (
-                    <li
-                      key={idx}
-                      className="p-3.5 bg-white/[0.03] border border-white/10 flex items-start gap-2.5 text-xs text-slate-200 leading-snug"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
-                      <span>{benefit}</span>
-                    </li>
-                  )
-                )}
-              </ul>
-
-              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleSelectServiceForQuote(selectedServicePreview)}
-                  className="bg-white/10 hover:bg-white/20 text-white text-[11px] uppercase tracking-[0.18em] font-bold px-5 py-3.5 transition-colors cursor-pointer"
-                >
-                  {isEn ? 'Configure in Quote Form' : 'Configurar en el Cotizador'}
-                </button>
-
-                <a
-                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre:%20${encodeURIComponent(
-                    selectedServicePreview.whatsappTopic
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-6 py-3.5 inline-flex items-center gap-2 transition-colors"
-                >
-                  <span>{isEn ? 'Quote via WhatsApp' : 'Consultar por WhatsApp'}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* =====================================================================
           11. MODAL DE FICHA TÉCNICA Y GALERÍA INTERACTIVA DEL PROYECTO
