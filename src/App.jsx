@@ -29,7 +29,8 @@ import {
   MoveHorizontal,
   MessageCircle,
   Share2,
-  Check
+  Check,
+  FileCheck2
 } from 'lucide-react';
 
 // ============================================================================
@@ -1723,34 +1724,38 @@ const METHODOLOGY_PILLARS = [
   {
     number: '01',
     icon: Compass,
-    title: 'Diseño Arquitectónico Integral',
-    subtitle: 'Cabida · Anteproyecto · Expediente Técnico · Licencias',
+    title: 'DIAGNÓSTICO, CÓDIGO Y AUTORÍA',
+    subtitle: 'EMS · TOPOGRAFÍA · CÓDIGO ÚNICO · AUTORÍA',
     description:
-      'Desarrollamos arquitectura contemporánea funcional, bioclimática y rentable. Abarcamos desde el estudio de cabida normativa y el anteproyecto hasta el expediente técnico completo, gestión de licencias de edificación y compatibilización.'
+      'Indexamos cada proyecto con código propio. Iniciamos con EMS y verificación topográfica; en reforzamiento sumamos diamantinas, pruebas y auscultación de zapatas. Diseño 100 % a cargo del arquitecto (sin practicantes ni firma vacía; cupo de 2 proyectos nuevos al mes).',
+    footerTag: '01 · LEVANTAMIENTO Y NORMATIVA'
   },
   {
     number: '02',
     icon: Layers,
-    title: 'Gestión y Modelado BIM',
-    subtitle: 'Autodesk Revit · Archicad · BIMcloud · Detección de Interferencias',
+    title: 'ARQUITECTURA BIMX & ESPECIALIDADES',
+    subtitle: 'ARCHICAD · BIMX · MEP · MEMORIA TÉCNICA',
     description:
-      'Construimos digitalmente el gemelo BIM del proyecto antes de iniciar obra con Autodesk Revit y Archicad. Coordinamos arquitectura, estructuras e instalaciones (MEP) en entornos colaborativos para eliminar interferencias y optimizar metrados y presupuestos.'
+      'Modelo interactivo BIMx desde el inicio hasta aprobar anteproyecto (o definir demoliciones y remodelación tras laboratorio). Dos ingenieros estructurales dedicados (1 proyecto por ingeniero) + integración MEP (sanitarias, eléctricas, gas) y memoria o informe técnico.',
+    footerTag: '02 · CDE / ISO 19650'
   },
   {
     number: '03',
     icon: Eye,
-    title: 'Visualización 3D, UE & IA',
-    subtitle: '3ds Max · Corona Renderer · Unreal Engine · IA (Anthropic & Google)',
+    title: 'TEKLA, BIMVISION & VALIDACIÓN 3D',
+    subtitle: 'TEKLA STRUCTURES · BIMVISION · 3DS MAX · CORONA · UE · IA',
     description:
-      'Producimos visualización arquitectónica fotorrealista con 3ds Max y Corona Renderer, recorridos interactivos en tiempo real con Unreal Engine (UE) y flujos avanzados de Inteligencia Artificial aplicada mediante Anthropic y Google.'
+      'Integramos intervenciones finales en Tekla Structures (con despiece metálico cuando aplica), BIMx y BIMvision junto con su memoria de cálculo, respaldadas por visualización 3D, recorridos en tiempo real e IA aplicada.',
+    footerTag: '03 · GEMELO Y DESPIECE'
   },
   {
     number: '04',
     icon: HardHat,
-    title: 'Construcción y Reforzamiento',
-    subtitle: 'Vertical Estudio · Vertical Concretos · Seguridad Sismorresistente',
+    title: 'OBRA CONTROLADA & RECUBRIMIENTO',
+    subtitle: 'LICENCIAS · CUADRILLAS · IPAD + BIMX · DADOS PVC',
     description:
-      'Ejecutamos obras nuevas y reforzamiento estructural con residencia y supervisión técnica permanente en concreto armado (RNE E.060), recubrimiento normativo del acero, instalaciones y acabados de alta durabilidad.'
+      'Tras licencias, seguimiento con cuadrillas propias (fierro, albañilería, gasfitería, eléctricos) guiadas en sitio por el arquitecto o ingeniero responsable, planos físicos, iPad y BIMx. Cuidamos armaduras y recubrimientos con separadores de concreto con gancho PVC de Vertical Concretos.',
+    footerTag: '04 · RECUBRIMIENTO / RNE E.060'
   }
 ];
 
@@ -1758,36 +1763,186 @@ const METHODOLOGY_PILLARS_EN = [
   {
     number: '01',
     icon: Compass,
-    title: 'Comprehensive Architectural Design',
-    subtitle: 'Concept · Construction Documents · Permitting',
+    title: 'DIAGNOSIS, PROJECT CODE & AUTHORSHIP',
+    subtitle: 'SOIL STUDY · TOPOGRAPHY · UNIQUE CODE · AUTHORSHIP',
     description:
-      'We design contemporary, bioclimatic, and high-return architecture—covering spatial feasibility, schematic design, full construction documents, municipal permitting, and technical coordination.'
+      'We index every project with its own unique code. We begin with soil mechanics (EMS) and topographic verification; for retrofitting we add concrete core drilling, tests, and footing inspection. 100% principal architect design (no interns or rubber-stamping; limited to 2 new projects per month).',
+    footerTag: '01 · SURVEY & CODE COMPLIANCE'
   },
   {
     number: '02',
     icon: Layers,
-    title: 'BIM Management & Modeling',
-    subtitle: 'Autodesk Revit · Archicad · BIMcloud · Clash Audit',
+    title: 'BIMX ARCHITECTURE & MEP SPECIALTIES',
+    subtitle: 'ARCHICAD · BIMX · MEP · TECHNICAL REPORT',
     description:
-      'We build the project digitally prior to construction using Autodesk Revit and Archicad—coordinating architecture, structures, and MEP in cloud environments to eliminate clashes and optimize budgets.'
+      'Interactive BIMx model from day one through schematic approval (or defining demolitions and remodeling after lab testing). Two dedicated structural engineers (1 project per engineer) + MEP integration (plumbing, electrical, gas) and calculation memory or technical report.',
+    footerTag: '02 · CDE / ISO 19650'
   },
   {
     number: '03',
     icon: Eye,
-    title: '3D Visualization, Unreal Engine & AI',
-    subtitle: '3ds Max · Corona Renderer · Unreal Engine · AI (Anthropic & Google)',
+    title: 'TEKLA, BIMVISION & 3D VALIDATION',
+    subtitle: 'TEKLA STRUCTURES · BIMVISION · 3DS MAX · CORONA · UE · AI',
     description:
-      'We craft photorealistic imagery with 3ds Max and Corona Renderer, real-time interactive walkthroughs in Unreal Engine (UE), and integrated AI workflows powered by Anthropic and Google.'
+      'We integrate final interventions in Tekla Structures (with steel shop drawings when applicable), BIMx, and BIMvision alongside structural calculation reports, backed by 3D visualization, real-time walkthroughs, and applied AI.',
+    footerTag: '03 · DIGITAL TWIN & SHOP DRAWINGS'
   },
   {
     number: '04',
     icon: HardHat,
-    title: 'Construction & Structural Retrofitting',
-    subtitle: 'Vertical Estudio · Vertical Concretos · Seismic Safety',
+    title: 'CONTROLLED SITE & CONCRETE COVER',
+    subtitle: 'PERMITS · IN-HOUSE CREWS · IPAD + BIMX · PVC SPACERS',
     description:
-      'We execute new builds and structural strengthening under continuous field engineering supervision—reinforced concrete, steel cover protection, MEP systems, and durable finishes.'
+      'Following permits, execution with our own crews (rebar, masonry, plumbing, electrical) guided on-site by the lead architect or engineer using physical blueprints, iPad, and BIMx. We protect rebar cover with Vertical Concretos concrete spacers with PVC hooks.',
+    footerTag: '04 · REBAR COVER / RNE E.060'
   }
 ];
+
+const TECHNICAL_PROTOCOL_ROUTES = {
+  obraNueva: {
+    id: 'obraNueva',
+    badge: 'RUTA 01 · OBRA NUEVA',
+    badgeEn: 'ROUTE 01 · NEW BUILD',
+    title: 'Protocolo Técnico — Obra Nueva',
+    titleEn: 'Technical Protocol — New Build',
+    subtitle:
+      'Flujo secuencial indexado con cupo estricto de 2 proyectos nuevos al mes y dirección directa del arquitecto titular.',
+    subtitleEn:
+      'Indexed sequential workflow with a strict quota of 2 new projects per month led directly by the principal architect.',
+    steps: [
+      {
+        step: '01',
+        title: 'Asignación de Código Único',
+        titleEn: 'Unique Project Code Assignment',
+        detail:
+          'Indexación inmediata del proyecto en nuestro sistema interno para trazabilidad documental, presupuestal y de obra.',
+        detailEn:
+          'Immediate indexing of the project in our internal system for document, budget, and site traceability.'
+      },
+      {
+        step: '02',
+        title: 'EMS + Verificación Topográfica',
+        titleEn: 'Soil Mechanics (EMS) + Topographic Survey',
+        detail:
+          'Estudio de Mecánica de Suelos y levantamiento topográfico de precisión para cimentar sobre datos reales del terreno.',
+        detailEn:
+          'Soil Mechanics Study and precision topographic survey to engineer foundations on verified site data.'
+      },
+      {
+        step: '03',
+        title: 'Anteproyecto Interactivo en BIMx (Arquitecto Titular)',
+        titleEn: 'Interactive BIMx Schematic Design (Principal Architect)',
+        detail:
+          'Diseño 100 % desarrollado por el arquitecto responsable (sin practicantes ni firma vacía) revisado en modelo BIMx interactivo hasta su aprobación.',
+        detailEn:
+          '100% designed by the principal architect (no interns or empty signatures) reviewed in an interactive BIMx model until approval.'
+      },
+      {
+        step: '04',
+        title: '2 Ingenieros Estructurales Dedicados (1 c/u) + Especialidades MEP',
+        titleEn: '2 Dedicated Structural Engineers (1 each) + MEP',
+        detail:
+          'Asignación exclusiva de 1 proyecto por ingeniero estructural + integración completa de instalaciones sanitarias, eléctricas y gas.',
+        detailEn:
+          'Exclusive assignment of 1 project per structural engineer + full integration of plumbing, electrical, and gas systems.'
+      },
+      {
+        step: '05',
+        title: 'Integración Final en Tekla / BIMx / BIMvision + Validación 3D',
+        titleEn: 'Final Integration in Tekla / BIMx / BIMvision + 3D Validation',
+        detail:
+          'Consolidación del gemelo digital en Tekla Structures (incluyendo despiece metálico si aplica), BIMx y BIMvision con memoria de cálculo, 3ds Max, Corona, UE e IA aplicada.',
+        detailEn:
+          'Digital twin consolidation in Tekla Structures (including steel detailing if applicable), BIMx, and BIMvision with calculation report, 3ds Max, Corona, UE, and applied AI.'
+      },
+      {
+        step: '06',
+        title: 'Licencias + Cuadrillas Propias con iPad/BIMx + Dados de Recubrimiento',
+        titleEn: 'Permits + In-House Crews with iPad/BIMx + Concrete Spacers',
+        detail:
+          'Tramitación de licencias y ejecución en campo con cuadrillas propias guiadas con planos físicos, iPad y BIMx, asegurando recubrimientos RNE E.060 con separadores con gancho PVC de Vertical Concretos.',
+        detailEn:
+          'Permitting and on-site execution with in-house crews guided by physical blueprints, iPad, and BIMx, ensuring RNE E.060 cover with Vertical Concretos PVC-hook spacers.'
+      }
+    ]
+  },
+  reforzamiento: {
+    id: 'reforzamiento',
+    badge: 'RUTA 02 · REFORZAMIENTO / REMODELACIÓN',
+    badgeEn: 'ROUTE 02 · RETROFITTING / REMODELING',
+    title: 'Protocolo Técnico — Reforzamiento y Remodelación',
+    titleEn: 'Technical Protocol — Retrofitting & Remodeling',
+    subtitle:
+      'Intervención estructural y arquitectónica basada en ensayos destructivos/no destructivos y auscultación real de cimentaciones.',
+    subtitleEn:
+      'Structural and architectural intervention grounded in lab testing and physical foundation inspection.',
+    steps: [
+      {
+        step: '01',
+        title: 'Asignación de Código Único',
+        titleEn: 'Unique Project Code Assignment',
+        detail:
+          'Apertura de expediente indexado para diagnóstico patológico, estructural y arquitectónico de la edificación existente.',
+        detailEn:
+          'Opening of an indexed dossier for pathological, structural, and architectural diagnosis of the existing building.'
+      },
+      {
+        step: '02',
+        title: 'Diamantinas, Pruebas & Auscultación de Zapatas',
+        titleEn: 'Core Drilling, Testing & Footing Inspection',
+        detail:
+          'Extracción de testigos diamantinos, ensayos esclerométricos/ultrasonido y calicatas de auscultación directa en zapatas y cimentación.',
+        detailEn:
+          'Diamond core extraction, rebound hammer/ultrasonic tests, and direct inspection pits at existing footings.'
+      },
+      {
+        step: '03',
+        title: 'Informe Certificado de Laboratorio',
+        titleEn: 'Certified Laboratory Report',
+        detail:
+          'Obtención de resistencias reales del concreto (f’c), estado del acero y capacidad portante efectiva del suelo.',
+        detailEn:
+          'Determination of actual concrete strength (f’c), rebar condition, and effective soil bearing capacity.'
+      },
+      {
+        step: '04',
+        title: 'Análisis Estructural + Incisión Arquitectónica con Propietario',
+        titleEn: 'Structural Analysis + Architectural Incision with Owner',
+        detail:
+          'Evaluación sísmica y definición precisa de demoliciones, aperturas e incisiones arquitectónicas en BIMx junto al propietario.',
+        detailEn:
+          'Seismic assessment and precise definition of demolitions, openings, and architectural incisions in BIMx alongside the owner.'
+      },
+      {
+        step: '05',
+        title: 'Memoria de Cálculo + Informe Técnico Sustentado',
+        titleEn: 'Calculation Memory + Substantiated Technical Report',
+        detail:
+          'Desarrollo de ingeniería de reforzamiento (encamisados, muros de corte, perfiles metálicos) respaldada por memoria de cálculo e informe técnico.',
+        detailEn:
+          'Retrofitting engineering (column jacketing, shear walls, steel profiles) backed by calculation memory and technical report.'
+      },
+      {
+        step: '06',
+        title: 'Tekla (Despiece Metálico si Aplica) + BIMx / BIMvision',
+        titleEn: 'Tekla (Steel Detailing if Applicable) + BIMx / BIMvision',
+        detail:
+          'Modelado de detalle en Tekla Structures con despiece metálico y anclajes, integrado en BIMx y BIMvision para cero interferencias en obra existente.',
+        detailEn:
+          'Detailed modeling in Tekla Structures with steel shop drawings and anchors, integrated into BIMx and BIMvision for zero clashes in existing structures.'
+      },
+      {
+        step: '07',
+        title: 'Licencias + Obra Controlada + Dados de Recubrimiento',
+        titleEn: 'Permits + Controlled Execution + Concrete Spacers',
+        detail:
+          'Gestión de licencias de remodelación/ampliación y ejecución controlada en sitio con iPad + BIMx, cuadrillas propias y separadores de concreto con gancho PVC.',
+        detailEn:
+          'Remodeling/expansion permitting and controlled on-site execution with iPad + BIMx, in-house crews, and PVC-hook concrete spacers.'
+      }
+    ]
+  }
+};
 
 const VERTICAL_CONCRETOS_LINES = [
   {
@@ -2082,6 +2237,9 @@ export default function App() {
   const [activeServiceIndex, setActiveServiceIndex] = useState(0);
   const [isServicePaused, setIsServicePaused] = useState(false);
 
+  const [protocolModalOpen, setProtocolModalOpen] = useState(false);
+  const [activeProtocolRoute, setActiveProtocolRoute] = useState('obraNueva');
+
   const metricsRef = useRef(null);
   const [metricsVisible, setMetricsVisible] = useState(false);
 
@@ -2104,13 +2262,16 @@ export default function App() {
 
   useEffect(() => {
     const hasModalOpen = Boolean(
-      selectedProject || lightboxSlideIndex !== null || selectedServicePreview
+      selectedProject ||
+        lightboxSlideIndex !== null ||
+        selectedServicePreview ||
+        protocolModalOpen
     );
     document.body.style.overflow = hasModalOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProject, lightboxSlideIndex, selectedServicePreview]);
+  }, [selectedProject, lightboxSlideIndex, selectedServicePreview, protocolModalOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -2295,6 +2456,10 @@ export default function App() {
           setLightboxSlideIndex(null);
           return;
         }
+        if (protocolModalOpen) {
+          setProtocolModalOpen(false);
+          return;
+        }
         if (selectedServicePreview) {
           setSelectedServicePreview(null);
           return;
@@ -2328,7 +2493,7 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject, lightboxSlideIndex, selectedServicePreview]);
+  }, [selectedProject, lightboxSlideIndex, selectedServicePreview, protocolModalOpen]);
 
   useEffect(() => {
     if (isServicePaused || selectedServicePreview) return;
@@ -2518,73 +2683,76 @@ export default function App() {
       )}
 
       {/* =====================================================================
-          1. BARRA DE NAVEGACIÓN ARQUITECTÓNICA
+          1. NAVEGACIÓN SUPERIOR ARQUITECTÓNICA (HEADER FIJO)
          ===================================================================== */}
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b ${
           scrolled
             ? isLight
-              ? 'bg-white/95 backdrop-blur-md border-zinc-200/90 py-3.5 shadow-sm'
-              : 'bg-[#090A0D]/95 backdrop-blur-md border-white/10 py-3.5 shadow-lg'
+              ? 'bg-white/95 backdrop-blur-md border-zinc-200/90 py-3 shadow-sm'
+              : 'bg-[#090A0D]/95 backdrop-blur-md border-white/10 py-3 shadow-2xl'
             : isLight
-            ? 'bg-white/85 backdrop-blur-sm border-zinc-200/60 py-5'
-            : 'bg-[#090A0D]/80 backdrop-blur-sm border-white/10 py-5'
+            ? 'bg-white/90 backdrop-blur-sm border-zinc-200/60 py-4'
+            : 'bg-[#090A0D]/80 backdrop-blur-sm border-white/5 py-4'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-12 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => scrollToSection('inicio')}
-            className="flex items-center gap-3 text-left cursor-pointer group shrink-0"
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-10 flex items-center justify-between gap-4">
+          <a
+            href="#inicio"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('inicio');
+            }}
+            className="flex items-center gap-3 group shrink-0"
           >
             <VerticalBrandMark className="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" />
             <div>
               <p
-                className={`text-sm sm:text-base font-bold uppercase tracking-[0.22em] leading-none ${
+                className={`text-sm sm:text-base font-bold uppercase tracking-[0.2em] leading-none ${
                   isLight ? 'text-[#090A0D]' : 'text-white'
                 }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 <span className="text-[#004B9B]">VER</span>TICAL{' '}
-                <span className="font-light text-zinc-500">ESTUDIO</span>
+                <span className="font-light">ESTUDIO</span>
               </p>
-              <span className="text-[8.5px] sm:text-[9px] uppercase tracking-[0.22em] text-zinc-500 block mt-1">
+              <span className="text-[8.5px] sm:text-[9px] font-mono uppercase tracking-[0.22em] text-zinc-500 block mt-1">
                 ARCHITECTS | ENGINEERS · PE · BR · ES · MX
               </span>
             </div>
-          </button>
+          </a>
 
-          <nav className="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.2em] font-semibold">
+          <nav className="hidden xl:flex items-center gap-7">
             {[
-              { id: 'proyectos', label: isEn ? 'Works' : 'Obras' },
+              { id: 'proyectos', label: isEn ? 'Projects' : 'Proyectos' },
               { id: 'vertical-concretos', label: isEn ? 'Services' : 'Servicios' },
               { id: 'clientes-metricas', label: isEn ? 'Clients' : 'Clientes' },
               { id: 'metodologia', label: isEn ? 'Methodology' : 'Metodología' },
               { id: 'quienes-somos', label: isEn ? 'Studio' : 'Estudio' }
-            ].map((navItem) => {
-              const isCurrent = activeSection === navItem.id;
+            ].map((item) => {
+              const isActive = activeSection === item.id;
               return (
                 <button
-                  key={navItem.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => scrollToSection(navItem.id)}
-                  className={`transition-colors cursor-pointer ${
-                    isCurrent
+                  onClick={() => scrollToSection(item.id)}
+                  className={`text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors cursor-pointer ${
+                    isActive
                       ? 'text-[#004B9B] font-bold'
                       : isLight
-                      ? 'text-zinc-600 hover:text-[#004B9B]'
-                      : 'text-zinc-300 hover:text-[#D4A359]'
+                      ? 'text-zinc-600 hover:text-[#090A0D]'
+                      : 'text-zinc-300 hover:text-white'
                   }`}
                 >
-                  {navItem.label}
+                  {item.label}
                 </button>
               );
             })}
           </nav>
 
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <div
-              className={`flex items-center border text-[10px] font-bold tracking-widest ${
+              className={`hidden sm:flex items-center border text-[10px] font-mono font-bold ${
                 isLight ? 'border-zinc-300 bg-zinc-50' : 'border-white/15 bg-white/5'
               }`}
             >
@@ -2619,105 +2787,95 @@ export default function App() {
             <button
               type="button"
               onClick={() => setThemeMode((prev) => (prev === 'light' ? 'dark' : 'light'))}
-              className={`px-3 py-1.5 border text-[10px] uppercase tracking-[0.18em] font-bold transition-colors cursor-pointer ${
+              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 border text-[10px] font-mono uppercase tracking-[0.18em] font-bold cursor-pointer transition-colors ${
                 isLight
                   ? 'border-zinc-300 bg-white hover:bg-zinc-100 text-[#090A0D]'
-                  : 'border-white/15 bg-white/5 hover:bg-white/15 text-white'
+                  : 'border-white/15 bg-[#121620] hover:bg-white/10 text-white'
               }`}
             >
-              {isLight ? (isEn ? 'Dark' : 'Oscuro') : isEn ? 'Light' : 'Claro'}
+              <span className="w-2 h-2 rounded-full bg-[#D4A359]" />
+              <span>{isLight ? (isEn ? 'Dark' : 'Oscuro') : isEn ? 'Light' : 'Claro'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => scrollToSection('contacto')}
-              className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[10px] uppercase tracking-[0.2em] font-bold px-4 py-2 transition-colors cursor-pointer"
+              className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] font-bold px-4 sm:px-5 py-2.5 transition-colors cursor-pointer"
             >
               {isEn ? 'Quote' : 'Cotizar'}
             </button>
-          </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="Menú"
-            className={`lg:hidden p-2 border cursor-pointer ${
-              isLight
-                ? 'border-zinc-300 text-[#090A0D]'
-                : 'border-white/15 text-white'
-            }`}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Menu"
+              className={`xl:hidden p-2 border cursor-pointer ${
+                isLight
+                  ? 'border-zinc-300 text-[#090A0D] bg-white'
+                  : 'border-white/15 text-white bg-white/5'
+              }`}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {mobileMenuOpen && (
           <div
-            className={`lg:hidden border-t px-6 py-5 space-y-4 ${
-              isLight
-                ? 'bg-white border-zinc-200 text-[#090A0D]'
-                : 'bg-[#090A0D] border-white/10 text-white'
+            className={`xl:hidden border-t px-6 py-5 space-y-4 ${
+              isLight ? 'bg-white border-zinc-200' : 'bg-[#090A0D] border-white/10'
             }`}
           >
-            <div className="flex flex-col gap-3 text-xs uppercase tracking-[0.2em] font-bold">
-              <button
-                type="button"
-                onClick={() => scrollToSection('proyectos')}
-                className="text-left py-1.5"
-              >
-                {isEn ? '01 · Works & Portfolio' : '01 · Obras & Portafolio'}
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('vertical-concretos')}
-                className="text-left py-1.5"
-              >
-                {isEn ? '02 · Specialized Services' : '02 · Servicios Especializados'}
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('clientes-metricas')}
-                className="text-left py-1.5"
-              >
-                {isEn ? '03 · Clients & Metrics' : '03 · Clientes & Métricas'}
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('metodologia')}
-                className="text-left py-1.5"
-              >
-                {isEn ? '04 · BIM Methodology' : '04 · Metodología BIM'}
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('quienes-somos')}
-                className="text-left py-1.5"
-              >
-                {isEn ? '05 · Studio & Director' : '05 · Estudio & Dirección'}
-              </button>
+            <div className="grid grid-cols-2 gap-2.5">
+              {[
+                { id: 'proyectos', label: isEn ? 'Projects & Works' : 'Proyectos y Obras' },
+                { id: 'vertical-concretos', label: isEn ? 'Services' : 'Servicios' },
+                { id: 'clientes-metricas', label: isEn ? 'Clients & Metrics' : 'Clientes' },
+                { id: 'metodologia', label: isEn ? 'Methodology' : 'Metodología' },
+                { id: 'quienes-somos', label: isEn ? 'About Studio' : 'Estudio' },
+                { id: 'contacto', label: isEn ? 'Contact' : 'Contacto' }
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className={`text-left text-xs uppercase tracking-[0.18em] font-bold p-3 border cursor-pointer ${
+                    isLight
+                      ? 'border-zinc-200 bg-zinc-50 text-[#090A0D]'
+                      : 'border-white/10 bg-[#111520] text-white'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
-
-            <div className="pt-3 border-t border-zinc-200/50 flex flex-wrap items-center gap-2.5">
+            <div className="flex items-center justify-between pt-2 border-t border-zinc-200/50">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setLang('es')}
+                  className={`px-3 py-1.5 text-xs font-mono font-bold border ${
+                    lang === 'es' ? 'bg-[#004B9B] text-white border-[#004B9B]' : 'border-zinc-300'
+                  }`}
+                >
+                  ES
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang('en')}
+                  className={`px-3 py-1.5 text-xs font-mono font-bold border ${
+                    lang === 'en' ? 'bg-[#004B9B] text-white border-[#004B9B]' : 'border-zinc-300'
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
               <button
                 type="button"
-                onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
-                className="px-3 py-2 border border-zinc-300 text-[10px] font-bold uppercase tracking-widest"
+                onClick={() => setThemeMode((prev) => (prev === 'light' ? 'dark' : 'light'))}
+                className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider font-bold border border-zinc-300"
               >
-                {lang === 'es' ? 'English (EN)' : 'Español (ES)'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setThemeMode(isLight ? 'dark' : 'light')}
-                className="px-3 py-2 border border-zinc-300 text-[10px] font-bold uppercase tracking-widest"
-              >
-                {isLight ? 'Modo Oscuro' : 'Modo Claro'}
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('contacto')}
-                className="bg-[#00479B] text-white text-[10px] uppercase tracking-widest font-bold px-4 py-2"
-              >
-                {isEn ? 'Start Quote' : 'Cotizar Proyecto'}
+                {isLight ? (isEn ? 'Dark Mode' : 'Modo Oscuro') : isEn ? 'Light Mode' : 'Modo Claro'}
               </button>
             </div>
           </div>
@@ -2725,7 +2883,7 @@ export default function App() {
       </header>
 
       {/* =====================================================================
-          2. HERO SCROLLYTELLING INTERACTIVO (PROYECTO 1044 · BELLAVISTA)
+          2. PORTADA SCROLLYTELLING 3D (300 FOTOGRAMAS 100% NÍTIDOS)
          ===================================================================== */}
       <BellavistaScrollytellingHero
         lang={lang}
@@ -2739,25 +2897,25 @@ export default function App() {
       />
 
       {/* =====================================================================
-          3. CATÁLOGO DE OBRAS Y EXPEDIENTES BIM (FORMATO VERTICAL FULL-WIDTH)
+          3. CATÁLOGO DE PROYECTOS Y OBRAS (TARJETAS VERTICALES 1.3X NÍTIDAS)
          ===================================================================== */}
       <section
         id="proyectos"
-        className={`py-24 sm:py-32 border-b overflow-hidden ${
-          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#090A0D] border-white/[0.08]'
+        className={`py-24 sm:py-32 border-b ${
+          isLight ? 'bg-[#F4F5F7] border-zinc-200/90' : 'bg-[#07090E] border-white/[0.08]'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
           <div
-            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-10 border-b ${
-              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+            className={`flex flex-col xl:flex-row xl:items-end justify-between gap-8 pb-10 border-b ${
+              isLight ? 'border-zinc-300/80' : 'border-white/[0.08]'
             }`}
           >
-            <ElasticReveal variant="text" className="space-y-3 max-w-3xl">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block">
+            <ElasticReveal variant="text">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                 {isEn
-                  ? '01 · Selected Works & BIM Dossiers'
-                  : '01 · Obras Seleccionadas & Expedientes BIM'}
+                  ? '01 · ARCHITECTURAL & ENGINEERING INDEX'
+                  : '01 · ARCHIVO DE ARQUITECTURA & INGENIERÍA'}
               </span>
               <h2
                 className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.04] ${
@@ -2779,39 +2937,61 @@ export default function App() {
               </h2>
             </ElasticReveal>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="relative">
-                <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-wrap">
+              <div
+                className={`flex items-center gap-2 px-3.5 py-2.5 border text-xs min-w-[230px] ${
+                  isLight
+                    ? 'bg-white border-zinc-300 text-[#090A0D]'
+                    : 'bg-[#0D1017] border-white/15 text-white'
+                }`}
+              >
+                <Search className="w-4 h-4 text-[#D4A359] shrink-0" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={
-                    isEn ? 'Search code, city, BIM...' : 'Buscar código, ciudad, SIP...'
+                    isEn ? 'Search code, SIP, Brazil...' : 'Buscar código, SIP, Brasil...'
                   }
-                  className={`pl-10 pr-4 py-2.5 border text-xs outline-none w-56 sm:w-64 transition-colors ${
-                    isLight
-                      ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                      : 'bg-[#0D1017] border-white/15 focus:border-[#D4A359] text-white'
-                  }`}
+                  className="bg-transparent outline-none w-full text-xs placeholder:text-zinc-400"
                 />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                {filterCategories.map((cat) => {
+                  const active = activeFilter === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setActiveFilter(cat.id)}
+                      className={`px-3.5 py-2.5 text-[10px] font-mono uppercase tracking-[0.18em] font-bold border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#004B9B] text-white border-[#004B9B]'
+                          : isLight
+                          ? 'bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-300'
+                          : 'bg-[#0D1017] hover:bg-white/10 text-zinc-300 border-white/15'
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
               </div>
 
               <div
                 className={`flex items-center border ${
-                  isLight ? 'border-zinc-300 bg-zinc-50' : 'border-white/15 bg-[#0D1017]'
+                  isLight ? 'border-zinc-300 bg-white' : 'border-white/15 bg-[#0D1017]'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  title={isEn ? 'Vertical Gallery View' : 'Vista Galería Vertical'}
+                  aria-label="Vista galería"
                   className={`p-2.5 cursor-pointer transition-colors ${
                     viewMode === 'grid'
-                      ? 'bg-[#004B9B] text-white'
-                      : isLight
-                      ? 'text-zinc-600'
-                      : 'text-zinc-400'
+                      ? 'bg-[#D4A359] text-[#090A0D]'
+                      : 'text-zinc-500 hover:text-[#004B9B]'
                   }`}
                 >
                   <LayoutGrid className="w-4 h-4" />
@@ -2819,13 +2999,11 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setViewMode('index')}
-                  title={isEn ? 'Technical Index View' : 'Vista Índice Técnico'}
+                  aria-label="Vista índice técnico"
                   className={`p-2.5 cursor-pointer transition-colors ${
                     viewMode === 'index'
-                      ? 'bg-[#004B9B] text-white'
-                      : isLight
-                      ? 'text-zinc-600'
-                      : 'text-zinc-400'
+                      ? 'bg-[#D4A359] text-[#090A0D]'
+                      : 'text-zinc-500 hover:text-[#004B9B]'
                   }`}
                 >
                   <List className="w-4 h-4" />
@@ -2834,78 +3012,48 @@ export default function App() {
             </div>
           </div>
 
-          {/* FILTROS POR TIPOLOGÍA */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <div className="flex flex-wrap items-center gap-2">
-              {filterCategories.map((cat) => {
-                const isCatActive = activeFilter === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setActiveFilter(cat.id)}
-                    className={`px-4 py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold border transition-colors cursor-pointer ${
-                      isCatActive
-                        ? 'bg-[#004B9B] text-white border-[#004B9B]'
-                        : isLight
-                        ? 'bg-white hover:bg-zinc-50 text-zinc-700 border-zinc-200'
-                        : 'bg-[#0D1017] hover:bg-white/5 text-zinc-300 border-white/10'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {viewMode === 'grid' && filteredProjects.length > 0 && (
-              <div className="flex items-center gap-2">
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-zinc-500 mr-2">
-                  <MoveHorizontal className="w-3.5 h-3.5 text-[#D4A359]" />
-                  {isEn ? 'Drag or click to inspect' : 'Arrastra o haz clic para explorar'}
+          {viewMode === 'grid' && (
+            <div className="flex items-center justify-between gap-4 py-5">
+              <div className="flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.22em] text-zinc-500">
+                <MoveHorizontal className="w-4 h-4 text-[#D4A359]" />
+                <span>
+                  {isEn
+                    ? 'AUTOMATIC ORBIT ACTIVE · HOVER TO PAUSE OR DRAG'
+                    : 'ÓRBITA AUTOMÁTICA ACTIVA · PASA EL CURSOR PARA PAUSAR O ARRASTRA'}
                 </span>
+              </div>
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => panByOffset(-420)}
-                  aria-label="Desplazar izquierda"
+                  onClick={() => panByOffset(-480)}
+                  aria-label="Anterior"
                   className={`p-2.5 border cursor-pointer transition-colors ${
                     isLight
-                      ? 'border-zinc-300 hover:bg-[#004B9B] text-[#090A0D] hover:text-white'
-                      : 'border-white/15 hover:bg-[#D4A359] text-white hover:text-[#090A0D]'
+                      ? 'bg-white hover:bg-[#004B9B] border-zinc-300 text-[#090A0D] hover:text-white'
+                      : 'bg-[#0D1017] hover:bg-[#D4A359] border-white/15 text-white hover:text-[#090A0D]'
                   }`}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => panByOffset(420)}
-                  aria-label="Desplazar derecha"
+                  onClick={() => panByOffset(480)}
+                  aria-label="Siguiente"
                   className={`p-2.5 border cursor-pointer transition-colors ${
                     isLight
-                      ? 'border-zinc-300 hover:bg-[#004B9B] text-[#090A0D] hover:text-white'
-                      : 'border-white/15 hover:bg-[#D4A359] text-white hover:text-[#090A0D]'
+                      ? 'bg-white hover:bg-[#004B9B] border-zinc-300 text-[#090A0D] hover:text-white'
+                      : 'bg-[#0D1017] hover:bg-[#D4A359] border-white/15 text-white hover:text-[#090A0D]'
                   }`}
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
-        {filteredProjects.length === 0 ? (
-          <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-            <div className="py-16 text-center border border-dashed border-zinc-300">
-              <p className="text-sm text-zinc-500">
-                {isEn
-                  ? 'No projects matched your search criteria.'
-                  : 'No se encontraron proyectos con ese criterio de búsqueda.'}
-              </p>
-            </div>
-          </div>
-        ) : viewMode === 'grid' ? (
-          /* PISTA HORIZONTAL FULL-BLEED DE TARJETAS VERTICALES EDITORIALES */
-          <div className="w-full">
+        {viewMode === 'grid' ? (
+          <div className="w-full overflow-hidden">
             <div
               ref={horizontalTrackRef}
               onMouseDown={handlePanMouseDown}
@@ -2917,42 +3065,42 @@ export default function App() {
               }}
               onMouseEnter={() => setIsHoveringPan(true)}
               onScroll={updatePanProgress}
-              className="flex gap-5 sm:gap-6 px-6 sm:px-12 overflow-x-auto pb-8 select-none cursor-grab active:cursor-grabbing"
+              className="flex gap-7 overflow-x-auto px-6 sm:px-12 pb-8 select-none cursor-grab active:cursor-grabbing"
               style={{ scrollbarWidth: 'none' }}
             >
               {[...filteredProjects, ...filteredProjects].map((project, loopIdx) => {
+                const realIdx = loopIdx % filteredProjects.length;
+                const viewsCount = project.gallery?.length || 1;
                 const hasCoverVideo =
                   Boolean(project.coverVideo) && !failedCoverVideos[project.id];
-                const showFallbackImg = Boolean(missingImages[project.id]);
-                const totalViews = project.gallery?.length || 1;
-                const projectOrder = (loopIdx % filteredProjects.length) + 1;
 
                 return (
                   <article
                     key={`${project.id}-${loopIdx}`}
+                    onMouseEnter={() => setHoveredProjectIndex(realIdx)}
                     onClick={() => {
                       if (!dragMoved) openProjectModal(project);
                     }}
-                    className={`shrink-0 w-[340px] sm:w-[435px] lg:w-[465px] border p-4 sm:p-5 flex flex-col justify-between group transition-all ${
+                    className={`shrink-0 w-[340px] sm:w-[435px] lg:w-[465px] border transition-all duration-300 group cursor-pointer flex flex-col justify-between ${
                       isLight
-                        ? 'bg-white border-zinc-200/90 hover:border-[#004B9B] shadow-[0_14px_38px_rgba(15,23,42,0.06)]'
-                        : 'bg-[#0B0E14] border-white/15 hover:border-[#D4A359] shadow-[0_20px_50px_rgba(0,0,0,0.45)]'
+                        ? 'bg-white border-zinc-200/90 hover:border-[#004B9B] shadow-[0_18px_45px_rgba(15,23,42,0.08)]'
+                        : 'bg-[#0B0E14] border-white/15 hover:border-[#D4A359]'
                     }`}
                   >
-                    {/* CONTENEDOR VERTICAL 100% NÍTIDO DE IMAGEN / VIDEO (1.3x MÁS GRANDE) */}
-                    <div className="relative w-full aspect-[3/4] min-h-[430px] sm:min-h-[560px] bg-[#07090E] overflow-hidden">
+                    {/* VISOR VERTICAL 100% NÍTIDO (SIN OPACIDAD SOBRE IMAGEN/VIDEO) */}
+                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#090A0D]">
                       {project.isPendingDesign ? (
-                        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#090A0D] via-[#0F1522] to-[#162C4E]/60">
-                          <span className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] font-bold mb-2">
+                        <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#0B0E14] via-[#111827] to-[#090A0D]">
+                          <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-[#D4A359] font-bold mb-3">
                             {project.pendingMessage}
                           </span>
                           <p
-                            className="text-2xl font-light uppercase tracking-[0.18em] text-white"
+                            className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-white"
                             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                           >
                             {project.title}
                           </p>
-                          <p className="text-[11px] text-zinc-300 mt-2.5 max-w-xs leading-relaxed">
+                          <p className="text-[11px] text-zinc-400 mt-2 max-w-xs">
                             {project.pendingSubtitle}
                           </p>
                         </div>
@@ -2964,18 +3112,21 @@ export default function App() {
                           loop
                           muted
                           playsInline
-                          preload="metadata"
                           onError={() =>
                             setFailedCoverVideos((prev) => ({
                               ...prev,
                               [project.id]: true
                             }))
                           }
-                          className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       ) : (
                         <img
-                          src={showFallbackImg ? project.fallbackImage : project.image}
+                          src={
+                            missingImages[project.id]
+                              ? project.fallbackImage
+                              : project.image
+                          }
                           alt={project.title}
                           draggable={false}
                           onError={() =>
@@ -2984,62 +3135,58 @@ export default function App() {
                               [project.id]: true
                             }))
                           }
-                          className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       )}
 
-                      {/* BADGE SUPERIOR IZQUIERDO: CÓDIGO DEL PROYECTO */}
-                      <div className="absolute top-0 left-0 z-10 bg-white/95 text-[#004B9B] px-3 py-1.5 text-[9.5px] font-mono uppercase tracking-[0.18em] font-bold shadow-sm">
+                      {/* BADGE SUPERIOR IZQUIERDO: CÓDIGO */}
+                      <div className="absolute top-3.5 left-3.5 bg-white/95 text-[#090A0D] px-3 py-1.5 text-[9.5px] font-mono uppercase tracking-[0.18em] font-bold shadow-sm">
                         {project.code}
                       </div>
 
-                      {/* BADGE SUPERIOR DERECHO: CANTIDAD DE VISTAS / VIDEO */}
-                      <div className="absolute top-0 right-0 z-10 bg-[#00479B] text-white px-3 py-1.5 text-[9.5px] font-mono uppercase tracking-[0.18em] font-bold flex items-center gap-1.5 shadow-sm">
-                        {project.coverVideo && (
-                          <Play className="w-2.5 h-2.5 text-[#D4A359] fill-[#D4A359]" />
-                        )}
-                        <span>
-                          {totalViews}{' '}
-                          {isEn
-                            ? totalViews === 1
-                              ? 'VIEW'
-                              : 'VIEWS'
-                            : totalViews === 1
-                            ? 'VISTA'
-                            : 'VISTAS'}
-                        </span>
+                      {/* BADGE SUPERIOR DERECHO: CANTIDAD DE VISTAS */}
+                      <div className="absolute top-3.5 right-3.5 bg-[#00479B] text-white px-3 py-1.5 text-[9.5px] font-mono uppercase tracking-[0.18em] font-bold shadow-sm">
+                        {viewsCount}{' '}
+                        {viewsCount === 1
+                          ? isEn
+                            ? 'VIEW'
+                            : 'VISTA'
+                          : isEn
+                          ? 'VIEWS'
+                          : 'VISTAS'}
                       </div>
 
-                      {/* PIE DE IMAGEN: ÍNDICE, ÁREA/ESCALA Y BOTÓN DIAGONAL */}
-                      <div className="absolute inset-x-0 bottom-0 pt-10 pb-3 px-3.5 bg-gradient-to-t from-black/80 via-black/35 to-transparent flex items-end justify-between gap-2 z-10">
-                        <div className="min-w-0 pr-2">
-                          <span className="text-[9.5px] font-mono uppercase tracking-[0.2em] text-[#D4A359] font-bold block">
-                            {String(projectOrder).padStart(2, '0')} /{' '}
-                            {String(filteredProjects.length).padStart(2, '0')}
+                      {/* PIE DE FOTO LIMPIO SOLO EN LA BASE INFERIOR */}
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent pt-10 pb-3.5 px-4 flex items-end justify-between gap-3">
+                        <div className="min-w-0">
+                          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#D4A359] font-bold block">
+                            {`${String(realIdx + 1).padStart(2, '0')} / ${String(filteredProjects.length).padStart(2, '0')}`}
                           </span>
-                          <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-white font-semibold truncate mt-0.5">
+                          <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-white font-semibold truncate mt-0.5">
                             {project.area}
                           </p>
                         </div>
 
-                        <span className="w-9 h-9 bg-white group-hover:bg-[#D4A359] text-[#090A0D] flex items-center justify-center shrink-0 shadow-md transition-colors">
+                        <span className="w-9 h-9 bg-white group-hover:bg-[#D4A359] text-[#090A0D] flex items-center justify-center shrink-0 transition-colors shadow-md">
                           <ArrowUpRight className="w-4 h-4" />
                         </span>
                       </div>
                     </div>
 
-                    {/* BLOQUE EDITORIAL INFERIOR CON DATOS TÉCNICOS */}
-                    <div className="pt-4 space-y-2 flex-1 flex flex-col justify-between">
-                      <div className="space-y-1.5">
-                        <div className="flex items-start justify-between gap-2 text-[9.5px] uppercase tracking-[0.18em] font-bold">
-                          <span className="text-[#004B9B] shrink-0">{project.category}</span>
-                          <span className="text-zinc-400 text-right leading-tight line-clamp-2">
+                    {/* BLOQUE EDITORIAL DEBAJO DE LA IMAGEN */}
+                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.18em] mb-1.5">
+                          <span className="text-[#004B9B] font-bold">
+                            {project.category}
+                          </span>
+                          <span className="text-zinc-500 truncate max-w-[62%] text-right">
                             {project.location}
                           </span>
                         </div>
 
                         <h3
-                          className={`text-lg sm:text-[1.2rem] font-bold uppercase tracking-tight leading-snug group-hover:text-[#004B9B] transition-colors ${
+                          className={`text-xl sm:text-2xl font-bold uppercase tracking-tight leading-snug group-hover:text-[#004B9B] transition-colors ${
                             isLight ? 'text-[#090A0D]' : 'text-white'
                           }`}
                           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
@@ -3048,19 +3195,15 @@ export default function App() {
                         </h3>
 
                         {project.client && (
-                          <p className="text-[9.5px] uppercase tracking-[0.16em] text-[#B88435] font-bold flex items-start gap-1.5 pt-0.5">
-                            <UserCheck className="w-3.5 h-3.5 text-[#D4A359] shrink-0 mt-0.5" />
-                            <span className="line-clamp-2">
-                              {isEn ? 'CLIENT: ' : 'CLIENTE: '}
-                              {project.client}
-                            </span>
+                          <p className="text-[10px] font-mono uppercase tracking-[0.15em] text-[#B88435] font-bold mt-1">
+                            {isEn ? 'CLIENT:' : 'CLIENTE:'} {project.client}
                           </p>
                         )}
                       </div>
 
                       <p
-                        className={`text-[11.5px] font-light leading-relaxed line-clamp-2 pt-1 ${
-                          isLight ? 'text-zinc-600' : 'text-slate-400'
+                        className={`text-xs leading-relaxed line-clamp-2 mt-3 ${
+                          isLight ? 'text-zinc-600' : 'text-zinc-400'
                         }`}
                       >
                         {project.summary}
@@ -3070,139 +3213,78 @@ export default function App() {
                 );
               })}
             </div>
-
-            <div className="max-w-[1440px] mx-auto px-6 sm:px-12 mt-2">
-              <div className="w-full h-1 bg-zinc-200/70 overflow-hidden">
-                <div
-                  className="h-full bg-[#004B9B] transition-all duration-150"
-                  style={{ width: `${Math.max(8, panProgress)}%` }}
-                />
-              </div>
-            </div>
           </div>
         ) : (
-          <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-7 divide-y divide-zinc-200/70 border border-zinc-200/80">
-                {filteredProjects.map((project, idx) => (
-                  <button
-                    key={project.id}
-                    type="button"
-                    onMouseEnter={() => setHoveredProjectIndex(idx)}
-                    onClick={() => openProjectModal(project)}
-                    className={`w-full text-left p-5 transition-colors flex items-center justify-between gap-4 cursor-pointer ${
-                      hoveredProjectIndex === idx
-                        ? isLight
-                          ? 'bg-zinc-50'
-                          : 'bg-white/[0.04]'
-                        : isLight
-                        ? 'bg-white'
-                        : 'bg-[#0B0E14]'
-                    }`}
-                  >
+          <div className="max-w-[1440px] mx-auto px-6 sm:px-12 pt-8">
+            <div
+              className={`border divide-y ${
+                isLight
+                  ? 'bg-white border-zinc-200 divide-zinc-200'
+                  : 'bg-[#0B0E14] border-white/15 divide-white/10'
+              }`}
+            >
+              {filteredProjects.map((project, idx) => (
+                <div
+                  key={project.id}
+                  onClick={() => openProjectModal(project)}
+                  className={`p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 cursor-pointer transition-colors ${
+                    isLight ? 'hover:bg-zinc-50' : 'hover:bg-white/[0.03]'
+                  }`}
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+                    <span className="text-xs font-mono font-bold text-[#D4A359] w-10">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#004B9B] font-bold min-w-[190px]">
+                      {project.code}
+                    </span>
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D4A359] font-bold block">
-                        {project.code} · {project.location}
-                      </span>
-                      <p
-                        className={`text-lg font-bold uppercase tracking-tight mt-0.5 ${
+                      <h3
+                        className={`text-lg font-bold uppercase ${
                           isLight ? 'text-[#090A0D]' : 'text-white'
                         }`}
                         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                       >
                         {project.title}
+                      </h3>
+                      <p className="text-xs text-zinc-500">
+                        {project.location} · {project.area}
                       </p>
                     </div>
-                    <ArrowUpRight className="w-5 h-5 text-[#004B9B] shrink-0" />
-                  </button>
-                ))}
-              </div>
-
-              {previewProject && (
-                <div
-                  onClick={() => openProjectModal(previewProject)}
-                  className={`lg:col-span-5 border overflow-hidden cursor-pointer sticky top-28 ${
-                    isLight
-                      ? 'bg-white border-zinc-200 shadow-lg'
-                      : 'bg-[#0B0E14] border-white/15'
-                  }`}
-                >
-                  <div className="aspect-[3/4] bg-[#07090E] overflow-hidden relative">
-                    {previewProject.isPendingDesign ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white">
-                        <span className="text-[10px] uppercase tracking-[0.28em] text-[#D4A359] font-bold">
-                          {previewProject.pendingMessage}
-                        </span>
-                        <p className="text-2xl font-light uppercase mt-2">
-                          {previewProject.title}
-                        </p>
-                      </div>
-                    ) : previewProject.coverVideo &&
-                      !failedCoverVideos[previewProject.id] ? (
-                      <video
-                        src={previewProject.coverVideo}
-                        poster={previewProject.image}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <img
-                        src={
-                          missingImages[previewProject.id]
-                            ? previewProject.fallbackImage
-                            : previewProject.image
-                        }
-                        alt={previewProject.title}
-                        className="w-full h-full object-cover"
-                      />
-                    )}
                   </div>
-                  <div className="p-6 space-y-3">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#004B9B] font-bold">
-                      {previewProject.system}
+                  <div className="flex items-center justify-between sm:justify-end gap-4">
+                    <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 bg-zinc-100 text-zinc-800 font-bold">
+                      {project.category}
                     </span>
-                    <p
-                      className={`text-xs font-light leading-relaxed line-clamp-3 ${
-                        isLight ? 'text-zinc-600' : 'text-slate-300'
-                      }`}
-                    >
-                      {previewProject.summary}
-                    </p>
+                    <ArrowUpRight className="w-5 h-5 text-[#004B9B]" />
                   </div>
                 </div>
-              )}
+              ))}
             </div>
           </div>
         )}
       </section>
 
       {/* =====================================================================
-          4. SECCIÓN DE SERVICIOS ESPECIALIZADOS (VENTANA ÚNICA AUTOMÁTICA)
+          4. SERVICIOS ESPECIALIZADOS (VENTANA ÚNICA AUTOMÁTICA CADA 4 SEGUNDOS)
          ===================================================================== */}
       <section
         id="vertical-concretos"
         className={`py-24 sm:py-32 border-b ${
-          isLight ? 'bg-zinc-50/70 border-zinc-200/80' : 'bg-[#07090E] border-white/[0.08]'
+          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#090A0D] border-white/[0.08]'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
           <div
-            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-12 border-b ${
+            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-12 border-b ${
               isLight ? 'border-zinc-200' : 'border-white/[0.08]'
             }`}
           >
-            <ElasticReveal variant="text" className="space-y-3 max-w-3xl">
-              <span
-                className={`text-[11px] uppercase tracking-[0.28em] font-bold block ${
-                  isLight ? 'text-[#004B9B]' : 'text-[#D4A359]'
-                }`}
-              >
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                 {isEn
-                  ? '02 · Core Practice Areas · Architecture & Field Engineering'
-                  : '02 · Líneas de Atención · Arquitectura & Ingeniería de Campo'}
+                  ? '02 · SERVICE LINES · ARCHITECTURE & FIELD ENGINEERING'
+                  : '02 · LÍNEAS DE ATENCIÓN · ARQUITECTURA & INGENIERÍA DE CAMPO'}
               </span>
               <h2
                 className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] leading-[1.04] ${
@@ -3212,97 +3294,82 @@ export default function App() {
               >
                 {isEn ? (
                   <>
-                    SPECIALIZED{' '}
-                    <span className={`font-bold ${isLight ? 'text-[#004B9B]' : 'text-[#7AA2F7]'}`}>
-                      SERVICES
-                    </span>{' '}
-                    <span className="font-bold text-[#D4A359]">& SUPERVISION</span>
+                    OUR SPECIALIZED{' '}
+                    <span className="font-bold text-[#004B9B]">SERVICES</span>
                   </>
                 ) : (
                   <>
                     NUESTROS{' '}
-                    <span className={`font-bold ${isLight ? 'text-[#004B9B]' : 'text-[#7AA2F7]'}`}>
-                      SERVICIOS
-                    </span>{' '}
+                    <span className="font-bold text-[#004B9B]">SERVICIOS</span>{' '}
                     <span className="font-bold text-[#D4A359]">ESPECIALIZADOS</span>
                   </>
                 )}
               </h2>
-            </ElasticReveal>
+            </div>
 
-            <ElasticReveal variant="text" delay={120}>
-              <p
-                className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
-                  isLight ? 'text-zinc-600' : 'text-slate-400'
-                }`}
-              >
-                {isEn
-                  ? 'Comprehensive solutions uniting Vertical Estudio and Vertical Concretos: bespoke luxury homes, seismic structural retrofitting, and technical site supervision.'
-                  : 'Soluciones integrales que unen Vertical Estudio y Vertical Concretos: viviendas de lujo, reforzamiento estructural sísmico y supervisión técnica de obras.'}
-              </p>
-            </ElasticReveal>
+            <p
+              className={`text-xs sm:text-sm max-w-md leading-relaxed ${
+                isLight ? 'text-zinc-600' : 'text-slate-300'
+              }`}
+            >
+              {isEn
+                ? 'Comprehensive solutions uniting Vertical Estudio and Vertical Concretos: bespoke luxury homes, seismic retrofitting, and technical supervision of residential and industrial works.'
+                : 'Soluciones integrales que unen Vertical Estudio y Vertical Concretos: viviendas únicas de lujo, reforzamiento estructural sísmico y supervisión técnica de obras residenciales e industriales.'}
+            </p>
           </div>
 
           {(() => {
-            const line = VERTICAL_CONCRETOS_LINES[activeServiceIndex];
-            const useVideo = line.mediaType === 'video' && !failedServiceVideos[line.code];
+            const activeService = VERTICAL_CONCRETOS_LINES[activeServiceIndex];
+            const videoFailed = Boolean(failedServiceVideos[activeService.code]);
 
             return (
               <div
                 onMouseEnter={() => setIsServicePaused(true)}
                 onMouseLeave={() => setIsServicePaused(false)}
-                className={`border overflow-hidden transition-colors ${
+                className={`border-2 overflow-hidden transition-all ${
                   isLight
-                    ? 'bg-white border-zinc-200/90 shadow-[0_24px_65px_rgba(15,23,42,0.08)]'
-                    : 'bg-[#0B0E14] border-white/15 shadow-[0_24px_65px_rgba(0,0,0,0.65)]'
+                    ? 'bg-zinc-50 border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]'
+                    : 'bg-[#0C0F17] border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.6)]'
                 }`}
               >
                 {/* PESTAÑAS DE NAVEGACIÓN DE LOS 4 SERVICIOS */}
                 <div
                   className={`grid grid-cols-2 lg:grid-cols-4 border-b ${
-                    isLight ? 'border-zinc-200 bg-zinc-50/80' : 'border-white/10 bg-[#07090E]'
+                    isLight ? 'border-zinc-200 bg-white' : 'border-white/10 bg-[#080A10]'
                   }`}
                 >
                   {VERTICAL_CONCRETOS_LINES.map((srv, idx) => {
-                    const isActive = idx === activeServiceIndex;
+                    const isCurrent = idx === activeServiceIndex;
                     return (
                       <button
                         key={srv.code}
                         type="button"
                         onClick={() => setActiveServiceIndex(idx)}
-                        className={`text-left p-4 sm:p-5 border-b-2 transition-all cursor-pointer ${
-                          isActive
+                        className={`p-4 sm:p-5 text-left border-b-2 transition-all cursor-pointer ${
+                          isCurrent
                             ? isLight
-                              ? 'bg-white border-[#004B9B]'
-                              : 'bg-[#121722] border-[#D4A359]'
-                            : isLight
-                            ? 'border-transparent hover:bg-white/70 text-zinc-500'
-                            : 'border-transparent hover:bg-white/[0.03] text-zinc-400'
+                              ? 'bg-zinc-50 border-[#004B9B]'
+                              : 'bg-[#121724] border-[#D4A359]'
+                            : 'border-transparent opacity-65 hover:opacity-100'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span
-                            className={`text-[10px] font-mono uppercase tracking-[0.2em] font-bold ${
-                              isActive
-                                ? isLight
-                                  ? 'text-[#004B9B]'
-                                  : 'text-[#D4A359]'
-                                : 'text-zinc-400'
-                            }`}
-                          >
-                            0{idx + 1} / 0{VERTICAL_CONCRETOS_LINES.length}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#D4A359] font-bold">
+                            0{idx + 1} / 04
                           </span>
-                          {isActive && (
-                            <span className="w-2 h-2 rounded-full bg-[#D4A359] animate-pulse" />
+                          {isCurrent && (
+                            <span className="text-[9px] font-mono uppercase tracking-widest text-[#004B9B] font-bold">
+                              {isServicePaused
+                                ? isEn
+                                  ? 'PAUSED'
+                                  : 'PAUSA'
+                                : '4S AUTO'}
+                            </span>
                           )}
                         </div>
                         <p
-                          className={`text-xs sm:text-sm font-bold uppercase tracking-tight line-clamp-1 ${
-                            isActive
-                              ? isLight
-                                ? 'text-[#090A0D]'
-                                : 'text-white'
-                              : ''
+                          className={`text-xs sm:text-sm font-bold uppercase tracking-tight mt-1 line-clamp-1 ${
+                            isLight ? 'text-[#090A0D]' : 'text-white'
                           }`}
                           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                         >
@@ -3313,151 +3380,107 @@ export default function App() {
                   })}
                 </div>
 
-                {/* VENTANA ÚNICA DE PRESENTACIÓN CON TRANSICIÓN SUAVE */}
+                {/* CONTENIDO DE LA VENTANA ÚNICA */}
                 <div
-                  key={line.code}
-                  className="grid grid-cols-1 lg:grid-cols-12 items-stretch animate-[verticalExpoTextIn_0.65s_cubic-bezier(0.16,1,0.3,1)_both]"
+                  key={activeService.code}
+                  className="grid grid-cols-1 lg:grid-cols-12 animate-elastic-modal"
                 >
-                  {/* VISOR MULTIMEDIA */}
-                  <div
-                    onClick={() => setSelectedServicePreview(line)}
-                    className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[470px] bg-[#050608] overflow-hidden group cursor-pointer"
-                  >
-                    {useVideo ? (
+                  <div className="lg:col-span-6 relative aspect-[16/11] lg:aspect-auto lg:min-h-[460px] bg-black overflow-hidden">
+                    {activeService.mediaType === 'video' && !videoFailed ? (
                       <video
-                        key={line.videoSrc}
-                        src={line.videoSrc}
-                        poster={line.posterSrc}
+                        key={activeService.videoSrc}
+                        src={activeService.videoSrc}
+                        poster={activeService.posterSrc}
                         autoPlay
                         loop
                         muted
                         playsInline
-                        preload="metadata"
                         onError={() =>
-                          setFailedServiceVideos((prev) => ({ ...prev, [line.code]: true }))
+                          setFailedServiceVideos((prev) => ({
+                            ...prev,
+                            [activeService.code]: true
+                          }))
                         }
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                        className="w-full h-full object-cover"
                       />
                     ) : (
                       <img
-                        src={line.posterSrc}
-                        alt={isEn ? line.titleEn : line.title}
+                        src={activeService.secondaryFallback}
+                        alt={isEn ? activeService.titleEn : activeService.title}
                         onError={(e) => {
-                          const stage = Number(e.currentTarget.dataset.fallbackStage || '0');
-                          if (stage === 0 && line.fallbackImage) {
-                            e.currentTarget.dataset.fallbackStage = '1';
-                            e.currentTarget.src = line.fallbackImage;
-                          } else if (stage <= 1 && line.secondaryFallback) {
-                            e.currentTarget.dataset.fallbackStage = '2';
-                            e.currentTarget.src = line.secondaryFallback;
-                          } else if (stage <= 2 && line.externalFallback) {
-                            e.currentTarget.dataset.fallbackStage = '3';
-                            e.currentTarget.src = line.externalFallback;
+                          if (
+                            activeService.externalFallback &&
+                            e.currentTarget.src !== activeService.externalFallback
+                          ) {
+                            e.currentTarget.src = activeService.externalFallback;
                           }
                         }}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                        className="w-full h-full object-cover"
                       />
                     )}
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/75 via-transparent to-black/20 pointer-events-none" />
-
-                    <div
-                      className={`absolute top-0 left-0 px-4 py-2 text-[10px] font-mono uppercase tracking-[0.22em] font-bold ${
-                        isLight
-                          ? 'bg-white/95 text-[#004B9B] border-r border-b border-zinc-200'
-                          : 'bg-[#090A0D]/85 backdrop-blur-md text-[#D4A359] border-r border-b border-white/15'
-                      }`}
-                    >
-                      {line.code}
+                    <div className="absolute top-4 left-4 bg-[#090A0D]/90 text-[#D4A359] border border-white/15 px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-[0.22em] font-bold">
+                      {activeService.code}
                     </div>
-
-                    <div className="absolute top-3.5 right-3.5 bg-[#090A0D]/85 backdrop-blur-md border border-white/20 px-3 py-1.5 flex items-center gap-1.5 text-[9.5px] uppercase tracking-[0.2em] text-white font-bold">
-                      {line.mediaType === 'video' ? (
-                        <Play className="w-3 h-3 text-[#D4A359] fill-[#D4A359]" />
-                      ) : (
-                        <Layers className="w-3 h-3 text-[#D4A359]" />
-                      )}
-                      <span>{isEn ? line.badgeEn : line.badge}</span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedServicePreview(line);
-                      }}
-                      className="absolute bottom-4 right-4 inline-flex items-center gap-2 bg-white/95 hover:bg-[#D4A359] text-[#090A0D] px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] font-bold shadow-lg transition-colors cursor-pointer"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                      <span>{isEn ? 'Expand' : 'Ampliar'}</span>
-                    </button>
                   </div>
 
-                  {/* CONTENIDO DEL SERVICIO */}
-                  <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between gap-6">
+                  <div className="lg:col-span-6 p-7 sm:p-11 flex flex-col justify-between space-y-6">
                     <div className="space-y-4">
-                      <span
-                        className={`text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-bold block ${
-                          isLight ? 'text-[#004B9B]' : 'text-[#7AA2F7]'
-                        }`}
-                      >
-                        {isEn ? line.subtitleEn : line.subtitle}
+                      <span className="inline-block text-[10px] font-mono uppercase tracking-[0.22em] px-3 py-1 bg-[#004B9B] text-white font-bold">
+                        {isEn ? activeService.badgeEn : activeService.badge}
                       </span>
 
                       <h3
-                        className={`text-2xl sm:text-3xl font-bold uppercase tracking-tight leading-[1.12] ${
+                        className={`text-2xl sm:text-4xl font-bold uppercase tracking-tight leading-tight ${
                           isLight ? 'text-[#090A0D]' : 'text-white'
                         }`}
                         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                       >
-                        {isEn ? line.titleEn : line.title}
+                        {isEn ? activeService.titleEn : activeService.title}
                       </h3>
 
-                      <p
-                        className={`text-xs sm:text-sm font-light leading-relaxed ${
-                          isLight ? 'text-zinc-600' : 'text-slate-300'
-                        }`}
-                      >
-                        {isEn ? line.descriptionEn : line.description}
+                      <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#B88435] font-bold">
+                        {isEn ? activeService.subtitleEn : activeService.subtitle}
                       </p>
 
-                      <ul
-                        className={`space-y-2.5 pt-3 border-t ${
-                          isLight ? 'border-zinc-200/80' : 'border-white/10'
+                      <p
+                        className={`text-xs sm:text-sm leading-relaxed ${
+                          isLight ? 'text-zinc-700' : 'text-slate-300'
                         }`}
                       >
-                        {(isEn ? line.benefitsEn : line.benefits).map((benefit, bIdx) => (
-                          <li
-                            key={bIdx}
-                            className={`flex items-start gap-2.5 text-xs leading-snug ${
-                              isLight ? 'text-zinc-700' : 'text-slate-300'
-                            }`}
-                          >
-                            <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
-                            <span>{benefit}</span>
-                          </li>
-                        ))}
+                        {isEn ? activeService.descriptionEn : activeService.description}
+                      </p>
+
+                      <ul className="space-y-2.5 pt-2">
+                        {(isEn ? activeService.benefitsEn : activeService.benefits).map(
+                          (ben, bIdx) => (
+                            <li
+                              key={bIdx}
+                              className={`flex items-start gap-2.5 text-xs sm:text-[13px] ${
+                                isLight ? 'text-zinc-800' : 'text-zinc-200'
+                              }`}
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-[#004B9B] shrink-0 mt-0.5" />
+                              <span>{ben}</span>
+                            </li>
+                          )
+                        )}
                       </ul>
                     </div>
 
-                    <div
-                      className={`pt-5 border-t flex items-center justify-between gap-3 ${
-                        isLight ? 'border-zinc-200/80' : 'border-white/10'
-                      }`}
-                    >
-                      <a
-                        href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre:%20${encodeURIComponent(
-                          line.whatsappTopic
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-5 py-3.5 shadow-sm transition-colors"
+                    <div className="pt-4 border-t border-zinc-200/80 flex flex-wrap items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectServiceForQuote(activeService)}
+                        className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-6 py-3.5 inline-flex items-center gap-2 transition-colors cursor-pointer"
                       >
-                        <span>{isEn ? 'Request Service' : 'Solicitar Servicio'}</span>
+                        <span>
+                          {isEn ? 'Request Technical Proposal' : 'Solicitar Propuesta Técnica'}
+                        </span>
                         <ArrowUpRight className="w-4 h-4" />
-                      </a>
+                      </button>
 
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() =>
@@ -3465,11 +3488,11 @@ export default function App() {
                               prev === 0 ? VERTICAL_CONCRETOS_LINES.length - 1 : prev - 1
                             )
                           }
-                          aria-label={isEn ? 'Previous service' : 'Servicio anterior'}
-                          className={`p-3 border transition-colors cursor-pointer ${
+                          aria-label="Servicio anterior"
+                          className={`p-3 border cursor-pointer ${
                             isLight
-                              ? 'bg-zinc-50 hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white'
-                              : 'bg-white/5 hover:bg-[#D4A359] border-white/15 text-white hover:text-[#090A0D]'
+                              ? 'bg-white border-zinc-300 text-[#090A0D] hover:bg-zinc-100'
+                              : 'bg-[#121724] border-white/15 text-white hover:bg-white/10'
                           }`}
                         >
                           <ChevronLeft className="w-4 h-4" />
@@ -3481,11 +3504,11 @@ export default function App() {
                               (prev) => (prev + 1) % VERTICAL_CONCRETOS_LINES.length
                             )
                           }
-                          aria-label={isEn ? 'Next service' : 'Siguiente servicio'}
-                          className={`p-3 border transition-colors cursor-pointer ${
+                          aria-label="Siguiente servicio"
+                          className={`p-3 border cursor-pointer ${
                             isLight
-                              ? 'bg-zinc-50 hover:bg-[#004B9B] border-zinc-200 text-[#090A0D] hover:text-white'
-                              : 'bg-white/5 hover:bg-[#D4A359] border-white/15 text-white hover:text-[#090A0D]'
+                              ? 'bg-white border-zinc-300 text-[#090A0D] hover:bg-zinc-100'
+                              : 'bg-[#121724] border-white/15 text-white hover:bg-white/10'
                           }`}
                         >
                           <ChevronRight className="w-4 h-4" />
@@ -3501,78 +3524,28 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          5. CLIENTES CORPORATIVOS & MÉTRICAS DE TRAYECTORIA (+1045 PROYECTOS)
+          5. CLIENTES CORPORATIVOS & MÉTRICAS DE IMPACTO
          ===================================================================== */}
       <section
         id="clientes-metricas"
         ref={metricsRef}
-        className={`py-24 sm:py-32 border-b ${
-          isLight ? 'bg-white border-zinc-200/80' : 'bg-[#090A0D] border-white/[0.08]'
+        className={`py-24 sm:py-28 border-b ${
+          isLight ? 'bg-[#F8F9FA] border-zinc-200/80' : 'bg-[#07090E] border-white/[0.08]'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-          <div
-            className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b ${
-              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
-            }`}
-          >
-            <ElasticReveal variant="text">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-                {isEn
-                  ? '03 · Corporate Backing & Track Record'
-                  : '03 · Respaldo Corporativo & Trayectoria'}
-              </span>
-              <h2
-                className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
-                  isLight ? 'text-[#090A0D]' : 'text-white'
-                }`}
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                {isEn ? (
-                  <>
-                    Clients & <span className="font-bold text-[#D4A359]">Metrics</span>
-                  </>
-                ) : (
-                  <>
-                    Clientes & <span className="font-bold text-[#D4A359]">Métricas</span>
-                  </>
-                )}
-              </h2>
-            </ElasticReveal>
-            <ElasticReveal variant="text" delay={120}>
-              <p
-                className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
-                  isLight ? 'text-zinc-600' : 'text-slate-400'
-                }`}
-              >
-                {isEn
-                  ? 'Proven track record supporting real estate developers, industrial companies, and private families across Tacna, Southern Peru, Lima, and international BIM markets.'
-                  : 'Trayectoria comprobada respaldando a inmobiliarias, empresas industriales y familias en Tacna, sur del Perú, Lima y el mercado internacional BIM.'}
-              </p>
-            </ElasticReveal>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 space-y-16">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {STUDIO_METRICS.map((metric, idx) => (
-              <ElasticReveal
+              <div
                 key={idx}
-                delay={idx * 90}
-                className={`p-7 border elastic-spring-hover ${
+                className={`p-6 sm:p-8 border ${
                   isLight
-                    ? 'bg-zinc-50/80 border-zinc-200 shadow-[0_12px_35px_rgba(15,23,42,0.05)]'
-                    : 'bg-[#0D1017] border-white/10'
+                    ? 'bg-white border-zinc-200 shadow-sm'
+                    : 'bg-[#0C0F17] border-white/10'
                 }`}
               >
-                <div
-                  className={`text-3xl sm:text-5xl font-bold tracking-tight mb-2 ${
-                    idx === 0
-                      ? 'text-[#004B9B]'
-                      : idx === 1
-                      ? 'text-[#D4A359]'
-                      : isLight
-                      ? 'text-[#090A0D]'
-                      : 'text-white'
-                  }`}
+                <p
+                  className="text-3xl sm:text-5xl font-bold text-[#004B9B]"
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   <AnimatedMetricCounter
@@ -3581,180 +3554,135 @@ export default function App() {
                     suffix={isEn && metric.suffixEn ? metric.suffixEn : metric.suffix}
                     start={metricsVisible}
                   />
-                </div>
+                </p>
                 <p
-                  className={`text-xs uppercase tracking-[0.2em] font-bold mb-1.5 ${
+                  className={`text-xs sm:text-sm font-bold uppercase tracking-wider mt-2 ${
                     isLight ? 'text-[#090A0D]' : 'text-white'
                   }`}
                 >
                   {isEn ? metric.labelEn : metric.label}
                 </p>
-                <p
-                  className={`text-xs font-light leading-relaxed ${
-                    isLight ? 'text-zinc-600' : 'text-slate-400'
-                  }`}
-                >
+                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
                   {isEn ? metric.detailEn : metric.detail}
                 </p>
-              </ElasticReveal>
+              </div>
             ))}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-5 flex flex-col gap-2.5">
-              {CORPORATE_CLIENTS.map((client, idx) => {
-                const isSelected = activeCorporateClientIndex === idx;
-                return (
-                  <button
-                    key={client.id}
-                    type="button"
-                    onClick={() => setActiveCorporateClientIndex(idx)}
-                    className={`w-full text-left p-5 border transition-all flex items-center justify-between gap-4 cursor-pointer ${
-                      isSelected
-                        ? isLight
-                          ? 'bg-[#004B9B] text-white border-[#004B9B] shadow-lg'
-                          : 'bg-[#162C4E] text-white border-[#7AA2F7]/60'
-                        : isLight
-                        ? 'bg-white hover:bg-zinc-50 text-[#090A0D] border-zinc-200'
-                        : 'bg-[#0D1017] hover:bg-white/[0.03] text-slate-300 border-white/10'
-                    }`}
-                  >
-                    <div>
-                      <span
-                        className={`text-[10px] font-mono uppercase tracking-[0.24em] block mb-1 ${
-                          isSelected ? 'text-[#D4A359] font-bold' : 'text-zinc-500'
-                        }`}
-                      >
-                        {client.code} · {client.location}
-                      </span>
-                      <span
-                        className="text-base sm:text-lg font-semibold uppercase tracking-tight block"
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                      >
-                        {client.name}
-                      </span>
-                    </div>
-                    <ArrowRight
-                      className={`w-4 h-4 shrink-0 transition-transform ${
-                        isSelected ? 'text-[#D4A359] translate-x-1' : 'text-zinc-400'
+            <div className="lg:col-span-5 space-y-3">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block">
+                {isEn ? '03 · CORPORATE ALLIANCES' : '03 · ALIANZAS & CLIENTES'}
+              </span>
+              <h2
+                className={`text-3xl sm:text-4xl font-light uppercase tracking-tight ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                {isEn ? (
+                  <>
+                    TRUSTED BY{' '}
+                    <span className="font-bold text-[#D4A359]">DEVELOPERS & INDUSTRY</span>
+                  </>
+                ) : (
+                  <>
+                    RESPALDO EN{' '}
+                    <span className="font-bold text-[#D4A359]">INMOBILIARIAS E INDUSTRIA</span>
+                  </>
+                )}
+              </h2>
+
+              <div className="space-y-2 pt-3">
+                {CORPORATE_CLIENTS.map((client, idx) => {
+                  const active = idx === activeCorporateClientIndex;
+                  return (
+                    <button
+                      key={client.id}
+                      type="button"
+                      onClick={() => setActiveCorporateClientIndex(idx)}
+                      className={`w-full text-left p-4 border transition-all cursor-pointer flex items-center justify-between ${
+                        active
+                          ? isLight
+                            ? 'bg-[#090A0D] text-white border-[#090A0D]'
+                            : 'bg-[#131826] text-white border-[#D4A359]'
+                          : isLight
+                          ? 'bg-white hover:bg-zinc-100 text-[#090A0D] border-zinc-200'
+                          : 'bg-[#0B0E14] hover:bg-white/5 text-zinc-300 border-white/10'
                       }`}
-                    />
-                  </button>
-                );
-              })}
+                    >
+                      <div>
+                        <span className="text-[9.5px] font-mono uppercase tracking-[0.2em] text-[#D4A359] font-bold block">
+                          {client.code} · {client.location}
+                        </span>
+                        <span
+                          className="text-sm font-bold uppercase tracking-tight"
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          {client.name}
+                        </span>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#D4A359]" />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {CORPORATE_CLIENTS[activeCorporateClientIndex] && (() => {
+            {(() => {
               const activeClient = CORPORATE_CLIENTS[activeCorporateClientIndex];
               return (
                 <div
-                  className={`lg:col-span-7 border p-8 sm:p-10 flex flex-col justify-between ${
+                  className={`lg:col-span-7 p-8 sm:p-10 border flex flex-col justify-between ${
                     isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]'
-                      : 'bg-[#0B0E14] border-white/15'
+                      ? 'bg-white border-zinc-200 shadow-sm'
+                      : 'bg-[#0C0F17] border-white/15'
                   }`}
                 >
-                  <div className="space-y-6">
-                    <div
-                      className={`flex flex-wrap items-center justify-between gap-4 pb-6 border-b ${
-                        isLight ? 'border-zinc-200/80' : 'border-white/10'
+                  <div className="space-y-5">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#004B9B] font-bold">
+                        {activeClient.sector}
+                      </span>
+                      {activeClient.customVectorLogo ? (
+                        <BellaVistaLogo className="w-14 h-14" />
+                      ) : (
+                        <span
+                          className="w-12 h-12 flex items-center justify-center bg-[#090A0D] text-[#D4A359] font-bold text-sm border border-white/15"
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          {activeClient.monogram}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3
+                      className={`text-2xl sm:text-4xl font-bold uppercase tracking-tight ${
+                        isLight ? 'text-[#090A0D]' : 'text-white'
+                      }`}
+                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                    >
+                      {activeClient.name}
+                    </h3>
+
+                    <p className="text-xs font-mono uppercase tracking-[0.15em] text-[#B88435] font-bold">
+                      {activeClient.projectRef}
+                    </p>
+
+                    <p
+                      className={`text-sm leading-relaxed ${
+                        isLight ? 'text-zinc-600' : 'text-slate-300'
                       }`}
                     >
-                      <div className="flex items-center gap-4">
-                        {activeClient.customVectorLogo && !missingClientLogos[activeClient.id] ? (
-                          <div className="w-16 h-16 bg-white border border-zinc-200 p-1.5 flex items-center justify-center shrink-0">
-                            {activeClient.logoImage ? (
-                              <img
-                                src={activeClient.logoImage}
-                                alt={activeClient.name}
-                                onError={() =>
-                                  setMissingClientLogos((prev) => ({
-                                    ...prev,
-                                    [activeClient.id]: true
-                                  }))
-                                }
-                                className="w-full h-full object-contain"
-                              />
-                            ) : (
-                              <BellaVistaLogo className="w-12 h-12" />
-                            )}
-                          </div>
-                        ) : activeClient.customVectorLogo ? (
-                          <div className="w-16 h-16 bg-white border border-zinc-200 p-1.5 flex items-center justify-center shrink-0">
-                            <BellaVistaLogo className="w-12 h-12" />
-                          </div>
-                        ) : (
-                          <div
-                            className="w-16 h-16 flex items-center justify-center font-bold text-lg tracking-widest border shrink-0"
-                            style={{
-                              borderColor: activeClient.accent,
-                              color: activeClient.accent,
-                              fontFamily: "'Space Grotesk', sans-serif"
-                            }}
-                          >
-                            {activeClient.monogram}
-                          </div>
-                        )}
-
-                        <div>
-                          <span className="text-[10px] uppercase tracking-[0.24em] text-[#004B9B] font-bold block">
-                            {activeClient.sector}
-                          </span>
-                          <h3
-                            className={`text-2xl sm:text-3xl font-bold uppercase tracking-tight ${
-                              isLight ? 'text-[#090A0D]' : 'text-white'
-                            }`}
-                            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                          >
-                            {activeClient.name}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] px-3 py-1.5 border border-[#D4A359]/50 text-[#D4A359] font-bold">
-                        {activeClient.code}
-                      </span>
-                    </div>
-
-                    <div className="space-y-3">
-                      <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
-                        {isEn ? 'Reference Project / Division' : 'Proyecto / División de Referencia'}
-                      </span>
-                      <p
-                        className={`text-base sm:text-lg font-medium ${
-                          isLight ? 'text-[#004B9B]' : 'text-[#7AA2F7]'
-                        }`}
-                      >
-                        {activeClient.projectRef}
-                      </p>
-                      <p
-                        className={`text-sm font-light leading-relaxed ${
-                          isLight ? 'text-zinc-600' : 'text-slate-300'
-                        }`}
-                      >
-                        {activeClient.summary}
-                      </p>
-                    </div>
+                      {activeClient.summary}
+                    </p>
                   </div>
 
-                  <div
-                    className={`pt-8 mt-8 border-t flex flex-wrap items-center justify-between gap-4 ${
-                      isLight ? 'border-zinc-200/80' : 'border-white/10'
-                    }`}
-                  >
-                    <span className="text-xs font-mono text-zinc-500 flex items-center gap-2">
-                      <Building2 className="w-4 h-4 text-[#D4A359]" />
-                      {activeClient.location}
+                  <div className="pt-6 mt-6 border-t border-zinc-200/70 flex items-center justify-between text-xs text-zinc-500">
+                    <span>{activeClient.location}</span>
+                    <span className="font-mono uppercase tracking-widest text-[#004B9B] font-bold">
+                      VERTICAL ESTUDIO · BIM & OBRA
                     </span>
-
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection('proyectos')}
-                      className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold text-[#004B9B] hover:text-[#D4A359] transition-colors cursor-pointer"
-                    >
-                      <span>{isEn ? 'Explore Portfolio Works' : 'Explorar Obras en Portafolio'}</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
                   </div>
                 </div>
               );
@@ -3764,25 +3692,25 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          6. METODOLOGÍA DE TRABAJO (4 PILARES BIM, UE, IA & CONSTRUCCIÓN)
+          6. METODOLOGÍA DE TRABAJO (4 PILARES INDEXADOS + PROTOCOLO TÉCNICO)
          ===================================================================== */}
       <section
         id="metodologia"
         className={`py-24 sm:py-32 border-b ${
-          isLight ? 'bg-zinc-50/60 border-zinc-200/80' : 'bg-[#07090E] border-white/[0.08]'
+          isLight ? 'bg-zinc-100/90 border-zinc-200' : 'bg-[#07090E] border-white/[0.08]'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
           <div
             className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-14 border-b ${
-              isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+              isLight ? 'border-zinc-300/80' : 'border-white/[0.08]'
             }`}
           >
-            <ElasticReveal variant="text">
+            <ElasticReveal variant="text" className="max-w-3xl">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
                 {isEn
-                  ? '04 · Integrated Workflow · Design to Site'
-                  : '04 · Flujo Integral · Del Diseño a la Obra'}
+                  ? '04 · INTEGRATED WORKFLOW · DESIGN TO SITE'
+                  : '04 · FLUJO INTEGRAL · DEL DISEÑO A LA OBRA'}
               </span>
               <h2
                 className={`text-4xl sm:text-6xl font-light uppercase tracking-[-0.02em] ${
@@ -3792,40 +3720,61 @@ export default function App() {
               >
                 {isEn ? (
                   <>
-                    Disciplines & <span className="font-bold text-[#D4A359]">Methodology</span>
+                    DISCIPLINES &{' '}
+                    <span className="font-bold text-[#D4A359]">METHODOLOGY</span>
                   </>
                 ) : (
                   <>
-                    Disciplinas & <span className="font-bold text-[#D4A359]">Metodología</span>
+                    DISCIPLINAS &{' '}
+                    <span className="font-bold text-[#D4A359]">METODOLOGÍA</span>
                   </>
                 )}
               </h2>
             </ElasticReveal>
 
-            <ElasticReveal variant="text" delay={120}>
+            <ElasticReveal variant="text" delay={120} className="space-y-4 max-w-lg">
               <p
-                className={`text-xs sm:text-sm font-light max-w-md leading-relaxed ${
-                  isLight ? 'text-zinc-600' : 'text-slate-400'
+                className={`text-xs sm:text-sm font-normal leading-relaxed ${
+                  isLight ? 'text-zinc-700' : 'text-slate-300'
                 }`}
               >
                 {isEn
-                  ? 'Every project is digitally built and clash-checked in BIM before breaking ground, ensuring budget certainty, structural safety, and visual precision.'
-                  : 'Cada proyecto se construye digitalmente y se compatibiliza en BIM antes de iniciar obra, garantizando control presupuestal, seguridad sísmica y precisión visual.'}
+                  ? 'Code-indexed workflow: field and laboratory diagnosis, principal-authored BIMx design, Tekla/BIMvision engineering, and code-compliant concrete cover control.'
+                  : 'Flujo indexado por código: diagnóstico de campo y laboratorio, diseño de autoría en BIMx, ingeniería en Tekla/BIMvision y control de recubrimiento normativo.'}
               </p>
+
+              <div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveProtocolRoute('obraNueva');
+                    setProtocolModalOpen(true);
+                  }}
+                  className={`inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] font-bold px-5 py-3 border transition-colors cursor-pointer ${
+                    isLight
+                      ? 'bg-[#090A0D] hover:bg-[#00479B] text-white border-[#090A0D] hover:border-[#00479B] shadow-sm'
+                      : 'bg-[#D4A359] hover:bg-white text-[#090A0D] border-[#D4A359]'
+                  }`}
+                >
+                  <FileCheck2 className="w-4 h-4 text-[#D4A359] group-hover:text-white" />
+                  <span>{isEn ? 'View technical protocol' : 'Ver protocolo técnico'}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </div>
             </ElasticReveal>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
             {(isEn ? METHODOLOGY_PILLARS_EN : METHODOLOGY_PILLARS).map((pillar, idx) => {
               const IconComponent = pillar.icon;
               return (
                 <ElasticReveal
                   key={pillar.number}
                   delay={idx * 95}
-                  className={`p-7 border flex flex-col justify-between elastic-spring-hover ${
+                  className={`p-7 sm:p-8 border-2 flex flex-col justify-between elastic-spring-hover ${
                     isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_18px_45px_rgba(15,23,42,0.06)] hover:border-[#004B9B]'
-                      : 'bg-[#0B0E14] border-white/10 hover:border-[#D4A359]/60'
+                      ? 'bg-white border-zinc-200/95 shadow-[0_20px_48px_rgba(15,23,42,0.08)] hover:border-[#004B9B]'
+                      : 'bg-[#0B0E14] border-white/15 hover:border-[#D4A359]/70 shadow-[0_20px_48px_rgba(0,0,0,0.5)]'
                   }`}
                 >
                   <div>
@@ -3847,22 +3796,25 @@ export default function App() {
                       </div>
                     </div>
 
-                    <h3
-                      className={`text-xl font-semibold uppercase tracking-tight mb-2 ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                    >
-                      {pillar.title}
-                    </h3>
+                    {/* Encabezado con min-height unificado para alinear el arranque de todos los párrafos */}
+                    <div className="min-h-[116px] flex flex-col justify-start mb-4">
+                      <h3
+                        className={`text-lg sm:text-[1.15rem] font-bold uppercase tracking-tight leading-snug mb-2.5 ${
+                          isLight ? 'text-[#090A0D]' : 'text-white'
+                        }`}
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {pillar.number} · {pillar.title}
+                      </h3>
 
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-[#004B9B] font-bold mb-4">
-                      {pillar.subtitle}
-                    </p>
+                      <p className="text-[10px] uppercase tracking-[0.16em] text-[#004B9B] font-bold leading-relaxed">
+                        {pillar.subtitle}
+                      </p>
+                    </div>
 
                     <p
-                      className={`text-xs sm:text-sm font-light leading-relaxed ${
-                        isLight ? 'text-zinc-600' : 'text-slate-400'
+                      className={`text-xs sm:text-[13px] font-normal leading-relaxed ${
+                        isLight ? 'text-zinc-700' : 'text-slate-300'
                       }`}
                     >
                       {pillar.description}
@@ -3870,12 +3822,14 @@ export default function App() {
                   </div>
 
                   <div
-                    className={`pt-6 mt-6 border-t flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-zinc-500 ${
-                      isLight ? 'border-zinc-200/70' : 'border-white/10'
+                    className={`pt-5 mt-7 border-t-2 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em] font-bold ${
+                      isLight
+                        ? 'border-zinc-200 text-[#090A0D]'
+                        : 'border-white/15 text-zinc-100'
                     }`}
                   >
-                    <span>VERTICAL BIM</span>
-                    <span className="text-[#D4A359]">ISO 19650</span>
+                    <span>{pillar.footerTag}</span>
+                    <span className="w-2 h-2 bg-[#D4A359] shrink-0" />
                   </div>
                 </ElasticReveal>
               );
@@ -4021,466 +3975,437 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          8. CONTACTO DIRECTO & COTIZADOR INTERACTIVO WHATSAPP
+          10B. MODAL DE PROTOCOLO TÉCNICO (OBRA NUEVA VS. REFORZAMIENTO)
+         ===================================================================== */}
+      {protocolModalOpen && (() => {
+        const currentRoute = TECHNICAL_PROTOCOL_ROUTES[activeProtocolRoute];
+        return (
+          <div
+            className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto"
+            onClick={() => setProtocolModalOpen(false)}
+          >
+            <div
+              className="bg-[#090C12] text-white max-w-4xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="p-6 sm:p-8 border-b border-white/10 flex items-start justify-between gap-4 bg-[#06080D]">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#D4A359] font-bold block">
+                    {isEn
+                      ? 'VERTICAL ESTUDIO · INDEXED TECHNICAL WORKFLOW'
+                      : 'VERTICAL ESTUDIO · FLUJO TÉCNICO INDEXADO POR CÓDIGO'}
+                  </span>
+                  <h3
+                    className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mt-1"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {isEn ? 'Technical Protocol by Route' : 'Protocolo Técnico por Ruta'}
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setProtocolModalOpen(false)}
+                  aria-label={isEn ? 'Close protocol modal' : 'Cerrar protocolo técnico'}
+                  className="p-2.5 bg-white/5 hover:bg-[#D4A359] text-white hover:text-[#090A0D] border border-white/15 transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* SELECTOR DE RUTA: OBRA NUEVA VS. REFORZAMIENTO / REMODELACIÓN */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 border-b border-white/10 bg-[#0B0E14]">
+                <button
+                  type="button"
+                  onClick={() => setActiveProtocolRoute('obraNueva')}
+                  className={`p-4 sm:p-5 text-left border-b-2 transition-colors cursor-pointer ${
+                    activeProtocolRoute === 'obraNueva'
+                      ? 'bg-[#121826] border-[#004B9B] text-white'
+                      : 'border-transparent text-zinc-400 hover:text-white hover:bg-white/[0.03]'
+                  }`}
+                >
+                  <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D4A359] font-bold block">
+                    {isEn ? 'ROUTE 01 · NEW BUILD' : 'RUTA 01 · OBRA NUEVA'}
+                  </span>
+                  <span
+                    className="text-sm sm:text-base font-bold uppercase tracking-tight block mt-0.5"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {isEn
+                      ? 'Code → EMS/Topography → BIMx → 2 Structural + MEP → Tekla → Site'
+                      : 'Código → EMS + Topografía → BIMx → 2 Estructurales + MEP → Tekla → Obra'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveProtocolRoute('reforzamiento')}
+                  className={`p-4 sm:p-5 text-left border-b-2 transition-colors cursor-pointer ${
+                    activeProtocolRoute === 'reforzamiento'
+                      ? 'bg-[#121826] border-[#D4A359] text-white'
+                      : 'border-transparent text-zinc-400 hover:text-white hover:bg-white/[0.03]'
+                  }`}
+                >
+                  <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#7AA2F7] font-bold block">
+                    {isEn
+                      ? 'ROUTE 02 · RETROFITTING / REMODELING'
+                      : 'RUTA 02 · REFORZAMIENTO / REMODELACIÓN'}
+                  </span>
+                  <span
+                    className="text-sm sm:text-base font-bold uppercase tracking-tight block mt-0.5"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {isEn
+                      ? 'Code → Core Drilling/Footings → Lab → Structural + Incision → Tekla → Site'
+                      : 'Código → Diamantinas/Zapatas → Laboratorio → Incisión Arq. → Tekla → Obra'}
+                  </span>
+                </button>
+              </div>
+
+              <div className="p-6 sm:p-8 max-h-[68vh] overflow-y-auto space-y-6">
+                <div className="p-4 bg-white/[0.03] border-l-4 border-[#D4A359]">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D4A359] font-bold block">
+                    {isEn ? currentRoute.badgeEn : currentRoute.badge}
+                  </span>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                    {isEn ? currentRoute.subtitleEn : currentRoute.subtitle}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  {currentRoute.steps.map((item) => (
+                    <div
+                      key={item.step}
+                      className="p-4 sm:p-5 bg-[#0D1119] border border-white/10 flex items-start gap-4"
+                    >
+                      <span
+                        className="text-lg sm:text-xl font-bold text-[#D4A359] font-mono shrink-0 pt-0.5"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {item.step}
+                      </span>
+                      <div className="space-y-1">
+                        <h4
+                          className="text-sm sm:text-base font-bold uppercase tracking-tight text-white"
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          {isEn ? item.titleEn : item.title}
+                        </h4>
+                        <p className="text-xs sm:text-[13px] text-slate-300 font-light leading-relaxed">
+                          {isEn ? item.detailEn : item.detail}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* =====================================================================
+          8. COTIZADOR INTERACTIVO & CONTACTO DIRECTO
          ===================================================================== */}
       <section
         id="contacto"
-        className={`py-24 sm:py-32 ${isLight ? 'bg-zinc-50/80' : 'bg-[#06080C]'}`}
+        className={`py-24 sm:py-32 border-b ${
+          isLight ? 'bg-[#F4F5F7] border-zinc-200' : 'bg-[#07090E] border-white/[0.08]'
+        }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-5 space-y-8">
-              <ElasticReveal variant="text">
-                <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block mb-3">
-                  {isEn ? '06 · Direct Contact & Consultation' : '06 · Contacto Directo & Evaluación'}
-                </span>
-                <h2
-                  className={`text-4xl sm:text-5xl font-light uppercase tracking-[-0.02em] leading-[1.08] ${
-                    isLight ? 'text-[#090A0D]' : 'text-white'
-                  }`}
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  {isEn ? (
-                    <>
-                      START YOUR <span className="font-bold text-[#D4A359]">PROJECT</span>
-                    </>
-                  ) : (
-                    <>
-                      INICIA TU <span className="font-bold text-[#D4A359]">PROYECTO</span>
-                    </>
-                  )}
-                </h2>
-                <p
-                  className={`text-xs sm:text-sm font-light mt-4 leading-relaxed ${
-                    isLight ? 'text-zinc-600' : 'text-slate-400'
-                  }`}
-                >
-                  {isEn
-                    ? 'Configure your project scope and estimated area to receive a direct technical assessment via WhatsApp from Arq. Alberto Aguilar.'
-                    : 'Configura el alcance y metraje estimado de tu proyecto para recibir una evaluación técnica directa por WhatsApp con el Arq. Alberto Aguilar.'}
-                </p>
-              </ElasticReveal>
+            <div className="lg:col-span-5 space-y-6">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block">
+                {isEn ? '06 · TECHNICAL EVALUATION & QUOTE' : '06 · EVALUACIÓN TÉCNICA & COTIZACIÓN'}
+              </span>
+              <h2
+                className={`text-4xl sm:text-5xl font-light uppercase tracking-tight leading-[1.06] ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                {isEn ? (
+                  <>
+                    START YOUR{' '}
+                    <span className="font-bold text-[#D4A359]">PROJECT WITH US.</span>
+                  </>
+                ) : (
+                  <>
+                    INICIA TU{' '}
+                    <span className="font-bold text-[#D4A359]">PROYECTO CON NOSOTROS.</span>
+                  </>
+                )}
+              </h2>
+              <p
+                className={`text-sm leading-relaxed ${
+                  isLight ? 'text-zinc-600' : 'text-slate-300'
+                }`}
+              >
+                {isEn
+                  ? 'Complete your project parameters to receive a direct technical assessment and fee proposal from Arq. Alberto Aguilar Chanini.'
+                  : 'Completa los parámetros de tu proyecto para recibir una evaluación técnica directa y propuesta de honorarios por el Arq. Alberto Aguilar Chanini.'}
+              </p>
 
-              <div className="space-y-4">
+              <div className="space-y-3 pt-2">
                 <a
                   href={STUDIO_CONFIG.contact.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={isEn ? 'Open location in Google Maps' : 'Abrir ubicación en Google Maps'}
-                  className={`p-5 border flex items-start justify-between gap-4 transition-colors group ${
+                  className={`p-4 border flex items-start gap-3.5 transition-colors ${
                     isLight
-                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 shadow-sm'
-                      : 'bg-[#0B0E14] hover:border-[#D4A359] border-white/10'
+                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 text-[#090A0D]'
+                      : 'bg-[#0C0F17] hover:border-[#D4A359] border-white/15 text-white'
                   }`}
                 >
-                  <div className="flex items-start gap-4">
-                    <MapPin className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
-                        {isEn ? 'Headquarters Studio' : 'Oficina Principal'}
-                      </span>
-                      <p
-                        className={`text-sm font-medium mt-0.5 group-hover:text-[#004B9B] transition-colors ${
-                          isLight ? 'text-[#090A0D]' : 'text-white'
-                        }`}
-                      >
-                        {STUDIO_CONFIG.contact.address}
-                      </p>
-                      <span className="text-[10px] uppercase tracking-[0.18em] text-[#004B9B] font-bold mt-1.5 inline-flex items-center gap-1">
-                        {isEn ? 'Open in Google Maps' : 'Ver ubicación en Google Maps'}
-                      </span>
-                    </div>
+                  <MapPin className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
+                      {isEn ? 'Studio Location' : 'Oficina Técnica'}
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold">
+                      {STUDIO_CONFIG.contact.address}
+                    </span>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-[#004B9B] shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
 
                 <a
-                  href={`tel:+${STUDIO_CONFIG.contact.phoneRaw}`}
-                  className={`p-5 border flex items-start justify-between gap-4 transition-colors group ${
+                  href={STUDIO_CONFIG.contact.whatsappBase}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`p-4 border flex items-start gap-3.5 transition-colors ${
                     isLight
-                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 shadow-sm'
-                      : 'bg-[#0B0E14] hover:border-[#D4A359] border-white/10'
+                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 text-[#090A0D]'
+                      : 'bg-[#0C0F17] hover:border-[#D4A359] border-white/15 text-white'
                   }`}
                 >
-                  <div className="flex items-start gap-4">
-                    <MessageCircle className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
-                        {isEn ? 'Direct Phone & WhatsApp' : 'Teléfono Directo & WhatsApp'}
-                      </span>
-                      <p
-                        className={`text-sm font-bold mt-0.5 group-hover:text-[#004B9B] transition-colors ${
-                          isLight ? 'text-[#090A0D]' : 'text-white'
-                        }`}
-                      >
-                        {STUDIO_CONFIG.contact.phoneDisplay}
-                      </p>
-                    </div>
+                  <MessageCircle className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
+                      WhatsApp Directo
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold">
+                      {STUDIO_CONFIG.contact.phoneDisplay}
+                    </span>
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4A359] font-bold">
-                    PE · BR · ES · MX
-                  </span>
                 </a>
 
                 <a
                   href={`mailto:${STUDIO_CONFIG.contact.email}`}
-                  className={`p-5 border flex items-start gap-4 transition-colors ${
+                  className={`p-4 border flex items-start gap-3.5 transition-colors ${
                     isLight
-                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 shadow-sm'
-                      : 'bg-[#0B0E14] hover:border-[#D4A359] border-white/10'
+                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 text-[#090A0D]'
+                      : 'bg-[#0C0F17] hover:border-[#D4A359] border-white/15 text-white'
                   }`}
                 >
-                  <Mail className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold block">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
                       {isEn ? 'Corporate Email' : 'Correo Corporativo'}
                     </span>
-                    <p
-                      className={`text-sm font-medium mt-0.5 ${
-                        isLight ? 'text-[#090A0D]' : 'text-white'
-                      }`}
-                    >
+                    <span className="text-xs sm:text-sm font-semibold">
                       {STUDIO_CONFIG.contact.email}
-                    </p>
+                    </span>
                   </div>
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-7">
-              <ElasticReveal variant="block" delay={100}>
-                <form
-                  onSubmit={handleWhatsAppSubmit}
-                  className={`p-6 sm:p-10 border space-y-6 ${
-                    isLight
-                      ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]'
-                      : 'bg-[#0B0E14] border-white/15'
-                  }`}
-                >
-                  <div
-                    className={`flex items-center justify-between border-b pb-4 ${
-                      isLight ? 'border-zinc-200/80' : 'border-white/10'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Calculator className="w-4 h-4 text-[#004B9B]" />
-                      <span className="text-[11px] uppercase tracking-[0.22em] font-bold">
-                        {isEn ? 'Interactive Project Configurator' : 'Cotizador Técnico Interactivo'}
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4A359] font-bold">
-                      PE · BR · ES · MX · USA
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                        {isEn ? 'Full Name / Company *' : 'Nombre Completo / Empresa *'}
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder={
-                          isEn ? 'e.g. Bella Vista Real Estate' : 'Ej. Familia Ventura / Inmobiliaria'
-                        }
-                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                          isLight
-                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                        }`}
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                        {isEn ? 'City / Country' : 'Ciudad / Ubicación del Predio'}
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.location}
-                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                        placeholder={isEn ? 'Tacna, Lima, Spain, USA...' : 'Tacna, Moquegua, Lima, Brasil...'}
-                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                          isLight
-                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                        }`}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                        {isEn ? 'Project Typology' : 'Tipología de Proyecto'}
-                      </label>
-                      <select
-                        value={formData.projectType}
-                        onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                          isLight
-                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                        }`}
-                      >
-                        {typologyOptions.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                        {isEn ? 'Required Scope' : 'Alcance Requerido'}
-                      </label>
-                      <select
-                        value={formData.scope}
-                        onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
-                        className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
-                          isLight
-                            ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                            : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
-                        }`}
-                      >
-                        {scopeOptions.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
+              <form
+                onSubmit={handleWhatsAppSubmit}
+                className={`p-7 sm:p-10 border space-y-5 ${
+                  isLight
+                    ? 'bg-white border-zinc-200 shadow-[0_20px_50px_rgba(15,23,42,0.06)]'
+                    : 'bg-[#0C0F17] border-white/15'
+                }`}
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <label className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">
-                        {isEn ? 'Estimated Built Area' : 'Área Estimada a Intervenir'}
-                      </label>
-                      <span className="text-sm font-mono font-bold text-[#004B9B]">
-                        {formData.areaM2} m²
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="25"
-                      max="2500"
-                      step="5"
-                      value={formData.areaM2}
-                      onChange={(e) =>
-                        setFormData({ ...formData, areaM2: Number(e.target.value) })
-                      }
-                      className="w-full accent-[#004B9B] cursor-pointer"
-                    />
-                    <div className="flex justify-between text-[10px] font-mono text-zinc-400 mt-1">
-                      <span>25 m²</span>
-                      <span>500 m²</span>
-                      <span>1,500 m²</span>
-                      <span>2,500 m²</span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-2">
-                      {isEn
-                        ? 'Project Brief / Technical Requirements'
-                        : 'Detalle o Requerimientos del Proyecto'}
+                    <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold block mb-2">
+                      {isEn ? 'Full Name / Company *' : 'Nombre Completo / Empresa *'}
                     </label>
-                    <textarea
-                      rows={3}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder={
-                        isEn
-                          ? 'Tell us about your lot dimensions, number of levels, or structural requirements...'
-                          : 'Cuéntanos medidas del terreno, número de pisos o requerimientos estructurales...'
-                      }
-                      className={`w-full border px-4 py-3 text-xs outline-none transition-colors ${
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder={isEn ? 'e.g. Carlos Mendoza' : 'Ej. Carlos Mendoza'}
+                      className={`w-full px-4 py-3 border text-xs outline-none ${
                         isLight
-                          ? 'bg-zinc-50 border-zinc-300 focus:border-[#004B9B] text-[#090A0D]'
-                          : 'bg-[#11151F] border-white/15 focus:border-[#D4A359] text-white'
+                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D] focus:border-[#004B9B]'
+                          : 'bg-[#090A0D] border-white/15 text-white focus:border-[#D4A359]'
                       }`}
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.22em] font-bold py-4 px-6 flex items-center justify-center gap-3 shadow-lg elastic-btn-spring cursor-pointer"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>
-                      {formSent
-                        ? isEn
-                          ? 'Opening WhatsApp Consultation...'
-                          : 'Abriendo Cotización en WhatsApp...'
-                        : isEn
-                        ? 'Send Quote Request via WhatsApp'
-                        : 'Enviar Solicitud de Cotización por WhatsApp'}
+                  <div>
+                    <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold block mb-2">
+                      {isEn ? 'City / Location' : 'Ciudad / Ubicación del Predio'}
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.location}
+                      onChange={(e) =>
+                        setFormData({ ...formData, location: e.target.value })
+                      }
+                      placeholder={isEn ? 'Tacna, Lima, Spain...' : 'Tacna, Lima, Moquegua...'}
+                      className={`w-full px-4 py-3 border text-xs outline-none ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D] focus:border-[#004B9B]'
+                          : 'bg-[#090A0D] border-white/15 text-white focus:border-[#D4A359]'
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold block mb-2">
+                      {isEn ? 'Project Typology' : 'Tipología de Proyecto'}
+                    </label>
+                    <select
+                      value={formData.projectType}
+                      onChange={(e) =>
+                        setFormData({ ...formData, projectType: e.target.value })
+                      }
+                      className={`w-full px-4 py-3 border text-xs outline-none ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D]'
+                          : 'bg-[#090A0D] border-white/15 text-white'
+                      }`}
+                    >
+                      {typologyOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold block mb-2">
+                      {isEn ? 'Required Scope' : 'Alcance Requerido'}
+                    </label>
+                    <select
+                      value={formData.scope}
+                      onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
+                      className={`w-full px-4 py-3 border text-xs outline-none ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D]'
+                          : 'bg-[#090A0D] border-white/15 text-white'
+                      }`}
+                    >
+                      {scopeOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] font-bold mb-2">
+                    <span className="text-zinc-500">
+                      {isEn ? 'Estimated Built Area' : 'Área Estimada a Intervenir'}
                     </span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                </form>
-              </ElasticReveal>
+                    <span className="text-[#004B9B]">{formData.areaM2} m²</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="40"
+                    max="2500"
+                    step="10"
+                    value={formData.areaM2}
+                    onChange={(e) =>
+                      setFormData({ ...formData, areaM2: Number(e.target.value) })
+                    }
+                    className="w-full accent-[#004B9B] cursor-pointer"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold block mb-2">
+                    {isEn ? 'Technical Details / Notes' : 'Detalles Técnicos del Proyecto'}
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder={
+                      isEn
+                        ? 'Describe lot dimensions, number of levels, structural reinforcement needs...'
+                        : 'Indica dimensiones del terreno, número de pisos, necesidad de reforzamiento o plazo estimado...'
+                    }
+                    className={`w-full px-4 py-3 border text-xs outline-none ${
+                      isLight
+                        ? 'bg-zinc-50 border-zinc-300 text-[#090A0D] focus:border-[#004B9B]'
+                        : 'bg-[#090A0D] border-white/15 text-white focus:border-[#D4A359]'
+                    }`}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.22em] font-bold py-4 px-6 flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>
+                    {isEn
+                      ? 'Send Technical Brief via WhatsApp'
+                      : 'Enviar Requerimiento Técnico por WhatsApp'}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+
+                {formSent && (
+                  <p className="text-xs text-emerald-600 font-semibold text-center">
+                    {isEn
+                      ? 'Opening WhatsApp with your structured project brief...'
+                      : 'Abriendo WhatsApp con tu ficha técnica estructurada...'}
+                  </p>
+                )}
+              </form>
             </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          9. FOOTER INSTITUCIONAL
+          9. PIE DE PÁGINA INSTITUCIONAL
          ===================================================================== */}
-      <footer className="bg-[#090A0D] text-white border-t border-white/10 py-14">
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <div className="flex items-center gap-4">
-            <VerticalBrandMark className="w-10 h-10 shrink-0" />
+      <footer
+        className={`py-12 ${
+          isLight ? 'bg-white text-zinc-600' : 'bg-[#090A0D] text-zinc-400'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <VerticalBrandMark className="w-8 h-8" />
             <div>
               <p
-                className="text-base font-bold uppercase tracking-[0.22em]"
+                className={`text-xs font-bold uppercase tracking-[0.2em] ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                VERTICAL <span className="font-light text-zinc-400">ESTUDIO</span>
+                VERTICAL ESTUDIO · VERTICAL CONCRETOS
               </p>
-              <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 mt-1">
-                Vertical Estudio · Vertical Concretos · CAP N° 25735
+              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-500">
+                Arq. Alberto Aguilar Chanini · CAP N° 25735 · Tacna, Perú
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-[11px] uppercase tracking-[0.2em] text-zinc-400">
-            <span className="flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5 text-[#D4A359]" />
-              PE · BR · ES · MX · USA
-            </span>
-            <span>© {new Date().getFullYear()} Vertical Estudio</span>
-          </div>
+          <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 text-center sm:text-right">
+            © {new Date().getFullYear()} VERTICAL ESTUDIO · PE · BR · ES · MX
+          </p>
         </div>
       </footer>
 
       {/* =====================================================================
-          10. MODAL DE DETALLE DE SERVICIO ESPECIALIZADO
-         ===================================================================== */}
-      {selectedServicePreview && (
-        <div
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto"
-          onClick={() => setSelectedServicePreview(null)}
-        >
-          <div
-            className="bg-[#090C12] text-white max-w-4xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative aspect-[16/9] bg-black border-b border-white/10">
-              {selectedServicePreview.mediaType === 'video' &&
-              !failedServiceVideos[selectedServicePreview.code] ? (
-                <video
-                  src={selectedServicePreview.videoSrc}
-                  poster={selectedServicePreview.posterSrc}
-                  controls
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <img
-                  src={selectedServicePreview.posterSrc}
-                  alt={isEn ? selectedServicePreview.titleEn : selectedServicePreview.title}
-                  onError={(e) => {
-                    const stage = Number(e.currentTarget.dataset.fallbackStage || '0');
-                    if (stage === 0 && selectedServicePreview.fallbackImage) {
-                      e.currentTarget.dataset.fallbackStage = '1';
-                      e.currentTarget.src = selectedServicePreview.fallbackImage;
-                    } else if (stage <= 1 && selectedServicePreview.secondaryFallback) {
-                      e.currentTarget.dataset.fallbackStage = '2';
-                      e.currentTarget.src = selectedServicePreview.secondaryFallback;
-                    } else if (stage <= 2 && selectedServicePreview.externalFallback) {
-                      e.currentTarget.dataset.fallbackStage = '3';
-                      e.currentTarget.src = selectedServicePreview.externalFallback;
-                    }
-                  }}
-                  className="w-full h-full object-cover"
-                />
-              )}
-
-              <button
-                type="button"
-                onClick={() => setSelectedServicePreview(null)}
-                aria-label={isEn ? 'Close service modal' : 'Cerrar detalle de servicio'}
-                className="absolute top-4 right-4 p-2.5 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] border border-white/15 transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-6 sm:p-8 space-y-6">
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D4A359] font-bold block">
-                  {selectedServicePreview.code} ·{' '}
-                  {isEn ? selectedServicePreview.badgeEn : selectedServicePreview.badge}
-                </span>
-                <h3
-                  className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mt-1"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  {isEn ? selectedServicePreview.titleEn : selectedServicePreview.title}
-                </h3>
-                <p className="text-xs uppercase tracking-[0.18em] text-[#7AA2F7] font-semibold mt-1">
-                  {isEn ? selectedServicePreview.subtitleEn : selectedServicePreview.subtitle}
-                </p>
-              </div>
-
-              <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-                {isEn
-                  ? selectedServicePreview.descriptionEn
-                  : selectedServicePreview.description}
-              </p>
-
-              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {(isEn ? selectedServicePreview.benefitsEn : selectedServicePreview.benefits).map(
-                  (benefit, idx) => (
-                    <li
-                      key={idx}
-                      className="p-3.5 bg-white/[0.03] border border-white/10 flex items-start gap-2.5 text-xs text-slate-200 leading-snug"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
-                      <span>{benefit}</span>
-                    </li>
-                  )
-                )}
-              </ul>
-
-              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleSelectServiceForQuote(selectedServicePreview)}
-                  className="bg-white/10 hover:bg-white/20 text-white text-[11px] uppercase tracking-[0.18em] font-bold px-5 py-3.5 transition-colors cursor-pointer"
-                >
-                  {isEn ? 'Configure in Quote Form' : 'Configurar en el Cotizador'}
-                </button>
-
-                <a
-                  href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20solicito%20informaci%C3%B3n%20t%C3%A9cnica%20sobre:%20${encodeURIComponent(
-                    selectedServicePreview.whatsappTopic
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold px-6 py-3.5 inline-flex items-center gap-2 transition-colors"
-                >
-                  <span>{isEn ? 'Quote via WhatsApp' : 'Consultar por WhatsApp'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* =====================================================================
-          11. MODAL DE FICHA TÉCNICA Y GALERÍA INTERACTIVA DEL PROYECTO
+          10B. MODAL DE PROTOCOLO TÉCNICO (OBRA NUEVA VS. REFORZAMIENTO)
          ===================================================================== */}
       {selectedProject && (
         <div
