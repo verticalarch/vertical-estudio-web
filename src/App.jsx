@@ -2045,8 +2045,8 @@ const VERTICAL_CONCRETOS_LINES = [
     mediaType: 'image',
     videoSrc: '/servicios/coordinacion-bim.mp4',
     posterSrc: '/servicios/coordinacion-bim.jpg',
-    fallbackImage: '/servicios/coordinacion-bim.png',
-    secondaryFallback: '/renders/building-bga/fachada.jpg',
+    fallbackImage: '/servicios/coordinacion-bim.JPG',
+    secondaryFallback: '/servicios/coordinacion-bim.jpg',
     externalFallback:
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
     title: 'Coordinación BIM, Recorridos UE & Render 3D',
@@ -3405,10 +3405,20 @@ export default function App() {
                       />
                     ) : (
                       <img
-                        src={activeService.secondaryFallback}
+                        src={activeService.posterSrc || activeService.secondaryFallback}
                         alt={isEn ? activeService.titleEn : activeService.title}
                         onError={(e) => {
                           if (
+                            activeService.fallbackImage &&
+                            !e.currentTarget.src.endsWith(activeService.fallbackImage)
+                          ) {
+                            e.currentTarget.src = activeService.fallbackImage;
+                          } else if (
+                            activeService.secondaryFallback &&
+                            !e.currentTarget.src.endsWith(activeService.secondaryFallback)
+                          ) {
+                            e.currentTarget.src = activeService.secondaryFallback;
+                          } else if (
                             activeService.externalFallback &&
                             e.currentTarget.src !== activeService.externalFallback
                           ) {
