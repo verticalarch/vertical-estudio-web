@@ -1,7 +1,18 @@
 {
-  "name": "vertical-estudio",
-  "compatibility_date": "2026-11-29",
-  "assets": {
-    "directory": "./dist"
-  }
+"name": "vertical-estudio",
+"compatibility_date": "2026-11-29",
+"assets": {
+"directory": "./dist",
+"not_found_handling": "single-page-application"
+},
+"routes": [
+{
+"pattern": "verticalarch.com",
+"custom_domain": true
+},
+{
+"pattern": "www.verticalarch.com",
+"custom_domain": true
+}
+]
 }
