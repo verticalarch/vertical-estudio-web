@@ -809,7 +809,7 @@ const STUDIO_CONFIG = {
     mapsUrl: 'https://maps.app.goo.gl/wncWNLQa2QjuCk5v9',
     phoneDisplay: '+51 937 388 308',
     phoneRaw: '51937388308',
-    email: 'agarchviz@gmail.com',
+    email: 'contacto@verticalarch.com',
     whatsappBase: 'https://wa.me/51937388308'
   },
   socials: [
