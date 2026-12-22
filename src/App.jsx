@@ -785,6 +785,7 @@ function BellaVistaLogo({ className = 'w-14 h-14' }) {
 const STUDIO_CONFIG = {
   name: 'VERTICAL ESTUDIO',
   subName: 'ARCHITECTS · ENGINEERS · BIM',
+  domain: 'https://verticalarch.com',
   logoPng: '/logo-vertical-estudio.png',
   countries: ['PE', 'BR', 'ES', 'MX'],
   director: {
@@ -2569,9 +2570,9 @@ export default function App() {
   const handleCopyProjectLink = () => {
     if (!selectedProject) return;
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('proyecto', selectedProject.id);
-      navigator.clipboard?.writeText(url.toString());
+      const shareUrl = new URL(STUDIO_CONFIG.domain);
+      shareUrl.searchParams.set('proyecto', selectedProject.id);
+      navigator.clipboard?.writeText(shareUrl.toString());
       setCopiedProjectLink(true);
       setTimeout(() => setCopiedProjectLink(false), 2400);
     } catch {
@@ -4409,7 +4410,7 @@ export default function App() {
           </div>
 
           <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 text-center sm:text-right">
-            © {new Date().getFullYear()} VERTICAL ESTUDIO · PE · BR · ES · MX
+            © {new Date().getFullYear()} VERTICAL ESTUDIO · VERTICALARCH.COM · PE · BR · ES · MX
           </p>
         </div>
       </footer>
