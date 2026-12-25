@@ -30,7 +30,8 @@ import {
   MessageCircle,
   Share2,
   Check,
-  FileCheck2
+  FileCheck2,
+  ShieldCheck
 } from 'lucide-react';
 
 // ============================================================================
@@ -260,7 +261,7 @@ function VerticalBrandMark({ className = 'w-10 h-10', usePngFirst = true }) {
   if (usePngFirst && !pngFailed) {
     return (
       <img
-        src="/logo-vertical-estudio.png"
+        src="/favicon-192x192.png"
         alt="Vertical Estudio — Architects | Engineers"
         onError={() => setPngFailed(true)}
         className={`${className} object-contain select-none`}
@@ -621,7 +622,6 @@ function BellavistaScrollytellingHero({
           <canvas ref={canvasRef} className="block w-full h-full bg-white" />
         )}
 
-        {/* INDICADOR DE FOTOGRAMA 100% NÍTIDO SIN CUBRIR LA ESCENA */}
         <div
           className={`pointer-events-none absolute top-[88px] sm:top-24 right-4 sm:right-12 z-20 flex items-center gap-2.5 bg-white/95 border border-zinc-200 px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-sm transition-all duration-500 ${
             !revealFinalOverlay
@@ -640,7 +640,6 @@ function BellavistaScrollytellingHero({
           </div>
         </div>
 
-        {/* DESCRIPCIONES CON PALABRAS CLAVE Y ENTRADA/SALIDA ANIMADA POR FOTOGRAMA */}
         {stages.map((st, idx) => {
           const isCurrent = idx === activeStageIndex && !revealFinalOverlay;
           const isPast =
@@ -685,7 +684,6 @@ function BellavistaScrollytellingHero({
           );
         })}
 
-        {/* CIERRE FINAL SIN VELO OSCURO SOBRE EL FOTOMONTAJE */}
         <div
           className={`pointer-events-none absolute inset-x-0 bottom-0 p-4 pb-20 sm:p-12 lg:p-14 z-20 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             revealFinalOverlay
@@ -786,7 +784,7 @@ const STUDIO_CONFIG = {
   name: 'VERTICAL ESTUDIO',
   subName: 'ARCHITECTS · ENGINEERS · BIM',
   domain: 'https://verticalarch.com',
-  logoPng: '/logo-vertical-estudio.png',
+  logoPng: '/favicon-192x192.png',
   countries: ['PE', 'BR', 'ES', 'MX'],
   director: {
     name: 'Arq. Alberto Aguilar Chanini',
@@ -810,6 +808,23 @@ const STUDIO_CONFIG = {
     phoneDisplay: '+51 937 388 308',
     phoneRaw: '51937388308',
     email: 'contacto@verticalarch.com',
+    emails: [
+      {
+        label: 'Atención General & Cotizaciones',
+        labelEn: 'General Inquiries & Quotes',
+        address: 'contacto@verticalarch.com'
+      },
+      {
+        label: 'Dirección · Arq. Alberto Aguilar',
+        labelEn: 'Principal · Arch. Alberto Aguilar',
+        address: 'a.aguilar@verticalarch.com'
+      },
+      {
+        label: 'Coordinación BIM & Proyectos',
+        labelEn: 'BIM Coordination & Projects',
+        address: 'bim@verticalarch.com'
+      }
+    ],
     whatsappBase: 'https://wa.me/51937388308'
   },
   socials: [
@@ -2222,7 +2237,6 @@ export default function App() {
   const [viewMode, setViewMode] = useState('grid');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCorporateClientIndex, setActiveCorporateClientIndex] = useState(0);
-  const [missingClientLogos, setMissingClientLogos] = useState({});
 
   const horizontalTrackRef = useRef(null);
   const orbitAccumRef = useRef(0);
@@ -2231,7 +2245,6 @@ export default function App() {
   const [dragMoved, setDragMoved] = useState(false);
   const [panStartX, setPanStartX] = useState(0);
   const [panScrollLeft, setPanScrollLeft] = useState(0);
-  const [panProgress, setPanProgress] = useState(0);
 
   const [failedServiceVideos, setFailedServiceVideos] = useState({});
   const [selectedServicePreview, setSelectedServicePreview] = useState(null);
@@ -2240,6 +2253,17 @@ export default function App() {
 
   const [protocolModalOpen, setProtocolModalOpen] = useState(false);
   const [activeProtocolRoute, setActiveProtocolRoute] = useState('obraNueva');
+
+  // CUMPLIMIENTO LEGAL: POLÍTICA DE PRIVACIDAD (LEY N° 29733) Y COOKIES
+  const [legalModalTab, setLegalModalTab] = useState(null); // 'privacy' | 'cookies' | null
+  const [cookieConsentAccepted, setCookieConsentAccepted] = useState(() => {
+    try {
+      return localStorage.getItem('verticalarch_cookie_consent') === 'accepted';
+    } catch {
+      return false;
+    }
+  });
+  const [privacyAcceptedInForm, setPrivacyAcceptedInForm] = useState(true);
 
   const metricsRef = useRef(null);
   const [metricsVisible, setMetricsVisible] = useState(false);
@@ -2261,18 +2285,34 @@ export default function App() {
   });
   const [formSent, setFormSent] = useState(false);
 
+  const handleAcceptCookies = () => {
+    setCookieConsentAccepted(true);
+    try {
+      localStorage.setItem('verticalarch_cookie_consent', 'accepted');
+    } catch {
+      // Ignorar si almacenamiento local está restringido
+    }
+  };
+
   useEffect(() => {
     const hasModalOpen = Boolean(
       selectedProject ||
         lightboxSlideIndex !== null ||
         selectedServicePreview ||
-        protocolModalOpen
+        protocolModalOpen ||
+        legalModalTab !== null
     );
     document.body.style.overflow = hasModalOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProject, lightboxSlideIndex, selectedServicePreview, protocolModalOpen]);
+  }, [
+    selectedProject,
+    lightboxSlideIndex,
+    selectedServicePreview,
+    protocolModalOpen,
+    legalModalTab
+  ]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -2317,18 +2357,6 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  const updatePanProgress = () => {
-    const el = horizontalTrackRef.current;
-    if (!el) return;
-    const halfScroll = el.scrollWidth / 2;
-    if (halfScroll <= 0) {
-      setPanProgress(0);
-      return;
-    }
-    const normalized = el.scrollLeft % halfScroll;
-    setPanProgress(Math.min(100, Math.max(0, (normalized / halfScroll) * 100)));
-  };
-
   const handlePanMouseDown = (e) => {
     const el = horizontalTrackRef.current;
     if (!el) return;
@@ -2350,7 +2378,6 @@ export default function App() {
     const next = panScrollLeft - walk;
     el.scrollLeft = next;
     orbitAccumRef.current = next;
-    updatePanProgress();
   };
 
   const handlePanMouseUpOrLeave = () => {
@@ -2367,11 +2394,6 @@ export default function App() {
   };
 
   const [activeFilter, setActiveFilter] = useState('Todos');
-  const [hoveredProjectIndex, setHoveredProjectIndex] = useState(0);
-
-  useEffect(() => {
-    setHoveredProjectIndex(0);
-  }, [activeFilter, searchQuery]);
 
   const filterCategories = [
     { id: 'Todos', label: isEn ? 'All' : 'Todos' },
@@ -2431,8 +2453,6 @@ export default function App() {
             orbitAccumRef.current -= halfScroll;
           }
           el.scrollLeft = orbitAccumRef.current;
-          const pct = Math.min(100, Math.max(0, (orbitAccumRef.current / halfScroll) * 100));
-          setPanProgress(pct);
         }
       }
       rafId = requestAnimationFrame(orbitStep);
@@ -2455,6 +2475,10 @@ export default function App() {
       if (e.key === 'Escape') {
         if (lightboxSlideIndex !== null) {
           setLightboxSlideIndex(null);
+          return;
+        }
+        if (legalModalTab !== null) {
+          setLegalModalTab(null);
           return;
         }
         if (protocolModalOpen) {
@@ -2494,7 +2518,13 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject, lightboxSlideIndex, selectedServicePreview, protocolModalOpen]);
+  }, [
+    selectedProject,
+    lightboxSlideIndex,
+    selectedServicePreview,
+    protocolModalOpen,
+    legalModalTab
+  ]);
 
   useEffect(() => {
     if (isServicePaused || selectedServicePreview) return;
@@ -2511,8 +2541,6 @@ export default function App() {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
-
-  const previewProject = filteredProjects[hoveredProjectIndex] || filteredProjects[0];
 
   const openProjectModal = (project) => {
     setSelectedProject(project);
@@ -2598,6 +2626,7 @@ export default function App() {
 
   const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
+    if (!privacyAcceptedInForm) return;
     const formattedMsg = isEn
       ? `Hello *VERTICAL ESTUDIO*, I would like to request a technical quote:%0A%0A• *Name / Company:* ${encodeURIComponent(
           formData.name
@@ -3065,7 +3094,6 @@ export default function App() {
                 setIsHoveringPan(false);
               }}
               onMouseEnter={() => setIsHoveringPan(true)}
-              onScroll={updatePanProgress}
               className="flex gap-7 overflow-x-auto px-6 sm:px-12 pb-8 select-none cursor-grab active:cursor-grabbing"
               style={{ scrollbarWidth: 'none' }}
             >
@@ -3078,7 +3106,6 @@ export default function App() {
                 return (
                   <article
                     key={`${project.id}-${loopIdx}`}
-                    onMouseEnter={() => setHoveredProjectIndex(realIdx)}
                     onClick={() => {
                       if (!dragMoved) openProjectModal(project);
                     }}
@@ -3088,7 +3115,6 @@ export default function App() {
                         : 'bg-[#0B0E14] border-white/15 hover:border-[#D4A359]'
                     }`}
                   >
-                    {/* VISOR VERTICAL 100% NÍTIDO (SIN OPACIDAD SOBRE IMAGEN/VIDEO) */}
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#090A0D]">
                       {project.isPendingDesign ? (
                         <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#0B0E14] via-[#111827] to-[#090A0D]">
@@ -3140,12 +3166,10 @@ export default function App() {
                         />
                       )}
 
-                      {/* BADGE SUPERIOR IZQUIERDO: CÓDIGO */}
                       <div className="absolute top-3.5 left-3.5 bg-white/95 text-[#090A0D] px-3 py-1.5 text-[9.5px] font-mono uppercase tracking-[0.18em] font-bold shadow-sm">
                         {project.code}
                       </div>
 
-                      {/* BADGE SUPERIOR DERECHO: CANTIDAD DE VISTAS */}
                       <div className="absolute top-3.5 right-3.5 bg-[#00479B] text-white px-3 py-1.5 text-[9.5px] font-mono uppercase tracking-[0.18em] font-bold shadow-sm">
                         {viewsCount}{' '}
                         {viewsCount === 1
@@ -3157,7 +3181,6 @@ export default function App() {
                           : 'VISTAS'}
                       </div>
 
-                      {/* PIE DE FOTO LIMPIO SOLO EN LA BASE INFERIOR */}
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent pt-10 pb-3.5 px-4 flex items-end justify-between gap-3">
                         <div className="min-w-0">
                           <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#D4A359] font-bold block">
@@ -3174,7 +3197,6 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* BLOQUE EDITORIAL DEBAJO DE LA IMAGEN */}
                     <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.18em] mb-1.5">
@@ -3333,7 +3355,6 @@ export default function App() {
                     : 'bg-[#0C0F17] border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.6)]'
                 }`}
               >
-                {/* PESTAÑAS DE NAVEGACIÓN DE LOS 4 SERVICIOS */}
                 <div
                   className={`grid grid-cols-2 lg:grid-cols-4 border-b ${
                     isLight ? 'border-zinc-200 bg-white' : 'border-white/10 bg-[#080A10]'
@@ -3381,7 +3402,6 @@ export default function App() {
                   })}
                 </div>
 
-                {/* CONTENIDO DE LA VENTANA ÚNICA */}
                 <div
                   key={activeService.code}
                   className="grid grid-cols-1 lg:grid-cols-12 animate-elastic-modal"
@@ -3807,7 +3827,6 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Encabezado con min-height unificado para alinear el arranque de todos los párrafos */}
                     <div className="min-h-[116px] flex flex-col justify-start mb-4">
                       <h3
                         className={`text-lg sm:text-[1.15rem] font-bold uppercase tracking-tight leading-snug mb-2.5 ${
@@ -3895,6 +3914,21 @@ export default function App() {
                     {STUDIO_CONFIG.director.name}
                   </h3>
                   <p className="text-xs text-zinc-300 mt-1">{STUDIO_CONFIG.director.role}</p>
+                  <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/10">
+                    <a
+                      href="mailto:a.aguilar@verticalarch.com"
+                      className="text-[10px] font-mono text-[#D4A359] hover:text-white transition-colors"
+                    >
+                      a.aguilar@verticalarch.com
+                    </a>
+                    <span className="text-zinc-600 text-[10px]">·</span>
+                    <a
+                      href="mailto:bim@verticalarch.com"
+                      className="text-[10px] font-mono text-[#7AA2F7] hover:text-white transition-colors"
+                    >
+                      bim@verticalarch.com
+                    </a>
+                  </div>
                 </div>
               </ElasticReveal>
             </div>
@@ -3986,6 +4020,609 @@ export default function App() {
       </section>
 
       {/* =====================================================================
+          8. COTIZADOR INTERACTIVO & CONTACTO DIRECTO
+         ===================================================================== */}
+      <section
+        id="contacto"
+        className={`py-24 sm:py-32 border-b ${
+          isLight ? 'bg-[#F4F5F7] border-zinc-200' : 'bg-[#07090E] border-white/[0.08]'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-5 space-y-6">
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block">
+                {isEn ? '06 · TECHNICAL EVALUATION & QUOTE' : '06 · EVALUACIÓN TÉCNICA & COTIZACIÓN'}
+              </span>
+              <h2
+                className={`text-4xl sm:text-5xl font-light uppercase tracking-tight leading-[1.06] ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                {isEn ? (
+                  <>
+                    START YOUR{' '}
+                    <span className="font-bold text-[#D4A359]">PROJECT WITH US.</span>
+                  </>
+                ) : (
+                  <>
+                    INICIA TU{' '}
+                    <span className="font-bold text-[#D4A359]">PROYECTO CON NOSOTROS.</span>
+                  </>
+                )}
+              </h2>
+              <p
+                className={`text-sm leading-relaxed ${
+                  isLight ? 'text-zinc-600' : 'text-slate-300'
+                }`}
+              >
+                {isEn
+                  ? 'Complete your project parameters to receive a direct technical assessment and fee proposal from Arq. Alberto Aguilar Chanini.'
+                  : 'Completa los parámetros de tu proyecto para recibir una evaluación técnica directa y propuesta de honorarios por el Arq. Alberto Aguilar Chanini.'}
+              </p>
+
+              <div className="space-y-3 pt-2">
+                <a
+                  href={STUDIO_CONFIG.contact.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`p-4 border flex items-start gap-3.5 transition-colors ${
+                    isLight
+                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 text-[#090A0D]'
+                      : 'bg-[#0C0F17] hover:border-[#D4A359] border-white/15 text-white'
+                  }`}
+                >
+                  <MapPin className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
+                      {isEn ? 'Studio Location' : 'Oficina Técnica'}
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold">
+                      {STUDIO_CONFIG.contact.address}
+                    </span>
+                  </div>
+                </a>
+
+                <a
+                  href={STUDIO_CONFIG.contact.whatsappBase}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`p-4 border flex items-start gap-3.5 transition-colors ${
+                    isLight
+                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 text-[#090A0D]'
+                      : 'bg-[#0C0F17] hover:border-[#D4A359] border-white/15 text-white'
+                  }`}
+                >
+                  <MessageCircle className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
+                      WhatsApp Directo
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold">
+                      {STUDIO_CONFIG.contact.phoneDisplay}
+                    </span>
+                  </div>
+                </a>
+
+                <div
+                  className={`p-4 border space-y-3 ${
+                    isLight
+                      ? 'bg-white border-zinc-200 text-[#090A0D]'
+                      : 'bg-[#0C0F17] border-white/15 text-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-5 h-5 text-[#004B9B] shrink-0" />
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 font-bold">
+                      {isEn ? 'Corporate Channels (@verticalarch.com)' : 'Correos Corporativos (@verticalarch.com)'}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2 pl-8">
+                    {STUDIO_CONFIG.contact.emails.map((item) => (
+                      <a
+                        key={item.address}
+                        href={`mailto:${item.address}`}
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 py-1.5 border-b last:border-b-0 border-zinc-200/60 dark:border-white/10 group"
+                      >
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                          {isEn ? item.labelEn : item.label}
+                        </span>
+                        <span className="text-xs font-semibold text-[#004B9B] dark:text-[#D4A359] group-hover:underline">
+                          {item.address}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <form
+                onSubmit={handleWhatsAppSubmit}
+                className={`p-7 sm:p-10 border-2 space-y-5 ${
+                  isLight
+                    ? 'bg-white border-zinc-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]'
+                    : 'bg-[#0C0F17] border-white/15'
+                }`}
+              >
+                <div className="flex items-center justify-between border-b pb-4 border-zinc-200/70">
+                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#004B9B] font-bold">
+                    {isEn ? 'PROJECT BRIEFING SHEET' : 'FICHA TÉCNICA DE COTIZACIÓN'}
+                  </span>
+                  <Calculator className="w-5 h-5 text-[#D4A359]" />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 font-bold block mb-1.5">
+                      {isEn ? 'Full Name / Company *' : 'Nombre o Empresa *'}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder={isEn ? 'E.g. Carlos Mendoza' : 'Ej. Carlos Mendoza'}
+                      className={`w-full px-4 py-3 border text-xs outline-none ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D] focus:border-[#004B9B]'
+                          : 'bg-[#080A10] border-white/15 text-white focus:border-[#D4A359]'
+                      }`}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 font-bold block mb-1.5">
+                      {isEn ? 'City / District' : 'Ciudad / Distrito'}
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.location}
+                      onChange={(e) =>
+                        setFormData({ ...formData, location: e.target.value })
+                      }
+                      placeholder="Tacna, Moquegua, Ilo, Lima..."
+                      className={`w-full px-4 py-3 border text-xs outline-none ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D] focus:border-[#004B9B]'
+                          : 'bg-[#080A10] border-white/15 text-white focus:border-[#D4A359]'
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 font-bold block mb-1.5">
+                      {isEn ? 'Project Typology' : 'Tipología de Proyecto'}
+                    </label>
+                    <select
+                      value={formData.projectType}
+                      onChange={(e) =>
+                        setFormData({ ...formData, projectType: e.target.value })
+                      }
+                      className={`w-full px-4 py-3 border text-xs outline-none ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D]'
+                          : 'bg-[#080A10] border-white/15 text-white'
+                      }`}
+                    >
+                      {typologyOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 font-bold block mb-1.5">
+                      {isEn ? 'Required Scope' : 'Alcance Requerido'}
+                    </label>
+                    <select
+                      value={formData.scope}
+                      onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
+                      className={`w-full px-4 py-3 border text-xs outline-none ${
+                        isLight
+                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D]'
+                          : 'bg-[#080A10] border-white/15 text-white'
+                      }`}
+                    >
+                      {scopeOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-zinc-500 font-bold mb-1.5">
+                    <span>{isEn ? 'Estimated Built Area' : 'Área Techada Estimada'}</span>
+                    <span className="text-[#004B9B] text-xs">{formData.areaM2} m²</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="40"
+                    max="3000"
+                    step="10"
+                    value={formData.areaM2}
+                    onChange={(e) =>
+                      setFormData({ ...formData, areaM2: Number(e.target.value) })
+                    }
+                    className="w-full accent-[#004B9B] cursor-pointer"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 font-bold block mb-1.5">
+                    {isEn ? 'Technical Notes / Site Data' : 'Comentarios Técnicos / Datos del Terreno'}
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder={
+                      isEn
+                        ? 'Describe lot dimensions, number of levels, or structural retrofitting needs...'
+                        : 'Indica medidas del terreno, número de niveles o requerimientos de reforzamiento...'
+                    }
+                    className={`w-full px-4 py-3 border text-xs outline-none ${
+                      isLight
+                        ? 'bg-zinc-50 border-zinc-300 text-[#090A0D] focus:border-[#004B9B]'
+                        : 'bg-[#080A10] border-white/15 text-white focus:border-[#D4A359]'
+                    }`}
+                  />
+                </div>
+
+                {/* CONSENTIMIENTO EXPRESO DE PROTECCIÓN DE DATOS (LEY N° 29733 - PERÚ) */}
+                <label className="flex items-start gap-2.5 text-[11px] leading-relaxed cursor-pointer select-none pt-1">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={privacyAcceptedInForm}
+                    onChange={(e) => setPrivacyAcceptedInForm(e.target.checked)}
+                    className="mt-0.5 accent-[#004B9B] w-4 h-4 shrink-0 cursor-pointer"
+                  />
+                  <span className={isLight ? 'text-zinc-600' : 'text-zinc-300'}>
+                    {isEn ? (
+                      <>
+                        I accept the{' '}
+                        <button
+                          type="button"
+                          onClick={() => setLegalModalTab('privacy')}
+                          className="underline font-semibold text-[#004B9B] dark:text-[#D4A359] cursor-pointer"
+                        >
+                          Personal Data Protection Policy
+                        </button>{' '}
+                        to receive technical and commercial attention from Vertical Estudio.
+                      </>
+                    ) : (
+                      <>
+                        Autorizo el tratamiento de mis datos conforme a la{' '}
+                        <button
+                          type="button"
+                          onClick={() => setLegalModalTab('privacy')}
+                          className="underline font-semibold text-[#004B9B] dark:text-[#D4A359] cursor-pointer"
+                        >
+                          Política de Privacidad (Ley N.º 29733)
+                        </button>{' '}
+                        para recibir atención técnica y cotización de Vertical Estudio.
+                      </>
+                    )}
+                  </span>
+                </label>
+
+                <button
+                  type="submit"
+                  className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.22em] font-bold py-4 flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+                >
+                  <span>
+                    {isEn
+                      ? 'Send Technical Brief via WhatsApp'
+                      : 'Enviar Ficha Técnica por WhatsApp'}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+
+                {formSent && (
+                  <p className="text-xs text-emerald-600 font-semibold text-center">
+                    {isEn
+                      ? 'Redirecting to Vertical Estudio official WhatsApp...'
+                      : 'Redirigiendo al canal oficial de WhatsApp de Vertical Estudio...'}
+                  </p>
+                )}
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          9. PIE DE PÁGINA INSTITUCIONAL & CUMPLIMIENTO LEGAL (LEY 29733 / COOKIES)
+         ===================================================================== */}
+      <footer
+        className={`py-14 border-t ${
+          isLight
+            ? 'bg-white border-zinc-200 text-zinc-600'
+            : 'bg-[#05070B] border-white/10 text-zinc-400'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="space-y-2">
+            <div className="flex items-center gap-3">
+              <VerticalBrandMark className="w-8 h-8" />
+              <span
+                className={`text-sm font-bold uppercase tracking-[0.2em] ${
+                  isLight ? 'text-[#090A0D]' : 'text-white'
+                }`}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                VERTICAL ESTUDIO · ARCHITECTS | ENGINEERS
+              </span>
+            </div>
+            <p className="text-xs">
+              © {new Date().getFullYear()} Vertical Estudio & Vertical Concretos — Arq. Alberto
+              Aguilar Chanini (CAP N° 25735). Tacna, Perú.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 text-[11px] font-mono uppercase tracking-[0.16em]">
+            <button
+              type="button"
+              onClick={() => setLegalModalTab('privacy')}
+              className="inline-flex items-center gap-1.5 hover:text-[#004B9B] dark:hover:text-[#D4A359] transition-colors cursor-pointer font-semibold"
+            >
+              <ShieldCheck className="w-4 h-4 text-[#004B9B]" />
+              <span>
+                {isEn
+                  ? 'Privacy Policy & Data Protection'
+                  : 'Política de Privacidad (Ley N.º 29733)'}
+              </span>
+            </button>
+
+            <span className="text-zinc-400">·</span>
+
+            <button
+              type="button"
+              onClick={() => setLegalModalTab('cookies')}
+              className="hover:text-[#004B9B] dark:hover:text-[#D4A359] transition-colors cursor-pointer font-semibold"
+            >
+              {isEn ? 'Cookie Notice' : 'Política de Cookies'}
+            </button>
+
+            <span className="text-zinc-400">·</span>
+
+            <a
+              href="mailto:contacto@verticalarch.com"
+              className="hover:text-[#004B9B] dark:hover:text-[#D4A359] transition-colors"
+            >
+              contacto@verticalarch.com
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* =====================================================================
+          10A. MODAL DE FICHA TÉCNICA DE PROYECTO
+         ===================================================================== */}
+      {selectedProject && (() => {
+        const galleryItems = selectedProject.gallery || [];
+        const currentSlide = galleryItems[activeSlideIndex] || galleryItems[0];
+        return (
+          <div
+            className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto"
+            onClick={closeProjectModal}
+          >
+            <div
+              className="bg-[#090C12] text-white max-w-6xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="p-5 sm:p-7 border-b border-white/10 flex items-start justify-between gap-4 bg-[#06080D]">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D4A359] font-bold block">
+                    {selectedProject.code} · {selectedProject.location}
+                  </span>
+                  <h3
+                    className="text-xl sm:text-3xl font-bold uppercase tracking-tight text-white mt-1"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {selectedProject.title}
+                  </h3>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleCopyProjectLink}
+                    className="px-3 py-2 bg-white/5 hover:bg-white/15 border border-white/15 text-[10px] font-mono uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                  >
+                    {copiedProjectLink ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>{isEn ? 'Copied' : 'Copiado'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Share2 className="w-3.5 h-3.5 text-[#D4A359]" />
+                        <span className="hidden sm:inline">
+                          {isEn ? 'Share' : 'Compartir'}
+                        </span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={closeProjectModal}
+                    aria-label="Cerrar ficha"
+                    className="p-2.5 bg-white/5 hover:bg-[#D4A359] text-white hover:text-[#090A0D] border border-white/15 transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 max-h-[82vh] overflow-y-auto">
+                <div className="lg:col-span-7 bg-black flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+                  <div className="relative aspect-[4/3] w-full bg-black flex items-center justify-center overflow-hidden">
+                    {currentSlide?.isPendingDesign ? (
+                      <div className="p-8 text-center">
+                        <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#D4A359] font-bold block mb-2">
+                          {selectedProject.pendingMessage}
+                        </span>
+                        <p className="text-2xl font-bold uppercase text-white">
+                          {selectedProject.title}
+                        </p>
+                      </div>
+                    ) : currentSlide?.type === 'video' ? (
+                      <video
+                        key={currentSlide.src}
+                        src={currentSlide.src}
+                        poster={currentSlide.poster || selectedProject.image}
+                        controls
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <img
+                        src={currentSlide?.src || selectedProject.image}
+                        alt={currentSlide?.caption || selectedProject.title}
+                        onClick={() => setLightboxSlideIndex(activeSlideIndex)}
+                        onError={(e) => {
+                          const fb =
+                            currentSlide?.fallback || selectedProject.fallbackImage;
+                          if (fb && e.currentTarget.src !== fb) {
+                            e.currentTarget.src = fb;
+                          }
+                        }}
+                        className="w-full h-full object-contain cursor-zoom-in"
+                      />
+                    )}
+
+                    {galleryItems.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={handlePrevSlide}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-2.5 border border-white/20 cursor-pointer"
+                        >
+                          <ChevronLeft className="w-5 h-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleNextSlide}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-2.5 border border-white/20 cursor-pointer"
+                        >
+                          <ChevronRight className="w-5 h-5" />
+                        </button>
+                      </>
+                    )}
+
+                    {!currentSlide?.isPendingDesign && (
+                      <button
+                        type="button"
+                        onClick={() => setLightboxSlideIndex(activeSlideIndex)}
+                        className="absolute bottom-3 right-3 bg-black/80 hover:bg-[#D4A359] text-white hover:text-[#090A0D] px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider border border-white/20 flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        <span>{isEn ? 'Fullscreen' : 'Ampliar'}</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {currentSlide?.caption && (
+                    <div className="px-5 py-3 bg-[#06080D] border-t border-white/10 text-xs text-zinc-300 flex items-center justify-between gap-4">
+                      <span>{currentSlide.caption}</span>
+                      <span className="font-mono text-[10px] text-[#D4A359] shrink-0">
+                        {activeSlideIndex + 1} / {galleryItems.length}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="lg:col-span-5 p-6 sm:p-8 space-y-6">
+                  <div className="grid grid-cols-2 gap-3 text-xs">
+                    <div className="p-3 bg-white/[0.03] border border-white/10">
+                      <span className="text-[9.5px] font-mono uppercase tracking-widest text-zinc-400 block">
+                        {isEn ? 'Status' : 'Estado'}
+                      </span>
+                      <span className="font-bold text-[#D4A359] mt-0.5 block">
+                        {selectedProject.status}
+                      </span>
+                    </div>
+                    <div className="p-3 bg-white/[0.03] border border-white/10">
+                      <span className="text-[9.5px] font-mono uppercase tracking-widest text-zinc-400 block">
+                        {isEn ? 'Program / Area' : 'Programa / Área'}
+                      </span>
+                      <span className="font-bold text-white mt-0.5 block">
+                        {selectedProject.area}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {selectedProject.summary}
+                  </p>
+
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D4A359] font-bold block mb-2.5">
+                      {isEn ? 'Technical Specifications' : 'Especificaciones Técnicas'}
+                    </span>
+                    <ul className="space-y-2">
+                      {selectedProject.specs?.map((sp, i) => (
+                        <li
+                          key={i}
+                          className="text-xs text-zinc-300 flex items-start gap-2 leading-relaxed"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#004B9B] shrink-0 mt-0.5" />
+                          <span>{sp}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedProject.software?.map((sw) => (
+                      <span
+                        key={sw}
+                        className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 bg-white/5 border border-white/10 text-zinc-300"
+                      >
+                        {sw}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="pt-4 border-t border-white/10 flex flex-col gap-2.5">
+                    <a
+                      href={`${STUDIO_CONFIG.contact.whatsappBase}?text=${encodeURIComponent(
+                        `Hola VERTICAL ESTUDIO, me interesa consultar sobre un proyecto similar a ${selectedProject.title} (${selectedProject.code}).`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[11px] uppercase tracking-[0.2em] font-bold py-3.5 flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <span>
+                        {isEn ? 'Quote Similar Project' : 'Cotizar Proyecto Similar'}
+                      </span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* =====================================================================
           10B. MODAL DE PROTOCOLO TÉCNICO (OBRA NUEVA VS. REFORZAMIENTO)
          ===================================================================== */}
       {protocolModalOpen && (() => {
@@ -4024,7 +4661,6 @@ export default function App() {
                 </button>
               </div>
 
-              {/* SELECTOR DE RUTA: OBRA NUEVA VS. REFORZAMIENTO / REMODELACIÓN */}
               <div className="grid grid-cols-1 sm:grid-cols-2 border-b border-white/10 bg-[#0B0E14]">
                 <button
                   type="button"
@@ -4116,605 +4752,203 @@ export default function App() {
       })()}
 
       {/* =====================================================================
-          8. COTIZADOR INTERACTIVO & CONTACTO DIRECTO
+          10C. MODAL DE CUMPLIMIENTO LEGAL (LEY N° 29733 PERÚ & POLÍTICA DE COOKIES)
          ===================================================================== */}
-      <section
-        id="contacto"
-        className={`py-24 sm:py-32 border-b ${
-          isLight ? 'bg-[#F4F5F7] border-zinc-200' : 'bg-[#07090E] border-white/[0.08]'
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-5 space-y-6">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#004B9B] font-bold block">
-                {isEn ? '06 · TECHNICAL EVALUATION & QUOTE' : '06 · EVALUACIÓN TÉCNICA & COTIZACIÓN'}
-              </span>
-              <h2
-                className={`text-4xl sm:text-5xl font-light uppercase tracking-tight leading-[1.06] ${
-                  isLight ? 'text-[#090A0D]' : 'text-white'
-                }`}
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                {isEn ? (
-                  <>
-                    START YOUR{' '}
-                    <span className="font-bold text-[#D4A359]">PROJECT WITH US.</span>
-                  </>
-                ) : (
-                  <>
-                    INICIA TU{' '}
-                    <span className="font-bold text-[#D4A359]">PROYECTO CON NOSOTROS.</span>
-                  </>
-                )}
-              </h2>
-              <p
-                className={`text-sm leading-relaxed ${
-                  isLight ? 'text-zinc-600' : 'text-slate-300'
-                }`}
-              >
-                {isEn
-                  ? 'Complete your project parameters to receive a direct technical assessment and fee proposal from Arq. Alberto Aguilar Chanini.'
-                  : 'Completa los parámetros de tu proyecto para recibir una evaluación técnica directa y propuesta de honorarios por el Arq. Alberto Aguilar Chanini.'}
-              </p>
-
-              <div className="space-y-3 pt-2">
-                <a
-                  href={STUDIO_CONFIG.contact.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-4 border flex items-start gap-3.5 transition-colors ${
-                    isLight
-                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 text-[#090A0D]'
-                      : 'bg-[#0C0F17] hover:border-[#D4A359] border-white/15 text-white'
-                  }`}
-                >
-                  <MapPin className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
-                      {isEn ? 'Studio Location' : 'Oficina Técnica'}
-                    </span>
-                    <span className="text-xs sm:text-sm font-semibold">
-                      {STUDIO_CONFIG.contact.address}
-                    </span>
-                  </div>
-                </a>
-
-                <a
-                  href={STUDIO_CONFIG.contact.whatsappBase}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-4 border flex items-start gap-3.5 transition-colors ${
-                    isLight
-                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 text-[#090A0D]'
-                      : 'bg-[#0C0F17] hover:border-[#D4A359] border-white/15 text-white'
-                  }`}
-                >
-                  <MessageCircle className="w-5 h-5 text-[#D4A359] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
-                      WhatsApp Directo
-                    </span>
-                    <span className="text-xs sm:text-sm font-semibold">
-                      {STUDIO_CONFIG.contact.phoneDisplay}
-                    </span>
-                  </div>
-                </a>
-
-                <a
-                  href={`mailto:${STUDIO_CONFIG.contact.email}`}
-                  className={`p-4 border flex items-start gap-3.5 transition-colors ${
-                    isLight
-                      ? 'bg-white hover:border-[#004B9B] border-zinc-200 text-[#090A0D]'
-                      : 'bg-[#0C0F17] hover:border-[#D4A359] border-white/15 text-white'
-                  }`}
-                >
-                  <Mail className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">
-                      {isEn ? 'Corporate Email' : 'Correo Corporativo'}
-                    </span>
-                    <span className="text-xs sm:text-sm font-semibold">
-                      {STUDIO_CONFIG.contact.email}
-                    </span>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <form
-                onSubmit={handleWhatsAppSubmit}
-                className={`p-7 sm:p-10 border space-y-5 ${
-                  isLight
-                    ? 'bg-white border-zinc-200 shadow-[0_20px_50px_rgba(15,23,42,0.06)]'
-                    : 'bg-[#0C0F17] border-white/15'
-                }`}
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold block mb-2">
-                      {isEn ? 'Full Name / Company *' : 'Nombre Completo / Empresa *'}
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder={isEn ? 'e.g. Carlos Mendoza' : 'Ej. Carlos Mendoza'}
-                      className={`w-full px-4 py-3 border text-xs outline-none ${
-                        isLight
-                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D] focus:border-[#004B9B]'
-                          : 'bg-[#090A0D] border-white/15 text-white focus:border-[#D4A359]'
-                      }`}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold block mb-2">
-                      {isEn ? 'City / Location' : 'Ciudad / Ubicación del Predio'}
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.location}
-                      onChange={(e) =>
-                        setFormData({ ...formData, location: e.target.value })
-                      }
-                      placeholder={isEn ? 'Tacna, Lima, Spain...' : 'Tacna, Lima, Moquegua...'}
-                      className={`w-full px-4 py-3 border text-xs outline-none ${
-                        isLight
-                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D] focus:border-[#004B9B]'
-                          : 'bg-[#090A0D] border-white/15 text-white focus:border-[#D4A359]'
-                      }`}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold block mb-2">
-                      {isEn ? 'Project Typology' : 'Tipología de Proyecto'}
-                    </label>
-                    <select
-                      value={formData.projectType}
-                      onChange={(e) =>
-                        setFormData({ ...formData, projectType: e.target.value })
-                      }
-                      className={`w-full px-4 py-3 border text-xs outline-none ${
-                        isLight
-                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D]'
-                          : 'bg-[#090A0D] border-white/15 text-white'
-                      }`}
-                    >
-                      {typologyOptions.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold block mb-2">
-                      {isEn ? 'Required Scope' : 'Alcance Requerido'}
-                    </label>
-                    <select
-                      value={formData.scope}
-                      onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
-                      className={`w-full px-4 py-3 border text-xs outline-none ${
-                        isLight
-                          ? 'bg-zinc-50 border-zinc-300 text-[#090A0D]'
-                          : 'bg-[#090A0D] border-white/15 text-white'
-                      }`}
-                    >
-                      {scopeOptions.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] font-bold mb-2">
-                    <span className="text-zinc-500">
-                      {isEn ? 'Estimated Built Area' : 'Área Estimada a Intervenir'}
-                    </span>
-                    <span className="text-[#004B9B]">{formData.areaM2} m²</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="40"
-                    max="2500"
-                    step="10"
-                    value={formData.areaM2}
-                    onChange={(e) =>
-                      setFormData({ ...formData, areaM2: Number(e.target.value) })
-                    }
-                    className="w-full accent-[#004B9B] cursor-pointer"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold block mb-2">
-                    {isEn ? 'Technical Details / Notes' : 'Detalles Técnicos del Proyecto'}
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder={
-                      isEn
-                        ? 'Describe lot dimensions, number of levels, structural reinforcement needs...'
-                        : 'Indica dimensiones del terreno, número de pisos, necesidad de reforzamiento o plazo estimado...'
-                    }
-                    className={`w-full px-4 py-3 border text-xs outline-none ${
-                      isLight
-                        ? 'bg-zinc-50 border-zinc-300 text-[#090A0D] focus:border-[#004B9B]'
-                        : 'bg-[#090A0D] border-white/15 text-white focus:border-[#D4A359]'
-                    }`}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.22em] font-bold py-4 px-6 flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>
-                    {isEn
-                      ? 'Send Technical Brief via WhatsApp'
-                      : 'Enviar Requerimiento Técnico por WhatsApp'}
-                  </span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-
-                {formSent && (
-                  <p className="text-xs text-emerald-600 font-semibold text-center">
-                    {isEn
-                      ? 'Opening WhatsApp with your structured project brief...'
-                      : 'Abriendo WhatsApp con tu ficha técnica estructurada...'}
-                  </p>
-                )}
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          9. PIE DE PÁGINA INSTITUCIONAL
-         ===================================================================== */}
-      <footer
-        className={`py-12 ${
-          isLight ? 'bg-white text-zinc-600' : 'bg-[#090A0D] text-zinc-400'
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <VerticalBrandMark className="w-8 h-8" />
-            <div>
-              <p
-                className={`text-xs font-bold uppercase tracking-[0.2em] ${
-                  isLight ? 'text-[#090A0D]' : 'text-white'
-                }`}
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                VERTICAL ESTUDIO · VERTICAL CONCRETOS
-              </p>
-              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-500">
-                Arq. Alberto Aguilar Chanini · CAP N° 25735 · Tacna, Perú
-              </p>
-            </div>
-          </div>
-
-          <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 text-center sm:text-right">
-            © {new Date().getFullYear()} VERTICAL ESTUDIO · VERTICALARCH.COM · PE · BR · ES · MX
-          </p>
-        </div>
-      </footer>
-
-      {/* =====================================================================
-          10B. MODAL DE PROTOCOLO TÉCNICO (OBRA NUEVA VS. REFORZAMIENTO)
-         ===================================================================== */}
-      {selectedProject && (
+      {legalModalTab !== null && (
         <div
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-5 overflow-y-auto"
-          onClick={closeProjectModal}
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto"
+          onClick={() => setLegalModalTab(null)}
         >
           <div
-            className="bg-[#090C12] text-white max-w-[1440px] w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
+            className="bg-[#090C12] text-white max-w-3xl w-full border border-white/20 shadow-2xl overflow-hidden my-auto animate-elastic-modal"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-8 bg-[#040507] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
-                <div className="relative aspect-[4/3] min-h-[360px] sm:min-h-[560px] bg-[#040507] overflow-hidden group">
-                  {selectedProject.isPendingDesign ? (
-                    <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center">
-                      <span className="text-[10px] uppercase tracking-[0.32em] text-[#D4A359] font-bold mb-2">
-                        {selectedProject.pendingMessage}
-                      </span>
-                      <p
-                        className="text-3xl font-light uppercase tracking-[0.2em] text-white"
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                      >
-                        {selectedProject.title}
-                      </p>
-                      <p className="text-xs text-zinc-400 mt-2">
-                        {selectedProject.pendingSubtitle}
-                      </p>
-                    </div>
-                  ) : (
-                    (() => {
-                      const currentSlide =
-                        selectedProject.gallery?.[activeSlideIndex] || {
-                          src: selectedProject.image,
-                          fallback: selectedProject.fallbackImage,
-                          caption: selectedProject.title
-                        };
-                      const isVideoSlide = currentSlide.type === 'video';
-
-                      return (
-                        <>
-                          {isVideoSlide ? (
-                            <video
-                              src={currentSlide.src}
-                              poster={currentSlide.poster || selectedProject.image}
-                              controls
-                              autoPlay
-                              loop
-                              muted
-                              playsInline
-                              className="w-full h-full object-cover bg-black"
-                            />
-                          ) : (
-                            <img
-                              src={currentSlide.src}
-                              alt={currentSlide.caption || selectedProject.title}
-                              onClick={() => setLightboxSlideIndex(activeSlideIndex)}
-                              onError={(e) => {
-                                if (
-                                  currentSlide.fallback &&
-                                  e.currentTarget.src !== currentSlide.fallback
-                                ) {
-                                  e.currentTarget.src = currentSlide.fallback;
-                                }
-                              }}
-                              className="w-full h-full object-cover cursor-zoom-in"
-                            />
-                          )}
-
-                          {selectedProject.gallery && selectedProject.gallery.length > 1 && (
-                            <>
-                              <button
-                                type="button"
-                                onClick={handlePrevSlide}
-                                aria-label={isEn ? 'Previous' : 'Anterior'}
-                                className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-2.5 border border-white/15 transition-colors cursor-pointer z-10"
-                              >
-                                <ChevronLeft className="w-5 h-5" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={handleNextSlide}
-                                aria-label={isEn ? 'Next' : 'Siguiente'}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-[#D4A359] text-white hover:text-[#090A0D] p-2.5 border border-white/15 transition-colors cursor-pointer z-10"
-                              >
-                                <ChevronRight className="w-5 h-5" />
-                              </button>
-                            </>
-                          )}
-
-                          {!isVideoSlide && (
-                            <button
-                              type="button"
-                              onClick={() => setLightboxSlideIndex(activeSlideIndex)}
-                              className="absolute top-3 right-3 bg-black/75 hover:bg-[#00479B] text-white px-3 py-1.5 border border-white/15 text-[10px] uppercase tracking-widest flex items-center gap-1.5 cursor-pointer"
-                            >
-                              <Maximize2 className="w-3.5 h-3.5 text-[#D4A359]" />
-                              <span>HD</span>
-                            </button>
-                          )}
-
-                          {!isVideoSlide && (
-                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4 pointer-events-none">
-                              <p className="text-xs text-zinc-200">{currentSlide.caption}</p>
-                            </div>
-                          )}
-                        </>
-                      );
-                    })()
-                  )}
-                </div>
-
-                {!selectedProject.isPendingDesign &&
-                  selectedProject.gallery &&
-                  selectedProject.gallery.length > 1 && (
-                    <div className="p-3 bg-[#06080D] flex gap-2 overflow-x-auto border-t border-white/10">
-                      {selectedProject.gallery.map((item, idx) => {
-                        const thumbSrc =
-                          item.type === 'video'
-                            ? item.poster || selectedProject.image
-                            : item.src;
-                        return (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => setActiveSlideIndex(idx)}
-                            className={`relative shrink-0 w-20 h-14 overflow-hidden border-2 transition-all cursor-pointer ${
-                              activeSlideIndex === idx
-                                ? 'border-[#D4A359] opacity-100'
-                                : 'border-transparent opacity-50 hover:opacity-90'
-                            }`}
-                          >
-                            <img
-                              src={thumbSrc}
-                              alt={item.caption}
-                              onError={(e) => {
-                                if (item.fallback && e.currentTarget.src !== item.fallback) {
-                                  e.currentTarget.src = item.fallback;
-                                }
-                              }}
-                              className="w-full h-full object-cover"
-                            />
-                            {item.type === 'video' && (
-                              <span className="absolute inset-0 bg-black/45 flex items-center justify-center">
-                                <Play className="w-4 h-4 text-[#D4A359] fill-[#D4A359]" />
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
+            <div className="p-6 sm:p-7 border-b border-white/10 flex items-start justify-between gap-4 bg-[#06080D]">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#D4A359] font-bold block">
+                  {isEn
+                    ? 'LEGAL COMPLIANCE · LAW N° 29733 (PERU) & INTERNATIONAL STANDARDS'
+                    : 'CUMPLIMIENTO NORMATIVO · LEY N.º 29733 (PERÚ) & ESTÁNDARES INTERNACIONALES'}
+                </span>
+                <h3
+                  className="text-xl sm:text-2xl font-bold uppercase tracking-tight text-white mt-1"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {legalModalTab === 'privacy'
+                    ? isEn
+                      ? 'Personal Data Protection & Privacy Policy'
+                      : 'Política de Privacidad y Protección de Datos Personales'
+                    : isEn
+                    ? 'Cookie & Local Storage Policy'
+                    : 'Política de Cookies y Almacenamiento Local'}
+                </h3>
               </div>
 
-              <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between max-h-[88vh] overflow-y-auto">
-                <div className="space-y-5">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D4A359] font-bold block">
-                        {selectedProject.code} · {selectedProject.status}
-                      </span>
-                      <h3
-                        className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mt-1"
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              <button
+                type="button"
+                onClick={() => setLegalModalTab(null)}
+                aria-label="Cerrar documento legal"
+                className="p-2.5 bg-white/5 hover:bg-[#D4A359] text-white hover:text-[#090A0D] border border-white/15 transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 border-b border-white/10 bg-[#0B0E14]">
+              <button
+                type="button"
+                onClick={() => setLegalModalTab('privacy')}
+                className={`p-3.5 text-xs font-mono uppercase tracking-wider font-bold border-b-2 cursor-pointer ${
+                  legalModalTab === 'privacy'
+                    ? 'bg-[#121826] border-[#004B9B] text-white'
+                    : 'border-transparent text-zinc-400 hover:text-white'
+                }`}
+              >
+                {isEn ? '01 · Privacy Policy' : '01 · Política de Privacidad'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalModalTab('cookies')}
+                className={`p-3.5 text-xs font-mono uppercase tracking-wider font-bold border-b-2 cursor-pointer ${
+                  legalModalTab === 'cookies'
+                    ? 'bg-[#121826] border-[#D4A359] text-white'
+                    : 'border-transparent text-zinc-400 hover:text-white'
+                }`}
+              >
+                {isEn ? '02 · Cookie Policy' : '02 · Política de Cookies'}
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8 max-h-[65vh] overflow-y-auto space-y-5 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+              {legalModalTab === 'privacy' ? (
+                <>
+                  <div className="p-4 bg-white/[0.03] border-l-4 border-[#004B9B]">
+                    <p className="font-bold text-white uppercase tracking-wider text-xs mb-1">
+                      1. Identidad del Responsable del Tratamiento
+                    </p>
+                    <p>
+                      <strong>VERTICAL ESTUDIO</strong> (y su división técnica{' '}
+                      <strong>Vertical Concretos</strong>), bajo la dirección titular del{' '}
+                      <strong>Arq. Alberto Aguilar Chanini (CAP N° 25735)</strong>, con domicilio
+                      en Calle Elías Bodero 012 (GAL-Tacna), Tacna, Perú, y correo electrónico{' '}
+                      <a
+                        href="mailto:contacto@verticalarch.com"
+                        className="text-[#D4A359] underline"
                       >
-                        {selectedProject.title}
-                      </h3>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={closeProjectModal}
-                      aria-label={isEn ? 'Close project sheet' : 'Cerrar ficha'}
-                      className="p-2.5 bg-white/5 hover:bg-[#D4A359] text-white hover:text-[#090A0D] border border-white/15 transition-colors cursor-pointer shrink-0"
-                    >
-                      <X className="w-5 h-5" />
-                    </button>
+                        contacto@verticalarch.com
+                      </a>
+                      , garantiza la confidencialidad y seguridad de los datos personales de sus
+                      visitantes y clientes conforme a la{' '}
+                      <strong>Ley N.º 29733 (Ley de Protección de Datos Personales del Perú)</strong>{' '}
+                      y su Reglamento (D.S. N.º 003-2013-JUS).
+                    </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 text-xs border-y border-white/10 py-3.5">
-                    <div>
-                      <span className="text-[9.5px] uppercase tracking-widest text-zinc-500 block">
-                        {isEn ? 'Location' : 'Ubicación'}
-                      </span>
-                      <span className="text-zinc-200 font-medium">{selectedProject.location}</span>
-                    </div>
-                    <div>
-                      <span className="text-[9.5px] uppercase tracking-widest text-zinc-500 block">
-                        {isEn ? 'Scale / Area' : 'Escala / Área'}
-                      </span>
-                      <span className="text-zinc-200 font-medium">{selectedProject.area}</span>
-                    </div>
-                    {selectedProject.client && (
-                      <div className="col-span-2">
-                        <span className="text-[9.5px] uppercase tracking-widest text-zinc-500 block">
-                          {isEn ? 'Client' : 'Cliente'}
-                        </span>
-                        <span className="text-[#D4A359] font-semibold">
-                          {selectedProject.client}
-                        </span>
-                      </div>
-                    )}
+                  <div>
+                    <p className="font-bold text-white uppercase tracking-wider text-xs mb-1">
+                      2. Datos Personales Recopilados
+                    </p>
+                    <p>
+                      En <strong>https://verticalarch.com/</strong> únicamente recopilamos los datos
+                      que el usuario proporciona de manera voluntaria al utilizar nuestro formulario
+                      de cotización o al comunicarse por WhatsApp o correo corporativo: nombre o
+                      razón social, ubicación del predio, características técnicas del proyecto y
+                      datos de contacto. No comercializamos ni cedemos bases de datos a terceros.
+                    </p>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-                    {selectedProject.summary}
-                  </p>
+                  <div>
+                    <p className="font-bold text-white uppercase tracking-wider text-xs mb-1">
+                      3. Finalidad del Tratamiento y Plazo de Conservación
+                    </p>
+                    <p>
+                      Los datos se utilizan exclusivamente para: (a) evaluar técnicamente la
+                      viabilidad del proyecto arquitectónico, estructural o BIM; (b) elaborar y
+                      enviar propuestas de honorarios profesionales o presupuestos de obra; y (c)
+                      mantener comunicación directa durante la relación precontractual o contractual.
+                      Se conservarán únicamente durante el tiempo necesario para cumplir dichas
+                      finalidades.
+                    </p>
+                  </div>
 
-                  <div className="space-y-2">
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#7AA2F7] font-bold block">
-                      {isEn ? 'Technical Specifications' : 'Especificaciones Técnicas'}
-                    </span>
-                    <ul className="space-y-2">
-                      {selectedProject.specs?.map((spec, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2.5 text-xs text-slate-300 leading-snug"
-                        >
-                          <CheckCircle2 className="w-4 h-4 text-[#D4A359] shrink-0 mt-0.5" />
-                          <span>{spec}</span>
-                        </li>
-                      ))}
+                  <div>
+                    <p className="font-bold text-white uppercase tracking-wider text-xs mb-1">
+                      4. Ejercicio de Derechos ARCO (Acceso, Rectificación, Cancelación y Oposición)
+                    </p>
+                    <p>
+                      El titular de los datos puede ejercer en cualquier momento sus derechos de
+                      Acceso, Rectificación, Cancelación y Oposición enviando una solicitud gratuita
+                      al correo{' '}
+                      <a
+                        href="mailto:contacto@verticalarch.com"
+                        className="text-[#D4A359] underline"
+                      >
+                        contacto@verticalarch.com
+                      </a>{' '}
+                      con el asunto <em>&ldquo;Derechos ARCO — Protección de Datos&rdquo;</em>.
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="p-4 bg-white/[0.03] border-l-4 border-[#D4A359]">
+                    <p className="font-bold text-white uppercase tracking-wider text-xs mb-1">
+                      1. ¿Qué son las cookies y el almacenamiento local?
+                    </p>
+                    <p>
+                      Este sitio web utiliza almacenamiento técnico esencial y cookies estrictamente
+                      necesarias para garantizar la seguridad perimetral (Cloudflare SSL/TLS), la
+                      velocidad de carga de los fotogramas 3D y recordar las preferencias de
+                      visualización del visitante (idioma ES/EN, tema Claro/Oscuro y aceptación de
+                      este aviso).
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="font-bold text-white uppercase tracking-wider text-xs mb-1">
+                      2. Tipos de Cookies Utilizadas en verticalarch.com
+                    </p>
+                    <ul className="list-disc pl-5 space-y-1.5">
+                      <li>
+                        <strong>Cookies Técnicas y de Seguridad (Cloudflare):</strong> Protegen el
+                        sitio contra tráfico malicioso y optimizan la entrega global de contenido.
+                      </li>
+                      <li>
+                        <strong>Almacenamiento Local de Preferencias:</strong> Guarda tu consentimiento
+                        de privacidad para no mostrar repetidamente el banner informativo.
+                      </li>
+                      <li>
+                        <strong>Enlaces a Plataformas Externas:</strong> Al abrir voluntariamente
+                        WhatsApp, Google Maps, YouTube, Instagram, Facebook, TikTok o Behance,
+                        aplican las políticas propias de cada plataforma.
+                      </li>
                     </ul>
                   </div>
 
-                  {selectedProject.software && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {selectedProject.software.map((sw) => (
-                        <span
-                          key={sw}
-                          className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 bg-white/5 border border-white/10 text-zinc-300"
-                        >
-                          {sw}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="pt-6 mt-6 border-t border-white/10 space-y-2.5">
-                  <a
-                    href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20me%20interesa%20cotizar%20un%20proyecto%20similar%20a:%20*${encodeURIComponent(
-                      selectedProject.title
-                    )}*`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.2em] font-bold py-3.5 px-5 flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <span>
-                      {isEn ? 'Quote Similar Project' : 'Cotizar Proyecto Similar'}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
-
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={handleCopyProjectLink}
-                      className="border border-white/15 hover:border-[#D4A359] text-zinc-200 text-[10px] uppercase tracking-[0.18em] font-bold py-3 px-3 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                    >
-                      {copiedProjectLink ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                          <span>{isEn ? 'Link Copied' : 'Enlace Copiado'}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Share2 className="w-3.5 h-3.5 text-[#D4A359]" />
-                          <span>{isEn ? 'Share Sheet' : 'Compartir Ficha'}</span>
-                        </>
-                      )}
-                    </button>
-
-                    {selectedProject.externalLink && (
-                      <a
-                        href={selectedProject.externalLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="border border-white/15 hover:border-[#7AA2F7] text-zinc-200 text-[10px] uppercase tracking-[0.18em] font-bold py-3 px-3 flex items-center justify-center gap-1.5 transition-colors"
-                      >
-                        {selectedProject.mapUrl ? (
-                          <MapPin className="w-3.5 h-3.5 text-[#7AA2F7] shrink-0" />
-                        ) : (
-                          <Youtube className="w-3.5 h-3.5 text-[#7AA2F7] shrink-0" />
-                        )}
-                        <span className="truncate">
-                          {selectedProject.mapUrl
-                            ? isEn
-                              ? 'Google Maps'
-                              : 'Ver Ubicación'
-                            : isEn
-                            ? 'External Link'
-                            : 'Ver en Redes'}
-                        </span>
-                      </a>
-                    )}
+                  <div>
+                    <p className="font-bold text-white uppercase tracking-wider text-xs mb-1">
+                      3. Gestión y Desactivación de Cookies
+                    </p>
+                    <p>
+                      Puedes bloquear o eliminar las cookies en cualquier momento desde la
+                      configuración de tu navegador (Chrome, Edge, Safari, Brave o Firefox).
+                    </p>
                   </div>
-                </div>
-              </div>
+                </>
+              )}
+            </div>
+
+            <div className="p-5 border-t border-white/10 bg-[#06080D] flex items-center justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  handleAcceptCookies();
+                  setLegalModalTab(null);
+                }}
+                className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-xs uppercase tracking-[0.2em] font-bold px-6 py-3 transition-colors cursor-pointer"
+              >
+                {isEn ? 'Accept & Close' : 'Aceptar y Cerrar'}
+              </button>
             </div>
           </div>
         </div>
@@ -4813,7 +5047,75 @@ export default function App() {
       })()}
 
       {/* =====================================================================
-          13. BOTÓN FLOTANTE DE WHATSAPP PERSISTENTE (CONVERSIÓN INMEDIATA)
+          13. AVISO DISCRETO DE PRIVACIDAD Y COOKIES (CUMPLIMIENTO LEY N° 29733)
+         ===================================================================== */}
+      {!cookieConsentAccepted && (
+        <div
+          className={`fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 border p-4 shadow-2xl backdrop-blur-md transition-all ${
+            isLight
+              ? 'bg-white/95 border-zinc-300 text-[#090A0D]'
+              : 'bg-[#090A0D]/95 border-white/20 text-white'
+          }`}
+        >
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="w-5 h-5 text-[#004B9B] shrink-0 mt-0.5" />
+            <div className="space-y-2.5 text-[11px] leading-relaxed">
+              <p className={isLight ? 'text-zinc-700' : 'text-zinc-300'}>
+                {isEn ? (
+                  <>
+                    We use essential cookies and protect your personal data under{' '}
+                    <strong>Law N° 29733 (Peru)</strong>.{' '}
+                    <button
+                      type="button"
+                      onClick={() => setLegalModalTab('privacy')}
+                      className="underline font-bold text-[#004B9B] dark:text-[#D4A359] cursor-pointer"
+                    >
+                      Read Privacy Policy
+                    </button>
+                    .
+                  </>
+                ) : (
+                  <>
+                    Usamos cookies técnicas esenciales y protegemos tus datos personales conforme a la{' '}
+                    <strong>Ley N.º 29733 (Perú)</strong>.{' '}
+                    <button
+                      type="button"
+                      onClick={() => setLegalModalTab('privacy')}
+                      className="underline font-bold text-[#004B9B] dark:text-[#D4A359] cursor-pointer"
+                    >
+                      Ver Política de Privacidad
+                    </button>
+                    .
+                  </>
+                )}
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleAcceptCookies}
+                  className="bg-[#00479B] hover:bg-[#D4A359] text-white hover:text-[#090A0D] text-[10px] font-mono uppercase tracking-wider font-bold px-3.5 py-1.5 transition-colors cursor-pointer"
+                >
+                  {isEn ? 'Accept' : 'Aceptar'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLegalModalTab('cookies')}
+                  className={`text-[10px] font-mono uppercase tracking-wider font-bold px-3 py-1.5 border cursor-pointer ${
+                    isLight
+                      ? 'border-zinc-300 text-zinc-700 hover:bg-zinc-100'
+                      : 'border-white/20 text-zinc-300 hover:bg-white/10'
+                  }`}
+                >
+                  {isEn ? 'Details' : 'Detalles'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          14. BOTÓN FLOTANTE DE WHATSAPP PERSISTENTE (CONVERSIÓN INMEDIATA)
          ===================================================================== */}
       <a
         href={`${STUDIO_CONFIG.contact.whatsappBase}?text=Hola%20VERTICAL%20ESTUDIO,%20visité%20su%20portafolio%20web%20y%20me%20gustaría%20consultar%20por%20un%20proyecto.`}
