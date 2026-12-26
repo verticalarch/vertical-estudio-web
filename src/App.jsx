@@ -2227,7 +2227,7 @@ function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
 export default function App() {
   const [showPreloader, setShowPreloader] = useState(true);
   const [lang, setLang] = useState('es');
-  const [themeMode, setThemeMode] = useState('light');
+  const [themeMode, setThemeMode] = useState('dark');
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
