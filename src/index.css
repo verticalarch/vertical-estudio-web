@@ -5,14 +5,14 @@
 @layer base {
 html {
 scroll-behavior: smooth;
-background-color: #ffffff;
-color: #090a0d;
+background-color: #090a0d;
+color: #ffffff;
 }
 
 body {
 font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-background-color: #ffffff;
-color: #090a0d;
+background-color: #090a0d;
+color: #ffffff;
 overflow-x: hidden;
 -webkit-font-smoothing: antialiased;
 }
