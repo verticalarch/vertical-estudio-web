@@ -785,7 +785,7 @@ const STUDIO_CONFIG = {
   subName: 'ARCHITECTS · ENGINEERS · BIM',
   domain: 'https://verticalarch.com',
   logoPng: '/favicon-192x192.png',
-  countries: ['PE', 'BR', 'ES', 'MX'],
+  countries: ['PE', 'BR', 'ES', 'MX', 'US'],
   director: {
     name: 'Arq. Alberto Aguilar Chanini',
     cap: 'CAP N° 25735',
@@ -1124,6 +1124,56 @@ const PROJECTS_DATA = [
     software: ['Archicad 29', 'BIM Colaborativo', '3ds Max', 'Corona Renderer', 'Omni Flow'],
     externalLink: 'https://www.instagram.com/vertical_estudio_pe',
     externalLabel: 'Ver Proyecto 989 en Instagram'
+  },
+  {
+    id: 'proyecto-949-industrias-ak-s2',
+    code: '0949 · EE.UU. · INDUSTRIAL',
+    title: 'INDUSTRIAS AK-S2',
+    category: 'Comercial & Industrial',
+    status: 'Diseño Industrial & BIM',
+    client: 'Cliente Privado (Estados Unidos)',
+    location: 'Estados Unidos (USA)',
+    year: '2024',
+    area: 'Nave Industrial & Mantenimiento de Flotas · Gran Luz Libre',
+    system: 'Pórticos de Acero Estructural · Puente Grúa · Bloque Corporativo 2 Niveles',
+    image: '/renders/proyecto-949/01.jpg',
+    fallbackImage:
+      'https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      {
+        src: '/renders/proyecto-949/01.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=1400&q=85',
+        caption:
+          'Perspectiva Exterior — Complejo Industrial AK-S2 (Fleet & Truck Maintenance) con bloque corporativo de 2 niveles, voladizo de maniobras y 5 bahías de servicio'
+      },
+      {
+        src: '/renders/proyecto-949/02.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85',
+        caption:
+          'Nave Principal de Almacenamiento & Logística — Pórticos metálicos de alma llena, sistema de racks industriales, flujo de montacargas y losa de alta resistencia señalizada'
+      },
+      {
+        src: '/renders/proyecto-949/03.jpg',
+        fallback:
+          'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85',
+        caption:
+          'Taller de Mantenimiento Pesado — Bahías pasantes con portones enrollables, estación hidráulica, bancos de trabajo y cobertura metálica aislada'
+      }
+    ],
+    summary:
+      'Complejo industrial y centro de mantenimiento de flotas pesadas (Industrias AK-S2) desarrollado en 2024 para un cliente privado en Estados Unidos. Integra una nave de gran luz libre estructurada con pórticos metálicos de acero, 5 bahías pasantes para camiones y maquinaria pesada, puente grúa, área logística con racks de gran altura, losa industrial señalizada y un bloque administrativo acristalado en dos niveles.',
+    specs: [
+      'Proyecto industrial desarrollado en 2024 para cliente privado en Estados Unidos (Fleet & Truck Maintenance)',
+      'Estructura principal en pórticos rígidos de acero de gran luz libre con puente grúa y cobertura metálica con aislamiento termoacústico',
+      '5 bahías operativas de gran altura con voladizo exterior continuo de protección climática y patio de maniobras de concreto armado',
+      'Bloque corporativo y de ingeniería en dos niveles con muro cortina esquinero, salas de control, almacén en racks y talleres especializados'
+    ],
+    tags: ['#industriasaks2', '#proyecto949', '#estadosunidos', '#naveindustrial', '#estructurasmetalicas', '#bim'],
+    software: ['Archicad', 'Estructuras Metálicas', '3ds Max', 'Corona Renderer'],
+    externalLink: 'https://www.instagram.com/vertical_estudio_pe',
+    externalLabel: 'Ver Portafolio Industrial en Instagram'
   },
   {
     id: 'proyecto-1029-casaroca60',
@@ -2227,7 +2277,7 @@ function AnimatedMetricCounter({ target, prefix = '', suffix = '', start }) {
 export default function App() {
   const [showPreloader, setShowPreloader] = useState(true);
   const [lang, setLang] = useState('es');
-  const [themeMode, setThemeMode] = useState('dark');
+  const [themeMode, setThemeMode] = useState('light');
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
